@@ -29,8 +29,13 @@ object ContactBook {
         return groups
             .flatMap { group -> partsOf(group, money[group.id] ?: GroupMoney.NONE) }
             .groupBy { it.key }
-            .map { (key, parts) -> contactOf(key, parts, hiddenByKey[key]) }
-            .sortedWith(compareBy<Contact> { TextFolding.toFolded(it.name) }.thenBy { it.key })
+            .map { (key, parts) ->
+                contactOf(
+                    key = key,
+                    parts = parts,
+                    hidden = hiddenByKey[key],
+                )
+            }.sortedWith(compareBy<Contact> { TextFolding.toFolded(it.name) }.thenBy { it.key })
     }
 
     private fun partsOf(
@@ -46,8 +51,20 @@ object ContactBook {
                 .maxOfOrNull { it.updatedAt }
         }
         return GroupBalances
-            .getByCurrency(group, money.expenses, money.settlements)
-            .flatMap { (currency, balances) -> partsOf(group, others, me, currency, balances, lastSharedBillAt) }
+            .getByCurrency(
+                group = group,
+                expenses = money.expenses,
+                settlements = money.settlements,
+            ).flatMap { (currency, balances) ->
+                partsOf(
+                    group = group,
+                    others = others,
+                    me = me,
+                    currency = currency,
+                    balances = balances,
+                    lastSharedBillAt = lastSharedBillAt,
+                )
+            }
     }
 
     private fun partsOf(

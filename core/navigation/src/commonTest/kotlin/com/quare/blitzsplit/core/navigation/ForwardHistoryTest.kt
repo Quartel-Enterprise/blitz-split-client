@@ -303,7 +303,7 @@ class ForwardHistoryTest {
     @Test
     fun `GIVEN back back forward and back again WHEN going forward THEN opens the screen the last back closed`() {
         // Given
-        prepareScenario(Route.Groups, Route.CreateGroup, Route.Profile)
+        prepareScenario(above = arrayOf(Route.Groups, Route.CreateGroup, Route.Profile))
         history.goBack()
         history.goBack()
         history.goForward()
@@ -320,7 +320,7 @@ class ForwardHistoryTest {
     fun `GIVEN back back forward and back again WHEN going forward twice THEN opens the remaining screen after it`() =
         runTest {
             // Given
-            prepareScenario(Route.Groups, Route.CreateGroup, Route.Profile)
+            prepareScenario(above = arrayOf(Route.Groups, Route.CreateGroup, Route.Profile))
             history.goBack()
             history.goBack()
             history.goForward()

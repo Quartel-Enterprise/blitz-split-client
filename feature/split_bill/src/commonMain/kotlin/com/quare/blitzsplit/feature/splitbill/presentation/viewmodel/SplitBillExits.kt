@@ -46,7 +46,7 @@ internal class SplitBillExits(
         if (!isOnTop()) return false
         navigator.navigate(
             Route.GroupDetail(
-                groupId,
+                groupId = groupId,
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = true,

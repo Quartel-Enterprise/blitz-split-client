@@ -68,7 +68,12 @@ class ReleaseNotesRepositoryImpl(
                     savedEtag = null,
                     seenVersion = seenVersion,
                 )
-            } else if (!saved.isFresh(savedReleases, installedVersion, seenVersion)) {
+            } else if (!saved.isFresh(
+                    releases = savedReleases,
+                    installedVersion = installedVersion,
+                    seenVersion = seenVersion,
+                )
+            ) {
                 download(
                     language = language,
                     savedEtag = saved.etag,

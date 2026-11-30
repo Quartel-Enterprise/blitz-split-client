@@ -219,8 +219,13 @@ class JoinInviteViewModel(
         uiState.update { it.copy(isJoining = true) }
         viewModelScope.launch {
             joinGroup(invite, JoinChoice.AsMember(member.id))
-                .onSuccess { outcome -> handle(outcome, invite, member.name) }
-                .onFailure { uiAction.emit(JoinInviteUiAction.ShowJoinError) }
+                .onSuccess { outcome ->
+                    handle(
+                        outcome = outcome,
+                        invite = invite,
+                        memberName = member.name,
+                    )
+                }.onFailure { uiAction.emit(JoinInviteUiAction.ShowJoinError) }
             uiState.update { it.copy(isJoining = false) }
         }
     }

@@ -39,9 +39,9 @@ class EncodeQrCodeUseCaseTest {
                     val border = row == 0 || row == 6 || column == 0 || column == 6
                     val core = row in 2..4 && column in 2..4
                     assertEquals(
-                        border || core,
-                        code.isDark(top + row, left + column),
-                        "finder at ($top, $left), module ($row, $column)",
+                        expected = border || core,
+                        actual = code.isDark(top + row, left + column),
+                        message = "finder at ($top, $left), module ($row, $column)",
                     )
                 }
             }

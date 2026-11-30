@@ -31,8 +31,13 @@ class PaymentKeyMapperImpl : PaymentKeyMapper {
                 ?.id
                 ?: ofMethod.firstOrNull()?.first?.id
             ofMethod
-                .map { (entity, type) -> toDomain(entity, type, isDefault = entity.id == defaultId) }
-                .sortedByDescending { it.isDefault }
+                .map { (entity, type) ->
+                    toDomain(
+                        entity = entity,
+                        type = type,
+                        isDefault = entity.id == defaultId,
+                    )
+                }.sortedByDescending { it.isDefault }
         }
     }
 

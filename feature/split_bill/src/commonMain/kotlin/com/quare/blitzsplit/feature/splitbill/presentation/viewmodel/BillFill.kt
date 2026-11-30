@@ -47,7 +47,11 @@ internal fun SplitBillUiState.toFilledWith(
         payerId = payerId,
         severalPayers = severalPayers,
         spentAt = expense.spentAt,
-        spentDay = SpentDay.relativeDayOf(expense.spentAt, now, timeZone),
+        spentDay = SpentDay.relativeDayOf(
+            epochMillis = expense.spentAt,
+            nowMillis = now,
+            timeZone = timeZone,
+        ),
         split = splitEditorOf(
             expense = expense,
             people = people,

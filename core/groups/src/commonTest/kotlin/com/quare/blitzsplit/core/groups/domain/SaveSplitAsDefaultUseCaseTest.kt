@@ -29,16 +29,33 @@ class SaveSplitAsDefaultUseCaseTest {
     @Test
     fun `GIVEN a default with exceptions WHEN saving as the group default THEN it keeps every exception`() = runTest {
         // Given
-        prepareScenario(defaultSplit = split(DefaultSplitMode.PERCENT, mapOf(ANA to 60L, BRUNO to 40L), market, bar))
+        prepareScenario(
+            defaultSplit = split(
+                mode = DefaultSplitMode.PERCENT,
+                weights = mapOf(ANA to 60L, BRUNO to 40L),
+                exceptions = arrayOf(market, bar),
+            ),
+        )
         val weights = mapOf(ANA to 3L, BRUNO to 1L)
 
         // When
-        val result = useCase(GROUP_ID, null, DefaultSplitMode.SHARES, weights, emptyMap())
+        val result =
+            useCase(
+                groupId = GROUP_ID,
+                categoryId = null,
+                mode = DefaultSplitMode.SHARES,
+                weights = weights,
+                incomes = emptyMap(),
+            )
 
         // Then
         assertTrue(result.isSuccess)
         assertEquals(
-            GROUP_ID to split(DefaultSplitMode.SHARES, weights, market, bar),
+            GROUP_ID to split(
+                mode = DefaultSplitMode.SHARES,
+                weights = weights,
+                exceptions = arrayOf(market, bar),
+            ),
             repository.savedDefaultSplits.single(),
         )
     }
@@ -50,7 +67,13 @@ class SaveSplitAsDefaultUseCaseTest {
         val weights = mapOf(ANA to 70L, BRUNO to 30L)
 
         // When
-        useCase(GROUP_ID, null, DefaultSplitMode.PERCENT, weights, emptyMap())
+        useCase(
+            groupId = GROUP_ID,
+            categoryId = null,
+            mode = DefaultSplitMode.PERCENT,
+            weights = weights,
+            incomes = emptyMap(),
+        )
 
         // Then
         assertEquals(split(DefaultSplitMode.PERCENT, weights), repository.savedDefaultSplits.single().second)
@@ -63,7 +86,13 @@ class SaveSplitAsDefaultUseCaseTest {
         val weights = mapOf(ANA to 2L, BRUNO to 1L)
 
         // When
-        useCase(GROUP_ID, null, DefaultSplitMode.SHARES, weights, emptyMap())
+        useCase(
+            groupId = GROUP_ID,
+            categoryId = null,
+            mode = DefaultSplitMode.SHARES,
+            weights = weights,
+            incomes = emptyMap(),
+        )
 
         // Then
         assertEquals(split(DefaultSplitMode.SHARES, weights), repository.savedDefaultSplits.single().second)
@@ -79,7 +108,13 @@ class SaveSplitAsDefaultUseCaseTest {
             val incomes = mapOf(ANA to 900_000L, BRUNO to 300_000L)
 
             // When
-            useCase(GROUP_ID, null, DefaultSplitMode.INCOME, weights, incomes)
+            useCase(
+                groupId = GROUP_ID,
+                categoryId = null,
+                mode = DefaultSplitMode.INCOME,
+                weights = weights,
+                incomes = incomes,
+            )
 
             // Then
             assertEquals(split(DefaultSplitMode.INCOME, weights), repository.savedDefaultSplits.single().second)
@@ -93,11 +128,23 @@ class SaveSplitAsDefaultUseCaseTest {
         val weights = mapOf(ANA to 75L, BRUNO to 25L)
 
         // When
-        useCase(GROUP_ID, MARKET, DefaultSplitMode.INCOME, weights, mapOf(ANA to 900_000L, BRUNO to 300_000L))
+        useCase(
+            groupId = GROUP_ID,
+            categoryId = MARKET,
+            mode = DefaultSplitMode.INCOME,
+            weights = weights,
+            incomes = mapOf(ANA to 900_000L, BRUNO to 300_000L),
+        )
 
         // Then
         assertEquals(
-            listOf(CategorySplit(MARKET, DefaultSplitMode.PERCENT, weights)),
+            listOf(
+                CategorySplit(
+                    categoryId = MARKET,
+                    mode = DefaultSplitMode.PERCENT,
+                    weights = weights,
+                ),
+            ),
             repository.savedDefaultSplits
                 .single()
                 .second!!
@@ -113,7 +160,14 @@ class SaveSplitAsDefaultUseCaseTest {
         val weights = mapOf(ANA to 1L, BRUNO to 1L)
 
         // When
-        val result = useCase(GROUP_ID, null, DefaultSplitMode.EQUAL, weights, emptyMap())
+        val result =
+            useCase(
+                groupId = GROUP_ID,
+                categoryId = null,
+                mode = DefaultSplitMode.EQUAL,
+                weights = weights,
+                incomes = emptyMap(),
+            )
 
         // Then
         assertTrue(result.isSuccess)
@@ -128,30 +182,71 @@ class SaveSplitAsDefaultUseCaseTest {
     @Test
     fun `GIVEN an exception WHEN saving Igual with everyone in as the group default THEN it is kept`() = runTest {
         // Given
-        prepareScenario(defaultSplit = split(DefaultSplitMode.SHARES, mapOf(ANA to 3L, BRUNO to 1L), market))
+        prepareScenario(
+            defaultSplit = split(
+                mode = DefaultSplitMode.SHARES,
+                weights = mapOf(ANA to 3L, BRUNO to 1L),
+                exceptions = arrayOf(market),
+            ),
+        )
         val weights = mapOf(ANA to 1L, BRUNO to 1L)
 
         // When
-        useCase(GROUP_ID, null, DefaultSplitMode.EQUAL, weights, emptyMap())
+        useCase(
+            groupId = GROUP_ID,
+            categoryId = null,
+            mode = DefaultSplitMode.EQUAL,
+            weights = weights,
+            incomes = emptyMap(),
+        )
 
         // Then
-        assertEquals(split(DefaultSplitMode.EQUAL, weights, market), repository.savedDefaultSplits.single().second)
+        assertEquals(
+            split(
+                mode = DefaultSplitMode.EQUAL,
+                weights = weights,
+                exceptions = arrayOf(market),
+            ),
+            repository.savedDefaultSplits.single().second,
+        )
     }
 
     @Test
     fun `GIVEN the category has an exception WHEN saving as it THEN only it changes in its place`() = runTest {
         // Given
-        val main = split(DefaultSplitMode.SHARES, mapOf(ANA to 3L, BRUNO to 1L), bar, market, rent)
+        val main =
+            split(
+                mode = DefaultSplitMode.SHARES,
+                weights = mapOf(ANA to 3L, BRUNO to 1L),
+                exceptions = arrayOf(bar, market, rent),
+            )
         prepareScenario(defaultSplit = main)
         val weights = mapOf(ANA to 1L, BRUNO to 0L)
 
         // When
-        val result = useCase(GROUP_ID, MARKET, DefaultSplitMode.EQUAL, weights, emptyMap())
+        val result =
+            useCase(
+                groupId = GROUP_ID,
+                categoryId = MARKET,
+                mode = DefaultSplitMode.EQUAL,
+                weights = weights,
+                incomes = emptyMap(),
+            )
 
         // Then
         assertTrue(result.isSuccess)
         assertEquals(
-            main.copy(exceptions = listOf(bar, CategorySplit(MARKET, DefaultSplitMode.EQUAL, weights), rent)),
+            main.copy(
+                exceptions = listOf(
+                    bar,
+                    CategorySplit(
+                        categoryId = MARKET,
+                        mode = DefaultSplitMode.EQUAL,
+                        weights = weights,
+                    ),
+                    rent,
+                ),
+            ),
             repository.savedDefaultSplits.single().second,
         )
     }
@@ -159,16 +254,36 @@ class SaveSplitAsDefaultUseCaseTest {
     @Test
     fun `GIVEN no exception for the category WHEN saving as its exception THEN it comes after the others`() = runTest {
         // Given
-        val main = split(DefaultSplitMode.SHARES, mapOf(ANA to 3L, BRUNO to 1L), bar)
+        val main =
+            split(
+                mode = DefaultSplitMode.SHARES,
+                weights = mapOf(ANA to 3L, BRUNO to 1L),
+                exceptions = arrayOf(bar),
+            )
         prepareScenario(defaultSplit = main)
         val weights = mapOf(ANA to 50L, BRUNO to 50L)
 
         // When
-        useCase(GROUP_ID, MARKET, DefaultSplitMode.PERCENT, weights, emptyMap())
+        useCase(
+            groupId = GROUP_ID,
+            categoryId = MARKET,
+            mode = DefaultSplitMode.PERCENT,
+            weights = weights,
+            incomes = emptyMap(),
+        )
 
         // Then
         assertEquals(
-            main.copy(exceptions = listOf(bar, CategorySplit(MARKET, DefaultSplitMode.PERCENT, weights))),
+            main.copy(
+                exceptions = listOf(
+                    bar,
+                    CategorySplit(
+                        categoryId = MARKET,
+                        mode = DefaultSplitMode.PERCENT,
+                        weights = weights,
+                    ),
+                ),
+            ),
             repository.savedDefaultSplits.single().second,
         )
     }
@@ -181,11 +296,25 @@ class SaveSplitAsDefaultUseCaseTest {
         val weights = mapOf(ANA to 1L, BRUNO to 1L)
 
         // When
-        useCase(GROUP_ID, MARKET, DefaultSplitMode.EQUAL, weights, emptyMap())
+        useCase(
+            groupId = GROUP_ID,
+            categoryId = MARKET,
+            mode = DefaultSplitMode.EQUAL,
+            weights = weights,
+            incomes = emptyMap(),
+        )
 
         // Then
         assertEquals(
-            main.copy(exceptions = listOf(CategorySplit(MARKET, DefaultSplitMode.EQUAL, weights))),
+            main.copy(
+                exceptions = listOf(
+                    CategorySplit(
+                        categoryId = MARKET,
+                        mode = DefaultSplitMode.EQUAL,
+                        weights = weights,
+                    ),
+                ),
+            ),
             repository.savedDefaultSplits.single().second,
         )
         assertTrue(incomeRepository.savedIncomes.isEmpty())
@@ -198,12 +327,29 @@ class SaveSplitAsDefaultUseCaseTest {
         val weights = mapOf(ANA to 2L, BRUNO to 1L)
 
         // When
-        val result = useCase(GROUP_ID, MARKET, DefaultSplitMode.SHARES, weights, emptyMap())
+        val result =
+            useCase(
+                groupId = GROUP_ID,
+                categoryId = MARKET,
+                mode = DefaultSplitMode.SHARES,
+                weights = weights,
+                incomes = emptyMap(),
+            )
 
         // Then
         assertTrue(result.isSuccess)
         assertEquals(
-            split(DefaultSplitMode.EQUAL, emptyMap(), CategorySplit(MARKET, DefaultSplitMode.SHARES, weights)),
+            split(
+                mode = DefaultSplitMode.EQUAL,
+                weights = emptyMap(),
+                exceptions = arrayOf(
+                    CategorySplit(
+                        categoryId = MARKET,
+                        mode = DefaultSplitMode.SHARES,
+                        weights = weights,
+                    ),
+                ),
+            ),
             repository.savedDefaultSplits.single().second,
         )
     }
@@ -218,7 +364,14 @@ class SaveSplitAsDefaultUseCaseTest {
         )
 
         // When
-        val result = useCase(GROUP_ID, null, DefaultSplitMode.SHARES, mapOf(ANA to 2L, BRUNO to 1L), emptyMap())
+        val result =
+            useCase(
+                groupId = GROUP_ID,
+                categoryId = null,
+                mode = DefaultSplitMode.SHARES,
+                weights = mapOf(ANA to 2L, BRUNO to 1L),
+                incomes = emptyMap(),
+            )
 
         // Then
         assertSame(error, result.exceptionOrNull())
@@ -235,22 +388,52 @@ class SaveSplitAsDefaultUseCaseTest {
         )
 
         // When
-        val result = useCase(GROUP_ID, MARKET, DefaultSplitMode.EQUAL, mapOf(ANA to 1L, BRUNO to 0L), emptyMap())
+        val result =
+            useCase(
+                groupId = GROUP_ID,
+                categoryId = MARKET,
+                mode = DefaultSplitMode.EQUAL,
+                weights = mapOf(ANA to 1L, BRUNO to 0L),
+                incomes = emptyMap(),
+            )
 
         // Then
         assertSame(error, result.exceptionOrNull())
         assertTrue(repository.savedDefaultSplits.isEmpty())
     }
 
-    private val market = CategorySplit(MARKET, DefaultSplitMode.SHARES, mapOf(ANA to 2L, BRUNO to 1L))
-    private val bar = CategorySplit("food.bar", DefaultSplitMode.EQUAL, mapOf(ANA to 1L, BRUNO to 0L))
-    private val rent = CategorySplit("home.rent", DefaultSplitMode.PERCENT, mapOf(ANA to 70L, BRUNO to 30L))
+    private val market = CategorySplit(
+        categoryId = MARKET,
+        mode = DefaultSplitMode.SHARES,
+        weights = mapOf(
+            ANA to 2L,
+            BRUNO to 1L,
+        ),
+    )
+    private val bar = CategorySplit(
+        categoryId = "food.bar",
+        mode = DefaultSplitMode.EQUAL,
+        weights = mapOf(
+            ANA to 1L,
+            BRUNO to 0L,
+        ),
+    )
+    private val rent =
+        CategorySplit(
+            categoryId = "home.rent",
+            mode = DefaultSplitMode.PERCENT,
+            weights = mapOf(ANA to 70L, BRUNO to 30L),
+        )
 
     private fun split(
         mode: DefaultSplitMode,
         weights: Map<String, Long>,
         vararg exceptions: CategorySplit,
-    ): GroupDefaultSplit = GroupDefaultSplit(mode, weights, exceptions.toList())
+    ): GroupDefaultSplit = GroupDefaultSplit(
+        mode = mode,
+        weights = weights,
+        exceptions = exceptions.toList(),
+    )
 
     private fun prepareScenario(
         defaultSplit: GroupDefaultSplit?,

@@ -43,6 +43,7 @@ class CameraPermissionAccess internal constructor(
 }
 
 // Why: the app's page in the system settings, the only way back to a permission refused for good.
+@Suppress("ktlint:quare:named-arguments-required")
 fun Context.openAppSettings() {
     startActivity(
         Intent(
@@ -63,6 +64,13 @@ fun rememberCameraPermissionAccess(
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
         access.onResult(isGranted)
     }
-    access = remember(context, activity, launcher) { CameraPermissionAccess(context, activity, launcher) }
+    access =
+        remember(context, activity, launcher) {
+            CameraPermissionAccess(
+                context = context,
+                activity = activity,
+                launcher = launcher,
+            )
+        }
     return access
 }

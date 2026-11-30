@@ -39,6 +39,7 @@ class JvmAvatarImageEncoderTest {
         assertTrue(Color(decoded.getRGB(4, 256)).blue > 200, "the left edge is the square's, not the side's")
     }
 
+    @Suppress("ktlint:quare:named-arguments-required")
     @Test
     fun `GIVEN a transparent PNG WHEN encoding THEN puts it on white`() = runTest {
         // Given

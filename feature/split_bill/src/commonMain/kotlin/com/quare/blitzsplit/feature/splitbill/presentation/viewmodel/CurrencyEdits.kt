@@ -17,7 +17,14 @@ internal fun SplitBillUiState.withCurrencyPicked(
 ): SplitBillUiState {
     val split = if (split.mode == SplitMode.ITEMS) {
         createEmptySplit(this.currency, showsSats)
-            .withPeople(people, this.currency, showsSats, split.payerIds, includesNewcomers = true, decimalSeparator)
+            .withPeople(
+                people = people,
+                currency = this.currency,
+                showsSats = showsSats,
+                payerIds = split.payerIds,
+                includesNewcomers = true,
+                decimalSeparator = decimalSeparator,
+            )
     } else {
         split
     }
@@ -34,7 +41,13 @@ internal fun SplitBillUiState.withAmountTyped(
     amountAnchor: Pair<Long, List<SplitEntry>>?,
     decimalSeparator: Char,
 ): SplitBillUiState = copy(
-    amountText = TypedText.toAmountText(amountText, text, currency, showsSats, decimalSeparator),
+    amountText = TypedText.toAmountText(
+        previous = amountText,
+        typed = text,
+        currency = currency,
+        showsSats = showsSats,
+        decimalSeparator = decimalSeparator,
+    ),
     hasEditedAmount = true,
 ).withBillTotal(amountAnchor, decimalSeparator)
 

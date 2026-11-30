@@ -96,9 +96,17 @@ private suspend fun Context.savePhotoToGallery(photo: PendingPhoto): Boolean = w
     val folder = getString(R.string.platform_app_name)
     try {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            insertIntoMediaStore(bytes, photo.fileName, folder)
+            insertIntoMediaStore(
+                bytes = bytes,
+                fileName = photo.fileName,
+                folder = folder,
+            )
         } else {
-            writeToPicturesFolder(bytes, photo.fileName, folder)
+            writeToPicturesFolder(
+                bytes = bytes,
+                fileName = photo.fileName,
+                folder = folder,
+            )
         }
     } catch (failure: IOException) {
         false
@@ -126,6 +134,7 @@ private fun downloadImageBytes(url: String): ByteArray? = try {
 }
 
 // Why: pending until written, so the gallery never shows a half written photo; a failed write leaves no row behind.
+@Suppress("ktlint:quare:named-arguments-required")
 @RequiresApi(Build.VERSION_CODES.Q)
 private fun Context.insertIntoMediaStore(
     bytes: ByteArray,
@@ -160,7 +169,7 @@ private fun Context.insertIntoMediaStore(
 }
 
 // Why: before Android 10 the gallery reads the shared Pictures folder once the media scanner has seen the file.
-@Suppress("DEPRECATION")
+@Suppress("DEPRECATION", "ktlint:quare:named-arguments-required")
 private fun Context.writeToPicturesFolder(
     bytes: ByteArray,
     fileName: String,

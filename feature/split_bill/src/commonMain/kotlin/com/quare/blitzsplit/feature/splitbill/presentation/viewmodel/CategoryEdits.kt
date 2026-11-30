@@ -62,9 +62,21 @@ internal fun SplitBillUiState.withCategoryMainToggled(mainId: String): SplitBill
 internal fun SplitBillUiState.withNewCategoryForm(
     parentId: String?,
     name: String,
-): SplitBillUiState = copy(categoryForm = CategoryForm.create(categories, groupId, parentId, name))
+): SplitBillUiState = copy(
+    categoryForm = CategoryForm.create(
+        categories = categories,
+        groupId = groupId,
+        parentId = parentId,
+        name = name,
+    ),
+)
 
 internal fun SplitBillUiState.withEditCategoryForm(categoryId: String): SplitBillUiState {
-    val form = CategoryForm.editingOrNull(categories, groupId, categoryId) ?: return this
+    val form =
+        CategoryForm.editingOrNull(
+            categories = categories,
+            groupId = groupId,
+            categoryId = categoryId,
+        ) ?: return this
     return copy(categoryForm = form)
 }

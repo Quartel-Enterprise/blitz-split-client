@@ -60,7 +60,11 @@ class LegalRepositoryImplTest {
             assertEquals(
                 LegalDocument(
                     title = "Privacidade",
-                    updated = LegalDate(2026, 11, 5),
+                    updated = LegalDate(
+                        year = 2026,
+                        month = 11,
+                        day = 5,
+                    ),
                     blocks = emptyList(),
                 ),
                 document,

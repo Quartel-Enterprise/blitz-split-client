@@ -279,22 +279,22 @@ class CustomColorRepositoryImplTest {
             assertEquals(
                 listOf(
                     CustomColorDto(
-                        USER_ID,
-                        "#3A7BD5",
+                        userId = USER_ID,
+                        color = "#3A7BD5",
                         isDeleted = false,
                         addedAt = 1L,
                         updatedAt = 10L,
                     ),
                     CustomColorDto(
-                        USER_ID,
-                        "#1A2340",
+                        userId = USER_ID,
+                        color = "#1A2340",
                         isDeleted = false,
                         addedAt = 2L,
                         updatedAt = 20L,
                     ),
                     CustomColorDto(
-                        USER_ID,
-                        "#FFF59D",
+                        userId = USER_ID,
+                        color = "#FFF59D",
                         isDeleted = true,
                         addedAt = 3L,
                         updatedAt = 30L,
@@ -465,15 +465,15 @@ class CustomColorRepositoryImplTest {
         prepareScenario(
             serverRows = listOf(
                 CustomColorDto(
-                    USER_ID,
-                    "#3a7bd5",
+                    userId = USER_ID,
+                    color = "#3a7bd5",
                     isDeleted = false,
                     addedAt = 1L,
                     updatedAt = 10L,
                 ),
                 CustomColorDto(
-                    USER_ID,
-                    "#12",
+                    userId = USER_ID,
+                    color = "#12",
                     isDeleted = false,
                     addedAt = 1L,
                     updatedAt = 10L,
@@ -500,8 +500,8 @@ class CustomColorRepositoryImplTest {
         prepareScenario(
             serverRows = listOf(
                 CustomColorDto(
-                    USER_ID,
-                    "#3A7BD5",
+                    userId = USER_ID,
+                    color = "#3A7BD5",
                     isDeleted = false,
                     addedAt = 1L,
                     updatedAt = 10L,
@@ -541,8 +541,8 @@ class CustomColorRepositoryImplTest {
             ),
             serverRows = listOf(
                 CustomColorDto(
-                    USER_ID,
-                    "#3A7BD5",
+                    userId = USER_ID,
+                    color = "#3A7BD5",
                     isDeleted = true,
                     addedAt = 1L,
                     updatedAt = 20L,
@@ -586,15 +586,15 @@ class CustomColorRepositoryImplTest {
             stored = listOf(newer, same),
             serverRows = listOf(
                 CustomColorDto(
-                    USER_ID,
-                    "#3A7BD5",
+                    userId = USER_ID,
+                    color = "#3A7BD5",
                     isDeleted = true,
                     addedAt = 1L,
                     updatedAt = 10L,
                 ),
                 CustomColorDto(
-                    USER_ID,
-                    "#1A2340",
+                    userId = USER_ID,
+                    color = "#1A2340",
                     isDeleted = true,
                     addedAt = 1L,
                     updatedAt = 20L,
@@ -652,7 +652,12 @@ class CustomColorRepositoryImplTest {
         fetchError: Throwable? = null,
     ) {
         local = FakeCustomColorLocalDataSource(stored)
-        remote = FakeCustomColorRemoteDataSource(serverRows, upsertError, fetchError)
+        remote =
+            FakeCustomColorRemoteDataSource(
+                serverRows = serverRows,
+                upsertError = upsertError,
+                fetchError = fetchError,
+            )
         repository = CustomColorRepositoryImpl(
             local = local,
             remote = remote,

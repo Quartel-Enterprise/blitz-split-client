@@ -15,7 +15,13 @@ fun attachAnalytics(
     setCollectionEnabled: (isEnabled: Boolean) -> Unit,
     setUserId: (userId: String?) -> Unit,
 ) {
-    KoinPlatform.getKoin().get<AnalyticsHub>().attach(WebAnalyticsService(logEvent, setCollectionEnabled, setUserId))
+    KoinPlatform.getKoin().get<AnalyticsHub>().attach(
+        WebAnalyticsService(
+            logEvent = logEvent,
+            setCollectionEnabled = setCollectionEnabled,
+            setUserId = setUserId,
+        ),
+    )
 }
 
 private class WebAnalyticsService(

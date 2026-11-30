@@ -93,7 +93,13 @@ data class ReminderCalendarEvent(
             val next = reminder.findNextOccurrenceAfter(nowMillis, timeZone) ?: return null
             val start = generateSequence(next) { reminder.findNextOccurrenceAfter(it, timeZone) }
                 .take(MONTHS_PER_YEAR)
-                .firstOrNull { isOnRecurrenceDay(reminder, it, timeZone) } ?: next
+                .firstOrNull {
+                    isOnRecurrenceDay(
+                        reminder = reminder,
+                        millis = it,
+                        timeZone = timeZone,
+                    )
+                } ?: next
             return ReminderCalendarEvent(
                 groupName = groupName,
                 startMillis = start,

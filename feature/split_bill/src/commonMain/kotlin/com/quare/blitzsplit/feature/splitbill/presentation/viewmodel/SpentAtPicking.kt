@@ -31,12 +31,31 @@ internal class SpentAtPicking(
     }
 
     private fun pickDay(event: SplitBillUiEvent.OnSpentDayPicked) {
-        val date = runCatching { LocalDate(event.year, event.month, event.day) }.getOrNull() ?: return
-        uiState.update { it.withSpentDayPicked(date, currentTimeMillis(), currentTimeZone()) }
+        val date =
+            runCatching {
+                LocalDate(
+                    year = event.year,
+                    month = event.month,
+                    day = event.day,
+                )
+            }.getOrNull() ?: return
+        uiState.update {
+            it.withSpentDayPicked(
+                date = date,
+                now = currentTimeMillis(),
+                timeZone = currentTimeZone(),
+            )
+        }
     }
 
     private fun pickTime(event: SplitBillUiEvent.OnSpentTimePicked) {
         val time = runCatching { LocalTime(event.hour, event.minute) }.getOrNull() ?: return
-        uiState.update { it.withSpentTimePicked(time, currentTimeMillis(), currentTimeZone()) }
+        uiState.update {
+            it.withSpentTimePicked(
+                time = time,
+                now = currentTimeMillis(),
+                timeZone = currentTimeZone(),
+            )
+        }
     }
 }

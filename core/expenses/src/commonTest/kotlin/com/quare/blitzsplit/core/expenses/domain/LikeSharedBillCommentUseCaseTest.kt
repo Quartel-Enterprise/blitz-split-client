@@ -26,7 +26,16 @@ class LikeSharedBillCommentUseCaseTest {
 
         // Then
         assertEquals(SharedBillComment.POSTED, result.getOrThrow())
-        assertEquals(listOf(Triple(CODE, COMMENT_ID, true)), repository.likedComments)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = CODE,
+                    second = COMMENT_ID,
+                    third = true,
+                ),
+            ),
+            repository.likedComments,
+        )
     }
 
     @Test
@@ -42,7 +51,16 @@ class LikeSharedBillCommentUseCaseTest {
         )
 
         // Then
-        assertEquals(listOf(Triple(CODE, COMMENT_ID, false)), repository.likedComments)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = CODE,
+                    second = COMMENT_ID,
+                    third = false,
+                ),
+            ),
+            repository.likedComments,
+        )
     }
 
     @Test

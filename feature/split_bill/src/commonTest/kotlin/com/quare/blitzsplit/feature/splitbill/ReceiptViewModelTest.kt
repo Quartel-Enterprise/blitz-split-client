@@ -321,7 +321,7 @@ class ReceiptViewModelTest {
             assertFalse(state.showsReceiptSourceChoice)
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.READING,
+                    status = ReceiptStatus.READING,
                     itemCount = 0,
                     hasPhoto = true,
                     error = null,
@@ -708,7 +708,7 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.READ,
+                    status = ReceiptStatus.READ,
                     itemCount = 2,
                     hasPhoto = true,
                     error = null,
@@ -748,7 +748,11 @@ class ReceiptViewModelTest {
             prepareScenario(
                 scan = scanOf(
                     reading(
-                        date = LocalDate(2026, 10, 28),
+                        date = LocalDate(
+                            year = 2026,
+                            month = 10,
+                            day = 28,
+                        ),
                         time = LocalTime(12, 34),
                     ),
                 ),
@@ -758,7 +762,16 @@ class ReceiptViewModelTest {
             viewModel.onEvent(SplitBillUiEvent.OnReceiptPhotoPicked(source))
 
             // Then
-            assertEquals(millisOf(2026, 10, 28, 12, 34), viewModel.uiState.value.spentAt)
+            assertEquals(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 28,
+                    hour = 12,
+                    minute = 34,
+                ),
+                viewModel.uiState.value.spentAt,
+            )
         }
 
     @Test
@@ -768,18 +781,39 @@ class ReceiptViewModelTest {
             prepareScenario(
                 scan = scanOf(
                     reading(
-                        date = LocalDate(2026, 10, 25),
+                        date = LocalDate(
+                            year = 2026,
+                            month = 10,
+                            day = 25,
+                        ),
                         time = null,
                     ),
                 ),
             )
-            viewModel.pickSpentAt(millisOf(2026, 10, 29, 9, 30))
+            viewModel.pickSpentAt(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 29,
+                    hour = 9,
+                    minute = 30,
+                ),
+            )
 
             // When
             viewModel.onEvent(SplitBillUiEvent.OnReceiptPhotoPicked(source))
 
             // Then
-            assertEquals(millisOf(2026, 10, 25, 9, 30), viewModel.uiState.value.spentAt)
+            assertEquals(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 25,
+                    hour = 9,
+                    minute = 30,
+                ),
+                viewModel.uiState.value.spentAt,
+            )
         }
 
     @Test
@@ -788,7 +822,11 @@ class ReceiptViewModelTest {
         prepareScenario(
             scan = scanOf(
                 reading(
-                    date = LocalDate(2026, 10, 30),
+                    date = LocalDate(
+                        year = 2026,
+                        month = 10,
+                        day = 30,
+                    ),
                     time = LocalTime(18, 0),
                 ),
             ),
@@ -808,7 +846,11 @@ class ReceiptViewModelTest {
             prepareScenario(
                 scan = scanOf(
                     reading(
-                        date = LocalDate(2026, 10, 25),
+                        date = LocalDate(
+                            year = 2026,
+                            month = 10,
+                            day = 25,
+                        ),
                         time = null,
                     ),
                 ),
@@ -819,7 +861,16 @@ class ReceiptViewModelTest {
 
             // Then
             val state = viewModel.uiState.value
-            assertEquals(millisOf(2026, 10, 25, 15, 0), state.spentAt)
+            assertEquals(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 25,
+                    hour = 15,
+                    minute = 0,
+                ),
+                state.spentAt,
+            )
         }
 
     @Test
@@ -829,12 +880,24 @@ class ReceiptViewModelTest {
             prepareScenario(
                 scan = scanOf(
                     reading(
-                        date = LocalDate(2026, 10, 30),
+                        date = LocalDate(
+                            year = 2026,
+                            month = 10,
+                            day = 30,
+                        ),
                         time = null,
                     ),
                 ),
             )
-            viewModel.pickSpentAt(millisOf(2026, 10, 29, 20, 0))
+            viewModel.pickSpentAt(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 29,
+                    hour = 20,
+                    minute = 0,
+                ),
+            )
 
             // When
             viewModel.onEvent(SplitBillUiEvent.OnReceiptPhotoPicked(source))
@@ -855,7 +918,13 @@ class ReceiptViewModelTest {
                 ),
             ),
         )
-        val picked = millisOf(2026, 10, 29, 9, 30)
+        val picked = millisOf(
+            year = 2026,
+            month = 10,
+            day = 29,
+            hour = 9,
+            minute = 30,
+        )
         viewModel.pickSpentAt(picked)
 
         // When
@@ -977,10 +1046,24 @@ class ReceiptViewModelTest {
             val items = assertNotNull(state.itemsEditor)
             assertEquals(
                 listOf(
-                    Triple("Pizza", 2L, 9_900L),
-                    Triple("Refrigerante", 1L, 800L),
+                    Triple(
+                        first = "Pizza",
+                        second = 2L,
+                        third = 9_900L,
+                    ),
+                    Triple(
+                        first = "Refrigerante",
+                        second = 1L,
+                        third = 800L,
+                    ),
                 ),
-                items.items.map { Triple(it.name, it.quantity, it.unitPriceMinor) },
+                items.items.map {
+                    Triple(
+                        first = it.name,
+                        second = it.quantity,
+                        third = it.unitPriceMinor,
+                    )
+                },
             )
             assertTrue(items.items.all { item -> item.entries.none { it.value > 0 } })
             assertTrue(items.rows.all { it.consumers.isEmpty() })
@@ -1086,7 +1169,7 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.FAILED,
+                    status = ReceiptStatus.FAILED,
                     itemCount = 0,
                     hasPhoto = false,
                     error = ReceiptError.UNREADABLE,
@@ -1117,7 +1200,7 @@ class ReceiptViewModelTest {
             // Then
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.FAILED,
+                    status = ReceiptStatus.FAILED,
                     itemCount = 0,
                     hasPhoto = false,
                     error = ReceiptError.UNREADABLE,
@@ -1195,7 +1278,7 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.FAILED,
+                    status = ReceiptStatus.FAILED,
                     itemCount = 0,
                     hasPhoto = false,
                     error = ReceiptError.READER_UNAVAILABLE,
@@ -1226,7 +1309,7 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.FAILED,
+                    status = ReceiptStatus.FAILED,
                     itemCount = 0,
                     hasPhoto = false,
                     error = ReceiptError.OFFLINE,
@@ -1254,7 +1337,7 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.FAILED,
+                    status = ReceiptStatus.FAILED,
                     itemCount = 0,
                     hasPhoto = false,
                     error = ReceiptError.LIMIT_REACHED,
@@ -1282,7 +1365,7 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.FAILED,
+                    status = ReceiptStatus.FAILED,
                     itemCount = 0,
                     hasPhoto = false,
                     error = ReceiptError.STATEMENT,
@@ -1315,7 +1398,7 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.READING,
+                    status = ReceiptStatus.READING,
                     itemCount = 0,
                     hasPhoto = true,
                     error = null,
@@ -1360,7 +1443,7 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.READING,
+                    status = ReceiptStatus.READING,
                     itemCount = 0,
                     hasPhoto = true,
                     error = null,
@@ -1391,7 +1474,7 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.READ,
+                    status = ReceiptStatus.READ,
                     itemCount = 2,
                     hasPhoto = true,
                     error = null,
@@ -1669,7 +1752,11 @@ class ReceiptViewModelTest {
             prepareScenario(
                 scan = scanOf(
                     reading(
-                        date = LocalDate(2026, 10, 28),
+                        date = LocalDate(
+                            year = 2026,
+                            month = 10,
+                            day = 28,
+                        ),
                         time = LocalTime(12, 34),
                     ),
                 ),
@@ -1685,7 +1772,16 @@ class ReceiptViewModelTest {
             assertTrue(state.showsScanReceipt)
             assertEquals("259,90", state.amountText)
             assertEquals("Bom Preço", state.description)
-            assertEquals(millisOf(2026, 10, 28, 12, 34), state.spentAt)
+            assertEquals(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 28,
+                    hour = 12,
+                    minute = 34,
+                ),
+                state.spentAt,
+            )
         }
 
     @Test
@@ -1769,7 +1865,15 @@ class ReceiptViewModelTest {
             val spentAt = viewModel.uiState.value.spentAt
             viewModel.onEvent(SplitBillUiEvent.OnAmountChanged("100,00"))
             viewModel.onEvent(SplitBillUiEvent.OnDescriptionChanged("Mercado do mês"))
-            viewModel.pickSpentAt(millisOf(2026, 10, 29, 9, 30))
+            viewModel.pickSpentAt(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 29,
+                    hour = 9,
+                    minute = 30,
+                ),
+            )
             assertEquals("", viewModel.uiState.value.amountText)
             assertEquals("", viewModel.uiState.value.description)
             assertEquals(spentAt, viewModel.uiState.value.spentAt)
@@ -1779,7 +1883,11 @@ class ReceiptViewModelTest {
                 0,
                 scanOf(
                     reading(
-                        date = LocalDate(2026, 10, 28),
+                        date = LocalDate(
+                            year = 2026,
+                            month = 10,
+                            day = 28,
+                        ),
                         time = LocalTime(12, 34),
                     ),
                 ),
@@ -1789,7 +1897,16 @@ class ReceiptViewModelTest {
             val state = viewModel.uiState.value
             assertEquals("259,90", state.amountText)
             assertEquals("Bom Preço", state.description)
-            assertEquals(millisOf(2026, 10, 28, 12, 34), state.spentAt)
+            assertEquals(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 28,
+                    hour = 12,
+                    minute = 34,
+                ),
+                state.spentAt,
+            )
             assertEquals(ReceiptStatus.READ, state.receipt?.status)
         }
 
@@ -1931,7 +2048,7 @@ class ReceiptViewModelTest {
             assertEquals(1, attachments.size)
             assertEquals(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1953,12 +2070,25 @@ class ReceiptViewModelTest {
             val sent = readHints.single().groupCategories
             assertEquals(
                 listOf(
-                    Triple(PET_ID, "Pet", null),
-                    Triple(PET_FOOD_ID, "Ração", PET_ID),
+                    Triple(
+                        first = PET_ID,
+                        second = "Pet",
+                        third = null,
+                    ),
+                    Triple(
+                        first = PET_FOOD_ID,
+                        second = "Ração",
+                        third = PET_ID,
+                    ),
                 ),
                 sent
-                    .map { Triple(it.id, it.name, it.parentId) }
-                    .sortedBy { it.first },
+                    .map {
+                        Triple(
+                            first = it.id,
+                            second = it.name,
+                            third = it.parentId,
+                        )
+                    }.sortedBy { it.first },
             )
             assertTrue(sent.all { it.isGroupCategory })
         }
@@ -2879,7 +3009,7 @@ class ReceiptViewModelTest {
             assertNull(heldReceipt)
             assertEquals(
                 BillReceipt(
-                    ReceiptStatus.READING,
+                    status = ReceiptStatus.READING,
                     itemCount = 0,
                     hasPhoto = true,
                     error = null,
@@ -3352,7 +3482,13 @@ class ReceiptViewModelTest {
         day: Int,
         hour: Int,
         minute: Int,
-    ): Long = LocalDateTime(year, month, day, hour, minute).toInstant(TimeZone.UTC).toEpochMilliseconds()
+    ): Long = LocalDateTime(
+        year = year,
+        month = month,
+        day = day,
+        hour = hour,
+        minute = minute,
+    ).toInstant(TimeZone.UTC).toEpochMilliseconds()
 
     private fun scanOf(reading: ReceiptReading): ReceiptScan = ReceiptScan.Read(
         photo = encodedPhoto,
@@ -3404,9 +3540,21 @@ class ReceiptViewModelTest {
         name = "Jantar",
         currency = GroupCurrency.BRL,
         members = listOf(
-            member(PIERRE, "Pierre", isMe = true),
-            member(ANA, "Ana", isMe = false),
-            member(BRUNO, "Bruno", isMe = false),
+            member(
+                id = PIERRE,
+                name = "Pierre",
+                isMe = true,
+            ),
+            member(
+                id = ANA,
+                name = "Ana",
+                isMe = false,
+            ),
+            member(
+                id = BRUNO,
+                name = "Bruno",
+                isMe = false,
+            ),
         ),
     )
 
@@ -3415,8 +3563,16 @@ class ReceiptViewModelTest {
         name = "Viagem NY",
         currency = GroupCurrency.USD,
         members = listOf(
-            member(PIERRE_TRIP, "Pierre", isMe = true),
-            member(CARLA, "Carla", isMe = false),
+            member(
+                id = PIERRE_TRIP,
+                name = "Pierre",
+                isMe = true,
+            ),
+            member(
+                id = CARLA,
+                name = "Carla",
+                isMe = false,
+            ),
         ),
     )
 
@@ -3425,8 +3581,16 @@ class ReceiptViewModelTest {
         name = "Carteira",
         currency = GroupCurrency.BTC,
         members = listOf(
-            member(PIERRE_WALLET, "Pierre", isMe = true),
-            member(DANI, "Dani", isMe = false),
+            member(
+                id = PIERRE_WALLET,
+                name = "Pierre",
+                isMe = true,
+            ),
+            member(
+                id = DANI,
+                name = "Dani",
+                isMe = false,
+            ),
         ),
     )
 
@@ -3438,7 +3602,18 @@ class ReceiptViewModelTest {
         amountMinor = 10_000L,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer(PIERRE, 10_000L)),
-        shares = listOf(ExpenseShare(PIERRE, 1L, 5_000L), ExpenseShare(ANA, 1L, 5_000L)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 1L,
+                weight = 5_000L,
+            ),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 1L,
+                weight = 5_000L,
+            ),
+        ),
         items = null,
         categoryId = null,
         spentAt = NOW_MILLIS,
@@ -3511,7 +3686,7 @@ class ReceiptViewModelTest {
     )
 
     private fun newRoute(scansReceipt: Boolean = false): Route.SplitBill = Route.SplitBill(
-        GROUP_ID,
+        groupId = GROUP_ID,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = scansReceipt,
@@ -3519,15 +3694,15 @@ class ReceiptViewModelTest {
     )
 
     private fun editRoute(scansReceipt: Boolean): Route.SplitBill = Route.SplitBill(
-        GROUP_ID,
-        EXPENSE_ID,
+        groupId = GROUP_ID,
+        expenseId = EXPENSE_ID,
         picksGroupFirst = false,
         scansReceipt = scansReceipt,
         duplicatesExpenseId = null,
     )
 
     private fun fromHome(scansReceipt: Boolean): Route.SplitBill = Route.SplitBill(
-        GROUP_ID,
+        groupId = GROUP_ID,
         expenseId = null,
         picksGroupFirst = true,
         scansReceipt = scansReceipt,
@@ -3601,7 +3776,7 @@ class ReceiptViewModelTest {
             if (!route.picksGroupFirst) {
                 it.navigate(
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -3651,7 +3826,14 @@ class ReceiptViewModelTest {
                 }
             },
             attachBillImage = { expenseId, groupId, kind, image, addedByMemberId, _ ->
-                attachments += RecordedAttachment(expenseId, groupId, kind, image.jpeg.toList(), addedByMemberId)
+                attachments +=
+                    RecordedAttachment(
+                        expenseId = expenseId,
+                        groupId = groupId,
+                        kind = kind,
+                        source = image.jpeg.toList(),
+                        addedByMemberId = addedByMemberId,
+                    )
                 attachResult
             },
             observeBitcoinInSats = { flowOf(false) },

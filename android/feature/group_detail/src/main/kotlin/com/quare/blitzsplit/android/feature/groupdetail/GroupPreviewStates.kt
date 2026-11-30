@@ -26,10 +26,26 @@ private const val PREVIEW_TODAY_MILLIS = 1_761_609_600_000L
 private const val PREVIEW_HOUR_MILLIS = 3_600_000L
 private const val PREVIEW_DAY_MILLIS = 86_400_000L
 private val previewFaces = listOf(
-    GroupFace("P", AvatarColor.BLUE, photoUrl = null),
-    GroupFace("A", AvatarColor.GREEN, photoUrl = null),
-    GroupFace("B", AvatarColor.PEACH, photoUrl = null),
-    GroupFace("C", AvatarColor.LILAC, photoUrl = null),
+    GroupFace(
+        initials = "P",
+        color = AvatarColor.BLUE,
+        photoUrl = null,
+    ),
+    GroupFace(
+        initials = "A",
+        color = AvatarColor.GREEN,
+        photoUrl = null,
+    ),
+    GroupFace(
+        initials = "B",
+        color = AvatarColor.PEACH,
+        photoUrl = null,
+    ),
+    GroupFace(
+        initials = "C",
+        color = AvatarColor.LILAC,
+        photoUrl = null,
+    ),
 )
 
 internal fun createPreviewHeader(hasBills: Boolean = true): GroupHeader = GroupHeader(

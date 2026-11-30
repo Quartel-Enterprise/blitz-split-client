@@ -77,7 +77,11 @@ class WatchGroupViewModel(
     init {
         combine(observePeopleBalances(), observeGroupsMoney()) { balances, money ->
             this.balances = balances
-            val debts = WatchBalancesMapper.debtsOf(balances, route.groupId, route.currency)
+            val debts = WatchBalancesMapper.debtsOf(
+                balances = balances,
+                groupId = route.groupId,
+                currency = route.currency,
+            )
             if (debts.isEmpty()) {
                 // Why: a group left under another screen shows no debt it no longer has, nor its question.
                 uiState.update {

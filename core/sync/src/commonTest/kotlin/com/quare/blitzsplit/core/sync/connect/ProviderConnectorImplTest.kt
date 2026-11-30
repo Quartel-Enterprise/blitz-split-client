@@ -23,10 +23,18 @@ class ProviderConnectorImplTest {
     fun `GIVEN a browser link under way WHEN connecting again THEN starts no second link`() = runTest {
         // Given
         prepareScenario()
-        connector.connect(AccountProvider.GOOGLE, isFromProfile = false, nativeLaunches::add)
+        connector.connect(
+            provider = AccountProvider.GOOGLE,
+            isFromProfile = false,
+            launchNativeSignIn = nativeLaunches::add,
+        )
 
         // When
-        connector.connect(AccountProvider.APPLE, isFromProfile = false, nativeLaunches::add)
+        connector.connect(
+            provider = AccountProvider.APPLE,
+            isFromProfile = false,
+            launchNativeSignIn = nativeLaunches::add,
+        )
 
         // Then
         assertEquals(listOf(AccountProvider.GOOGLE), browserLinks)
@@ -40,7 +48,11 @@ class ProviderConnectorImplTest {
             prepareScenario()
 
             // When
-            connector.connect(AccountProvider.GOOGLE, isFromProfile = true, nativeLaunches::add)
+            connector.connect(
+                provider = AccountProvider.GOOGLE,
+                isFromProfile = true,
+                launchNativeSignIn = nativeLaunches::add,
+            )
 
             // Then
             assertEquals(listOf(AccountProvider.GOOGLE), browserLinks)
@@ -51,10 +63,18 @@ class ProviderConnectorImplTest {
     fun `GIVEN a native sheet open WHEN connecting again THEN opens no second sheet`() = runTest {
         // Given
         prepareScenario(native = setOf(AccountProvider.APPLE))
-        connector.connect(AccountProvider.APPLE, isFromProfile = false, nativeLaunches::add)
+        connector.connect(
+            provider = AccountProvider.APPLE,
+            isFromProfile = false,
+            launchNativeSignIn = nativeLaunches::add,
+        )
 
         // When
-        connector.connect(AccountProvider.APPLE, isFromProfile = false, nativeLaunches::add)
+        connector.connect(
+            provider = AccountProvider.APPLE,
+            isFromProfile = false,
+            launchNativeSignIn = nativeLaunches::add,
+        )
 
         // Then
         assertEquals(listOf(AccountProvider.APPLE), nativeLaunches)
@@ -65,7 +85,11 @@ class ProviderConnectorImplTest {
         runTest {
             // Given
             prepareScenario(native = setOf(AccountProvider.APPLE))
-            connector.connect(AccountProvider.APPLE, isFromProfile = false, nativeLaunches::add)
+            connector.connect(
+                provider = AccountProvider.APPLE,
+                isFromProfile = false,
+                launchNativeSignIn = nativeLaunches::add,
+            )
 
             // When
             connector.onIdTokenReceived(
@@ -86,7 +110,11 @@ class ProviderConnectorImplTest {
         runTest {
             // Given
             prepareScenario(native = setOf(AccountProvider.GOOGLE))
-            connector.connect(AccountProvider.GOOGLE, isFromProfile = false, nativeLaunches::add)
+            connector.connect(
+                provider = AccountProvider.GOOGLE,
+                isFromProfile = false,
+                launchNativeSignIn = nativeLaunches::add,
+            )
 
             // When
             connector.onIdTokenReceived(

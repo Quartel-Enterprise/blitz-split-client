@@ -90,13 +90,18 @@ class ContactInvitePresenter(
     fun observeActions(onAction: (JsContactInviteAction) -> Unit): JsWatch {
         val actions = viewModel.uiAction.map { action ->
             when (action) {
-                is ContactInviteUiAction.CopyLink -> JsContactInviteAction("copy", action.link, null, null)
+                is ContactInviteUiAction.CopyLink -> JsContactInviteAction(
+                    type = "copy",
+                    link = action.link,
+                    groupName = null,
+                    name = null,
+                )
 
                 is ContactInviteUiAction.ShareLink -> JsContactInviteAction(
-                    "share",
-                    action.link,
-                    action.groupName,
-                    action.name,
+                    type = "share",
+                    link = action.link,
+                    groupName = action.groupName,
+                    name = action.name,
                 )
             }
         }

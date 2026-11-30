@@ -24,7 +24,11 @@ class ObserveContactBookUseCase(
     ) { groups, money, hidden ->
         val byActivity = GroupActivity.sortMostRecentFirst(groups, money)
         ContactBookSnapshot(
-            contacts = ContactBook.of(byActivity, money, hidden),
+            contacts = ContactBook.of(
+                groups = byActivity,
+                money = money,
+                hidden = hidden,
+            ),
             groups = byActivity,
             money = money,
         )

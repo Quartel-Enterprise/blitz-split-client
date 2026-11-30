@@ -1036,7 +1036,14 @@ class BillDetailAttachmentsTest {
             val state = viewModel.uiState.value
             val editor = state.photoCrop
             assertTrue(picked.contentEquals(editor?.photo?.jpeg))
-            assertEquals(PhotoCrop.of(1600, 1200, canFit = true), editor?.crop)
+            assertEquals(
+                PhotoCrop.of(
+                    photoWidth = 1600,
+                    photoHeight = 1200,
+                    canFit = true,
+                ),
+                editor?.crop,
+            )
             assertFalse(state.isAddingPhoto)
             assertEquals(0, additions)
             assertTrue(preparations.isEmpty())
@@ -1059,8 +1066,16 @@ class BillDetailAttachmentsTest {
             // Then
             val crop = viewModel.uiState.value.photoCrop
                 ?.crop
-            assertEquals(1f, (crop?.photoWidthInFrame ?: 0f) * (crop?.zoom ?: 0f), 0.001f)
-            assertEquals(0.75f, (crop?.photoHeightInFrame ?: 0f) * (crop?.zoom ?: 0f), 0.001f)
+            assertEquals(
+                expected = 1f,
+                actual = (crop?.photoWidthInFrame ?: 0f) * (crop?.zoom ?: 0f),
+                absoluteTolerance = 0.001f,
+            )
+            assertEquals(
+                expected = 0.75f,
+                actual = (crop?.photoHeightInFrame ?: 0f) * (crop?.zoom ?: 0f),
+                absoluteTolerance = 0.001f,
+            )
         }
 
     @Test
@@ -1128,7 +1143,15 @@ class BillDetailAttachmentsTest {
             val crop = viewModel.uiState.value.photoCrop
                 ?.crop
             assertEquals(1, crop?.quarterTurns)
-            assertEquals(PhotoCrop.of(1600, 1200, canFit = true).toTurned(), crop)
+            assertEquals(
+                PhotoCrop
+                    .of(
+                        photoWidth = 1600,
+                        photoHeight = 1200,
+                        canFit = true,
+                    ).toTurned(),
+                crop,
+            )
         }
 
     @Test
@@ -1149,7 +1172,12 @@ class BillDetailAttachmentsTest {
 
         // Then
         assertEquals(
-            PhotoCrop.of(1600, 1200, canFit = true).toDragged(0.1f, 0f),
+            PhotoCrop
+                .of(
+                    photoWidth = 1600,
+                    photoHeight = 1200,
+                    canFit = true,
+                ).toDragged(0.1f, 0f),
             viewModel.uiState.value.photoCrop
                 ?.crop,
         )
@@ -1879,7 +1907,7 @@ class BillDetailAttachmentsTest {
             viewModel.onEvent(
                 BillDetailUiEvent.OnPhotoCrop(
                     PhotoCropEvent.OnPinched(
-                        1.5f,
+                        zoomChange = 1.5f,
                         focusX = 0f,
                         focusY = 0f,
                     ),
@@ -2470,7 +2498,7 @@ class BillDetailAttachmentsTest {
         focusCommentId = null,
     )
     private val groupRoute = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -2498,7 +2526,11 @@ class BillDetailAttachmentsTest {
     private val attachedImages = mutableListOf<BillImage>()
 
     private val ana = member(ANA, "Ana")
-    private val pierre = member(PIERRE, "Pierre", isMe = true)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        isMe = true,
+    )
     private val bruno = member(BRUNO, "Bruno")
 
     private val trip = Group(
@@ -2647,7 +2679,11 @@ class BillDetailAttachmentsTest {
             trackEvent = { name, params -> trackedEvents += name to params },
             route = route,
             navigator = navigator,
-            deleteExpense = DeleteExpenseUseCase(expenses, deletedBills, currentTimeMillis = { nowMillis }),
+            deleteExpense = DeleteExpenseUseCase(
+                repository = expenses,
+                deletedBills = deletedBills,
+                currentTimeMillis = { nowMillis },
+            ),
             noticeBillGone = NoticeBillGoneUseCase(deletedBills),
             currentTimeMillis = { nowMillis },
             currentTimeZone = { TimeZone.UTC },

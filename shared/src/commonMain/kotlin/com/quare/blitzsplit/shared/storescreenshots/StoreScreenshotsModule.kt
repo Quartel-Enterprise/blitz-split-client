@@ -60,7 +60,13 @@ internal fun storeScreenshotsModuleOf(trip: SampleTrip): Module = module {
                     categoryId = dinner.categoryKey,
                     date = null,
                     time = null,
-                    items = items.items.map { ReceiptItem(it.name, it.quantity, it.unitPriceMinor) },
+                    items = items.items.map {
+                        ReceiptItem(
+                            name = it.name,
+                            quantity = it.quantity,
+                            unitPriceMinor = it.unitPriceMinor,
+                        )
+                    },
                     servicePercent = items.servicePercent,
                 ),
             )

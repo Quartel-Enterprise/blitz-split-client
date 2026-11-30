@@ -33,10 +33,27 @@ class SettlingCalculatorTest {
     fun `GIVEN Ana pays in two days and Bruno in five WHEN ranking THEN Ana is the fastest and Bruno the slowest`() {
         // Given
         prepareScenario(
-            bills = listOf(bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100, BRUNO to 100)),
+            bills = listOf(
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(PIERRE to 100, ANA to 100, BRUNO to 100),
+                ),
+            ),
             payments = listOf(
-                payment(ANA, PIERRE, 100, "2026-10-12T12:00:00Z"),
-                payment(BRUNO, PIERRE, 100, "2026-10-15T12:00:00Z"),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-12T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = BRUNO,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-15T12:00:00Z",
+                ),
             ),
         )
 
@@ -57,8 +74,24 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
-                bill("taxi", "2026-10-20T12:00:00Z", PIERRE, PIERRE to 100, BRUNO to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
+                bill(
+                    id = "taxi",
+                    at = "2026-10-20T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        BRUNO to 100,
+                    ),
+                ),
             ),
         )
 
@@ -76,19 +109,36 @@ class SettlingCalculatorTest {
             members = listOf(pierre, ana, bruno, carla),
             bills = listOf(
                 bill(
-                    "boat",
-                    "2026-10-10T12:00:00Z",
-                    PIERRE,
-                    PIERRE to 100,
-                    ANA to 100,
-                    BRUNO to 100,
-                    CARLA to 100,
+                    id = "boat",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                        BRUNO to 100,
+                        CARLA to 100,
+                    ),
                 ),
             ),
             payments = listOf(
-                payment(ANA, PIERRE, 100, "2026-10-11T12:00:00Z"),
-                payment(BRUNO, PIERRE, 100, "2026-10-15T12:00:00Z"),
-                payment(CARLA, PIERRE, 100, "2026-10-20T12:00:00Z"),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-11T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = BRUNO,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-15T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = CARLA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-20T12:00:00Z",
+                ),
             ),
         )
 
@@ -107,13 +157,39 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("coffee", "2026-10-01T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
-                bill("hotel", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 300, ANA to 300),
+                bill(
+                    id = "coffee",
+                    at = "2026-10-01T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
+                bill(
+                    id = "hotel",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 300,
+                        ANA to 300,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
             payments = listOf(
-                payment(ANA, PIERRE, 100, "2026-10-02T12:00:00Z"),
-                payment(ANA, PIERRE, 300, "2026-10-15T12:00:00Z"),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-02T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 300,
+                    at = "2026-10-15T12:00:00Z",
+                ),
             ),
         )
 
@@ -130,13 +206,39 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("coffee", "2026-10-01T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
-                bill("lunch", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "coffee",
+                    at = "2026-10-01T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
+                bill(
+                    id = "lunch",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
             payments = listOf(
-                payment(ANA, PIERRE, 100, "2026-10-02T12:00:00Z"),
-                payment(ANA, PIERRE, 100, "2026-10-12T12:00:00Z"),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-02T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-12T12:00:00Z",
+                ),
             ),
         )
 
@@ -153,13 +255,39 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("coffee", "2026-10-01T12:00:00Z", PIERRE, PIERRE to 300, ANA to 300),
-                bill("lunch", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "coffee",
+                    at = "2026-10-01T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 300,
+                        ANA to 300,
+                    ),
+                ),
+                bill(
+                    id = "lunch",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
             payments = listOf(
-                payment(ANA, PIERRE, 300, "2026-10-02T12:00:00Z"),
-                payment(ANA, PIERRE, 100, "2026-10-12T12:00:00Z"),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 300,
+                    at = "2026-10-02T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-12T12:00:00Z",
+                ),
             ),
         )
 
@@ -176,10 +304,33 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-19T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
-                bill("taxi", "2026-10-25T12:00:00Z", PIERRE, PIERRE to 100, BRUNO to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-19T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
+                bill(
+                    id = "taxi",
+                    at = "2026-10-25T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        BRUNO to 100,
+                    ),
+                ),
             ),
-            payments = listOf(payment(ANA, PIERRE, 40, "2026-10-21T12:00:00Z")),
+            payments = listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 40,
+                    at = "2026-10-21T12:00:00Z",
+                ),
+            ),
         )
 
         // When
@@ -199,12 +350,30 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
             payments = listOf(
-                payment(ANA, PIERRE, 50, "2026-10-11T12:00:00Z"),
-                payment(ANA, PIERRE, 50, "2026-10-17T12:00:00Z"),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 50,
+                    at = "2026-10-11T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 50,
+                    at = "2026-10-17T12:00:00Z",
+                ),
             ),
         )
 
@@ -222,13 +391,39 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("market", "2026-09-20T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
-                bill("dinner", "2026-10-05T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "market",
+                    at = "2026-09-20T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-05T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
             payments = listOf(
-                payment(ANA, PIERRE, 100, "2026-10-06T12:00:00Z"),
-                payment(ANA, PIERRE, 100, "2026-10-15T12:00:00Z"),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-06T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-15T12:00:00Z",
+                ),
             ),
         )
 
@@ -246,10 +441,33 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
-                bill("taxi", "2026-10-29T12:00:00Z", PIERRE, PIERRE to 100, BRUNO to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
+                bill(
+                    id = "taxi",
+                    at = "2026-10-29T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        BRUNO to 100,
+                    ),
+                ),
             ),
-            payments = listOf(payment(ANA, PIERRE, 100, "2026-10-11T12:00:00Z")),
+            payments = listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-11T12:00:00Z",
+                ),
+            ),
         )
 
         // When
@@ -268,12 +486,38 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("rent", "2026-09-10T12:00:00Z", PIERRE, PIERRE to 100, BRUNO to 100),
-                bill("market", "2026-09-28T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "rent",
+                    at = "2026-09-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        BRUNO to 100,
+                    ),
+                ),
+                bill(
+                    id = "market",
+                    at = "2026-09-28T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
             ),
             payments = listOf(
-                payment(BRUNO, PIERRE, 100, "2026-09-30T12:00:00Z"),
-                payment(ANA, PIERRE, 100, "2026-10-03T12:00:00Z"),
+                payment(
+                    fromMemberId = BRUNO,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-09-30T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-03T12:00:00Z",
+                ),
             ),
         )
 
@@ -293,7 +537,15 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("market", "2026-09-20T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "market",
+                    at = "2026-09-20T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
         )
@@ -309,7 +561,14 @@ class SettlingCalculatorTest {
     fun `GIVEN one person with a debt WHEN ranking THEN there is nobody to compare`() {
         // Given
         prepareScenario(
-            bills = listOf(bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100)),
+            bills = listOf(
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(PIERRE to 100, ANA to 100),
+                ),
+            ),
         )
 
         // When
@@ -324,8 +583,24 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-09T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
-                bill("taxi", "2026-10-19T12:00:00Z", PIERRE, PIERRE to 100, BRUNO to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-09T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
+                bill(
+                    id = "taxi",
+                    at = "2026-10-19T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        BRUNO to 100,
+                    ),
+                ),
             ),
         )
 
@@ -346,8 +621,24 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-01T12:00:00Z", ANA, ANA to 100, BRUNO to 100),
-                bill("taxi", "2026-10-05T12:00:00Z", PIERRE, PIERRE to 50, ANA to 50),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-01T12:00:00Z",
+                    payerId = ANA,
+                    shares = arrayOf(
+                        ANA to 100,
+                        BRUNO to 100,
+                    ),
+                ),
+                bill(
+                    id = "taxi",
+                    at = "2026-10-05T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 50,
+                        ANA to 50,
+                    ),
+                ),
             ),
         )
 
@@ -363,8 +654,25 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
-                bill("boat", "2026-10-13T12:00:00Z", ANA, PIERRE to 100, ANA to 100, BRUNO to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
+                bill(
+                    id = "boat",
+                    at = "2026-10-13T12:00:00Z",
+                    payerId = ANA,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                        BRUNO to 100,
+                    ),
+                ),
             ),
         )
 
@@ -385,12 +693,38 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-01T12:00:00Z", ANA, ANA to 100, BRUNO to 100),
-                bill("taxi", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-01T12:00:00Z",
+                    payerId = ANA,
+                    shares = arrayOf(
+                        ANA to 100,
+                        BRUNO to 100,
+                    ),
+                ),
+                bill(
+                    id = "taxi",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
             ),
             payments = listOf(
-                payment(BRUNO, ANA, 100, "2026-10-02T12:00:00Z"),
-                payment(ANA, PIERRE, 100, "2026-10-13T12:00:00Z"),
+                payment(
+                    fromMemberId = BRUNO,
+                    toMemberId = ANA,
+                    amountMinor = 100,
+                    at = "2026-10-02T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-13T12:00:00Z",
+                ),
             ),
         )
 
@@ -409,12 +743,30 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-05T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-05T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
             payments = listOf(
-                payment(PIERRE, ANA, 100, "2026-10-02T12:00:00Z"),
-                payment(ANA, PIERRE, 100, "2026-10-06T12:00:00Z"),
+                payment(
+                    fromMemberId = PIERRE,
+                    toMemberId = ANA,
+                    amountMinor = 100,
+                    at = "2026-10-02T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-06T12:00:00Z",
+                ),
             ),
         )
 
@@ -433,10 +785,25 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
-            payments = listOf(payment(ANA, PIERRE, 100, "2026-10-10T12:00:00Z")),
+            payments = listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-10T12:00:00Z",
+                ),
+            ),
         )
 
         // When
@@ -452,7 +819,14 @@ class SettlingCalculatorTest {
     fun `GIVEN someone who left the group had a debt WHEN ranking THEN they are left out`() {
         // Given
         prepareScenario(
-            bills = listOf(bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100, FORMER to 100)),
+            bills = listOf(
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(PIERRE to 100, ANA to 100, FORMER to 100),
+                ),
+            ),
         )
 
         // When
@@ -467,8 +841,22 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             members = listOf(pierre, ana, bruno.copy(hasJoined = false)),
-            bills = listOf(bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100, BRUNO to 100)),
-            payments = listOf(payment(ANA, PIERRE, 100, "2026-10-11T12:00:00Z")),
+            bills = listOf(
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(PIERRE to 100, ANA to 100, BRUNO to 100),
+                ),
+            ),
+            payments = listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-11T12:00:00Z",
+                ),
+            ),
         )
 
         // When
@@ -485,10 +873,33 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("taxi", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, BRUNO to 100),
-                bill("dinner", "2026-10-24T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "taxi",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        BRUNO to 100,
+                    ),
+                ),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-24T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
             ),
-            payments = listOf(payment(BRUNO, PIERRE, 100, "2026-10-15T12:00:00Z")),
+            payments = listOf(
+                payment(
+                    fromMemberId = BRUNO,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-15T12:00:00Z",
+                ),
+            ),
         )
 
         // When
@@ -507,12 +918,37 @@ class SettlingCalculatorTest {
         prepareScenario(
             members = listOf(pierre, bruno, ana, carla),
             bills = listOf(
-                bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100, BRUNO to 100, CARLA to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                        BRUNO to 100,
+                        CARLA to 100,
+                    ),
+                ),
             ),
             payments = listOf(
-                payment(ANA, PIERRE, 100, "2026-10-12T12:00:00Z"),
-                payment(BRUNO, PIERRE, 100, "2026-10-12T12:00:00Z"),
-                payment(CARLA, PIERRE, 100, "2026-10-20T12:00:00Z"),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-12T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = BRUNO,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-12T12:00:00Z",
+                ),
+                payment(
+                    fromMemberId = CARLA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-20T12:00:00Z",
+                ),
             ),
         )
 
@@ -529,7 +965,14 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             members = listOf(pierre, bruno, ana),
-            bills = listOf(bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100, BRUNO to 100)),
+            bills = listOf(
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(PIERRE to 100, ANA to 100, BRUNO to 100),
+                ),
+            ),
         )
 
         // When
@@ -544,10 +987,25 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-10T23:30:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T23:30:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
-            payments = listOf(payment(ANA, PIERRE, 100, "2026-10-11T01:00:00Z")),
+            payments = listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-11T01:00:00Z",
+                ),
+            ),
             // Why: a fixed offset, since the JS target has no time zone database for "America/Sao_Paulo".
             timeZone = UtcOffset(hours = -3).asTimeZone(),
         )
@@ -565,10 +1023,26 @@ class SettlingCalculatorTest {
         // Given
         prepareScenario(
             bills = listOf(
-                bill("dinner", "2026-10-10T12:00:00Z", PIERRE, PIERRE to 100, ANA to 100),
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = PIERRE,
+                    shares = arrayOf(
+                        PIERRE to 100,
+                        ANA to 100,
+                    ),
+                ),
                 brunoOpenDebt,
             ),
-            payments = listOf(payment(ANA, PIERRE, 100, "2026-10-12T12:00:00Z", isPending = true)),
+            payments = listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100,
+                    at = "2026-10-12T12:00:00Z",
+                    isPending = true,
+                ),
+            ),
         )
 
         // When
@@ -593,8 +1067,22 @@ class SettlingCalculatorTest {
                 ),
                 bruno,
             ),
-            bills = listOf(bill("dinner", "2026-10-10T12:00:00Z", BRUNO, PIERRE to 100, ANA to 100, BRUNO to 100)),
-            payments = listOf(payment(ANA, BRUNO, 100, "2026-10-12T12:00:00Z")),
+            bills = listOf(
+                bill(
+                    id = "dinner",
+                    at = "2026-10-10T12:00:00Z",
+                    payerId = BRUNO,
+                    shares = arrayOf(PIERRE to 100, ANA to 100, BRUNO to 100),
+                ),
+            ),
+            payments = listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100,
+                    at = "2026-10-12T12:00:00Z",
+                ),
+            ),
         )
 
         // When
@@ -619,16 +1107,50 @@ class SettlingCalculatorTest {
     // Why: Thursday, 29 October 2026, in the afternoon.
     private val todayMillis = millisOf("2026-10-29T15:00:00Z")
 
-    private val october = DateSpan(LocalDate(2026, 10, 1), LocalDate(2026, 10, 31))
-    private val september = DateSpan(LocalDate(2026, 9, 1), LocalDate(2026, 9, 30))
+    private val october =
+        DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 1,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 31,
+            ),
+        )
+    private val september =
+        DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 9,
+                day = 1,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 9,
+                day = 30,
+            ),
+        )
 
-    private val pierre = member(PIERRE, "Pierre", isMe = true)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        isMe = true,
+    )
     private val ana = member(ANA, "Ana")
     private val bruno = member(BRUNO, "Bruno")
     private val carla = member(CARLA, "Carla")
 
     // Why: R$ 1 Pierre fronted for Bruno on the 20th, still open nine days later.
-    private val brunoOpenDebt = bill("taxi", "2026-10-20T12:00:00Z", PIERRE, PIERRE to 100, BRUNO to 100)
+    private val brunoOpenDebt =
+        bill(
+            id = "taxi",
+            at = "2026-10-20T12:00:00Z",
+            payerId = PIERRE,
+            shares = arrayOf(PIERRE to 100, BRUNO to 100),
+        )
 
     private fun millisOf(instant: String): Long = Instant.parse(instant).toEpochMilliseconds()
 
@@ -668,7 +1190,13 @@ class SettlingCalculatorTest {
                     amountMinor = total,
                 ),
             ),
-            shares = shares.map { (memberId, amount) -> ExpenseShare(memberId, amount, weight = 1) },
+            shares = shares.map { (memberId, amount) ->
+                ExpenseShare(
+                    memberId = memberId,
+                    amountMinor = amount,
+                    weight = 1,
+                )
+            },
             items = null,
             categoryId = null,
             spentAt = millisOf(at),

@@ -147,13 +147,17 @@ internal class ItemsEditing(
 
             is SplitBillUiEvent.OnItemPriceChanged -> editItem {
                 val unitPriceText = TypedText.toAmountText(
-                    it.unitPriceText,
-                    event.text,
-                    it.currency,
-                    it.showsSats,
-                    separator(),
+                    previous = it.unitPriceText,
+                    typed = event.text,
+                    currency = it.currency,
+                    showsSats = it.showsSats,
+                    decimalSeparator = separator(),
                 )
-                it.withTotal(it.quantity, unitPriceText, separator())
+                it.withTotal(
+                    quantity = it.quantity,
+                    unitPriceText = unitPriceText,
+                    decimalSeparator = separator(),
+                )
             }
 
             is SplitBillUiEvent.OnItemModeClicked -> {
@@ -214,7 +218,13 @@ internal class ItemsEditing(
                 val text = if (editor.fee == ItemsFee.SERVICE) {
                     TypedText.toPercentText(event.text)
                 } else {
-                    TypedText.toAmountText(editor.valueText, event.text, editor.currency, editor.showsSats, separator())
+                    TypedText.toAmountText(
+                        previous = editor.valueText,
+                        typed = event.text,
+                        currency = editor.currency,
+                        showsSats = editor.showsSats,
+                        decimalSeparator = separator(),
+                    )
                 }
                 state.copy(feeEditor = editor.copy(valueText = text))
             }
@@ -325,7 +335,11 @@ internal class ItemsEditing(
     private fun changeQuantity(change: (Long) -> Long) {
         editItem { editor ->
             val quantity = change(editor.quantity).coerceIn(1L, BillItemsSplit.MAX_QUANTITY)
-            editor.withTotal(quantity, editor.unitPriceText, separator())
+            editor.withTotal(
+                quantity = quantity,
+                unitPriceText = editor.unitPriceText,
+                decimalSeparator = separator(),
+            )
         }
     }
 
@@ -358,11 +372,11 @@ internal class ItemsEditing(
             ItemSplitMode.AMOUNT -> editPerson(memberId) {
                 it.copy(
                     valueText = TypedText.toAmountText(
-                        it.valueText,
-                        text,
-                        editor.currency,
-                        editor.showsSats,
-                        separator(),
+                        previous = it.valueText,
+                        typed = text,
+                        currency = editor.currency,
+                        showsSats = editor.showsSats,
+                        decimalSeparator = separator(),
                     ),
                 )
             }

@@ -67,11 +67,21 @@ object CategoryMatcher {
             val isWordChar = char.isLetterOrDigit()
             if (isWordChar && start < 0) start = index
             if (!isWordChar && start >= 0) {
-                words += Word(folded.substring(start, index), start, index)
+                words += Word(
+                    text = folded.substring(start, index),
+                    start = start,
+                    end = index,
+                )
                 start = -1
             }
         }
-        if (start >= 0) words += Word(folded.substring(start), start, folded.length)
+        if (start >= 0) {
+            words += Word(
+                text = folded.substring(start),
+                start = start,
+                end = folded.length,
+            )
+        }
         return words
     }
 

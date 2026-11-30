@@ -24,7 +24,6 @@ import com.quare.blitzsplit.core.profile.domain.repository.ProfileRepository
 import com.quare.blitzsplit.core.profile.domain.repository.PushDeviceRepository
 import com.quare.blitzsplit.core.provider.crashlytics.CrashReporter
 import com.quare.blitzsplit.core.sync.domain.model.RemoteChange
-import com.quare.blitzsplit.core.sync.domain.model.RemotePull
 import com.quare.blitzsplit.core.sync.domain.repository.RemoteChangeRepository
 import com.quare.blitzsplit.core.utils.suspendRunCatching
 import kotlinx.coroutines.CoroutineScope
@@ -109,7 +108,14 @@ class SyncCoordinator(
 
     // Why: counts the syncs waiting on the lock too, so the state stays SYNCING between two queued ones.
     private val requestedSyncs = MutableStateFlow(0)
-    private val outcomes = SyncOutcomes(firstDownload, crashReporter, connectivityObserver, lastSyncRecorder, scope)
+    private val outcomes =
+        SyncOutcomes(
+            firstDownload = firstDownload,
+            crashReporter = crashReporter,
+            connectivityObserver = connectivityObserver,
+            lastSyncRecorder = lastSyncRecorder,
+            scope = scope,
+        )
 
     /*
      * Why: how many syncs began reading the groups, the bills and the rest real time tells of, so a channel that joined
@@ -141,16 +147,36 @@ class SyncCoordinator(
         scope.launch { reviveSnoozedPrompt() }
         scope.launch { syncOnUserSwitch() }
         scope.launch { syncOnLostAnonymousUser(accountRepository, ::syncUntilSettled) }
-        scope.launch { eraseExpiredAccount(accountRepository, profileRepository, syncLock, ::eraseDeviceCopy) }
-        scope.launch { syncOnSessionRecovery(accountRepository, syncLock, outcomes, ::syncUntilSettled) }
+        scope.launch {
+            eraseExpiredAccount(
+                accountRepository = accountRepository,
+                profileRepository = profileRepository,
+                syncLock = syncLock,
+                eraseDeviceCopy = ::eraseDeviceCopy,
+            )
+        }
+        scope.launch {
+            syncOnSessionRecovery(
+                accountRepository = accountRepository,
+                syncLock = syncLock,
+                outcomes = outcomes,
+                sync = ::syncUntilSettled,
+            )
+        }
         scope.launch { syncWhenDue() }
-        scope.launch { registerPushDevice(pushDeviceRepository, accountRepository, connectivityObserver) }
+        scope.launch {
+            registerPushDevice(
+                pushDeviceRepository = pushDeviceRepository,
+                accountRepository = accountRepository,
+                connectivityObserver = connectivityObserver,
+            )
+        }
         scope.launch {
             syncAppInviteDismissals(
-                appInviteRepository,
-                profileRepository,
-                connectivityObserver,
-                ::syncNow,
+                appInviteRepository = appInviteRepository,
+                profileRepository = profileRepository,
+                connectivityObserver = connectivityObserver,
+                sync = ::syncNow,
             )
         }
         scope.launch { endFirstDownloadOffline() }
@@ -403,7 +429,11 @@ class SyncCoordinator(
             lists,
             observeHasPendingChanges(),
         ) { isOnline, profile, lists, hasPendingChanges ->
-            Triple(isOnline && profile != null, profile to lists, hasPendingChanges)
+            Triple(
+                first = isOnline && profile != null,
+                second = profile to lists,
+                third = hasPendingChanges,
+            )
         }.distinctUntilChanged()
             .collect { (canSync, _, hasPendingChanges) ->
                 val isDue = canSync && (!couldSync || hasPendingChanges)
@@ -449,20 +479,22 @@ class SyncCoordinator(
 
     // Why: anything waiting on the device to go up, whichever part it belongs to.
     private fun observeHasPendingChanges(): Flow<Boolean> = observeAnyPending(
-        profileRepository.observeHasPendingChanges(),
-        paymentKeyRepository.observeHasPendingChanges(),
-        notificationPreferencesRepository.observeHasPendingChanges(),
-        personalCategoryData.observeHasPendingChanges(),
-        payingMethodRepository.observeHasPendingChanges(),
-        billCommentRepository.observeHasPendingChanges(),
-        billAttachmentRepository.observeHasPendingChanges(),
-        groupRepository.observeHasPendingChanges(),
-        expenseRepository.observeHasPendingChanges(),
-        settlementRepository.observeHasPendingChanges(),
-        categoryRepository.observeHasPendingChanges(),
-        groupPinRepository.observeHasPendingChanges(),
-        groupIncomeRepository.observeHasPendingChanges(),
-        hiddenContactRepository.observeHasPendingChanges(),
+        pending = arrayOf(
+            profileRepository.observeHasPendingChanges(),
+            paymentKeyRepository.observeHasPendingChanges(),
+            notificationPreferencesRepository.observeHasPendingChanges(),
+            personalCategoryData.observeHasPendingChanges(),
+            payingMethodRepository.observeHasPendingChanges(),
+            billCommentRepository.observeHasPendingChanges(),
+            billAttachmentRepository.observeHasPendingChanges(),
+            groupRepository.observeHasPendingChanges(),
+            expenseRepository.observeHasPendingChanges(),
+            settlementRepository.observeHasPendingChanges(),
+            categoryRepository.observeHasPendingChanges(),
+            groupPinRepository.observeHasPendingChanges(),
+            groupIncomeRepository.observeHasPendingChanges(),
+            hiddenContactRepository.observeHasPendingChanges(),
+        ),
     )
 
     /*
@@ -510,90 +542,54 @@ class SyncCoordinator(
         }
     }
 
-    /*
-     * Why: a first download (5.1d) asks the server which groups are coming, then brings each one whole, the latest
-     * activity first, so Início and Grupos count "3 de 7 grupos" and what came is usable before the rest. A group's
-     * rows are all read first, then written in Room's foreign key order with no round trip in between, so no screen
-     * shows a group with its bills and without its payments (RemotePuller.downloadGroup). The count stays until the sync settles; the
-     * full download right after it takes off what left meanwhile and brings the rest of the account.
-     */
     private suspend fun downloadGroupByGroup(userId: String) {
-        val groupIds = groupRepository.fetchFirstDownloadGroupIds().getOrThrow()
-        // Why: with none coming there is nothing to count, so it never reads "0 de 0 grupos".
-        if (groupIds.isNotEmpty()) firstDownload.expect(groupIds.size)
-        groupIds.forEach { groupId ->
-            remotePuller.downloadGroup(userId, groupId)
-            firstDownload.groupArrived()
-        }
-        // Why: "7 de 7 grupos" stays until the rest of the sync settles, which ends it, never a bar that runs again.
+        downloadGroupsOneByOne(
+            userId = userId,
+            groupRepository = groupRepository,
+            remotePuller = remotePuller,
+            firstDownload = firstDownload,
+        )
     }
 
-    /*
-     * Why: a join's catch-up and a batch's pull run in the app's scope like any sync, so a slow one never holds the
-     * channel's buffer nor stops halfway when the app leaves the front; the pull checks under the lock that its user is
-     * still the one signed in.
-     */
     private suspend fun followRemoteChanges() {
         remoteChangeListener.listen(
             onJoined = {
                 val readsBeforeJoin = groupReadsStarted.value
-                scope.launch { catchUp(readsBeforeJoin) }
+                scope.launch {
+                    catchUpAfterJoin(
+                        readsBeforeJoin = readsBeforeJoin,
+                        groupReadsStarted = { groupReadsStarted.value },
+                        runUnderSyncLock = ::runUnderSyncLock,
+                        syncLocked = ::syncLocked,
+                        hasPendingChanges = { observeHasPendingChanges().first() },
+                        syncUntilSettled = ::syncUntilSettled,
+                    )
+                }
             },
             onChanges = { userId, changes -> scope.launch { pullRemoteChanges(userId, changes) } },
         )
     }
 
-    /*
-     * Why: what happened while nobody listened (in the background, offline, the socket down) comes with a full sync,
-     * unless one read the groups since the channel joined, which already brought everything after it.
-     */
-    private suspend fun catchUp(readsBeforeJoin: Long) {
-        // Why: checked again under the lock, but first without it, so a catch-up with nothing to do never shows as a sync.
-        if (groupReadsStarted.value > readsBeforeJoin) return
-        val result = runUnderSyncLock {
-            if (groupReadsStarted.value > readsBeforeJoin) Result.success(Unit) else syncLocked()
-        }
-        if (result.isSuccess && observeHasPendingChanges().first()) syncUntilSettled()
-    }
-
-    /*
-     * Why: under the sync lock, like any download, so a sync's writes and the pull's never interleave. It doesn't count
-     * as a sync for the badge, which only asks for attention, but moves the time of the last sync ("Updated at"). What
-     * only the full sync drops, and a pull that failed, go to the full sync, which tries again and reports it.
-     */
     private suspend fun pullRemoteChanges(
         userId: String,
         changes: List<RemoteChange>,
     ) {
-        val isPulled: Boolean? = syncLock.withLock {
-            suspendRunCatching {
-                // Why: a sign out, an erased profile or another user may have taken the lock first: nothing pulled.
-                if (!isSignedInWithProfile(userId)) return@suspendRunCatching null
-                val pull = RemotePull.of(
-                    changes = changes,
-                    userId = userId,
-                )
-                if (!pull.isFullSync) remotePuller.pull(userId, pull)
-                !pull.isFullSync
-            }.getOrDefault(false)
-        }
+        val isPulled = isRemoteChangeBatchPulled(
+            userId = userId,
+            changes = changes,
+            syncLock = syncLock,
+            accountRepository = accountRepository,
+            profileRepository = profileRepository,
+            remotePuller = remotePuller,
+        )
         isPulled?.let { if (it) outcomes.onPulled() else scope.launch { syncUntilSettled() } }
     }
 
-    private suspend fun isSignedInWithProfile(userId: String): Boolean =
-        accountRepository.observeStatus().first().userIdOrNull() == userId &&
-            profileRepository.observeProfile().first() != null
-
-    /*
-     * Why: a first download ends with a sync, which never runs offline, so offline its count goes; the account still
-     * awaits its full sync, which Início and Grupos show as waiting for the internet (see ObserveFirstDownload).
-     */
     private suspend fun endFirstDownloadOffline() {
-        combine(
-            connectivityObserver.observe(),
-            profileRepository.observeProfile(),
-        ) { isOnline, profile -> !isOnline && profile != null }
-            .distinctUntilChanged()
-            .collect { isOfflineWithProfile -> if (isOfflineWithProfile) firstDownload.end() }
+        observeOfflineFirstDownloadEnd(
+            connectivityObserver = connectivityObserver,
+            profileRepository = profileRepository,
+            firstDownload = firstDownload,
+        )
     }
 }

@@ -114,7 +114,7 @@ private fun GroupScaffold(
             EdgeButton(
                 onClick = { onEvent(WatchGroupUiEvent.OnIPaidClicked(payDebt.memberId)) },
                 modifier = Modifier.scrollable(
-                    listState,
+                    state = listState,
                     orientation = Orientation.Vertical,
                     reverseDirection = true,
                     overscrollEffect = rememberOverscrollEffect(),
@@ -152,7 +152,7 @@ fun WatchGroupContent(
                     transformation = SurfaceTransformation(spec),
                 ) {
                     Text(
-                        state.groupName.orEmpty(),
+                        text = state.groupName.orEmpty(),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -271,7 +271,7 @@ private fun ConfirmPaymentDialog(
         onDismissRequest = { onEvent(WatchGroupUiEvent.OnConfirmDismissed) },
         icon = {
             Icon(
-                Icons.Outlined.Payments,
+                imageVector = Icons.Outlined.Payments,
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
             )
@@ -308,7 +308,16 @@ private fun GroupPreview() {
                 groupName = "Apê 302",
                 currency = GroupCurrency.BRL,
                 netMinor = -9_800,
-                debts = listOf(WatchDebt("carla", "Carla", "C", AvatarColor.LILAC, null, -9_800)),
+                debts = listOf(
+                    WatchDebt(
+                        memberId = "carla",
+                        name = "Carla",
+                        initials = "C",
+                        color = AvatarColor.LILAC,
+                        photoUrl = null,
+                        amountMinor = -9_800,
+                    ),
+                ),
                 confirming = null,
                 isRecording = false,
                 isQueued = false,

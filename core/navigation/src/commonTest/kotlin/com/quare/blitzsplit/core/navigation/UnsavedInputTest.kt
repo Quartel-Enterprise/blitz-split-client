@@ -427,7 +427,11 @@ class UnsavedInputTest {
             prepareScenario(form)
             navigator.markUnsaved(form, hasUnsavedInput = false)
             val input = MutableStateFlow(false)
-            navigator.guardUnsavedInput(backgroundScope, form, input)
+            navigator.guardUnsavedInput(
+                scope = backgroundScope,
+                route = form,
+                hasUnsavedInput = input,
+            )
 
             // When
             input.value = true
@@ -444,7 +448,11 @@ class UnsavedInputTest {
             // Given
             prepareScenario(form)
             val input = MutableStateFlow(true)
-            navigator.guardUnsavedInput(backgroundScope, form, input)
+            navigator.guardUnsavedInput(
+                scope = backgroundScope,
+                route = form,
+                hasUnsavedInput = input,
+            )
             input.value = false
 
             // When
@@ -467,7 +475,11 @@ class UnsavedInputTest {
                     it.coroutineContext + kotlinx.coroutines.Job(),
                 )
             }
-            navigator.guardUnsavedInput(scope, form, input)
+            navigator.guardUnsavedInput(
+                scope = scope,
+                route = form,
+                hasUnsavedInput = input,
+            )
             scope.coroutineContext[kotlinx.coroutines.Job]!!.cancel()
 
             // When

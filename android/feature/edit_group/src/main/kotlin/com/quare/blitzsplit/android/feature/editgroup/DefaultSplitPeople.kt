@@ -159,7 +159,11 @@ private fun PersonRow(
                     fontWeight = FontWeight.Medium,
                 )
                 Text(
-                    text = personSubtitleOf(row, state, money),
+                    text = personSubtitleOf(
+                        row = row,
+                        state = state,
+                        money = money,
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (state.showsPercentError && row.weight == 0L && state.usesPercent) {
                         MaterialTheme.colorScheme.error

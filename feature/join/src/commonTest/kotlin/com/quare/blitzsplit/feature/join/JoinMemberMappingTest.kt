@@ -12,9 +12,9 @@ class JoinMemberMappingTest {
     fun `GIVEN Ana who joined WHEN mapping her THEN keeps her id color and join with her first letter`() {
         // Given
         val ana = InviteMember(
-            "member-2",
-            "Ana",
-            AvatarColor.PEACH,
+            id = "member-2",
+            name = "Ana",
+            avatarColor = AvatarColor.PEACH,
             hasJoined = true,
             photoUrl = null,
         )
@@ -25,10 +25,10 @@ class JoinMemberMappingTest {
         // Then
         assertEquals(
             JoinMember(
-                "member-2",
-                "Ana",
-                "A",
-                AvatarColor.PEACH,
+                id = "member-2",
+                name = "Ana",
+                initials = "A",
+                avatarColor = AvatarColor.PEACH,
                 hasJoined = true,
                 photoUrl = null,
             ),
@@ -40,9 +40,9 @@ class JoinMemberMappingTest {
     fun `GIVEN Ana who joined with a profile photo WHEN mapping her THEN keeps the photo`() {
         // Given
         val ana = InviteMember(
-            "member-2",
-            "Ana",
-            AvatarColor.PEACH,
+            id = "member-2",
+            name = "Ana",
+            avatarColor = AvatarColor.PEACH,
             hasJoined = true,
             photoUrl = ANA_PHOTO,
         )
@@ -58,9 +58,9 @@ class JoinMemberMappingTest {
     fun `GIVEN a member with two names WHEN mapping it THEN the initials are the first letter of each`() {
         // Given
         val anaPaula = InviteMember(
-            "member-5",
-            "Ana Paula",
-            AvatarColor.SAND,
+            id = "member-5",
+            name = "Ana Paula",
+            avatarColor = AvatarColor.SAND,
             hasJoined = false,
             photoUrl = null,
         )

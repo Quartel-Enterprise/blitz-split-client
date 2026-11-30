@@ -766,7 +766,7 @@ class PayReceiverViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.BALANCES,
                         isOverBill = false,
@@ -794,7 +794,7 @@ class PayReceiverViewModelTest {
             assertEquals(1, settlements.recordedSettlements.size)
             assertEquals(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.BALANCES,
                     isOverBill = false,
@@ -834,7 +834,7 @@ class PayReceiverViewModelTest {
             assertEquals(1, settlements.recordedSettlements.size)
             assertEquals(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.BALANCES,
                     isOverBill = false,
@@ -1117,7 +1117,13 @@ class PayReceiverViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.AMOUNT,
         payers = listOf(ExpensePayer(payer, amountMinor)),
-        shares = listOf(ExpenseShare(debtor, amountMinor, weight = amountMinor)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = debtor,
+                amountMinor = amountMinor,
+                weight = amountMinor,
+            ),
+        ),
         items = null,
         categoryId = null,
         spentAt = nowMillis - HOUR,
@@ -1163,7 +1169,7 @@ class PayReceiverViewModelTest {
     ) {
         clockMillis = nowMillis
         route = Route.RegisterPayment(
-            GROUP_ID,
+            groupId = GROUP_ID,
             fromMemberId = from,
             toMemberId = to,
             currency = currency,
@@ -1178,15 +1184,27 @@ class PayReceiverViewModelTest {
             photo = null,
             currency = currency,
             members = listOf(
-                member(ANA, "Ana", userId = ANA_USER),
                 member(
-                    PIERRE,
-                    "Pierre Vieira",
+                    id = ANA,
+                    name = "Ana",
+                    userId = ANA_USER,
+                ),
+                member(
+                    id = PIERRE,
+                    name = "Pierre Vieira",
                     userId = PIERRE_USER,
                     isMe = true,
                 ),
-                member(BRUNO, "Bruno", userId = brunoUserId),
-                member(DIEGO, "Diego", userId = DIEGO_USER),
+                member(
+                    id = BRUNO,
+                    name = "Bruno",
+                    userId = brunoUserId,
+                ),
+                member(
+                    id = DIEGO,
+                    name = "Diego",
+                    userId = DIEGO_USER,
+                ),
             ),
             isPending = false,
             inviteCode = null,
@@ -1212,22 +1230,22 @@ class PayReceiverViewModelTest {
         expenses = FakeExpenseRepository(
             initialExpenses = listOf(
                 bill(
-                    "dinner",
+                    id = "dinner",
                     payer = PIERRE,
                     debtor = ANA,
-                    16_230L,
+                    amountMinor = 16_230L,
                 ),
                 bill(
-                    "taxi",
+                    id = "taxi",
                     payer = BRUNO,
                     debtor = PIERRE,
-                    5_000L,
+                    amountMinor = 5_000L,
                 ),
                 bill(
-                    "hotel",
+                    id = "hotel",
                     payer = BRUNO,
                     debtor = DIEGO,
-                    8_000L,
+                    amountMinor = 8_000L,
                 ),
             ),
         )
@@ -1240,7 +1258,7 @@ class PayReceiverViewModelTest {
         navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.BALANCES,
                     isOverBill = false,
@@ -1272,7 +1290,11 @@ class PayReceiverViewModelTest {
             },
             encodeQrCode = encodeQrCode,
             observeGroup = ObserveGroupUseCase(groups),
-            observeGroupBalances = ObserveGroupBalancesUseCase(expenses, settlements, groups),
+            observeGroupBalances = ObserveGroupBalancesUseCase(
+                expenseRepository = expenses,
+                settlementRepository = settlements,
+                groupRepository = groups,
+            ),
             observePeopleBalances = { emptyFlow() },
             observeFirstDownload = ObserveFirstDownload { firstDownload },
             observeBitcoinInSats = { flowOf(false) },

@@ -180,7 +180,11 @@ class CreateGroupViewModelTest {
             val membersBefore = viewModel.uiState.value.members
 
             // When
-            profiles.profile.value = UserProfile("Joana", AvatarColor.SAND, null)
+            profiles.profile.value = UserProfile(
+                displayName = "Joana",
+                avatarColor = AvatarColor.SAND,
+                photo = null,
+            )
 
             // Then
             assertEquals(membersBefore, viewModel.uiState.value.members)
@@ -603,25 +607,32 @@ class CreateGroupViewModelTest {
             assertEquals(
                 listOf(
                     NewGroupMember(
-                        "Pierre",
-                        AvatarColor.BLUE,
+                        name = "Pierre",
+                        avatarColor = AvatarColor.BLUE,
                         isMe = true,
                         userId = null,
                     ),
                     NewGroupMember(
-                        "Ana",
-                        AvatarColor.PEACH,
+                        name = "Ana",
+                        avatarColor = AvatarColor.PEACH,
                         isMe = false,
                         userId = null,
                     ),
                     NewGroupMember(
-                        "Bia",
-                        AvatarColor.GREEN,
+                        name = "Bia",
+                        avatarColor = AvatarColor.GREEN,
                         isMe = false,
                         userId = null,
                     ),
                 ),
-                group.members.map { NewGroupMember(it.name, it.avatarColor, it.isMe, it.userId) },
+                group.members.map {
+                    NewGroupMember(
+                        name = it.name,
+                        avatarColor = it.avatarColor,
+                        isMe = it.isMe,
+                        userId = it.userId,
+                    )
+                },
             )
         }
 
@@ -3407,7 +3418,11 @@ class CreateGroupViewModelTest {
         viewModel.onEvent(CreateGroupUiEvent.OnSuggestionClicked(key))
     }
 
-    private val pierre = UserProfile("Pierre", AvatarColor.BLUE, null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.BLUE,
+        photo = null,
+    )
 
     private val firstPhoto = byteArrayOf(1, 2, 3)
 

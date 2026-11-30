@@ -47,7 +47,11 @@ android {
             .toInt()
         versionCode = project.property("versionCode").toString().toInt() + wearVersionCodeOffset
         versionName = project.property("versionName").toString()
-        buildConfigField("boolean", "HAS_FIREBASE", "$hasFirebaseConfig")
+        buildConfigField(
+            type = "boolean",
+            name = "HAS_FIREBASE",
+            value = "$hasFirebaseConfig",
+        )
     }
     buildFeatures {
         buildConfig = true

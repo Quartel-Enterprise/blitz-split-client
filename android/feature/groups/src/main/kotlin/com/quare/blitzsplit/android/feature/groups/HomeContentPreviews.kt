@@ -204,20 +204,20 @@ internal fun buildHomePreviewState(): HomeUiState = HomeUiState(
     groupCount = 4,
     people = listOf(
         buildPreviewPerson(
-            "Bruno",
-            AvatarColor.PEACH,
+            name = "Bruno",
+            color = AvatarColor.PEACH,
             netMinor = -9_800L,
             isGuest = false,
         ),
         buildPreviewPerson(
-            "Ana",
-            AvatarColor.GREEN,
+            name = "Ana",
+            color = AvatarColor.GREEN,
             netMinor = 16_230L,
             isGuest = false,
         ),
         buildPreviewPerson(
-            "Carla",
-            AvatarColor.LILAC,
+            name = "Carla",
+            color = AvatarColor.LILAC,
             netMinor = 3_290L,
             isGuest = true,
         ),
@@ -274,7 +274,13 @@ internal fun buildHomePreviewState(): HomeUiState = HomeUiState(
                     totalMinor = 31_200L,
                     currency = GroupCurrency.BRL,
                     payers = listOf(SearchBillPayer("Pierre", isMe = true)),
-                    payerFaces = listOf(MemberFace("P", AvatarColor.BLUE, photoUrl = null)),
+                    payerFaces = listOf(
+                        MemberFace(
+                            initial = "P",
+                            color = AvatarColor.BLUE,
+                            photoUrl = null,
+                        ),
+                    ),
                     extraPayerCount = 0,
                     myBalanceMinor = 24_960L,
                     category = CategoryTree.appOnly.resolve(AppCategory.FOOD_MARKET.key),
@@ -297,7 +303,13 @@ internal fun buildHomePreviewState(): HomeUiState = HomeUiState(
                     totalMinor = 19_600L,
                     currency = GroupCurrency.BRL,
                     payers = listOf(SearchBillPayer("Bruno", isMe = false)),
-                    payerFaces = listOf(MemberFace("B", AvatarColor.LILAC, photoUrl = null)),
+                    payerFaces = listOf(
+                        MemberFace(
+                            initial = "B",
+                            color = AvatarColor.LILAC,
+                            photoUrl = null,
+                        ),
+                    ),
                     extraPayerCount = 0,
                     myBalanceMinor = -9_800L,
                     category = CategoryTree.appOnly.resolve(AppCategory.HOME_POWER.key),

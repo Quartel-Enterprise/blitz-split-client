@@ -47,7 +47,12 @@ class BillCommentsTest {
         )
 
         // When
-        val threads = threadsOf(comments, group, now, TimeZone.UTC)
+        val threads = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf("c1", "c2"), threads.map { it.comment.id })
@@ -71,7 +76,12 @@ class BillCommentsTest {
         )
 
         // When
-        val threads = threadsOf(comments, group, now, TimeZone.UTC)
+        val threads = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf("c1", "r1"), threads.map { it.comment.id })
@@ -89,7 +99,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertEquals("Ana Paula", row.authorName)
@@ -110,7 +125,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertEquals("Carla", row.authorName)
@@ -131,7 +151,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertTrue(row.viaLink)
@@ -150,7 +175,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertNull(row.authorName)
@@ -170,7 +200,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertTrue(row.isMe)
@@ -198,7 +233,12 @@ class BillCommentsTest {
         )
 
         // When
-        val reply = threadsOf(comments, group, now, TimeZone.UTC).single().replies.single()
+        val reply = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().replies.single()
 
         // Then
         assertEquals("Bruno", reply.replyToName)
@@ -223,7 +263,12 @@ class BillCommentsTest {
         )
 
         // When
-        val threads = threadsOf(comments, group, now, TimeZone.UTC)
+        val threads = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(
@@ -241,7 +286,12 @@ class BillCommentsTest {
         val comments = listOf(comment(postedAt = earlyToday))
 
         // When
-        val row = threadsOf(comments, group, now, saoPaulo).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = saoPaulo,
+        ).single().comment
 
         // Then
         assertEquals(RelativeDay.YESTERDAY, row.postedDay)
@@ -256,7 +306,12 @@ class BillCommentsTest {
         val comments = listOf(comment(authorMemberId = ANA))
 
         // When
-        val row = threadsOf(comments, withPhoto, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = withPhoto,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertEquals("https://photos/ana.jpg", row.photoUrl)
@@ -284,7 +339,12 @@ class BillCommentsTest {
         )
 
         // When
-        val thread = threadsOf(comments, emptyList(), now, TimeZone.UTC).single()
+        val thread = threadsOf(
+            comments = comments,
+            members = emptyList(),
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single()
 
         // Then
         assertEquals("Ana", thread.comment.authorName)
@@ -309,7 +369,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group.members, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            members = group.members,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertTrue(row.isMe)
@@ -329,7 +394,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, emptyList(), now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            members = emptyList(),
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertNull(row.authorName)
@@ -347,7 +417,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertEquals(ANA, row.authorMemberId)
@@ -364,7 +439,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertEquals(PIERRE, row.authorMemberId)
@@ -388,7 +468,12 @@ class BillCommentsTest {
         )
 
         // When
-        val thread = threadsOf(comments, group, now, TimeZone.UTC).single()
+        val thread = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single()
 
         // Then
         assertEquals(ANA, thread.comment.authorMemberId)
@@ -406,7 +491,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertNull(row.authorMemberId)
@@ -424,7 +514,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertNull(row.authorMemberId)
@@ -441,7 +536,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, emptyList(), now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            members = emptyList(),
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertNull(row.authorMemberId)
@@ -468,7 +568,12 @@ class BillCommentsTest {
         )
 
         // When
-        val thread = threadsOf(comments, group, now, TimeZone.UTC).single()
+        val thread = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single()
 
         // Then
         val row = thread.comment
@@ -499,7 +604,12 @@ class BillCommentsTest {
         )
 
         // When
-        val threads = threadsOf(comments, group, now, TimeZone.UTC)
+        val threads = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf("c2"), threads.map { it.comment.id })
@@ -525,7 +635,12 @@ class BillCommentsTest {
         )
 
         // When
-        val threads = threadsOf(comments, group, now, TimeZone.UTC)
+        val threads = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertTrue(threads.isEmpty())
@@ -554,7 +669,12 @@ class BillCommentsTest {
         )
 
         // When
-        val thread = threadsOf(comments, group, now, TimeZone.UTC).single()
+        val thread = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single()
 
         // Then
         assertFalse(thread.comment.isDeleted)
@@ -577,7 +697,12 @@ class BillCommentsTest {
         )
 
         // When
-        val threads = threadsOf(comments, group, now, TimeZone.UTC)
+        val threads = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertTrue(threads[0].comment.isEdited)
@@ -611,7 +736,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertEquals(
@@ -656,7 +786,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertTrue(row.isLikedByMe)
@@ -680,7 +815,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertEquals(
@@ -706,7 +846,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertTrue(row.canChange)
@@ -719,7 +864,12 @@ class BillCommentsTest {
         val comments = listOf(comment())
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertFalse(row.canChange)
@@ -739,7 +889,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, emptyList(), now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            members = emptyList(),
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertTrue(row.isMe)
@@ -762,7 +917,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, emptyList(), now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            members = emptyList(),
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertTrue(row.isLikedByMe)
@@ -781,7 +941,7 @@ class BillCommentsTest {
     fun `GIVEN a deleted comment kept over a reply WHEN replying to it THEN there is no reply target`() {
         // Given
         val threads = threadsOf(
-            listOf(
+            comments = listOf(
                 comment(
                     id = "c1",
                     body = "",
@@ -794,9 +954,9 @@ class BillCommentsTest {
                     postedAt = now - HOUR,
                 ),
             ),
-            group,
-            now,
-            TimeZone.UTC,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
         )
 
         // When
@@ -810,7 +970,7 @@ class BillCommentsTest {
     fun `GIVEN a reply under a deleted comment WHEN replying to it THEN the reply joins that thread`() {
         // Given
         val threads = threadsOf(
-            listOf(
+            comments = listOf(
                 comment(
                     id = "c1",
                     body = "",
@@ -823,9 +983,9 @@ class BillCommentsTest {
                     postedAt = now - HOUR,
                 ),
             ),
-            group,
-            now,
-            TimeZone.UTC,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
         )
 
         // When
@@ -840,7 +1000,13 @@ class BillCommentsTest {
     @Test
     fun `GIVEN a comment that is not shown WHEN replying to it THEN there is no reply target`() {
         // Given
-        val threads = threadsOf(listOf(comment(id = "c1")), group, now, TimeZone.UTC)
+        val threads =
+            threadsOf(
+                comments = listOf(comment(id = "c1")),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+            )
 
         // When
         val target = replyTargetOf(threads, "unknown")
@@ -853,7 +1019,7 @@ class BillCommentsTest {
     fun `GIVEN a comment and its reply WHEN finding the reply THEN returns it`() {
         // Given
         val threads = threadsOf(
-            listOf(
+            comments = listOf(
                 comment(
                     id = "c1",
                     postedAt = now - 2 * HOUR,
@@ -866,9 +1032,9 @@ class BillCommentsTest {
                     postedAt = now - HOUR,
                 ),
             ),
-            group,
-            now,
-            TimeZone.UTC,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
         )
 
         // When
@@ -883,7 +1049,7 @@ class BillCommentsTest {
     fun `GIVEN a deleted reply WHEN finding it THEN finds nothing`() {
         // Given
         val threads = threadsOf(
-            listOf(
+            comments = listOf(
                 comment(
                     id = "c1",
                     postedAt = now - 2 * HOUR,
@@ -896,9 +1062,9 @@ class BillCommentsTest {
                     isDeleted = true,
                 ),
             ),
-            group,
-            now,
-            TimeZone.UTC,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
         )
 
         // When
@@ -920,7 +1086,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertFalse(row.isAuthor)
@@ -938,7 +1109,12 @@ class BillCommentsTest {
         )
 
         // When
-        val row = threadsOf(comments, group, now, TimeZone.UTC).single().comment
+        val row = threadsOf(
+            comments = comments,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().comment
 
         // Then
         assertTrue(row.isAuthor)
@@ -956,9 +1132,22 @@ class BillCommentsTest {
         photo = null,
         currency = GroupCurrency.BRL,
         members = listOf(
-            member(ANA, "Ana Paula", AvatarColor.PEACH),
-            member(PIERRE, "Pierre", AvatarColor.BLUE, isMe = true),
-            member(BRUNO, "Bruno", AvatarColor.GREEN),
+            member(
+                id = ANA,
+                name = "Ana Paula",
+                color = AvatarColor.PEACH,
+            ),
+            member(
+                id = PIERRE,
+                name = "Pierre",
+                color = AvatarColor.BLUE,
+                isMe = true,
+            ),
+            member(
+                id = BRUNO,
+                name = "Bruno",
+                color = AvatarColor.GREEN,
+            ),
         ),
         isPending = false,
         inviteCode = null,

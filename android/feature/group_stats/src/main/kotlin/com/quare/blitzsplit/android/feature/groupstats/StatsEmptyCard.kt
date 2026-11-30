@@ -92,7 +92,7 @@ internal fun StatsEmptyCard(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Outlined.BarChart,
+                imageVector = Icons.Outlined.BarChart,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.size(32.dp),
@@ -114,7 +114,11 @@ internal fun StatsEmptyCard(
                 title = periodEmptyTitleOf(state, dates),
                 body = stringResource(
                     R.string.group_stats_period_empty_body,
-                    dates.toRangeText(state.allRangeStyle, allStart, allEnd),
+                    dates.toRangeText(
+                        style = state.allRangeStyle,
+                        startMillis = allStart,
+                        endMillis = allEnd,
+                    ),
                 ),
             )
             FilledTonalButton(
@@ -143,7 +147,7 @@ private fun StatsEmptyMessage(
     body: String,
 ) {
     Text(
-        title,
+        text = title,
         style = MaterialTheme.typography.titleLarge,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Center,

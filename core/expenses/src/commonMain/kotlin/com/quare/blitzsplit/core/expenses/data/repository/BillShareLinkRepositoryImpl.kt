@@ -78,7 +78,15 @@ class BillShareLinkRepositoryImpl(
         id: String,
         body: String,
     ): Result<SharedBillComment> = suspendRunCatching {
-        mapper.toDomain(remote.updateSharedBillComment(EditSharedBillCommentParamsDto(code, id, body)))
+        mapper.toDomain(
+            remote.updateSharedBillComment(
+                EditSharedBillCommentParamsDto(
+                    code = code,
+                    id = id,
+                    body = body,
+                ),
+            ),
+        )
     }
 
     override suspend fun deleteSharedBillComment(
@@ -93,6 +101,14 @@ class BillShareLinkRepositoryImpl(
         id: String,
         isLiked: Boolean,
     ): Result<SharedBillComment> = suspendRunCatching {
-        mapper.toDomain(remote.updateSharedBillCommentLike(LikeSharedBillCommentParamsDto(code, id, isLiked)))
+        mapper.toDomain(
+            remote.updateSharedBillCommentLike(
+                LikeSharedBillCommentParamsDto(
+                    code = code,
+                    id = id,
+                    liked = isLiked,
+                ),
+            ),
+        )
     }
 }

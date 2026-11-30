@@ -404,7 +404,11 @@ class ActivityViewModelTest {
 
         // Then
         assertEquals(
-            Route.BillDetail(APE, BILL_JANTAR, focusCommentId = "comment-1"),
+            Route.BillDetail(
+                groupId = APE,
+                expenseId = BILL_JANTAR,
+                focusCommentId = "comment-1",
+            ),
             navigator.backStack.value.last(),
         )
     }
@@ -426,7 +430,11 @@ class ActivityViewModelTest {
 
         // Then
         assertEquals(
-            Route.BillDetail(APE, BILL_JANTAR, focusCommentId = null),
+            Route.BillDetail(
+                groupId = APE,
+                expenseId = BILL_JANTAR,
+                focusCommentId = null,
+            ),
             navigator.backStack.value.last(),
         )
     }
@@ -445,12 +453,16 @@ class ActivityViewModelTest {
                 Route.Home,
                 route,
                 Route.GroupDetail(
-                    APE,
+                    groupId = APE,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
-                Route.BillDetail(APE, BILL_JANTAR, focusCommentId = null),
+                Route.BillDetail(
+                    groupId = APE,
+                    expenseId = BILL_JANTAR,
+                    focusCommentId = null,
+                ),
             ),
             navigator.backStack.value,
         )
@@ -470,7 +482,7 @@ class ActivityViewModelTest {
                 Route.Home,
                 route,
                 Route.GroupDetail(
-                    APE,
+                    groupId = APE,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -503,7 +515,7 @@ class ActivityViewModelTest {
                 Route.Home,
                 route,
                 Route.GroupDetail(
-                    FLORIPA,
+                    groupId = FLORIPA,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -527,9 +539,9 @@ class ActivityViewModelTest {
                 Route.Home,
                 route,
                 Route.GroupDetail(
-                    FLORIPA,
+                    groupId = FLORIPA,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -551,9 +563,9 @@ class ActivityViewModelTest {
                 Route.Home,
                 route,
                 Route.GroupDetail(
-                    APE,
+                    groupId = APE,
                     joinedAs = null,
-                    GroupTab.BALANCES,
+                    tab = GroupTab.BALANCES,
                     isOverBill = false,
                 ),
             ),
@@ -576,9 +588,9 @@ class ActivityViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        APE,
+                        groupId = APE,
                         joinedAs = null,
-                        GroupTab.BALANCES,
+                        tab = GroupTab.BALANCES,
                         isOverBill = false,
                     ),
                 ),
@@ -752,12 +764,16 @@ class ActivityViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        APE,
+                        groupId = APE,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
-                    Route.BillDetail(APE, BILL_MERCADO, focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = APE,
+                        expenseId = BILL_MERCADO,
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -837,7 +853,7 @@ class ActivityViewModelTest {
                 Route.Home,
                 route,
                 Route.GroupDetail(
-                    APE,
+                    groupId = APE,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -868,9 +884,9 @@ class ActivityViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        APE,
+                        groupId = APE,
                         joinedAs = null,
-                        GroupTab.EXPENSES,
+                        tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
                 ),
@@ -895,9 +911,9 @@ class ActivityViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        APE,
+                        groupId = APE,
                         joinedAs = null,
-                        GroupTab.EXPENSES,
+                        tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
                 ),
@@ -922,9 +938,9 @@ class ActivityViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        FLORIPA,
+                        groupId = FLORIPA,
                         joinedAs = null,
-                        GroupTab.EXPENSES,
+                        tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
                 ),
@@ -949,9 +965,9 @@ class ActivityViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        APE,
+                        groupId = APE,
                         joinedAs = null,
-                        GroupTab.EXPENSES,
+                        tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
                 ),
@@ -975,9 +991,9 @@ class ActivityViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        APE,
+                        groupId = APE,
                         joinedAs = null,
-                        GroupTab.EXPENSES,
+                        tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
                 ),
@@ -1001,9 +1017,9 @@ class ActivityViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        APE,
+                        groupId = APE,
                         joinedAs = null,
-                        GroupTab.EXPENSES,
+                        tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
                 ),
@@ -1111,9 +1127,9 @@ class ActivityViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        APE,
+                        groupId = APE,
                         joinedAs = null,
-                        GroupTab.EXPENSES,
+                        tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
                 ),
@@ -1137,9 +1153,9 @@ class ActivityViewModelTest {
                 Route.Home,
                 route,
                 Route.GroupDetail(
-                    FLORIPA,
+                    groupId = FLORIPA,
                     joinedAs = null,
-                    GroupTab.EXPENSES,
+                    tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
             ),
@@ -1720,7 +1736,10 @@ class ActivityViewModelTest {
     fun `GIVEN two types filtered WHEN removing one type chip THEN keeps the other`() = runTest(testDispatcher) {
         // Given
         prepareScenario()
-        applyFilter(groupId = null, ActivityType.BILLS, ActivityType.PAYMENTS)
+        applyFilter(
+            groupId = null,
+            types = arrayOf(ActivityType.BILLS, ActivityType.PAYMENTS),
+        )
 
         // When
         viewModel.onEvent(ActivityUiEvent.OnTypeChipRemoved(ActivityType.BILLS))
@@ -2408,9 +2427,9 @@ class ActivityViewModelTest {
             // Given
             prepareScenario()
             val group = Route.GroupDetail(
-                APE,
+                groupId = APE,
                 joinedAs = null,
-                GroupTab.EXPENSES,
+                tab = GroupTab.EXPENSES,
                 isOverBill = false,
             )
             navigator.navigate(group)
@@ -3310,7 +3329,10 @@ class ActivityViewModelTest {
     fun `GIVEN a type filter WHEN removing its chip THEN sends the type chip removed`() = runTest(testDispatcher) {
         // Given
         prepareScenario()
-        applyFilter(groupId = null, ActivityType.BILLS, ActivityType.PAYMENTS)
+        applyFilter(
+            groupId = null,
+            types = arrayOf(ActivityType.BILLS, ActivityType.PAYMENTS),
+        )
         trackedEvents.clear()
 
         // When
@@ -3485,14 +3507,26 @@ class ActivityViewModelTest {
             currency = GroupCurrency.BRL,
             members = listOf(
                 member(
-                    ME_APE,
-                    "Pierre",
+                    id = ME_APE,
+                    name = "Pierre",
                     userId = "pierre",
                     isMe = true,
                 ),
-                member(ANA_APE, "Ana", userId = "ana"),
-                member(BRUNO_APE, "Bruno", userId = "bruno"),
-                member(CARLA_APE, "Carla", userId = null),
+                member(
+                    id = ANA_APE,
+                    name = "Ana",
+                    userId = "ana",
+                ),
+                member(
+                    id = BRUNO_APE,
+                    name = "Bruno",
+                    userId = "bruno",
+                ),
+                member(
+                    id = CARLA_APE,
+                    name = "Carla",
+                    userId = null,
+                ),
             ),
             isPending = false,
             inviteCode = null,
@@ -3517,13 +3551,21 @@ class ActivityViewModelTest {
             currency = GroupCurrency.BRL,
             members = listOf(
                 member(
-                    "me-floripa",
-                    "Pierre",
+                    id = "me-floripa",
+                    name = "Pierre",
                     userId = "pierre",
                     isMe = true,
                 ),
-                member(ANA_FLORIPA, "Ana", userId = "ana"),
-                member(DIEGO_FLORIPA, "Diego", userId = null),
+                member(
+                    id = ANA_FLORIPA,
+                    name = "Ana",
+                    userId = "ana",
+                ),
+                member(
+                    id = DIEGO_FLORIPA,
+                    name = "Diego",
+                    userId = null,
+                ),
             ),
             isPending = false,
             inviteCode = null,
@@ -3632,10 +3674,27 @@ class ActivityViewModelTest {
         occurredAt = NOW - 10 * MINUTE,
         code = ActivityEvent.SIMPLIFY_ON,
         debtsBefore = listOf(
-            ActivityDebt(CARLA_APE, BRUNO_APE, 6_400L, null),
-            ActivityDebt(BRUNO_APE, ME_APE, 6_400L, null),
+            ActivityDebt(
+                fromMemberId = CARLA_APE,
+                toMemberId = BRUNO_APE,
+                amountMinor = 6_400L,
+                currency = null,
+            ),
+            ActivityDebt(
+                fromMemberId = BRUNO_APE,
+                toMemberId = ME_APE,
+                amountMinor = 6_400L,
+                currency = null,
+            ),
         ),
-        debtsAfter = listOf(ActivityDebt(CARLA_APE, ME_APE, 6_400L, null)),
+        debtsAfter = listOf(
+            ActivityDebt(
+                fromMemberId = CARLA_APE,
+                toMemberId = ME_APE,
+                amountMinor = 6_400L,
+                currency = null,
+            ),
+        ),
     )
 
     private val pastelDeleted = event(
@@ -3846,9 +3905,11 @@ class ActivityViewModelTest {
             currentTimeMillis = CurrentTimeMillis { clockMillis },
             currentTimeZone = CurrentTimeZone { TimeZone.UTC },
             observeActivityFeed = ObserveActivityFeedUseCase(
-                activity,
-                ObserveAccountStatusUseCase(account),
-                ObserveNotificationPreferencesUseCase(FakeNotificationPreferencesRepository()),
+                repository = activity,
+                observeAccountStatus = ObserveAccountStatusUseCase(account),
+                observeNotificationPreferences = ObserveNotificationPreferencesUseCase(
+                    FakeNotificationPreferencesRepository(),
+                ),
             ),
             // Why: a StateFlow is read at once, so the device not answering yet is a flow that has not emitted.
             observeGroups = if (groupsRead) {

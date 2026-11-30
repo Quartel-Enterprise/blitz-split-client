@@ -40,7 +40,11 @@ class ObserveGroupIncomesUseCaseTest {
         runCurrent()
 
         // When
-        repository.saveIncomes(GROUP_1, mapOf("b" to 0L), updatedAt = 1_000L)
+        repository.saveIncomes(
+            groupId = GROUP_1,
+            incomes = mapOf("b" to 0L),
+            updatedAt = 1_000L,
+        )
         collecting.join()
 
         // Then

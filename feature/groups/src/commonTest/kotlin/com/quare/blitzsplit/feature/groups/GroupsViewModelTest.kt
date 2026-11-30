@@ -207,7 +207,7 @@ class GroupsViewModelTest {
             prepareScenario(storedGroups = listOf(trio()))
             navigator.navigate(
                 Route.GroupDetail(
-                    "trio",
+                    groupId = "trio",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -244,7 +244,7 @@ class GroupsViewModelTest {
             prepareScenario(storedGroups = listOf(trio()))
             navigator.navigate(
                 Route.GroupDetail(
-                    "trio",
+                    groupId = "trio",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -309,7 +309,7 @@ class GroupsViewModelTest {
             prepareScenario(storedGroups = listOf(trio()))
             navigator.navigate(
                 Route.GroupDetail(
-                    "trio",
+                    groupId = "trio",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -379,7 +379,7 @@ class GroupsViewModelTest {
             // Given
             prepareScenario(storedGroups = listOf(trio()))
             val group = Route.GroupDetail(
-                "trio",
+                groupId = "trio",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -1632,7 +1632,7 @@ class GroupsViewModelTest {
                 Route.Home,
                 Route.Groups,
                 Route.GroupDetail(
-                    "floripa",
+                    groupId = "floripa",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1658,7 +1658,7 @@ class GroupsViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        "floripa",
+                        groupId = "floripa",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1750,7 +1750,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Pierre",
                         amountMinor = 9000L,
                         splitOver = everyone,
@@ -1775,7 +1775,7 @@ class GroupsViewModelTest {
             storedGroups = listOf(trio()),
             storedExpenses = listOf(
                 bill(
-                    "dinner",
+                    id = "dinner",
                     paidBy = "Ana",
                     amountMinor = 9000L,
                     splitOver = everyone,
@@ -1800,13 +1800,13 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "taxi",
+                        id = "taxi",
                         paidBy = "Pierre",
                         amountMinor = 3000L,
                         splitOver = listOf("Pierre", "Ana"),
                     ),
                     bill(
-                        "market",
+                        id = "market",
                         paidBy = "Bruno",
                         amountMinor = 6000L,
                         splitOver = listOf("Pierre", "Bruno"),
@@ -1834,7 +1834,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "gas",
+                        id = "gas",
                         paidBy = "Ana",
                         amountMinor = 6000L,
                         splitOver = listOf("Ana", "Bruno"),
@@ -1861,7 +1861,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "gas",
+                        id = "gas",
                         paidBy = "Ana",
                         amountMinor = 6000L,
                         splitOver = listOf("Ana", "Pierre"),
@@ -1869,7 +1869,7 @@ class GroupsViewModelTest {
                 ),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 3000L,
@@ -1895,7 +1895,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 1000L,
@@ -1966,7 +1966,7 @@ class GroupsViewModelTest {
             ),
             storedExpenses = listOf(
                 bill(
-                    "dinner",
+                    id = "dinner",
                     paidBy = "Ana",
                     amountMinor = 9000L,
                     splitOver = everyone,
@@ -1997,14 +1997,14 @@ class GroupsViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "old",
+                        id = "old",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                         splitOver = everyone,
                         updatedAt = daysAgo(2),
                     ),
                     bill(
-                        "uber",
+                        id = "uber",
                         groupId = "trip",
                         paidBy = "Ana",
                         amountMinor = 8760L,
@@ -2040,7 +2040,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                         splitOver = everyone,
@@ -2065,7 +2065,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                         splitOver = everyone,
@@ -2089,7 +2089,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                         splitOver = everyone,
@@ -2127,7 +2127,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio(updatedAt = daysAgo(9))),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                         splitOver = everyone,
@@ -2136,7 +2136,7 @@ class GroupsViewModelTest {
                 ),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 1000L,
@@ -2151,7 +2151,14 @@ class GroupsViewModelTest {
                 .lastActivity
 
             // Then
-            assertEquals(LastActivity(daysAgo(1), ActivityAge.YESTERDAY, 0), activity)
+            assertEquals(
+                LastActivity(
+                    epochMillis = daysAgo(1),
+                    age = ActivityAge.YESTERDAY,
+                    count = 0,
+                ),
+                activity,
+            )
         }
 
     @Test
@@ -2168,7 +2175,7 @@ class GroupsViewModelTest {
                 ),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 1000L,
@@ -2183,7 +2190,14 @@ class GroupsViewModelTest {
 
             // Then
             assertEquals(listOf("trio", "renamed"), groups.map(GroupRow::id))
-            assertEquals(LastActivity(daysAgo(0), ActivityAge.TODAY, 0), groups.first().lastActivity)
+            assertEquals(
+                LastActivity(
+                    epochMillis = daysAgo(0),
+                    age = ActivityAge.TODAY,
+                    count = 0,
+                ),
+                groups.first().lastActivity,
+            )
         }
 
     @Test
@@ -2229,7 +2243,11 @@ class GroupsViewModelTest {
 
             // Then
             assertEquals(
-                LastActivity(now, ActivityAge.YESTERDAY, 0),
+                LastActivity(
+                    epochMillis = now,
+                    age = ActivityAge.YESTERDAY,
+                    count = 0,
+                ),
                 viewModel.uiState.value.groups
                     .single()
                     .lastActivity,
@@ -2292,35 +2310,35 @@ class GroupsViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "a",
+                        id = "a",
                         groupId = "get",
                         paidBy = "Pierre",
                         amountMinor = 9000L,
                         splitOver = everyone,
                     ),
                     bill(
-                        "b",
+                        id = "b",
                         groupId = "owe",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                         splitOver = everyone,
                     ),
                     bill(
-                        "c",
+                        id = "c",
                         groupId = "mixed",
                         paidBy = "Pierre",
                         amountMinor = 3000L,
                         splitOver = listOf("Pierre", "Ana"),
                     ),
                     bill(
-                        "d",
+                        id = "d",
                         groupId = "mixed",
                         paidBy = "Bruno",
                         amountMinor = 6000L,
                         splitOver = listOf("Pierre", "Bruno"),
                     ),
                     bill(
-                        "e",
+                        id = "e",
                         groupId = "trip",
                         paidBy = "Pierre",
                         amountMinor = 600L,
@@ -2369,7 +2387,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                         splitOver = everyone,
@@ -2417,7 +2435,7 @@ class GroupsViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "e",
+                        id = "e",
                         groupId = "trip",
                         paidBy = "Pierre",
                         amountMinor = 600L,
@@ -2441,7 +2459,7 @@ class GroupsViewModelTest {
             storedGroups = listOf(trio()),
             storedExpenses = listOf(
                 bill(
-                    "dinner",
+                    id = "dinner",
                     paidBy = "Ana",
                     amountMinor = 9000L,
                     splitOver = everyone,
@@ -2466,7 +2484,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                         splitOver = everyone,
@@ -2498,13 +2516,13 @@ class GroupsViewModelTest {
             storedGroups = listOf(trio()),
             storedExpenses = listOf(
                 bill(
-                    "dinner",
+                    id = "dinner",
                     paidBy = "Ana",
                     amountMinor = 9000L,
                     splitOver = everyone,
                 ),
                 bill(
-                    "lunch",
+                    id = "lunch",
                     paidBy = "Bruno",
                     amountMinor = 6000L,
                     splitOver = everyone,
@@ -2529,7 +2547,7 @@ class GroupsViewModelTest {
             storedGroups = listOf(trio()),
             storedExpenses = listOf(
                 bill(
-                    "dinner",
+                    id = "dinner",
                     paidBy = "Pierre",
                     amountMinor = 9000L,
                     splitOver = everyone,
@@ -2555,7 +2573,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Pierre",
                         amountMinor = 9000L,
                         splitOver = everyone,
@@ -2651,7 +2669,7 @@ class GroupsViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "old",
+                        id = "old",
                         paidBy = "Ana",
                         amountMinor = 900L,
                         splitOver = everyone,
@@ -2670,7 +2688,7 @@ class GroupsViewModelTest {
                 ),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 100L,
@@ -2698,7 +2716,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 100L,
@@ -2726,7 +2744,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                         splitOver = everyone,
@@ -2756,7 +2774,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 100L,
@@ -2781,7 +2799,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 100L,
@@ -2836,7 +2854,7 @@ class GroupsViewModelTest {
             storedGroups = listOf(trio()),
             storedExpenses = listOf(
                 bill(
-                    "gas",
+                    id = "gas",
                     paidBy = "Ana",
                     amountMinor = 6000L,
                     splitOver = listOf("Ana", "Pierre"),
@@ -2844,7 +2862,7 @@ class GroupsViewModelTest {
             ),
             storedSettlements = listOf(
                 payment(
-                    "paid",
+                    id = "paid",
                     from = "Pierre",
                     to = "Ana",
                     amountMinor = 3000L,
@@ -3012,7 +3030,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "gas",
+                        id = "gas",
                         paidBy = "Ana",
                         amountMinor = 6000L,
                         splitOver = listOf("Ana", "Pierre"),
@@ -3020,7 +3038,7 @@ class GroupsViewModelTest {
                 ),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 3000L,
@@ -3517,13 +3535,13 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "gas",
+                        id = "gas",
                         paidBy = "Ana",
                         amountMinor = 6000L,
                         splitOver = listOf("Ana", "Bruno"),
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         paidBy = "Ana",
                         amountMinor = 3000L,
                         splitOver = everyone,
@@ -3553,13 +3571,13 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "market",
+                        id = "market",
                         paidBy = "Ana",
                         amountMinor = 3000L,
                         splitOver = everyone,
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         paidBy = "Ana",
                         amountMinor = 6000L,
                         splitOver = everyone,
@@ -3586,7 +3604,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "trip",
+                        id = "trip",
                         paidBy = "Pierre",
                         amountMinor = 3000L,
                         splitOver = everyone,
@@ -3614,13 +3632,13 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "own",
+                        id = "own",
                         paidBy = "Ana",
                         amountMinor = 3000L,
                         splitOver = listOf("Ana"),
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         paidBy = "Ana",
                         amountMinor = 3000L,
                         splitOver = everyone,
@@ -3629,14 +3647,14 @@ class GroupsViewModelTest {
                 ),
                 storedSettlements = listOf(
                     payment(
-                        "pierre",
+                        id = "pierre",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 1000L,
                         currency = GroupCurrency.USD,
                     ),
                     payment(
-                        "bruno",
+                        id = "bruno",
                         from = "Bruno",
                         to = "Ana",
                         amountMinor = 1000L,
@@ -3664,13 +3682,13 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "own",
+                        id = "own",
                         paidBy = "Ana",
                         amountMinor = 3000L,
                         splitOver = listOf("Ana"),
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         paidBy = "Ana",
                         amountMinor = 3000L,
                         splitOver = listOf("Ana", "Bruno"),
@@ -3698,7 +3716,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedSettlements = listOf(
                     payment(
-                        "pierre",
+                        id = "pierre",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 1000L,
@@ -3730,7 +3748,7 @@ class GroupsViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "trip",
+                        id = "trip",
                         groupId = "others",
                         paidBy = "Ana",
                         amountMinor = 3000L,
@@ -3759,13 +3777,13 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "market",
+                        id = "market",
                         paidBy = "Pierre",
                         amountMinor = 3000L,
                         splitOver = everyone,
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         paidBy = "Ana",
                         amountMinor = 3000L,
                         splitOver = everyone,
@@ -3814,7 +3832,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "trip",
+                        id = "trip",
                         paidBy = "Pierre",
                         amountMinor = 3000L,
                         splitOver = everyone,
@@ -3853,7 +3871,7 @@ class GroupsViewModelTest {
             // When
             expenses.expenses.value = listOf(
                 bill(
-                    "market",
+                    id = "market",
                     paidBy = "Pierre",
                     amountMinor = 3000L,
                     splitOver = everyone,
@@ -3884,7 +3902,7 @@ class GroupsViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "trip",
+                        id = "trip",
                         paidBy = "Ana",
                         amountMinor = 3000L,
                         splitOver = everyone,
@@ -3906,7 +3924,11 @@ class GroupsViewModelTest {
     // Why: Saturday, 31 October 2026, 15:00 in UTC, the time zone the tests count days in.
     private val now = Instant.parse("2026-10-31T15:00:00Z").toEpochMilliseconds()
 
-    private val pierre = UserProfile("Pierre", AvatarColor.GREEN, null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.GREEN,
+        photo = null,
+    )
 
     private val googlePhotoUrl = "https://lh3.googleusercontent.com/a/pierre"
 
@@ -4017,7 +4039,13 @@ class GroupsViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer("member-$paidBy", amountMinor)),
-        shares = splitOver.map { ExpenseShare("member-$it", amountMinor / splitOver.size, 1L) },
+        shares = splitOver.map {
+            ExpenseShare(
+                memberId = "member-$it",
+                amountMinor = amountMinor / splitOver.size,
+                weight = 1L,
+            )
+        },
         items = null,
         categoryId = null,
         spentAt = updatedAt,

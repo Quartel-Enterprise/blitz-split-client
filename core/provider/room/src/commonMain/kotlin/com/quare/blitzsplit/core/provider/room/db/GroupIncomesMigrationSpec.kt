@@ -18,7 +18,13 @@ class GroupIncomesMigrationSpec : AutoMigrationSpec {
     override suspend fun onPostMigrate(connection: SQLiteConnection) {
         val legacy = mutableListOf<Triple<String, Long, String>>()
         connection.prepare("SELECT id, updatedAt, splitIncomes FROM split_group WHERE splitIncomes IS NOT NULL").use {
-            while (it.step()) legacy += Triple(it.getText(0), it.getLong(1), it.getText(2))
+            while (it.step()) {
+                legacy += Triple(
+                    first = it.getText(0),
+                    second = it.getLong(1),
+                    third = it.getText(2),
+                )
+            }
         }
         legacy.forEach { (groupId, updatedAt, json) ->
             income.findAll(json).forEach { match ->

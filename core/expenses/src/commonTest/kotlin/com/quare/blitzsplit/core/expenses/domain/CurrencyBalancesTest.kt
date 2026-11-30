@@ -16,8 +16,28 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class CurrencyBalancesTest {
-    private val reais = CurrencyBalances(GroupCurrency.BRL, balances(Debt(ANA, BRUNO, 100L)))
-    private val dollars = CurrencyBalances(GroupCurrency.USD, balances(Debt(BRUNO, ANA, 700L)))
+    private val reais =
+        CurrencyBalances(
+            GroupCurrency.BRL,
+            balances(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+            ),
+        )
+    private val dollars =
+        CurrencyBalances(
+            GroupCurrency.USD,
+            balances(
+                Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = ANA,
+                    amountMinor = 700L,
+                ),
+            ),
+        )
 
     @Test
     fun `GIVEN two currencies WHEN picking one of them THEN returns its balance`() {
@@ -164,7 +184,21 @@ class CurrencyBalancesTest {
     fun `GIVEN pairs in two currencies WHEN listing the open debts THEN lists every pair with its own currency`() {
         // Given
         val byCurrency = listOf(
-            CurrencyBalances(GroupCurrency.BRL, balances(Debt(ANA, BRUNO, 100L), Debt(BRUNO, ANA, 50L))),
+            CurrencyBalances(
+                GroupCurrency.BRL,
+                balances(
+                    Debt(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                    ),
+                    Debt(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 50L,
+                    ),
+                ),
+            ),
             dollars,
         )
 
@@ -174,9 +208,21 @@ class CurrencyBalancesTest {
         // Then
         assertEquals(
             listOf(
-                GroupCurrency.BRL to Debt(ANA, BRUNO, 100L),
-                GroupCurrency.BRL to Debt(BRUNO, ANA, 50L),
-                GroupCurrency.USD to Debt(BRUNO, ANA, 700L),
+                GroupCurrency.BRL to Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+                GroupCurrency.BRL to Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = ANA,
+                    amountMinor = 50L,
+                ),
+                GroupCurrency.USD to Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = ANA,
+                    amountMinor = 700L,
+                ),
             ),
             openDebts,
         )
@@ -186,8 +232,26 @@ class CurrencyBalancesTest {
     fun `GIVEN the same pair in two currencies WHEN listing the open debts THEN keeps both and never adds them`() {
         // Given
         val byCurrency = listOf(
-            CurrencyBalances(GroupCurrency.BRL, balances(Debt(ANA, BRUNO, 100L))),
-            CurrencyBalances(GroupCurrency.USD, balances(Debt(ANA, BRUNO, 100L))),
+            CurrencyBalances(
+                GroupCurrency.BRL,
+                balances(
+                    Debt(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                    ),
+                ),
+            ),
+            CurrencyBalances(
+                GroupCurrency.USD,
+                balances(
+                    Debt(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -195,7 +259,18 @@ class CurrencyBalancesTest {
 
         // Then
         assertEquals(
-            listOf(GroupCurrency.BRL to Debt(ANA, BRUNO, 100L), GroupCurrency.USD to Debt(ANA, BRUNO, 100L)),
+            listOf(
+                GroupCurrency.BRL to Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+                GroupCurrency.USD to Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+            ),
             openDebts,
         )
     }

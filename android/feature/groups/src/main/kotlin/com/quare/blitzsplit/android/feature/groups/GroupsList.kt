@@ -141,7 +141,7 @@ internal fun LazyGridScope.groupsListItems(
     }
     if (state.showsGrid) {
         items(
-            open,
+            items = open,
             key = { group -> group.id },
             contentType = { "card" },
         ) { group ->
@@ -157,7 +157,7 @@ internal fun LazyGridScope.groupsListItems(
         }
     } else {
         itemsIndexed(
-            open,
+            items = open,
             key = { _, group -> group.id },
             span = { _, _ -> fullLine() },
             contentType = { _, _ -> "group" },
@@ -189,7 +189,7 @@ internal fun LazyGridScope.groupsListItems(
     }
     if (!state.showsSettledGroups) return
     itemsIndexed(
-        settled,
+        items = settled,
         key = { _, group -> group.id },
         span = { _, _ -> fullLine() },
         contentType = { _, _ -> "group" },

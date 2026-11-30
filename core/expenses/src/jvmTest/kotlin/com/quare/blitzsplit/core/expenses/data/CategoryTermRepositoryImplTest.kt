@@ -129,9 +129,21 @@ class CategoryTermRepositoryImplTest {
         )
         remote.rows =
             listOf(
-                dto("uber", "transport.ride", updatedAt = 20L),
-                dto("bar", null, updatedAt = 5L),
-                dto("voo", "travel.flight", updatedAt = 1L),
+                dto(
+                    term = "uber",
+                    categoryId = "transport.ride",
+                    updatedAt = 20L,
+                ),
+                dto(
+                    term = "bar",
+                    categoryId = null,
+                    updatedAt = 5L,
+                ),
+                dto(
+                    term = "voo",
+                    categoryId = "travel.flight",
+                    updatedAt = 1L,
+                ),
             )
 
         // When

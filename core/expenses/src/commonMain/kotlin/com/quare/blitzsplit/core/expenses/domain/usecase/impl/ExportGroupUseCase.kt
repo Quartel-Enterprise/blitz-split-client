@@ -84,7 +84,11 @@ class ExportGroupUseCase(
                 GroupExportFormat.TXT -> TextGroupExport()
             }
             GroupExportFile(
-                fileName = fileNameOf(export.groupName, export.exportedOn.toString(), format),
+                fileName = fileNameOf(
+                    groupName = export.groupName,
+                    day = export.exportedOn.toString(),
+                    format = format,
+                ),
                 format = format,
                 bytes = encoder.encode(export, words),
             )

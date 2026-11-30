@@ -356,7 +356,14 @@ internal fun toJsGroupRow(row: GroupRow): JsGroupRow = JsGroupRow(
     initials = row.initials,
     color = row.color.code,
     photoUrl = row.photoUrl,
-    faces = row.faces.map { JsMemberFace(it.initial, it.color.code, it.photoUrl) }.toTypedArray(),
+    faces = row.faces
+        .map {
+            JsMemberFace(
+                initial = it.initial,
+                color = it.color.code,
+                photoUrl = it.photoUrl,
+            )
+        }.toTypedArray(),
     extraMemberCount = row.extraMemberCount,
     memberCount = row.memberCount,
     isPending = row.isPending,

@@ -81,7 +81,11 @@ internal fun PersonDetailPane(
             onGroupClick = { groupId -> onEvent(GlobalBalancesUiEvent.OnGroupClicked(groupId)) },
         )
         Text(
-            text = noteOf(person, name, money),
+            text = noteOf(
+                person = person,
+                name = name,
+                money = money,
+            ),
             modifier = Modifier.padding(horizontal = 4.dp),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

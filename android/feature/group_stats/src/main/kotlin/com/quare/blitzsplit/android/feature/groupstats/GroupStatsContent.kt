@@ -139,7 +139,13 @@ private fun GroupStatsScaffold(
             )
         }
     }
-    val currencyChips = @Composable { chipModifier: Modifier -> StatsCurrencyChipRow(state, onEvent, chipModifier) }
+    val currencyChips = @Composable { chipModifier: Modifier ->
+        StatsCurrencyChipRow(
+            state = state,
+            onEvent = onEvent,
+            modifier = chipModifier,
+        )
+    }
     Scaffold(
         modifier = Modifier
             .fillMaxSize()

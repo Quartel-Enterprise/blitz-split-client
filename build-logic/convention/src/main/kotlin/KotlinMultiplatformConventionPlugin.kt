@@ -50,10 +50,12 @@ class KotlinMultiplatformConventionPlugin : Plugin<Project> {
                 compilerOptions {
                     freeCompilerArgs.add("-Xexpect-actual-classes")
                     optIn.addAll(
-                        "kotlin.time.ExperimentalTime",
-                        "kotlin.uuid.ExperimentalUuidApi",
-                        "kotlin.js.ExperimentalJsExport",
-                        "kotlinx.coroutines.ExperimentalCoroutinesApi",
+                        listOf(
+                            "kotlin.time.ExperimentalTime",
+                            "kotlin.uuid.ExperimentalUuidApi",
+                            "kotlin.js.ExperimentalJsExport",
+                            "kotlinx.coroutines.ExperimentalCoroutinesApi",
+                        ),
                     )
                 }
 

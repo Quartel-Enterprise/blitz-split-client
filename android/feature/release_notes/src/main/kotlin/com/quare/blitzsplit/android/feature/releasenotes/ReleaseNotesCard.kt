@@ -141,6 +141,7 @@ private fun NoteList(notes: List<String>) {
 }
 
 // Why: "November 14, 2026" in the app's language; a day the calendar doesn't have reads as the feed wrote it.
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 private fun ReleaseDate.toLongDateText(): String {
     val locale = LocalLocale.current.platformLocale

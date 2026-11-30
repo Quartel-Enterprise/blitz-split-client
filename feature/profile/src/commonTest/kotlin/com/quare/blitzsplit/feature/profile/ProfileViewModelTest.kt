@@ -3132,7 +3132,13 @@ class ProfileViewModelTest {
 
             // When
             viewModel.onEvent(
-                ProfileUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", "nonce", "Pierre Vieira", null),
+                ProfileUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.APPLE,
+                    idToken = "token",
+                    rawNonce = "nonce",
+                    fullName = "Pierre Vieira",
+                    authorizationCode = null,
+                ),
             )
 
             // Then
@@ -3155,7 +3161,15 @@ class ProfileViewModelTest {
             viewModel.onEvent(ProfileUiEvent.OnProviderClicked(AccountProvider.GOOGLE))
 
             // When
-            viewModel.onEvent(ProfileUiEvent.OnIdTokenReceived(AccountProvider.GOOGLE, "token", null, null, null))
+            viewModel.onEvent(
+                ProfileUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.GOOGLE,
+                    idToken = "token",
+                    rawNonce = null,
+                    fullName = null,
+                    authorizationCode = null,
+                ),
+            )
 
             // Then
             assertTrue(viewModel.uiState.value.hasSignInFailed)
@@ -4069,15 +4083,33 @@ class ProfileViewModelTest {
             // Then
             assertEquals(
                 listOf(
-                    PaymentKeyItem("cpf", PaymentKeyType.CPF, PaymentKeyFormat.CPF, "•••.456.789-••", true),
-                    PaymentKeyItem("email", PaymentKeyType.EMAIL, PaymentKeyFormat.EMAIL, "pie•••@email.com", false),
-                    PaymentKeyItem("segwit", PaymentKeyType.ONCHAIN, PaymentKeyFormat.SEGWIT, "bc1qw508…kv8f3t4", true),
                     PaymentKeyItem(
-                        "lightning",
-                        PaymentKeyType.LIGHTNING,
-                        PaymentKeyFormat.LIGHTNING_ADDRESS,
-                        "pierre@getalby.com",
-                        false,
+                        id = "cpf",
+                        type = PaymentKeyType.CPF,
+                        format = PaymentKeyFormat.CPF,
+                        maskedValue = "•••.456.789-••",
+                        isDefault = true,
+                    ),
+                    PaymentKeyItem(
+                        id = "email",
+                        type = PaymentKeyType.EMAIL,
+                        format = PaymentKeyFormat.EMAIL,
+                        maskedValue = "pie•••@email.com",
+                        isDefault = false,
+                    ),
+                    PaymentKeyItem(
+                        id = "segwit",
+                        type = PaymentKeyType.ONCHAIN,
+                        format = PaymentKeyFormat.SEGWIT,
+                        maskedValue = "bc1qw508…kv8f3t4",
+                        isDefault = true,
+                    ),
+                    PaymentKeyItem(
+                        id = "lightning",
+                        type = PaymentKeyType.LIGHTNING,
+                        format = PaymentKeyFormat.LIGHTNING_ADDRESS,
+                        maskedValue = "pierre@getalby.com",
+                        isDefault = false,
                     ),
                 ),
                 state.paymentKeys.valueOrNull(),
@@ -4095,8 +4127,20 @@ class ProfileViewModelTest {
         // Then
         assertEquals(
             listOf(
-                PaymentKeyItem("phone", PaymentKeyType.PHONE, PaymentKeyFormat.PHONE, "+55 (11) 9••••-5678", false),
-                PaymentKeyItem("random", PaymentKeyType.RANDOM, PaymentKeyFormat.RANDOM, "7d9f3c2a…4d1a37", false),
+                PaymentKeyItem(
+                    id = "phone",
+                    type = PaymentKeyType.PHONE,
+                    format = PaymentKeyFormat.PHONE,
+                    maskedValue = "+55 (11) 9••••-5678",
+                    isDefault = false,
+                ),
+                PaymentKeyItem(
+                    id = "random",
+                    type = PaymentKeyType.RANDOM,
+                    format = PaymentKeyFormat.RANDOM,
+                    maskedValue = "7d9f3c2a…4d1a37",
+                    isDefault = false,
+                ),
             ),
             state.paymentKeys.valueOrNull(),
         )
@@ -4113,7 +4157,13 @@ class ProfileViewModelTest {
         // Then
         assertEquals(
             listOf(
-                PaymentKeyItem("taproot", PaymentKeyType.ONCHAIN, PaymentKeyFormat.TAPROOT, "bc1p5d7r…sxg3297", false),
+                PaymentKeyItem(
+                    id = "taproot",
+                    type = PaymentKeyType.ONCHAIN,
+                    format = PaymentKeyFormat.TAPROOT,
+                    maskedValue = "bc1p5d7r…sxg3297",
+                    isDefault = false,
+                ),
             ),
             state.paymentKeys.valueOrNull(),
         )
@@ -4130,7 +4180,13 @@ class ProfileViewModelTest {
         // Then
         assertEquals(
             listOf(
-                PaymentKeyItem("lnurl", PaymentKeyType.LIGHTNING, PaymentKeyFormat.LNURL, "lnurl1dp68…fq5fns", false),
+                PaymentKeyItem(
+                    id = "lnurl",
+                    type = PaymentKeyType.LIGHTNING,
+                    format = PaymentKeyFormat.LNURL,
+                    maskedValue = "lnurl1dp68…fq5fns",
+                    isDefault = false,
+                ),
             ),
             state.paymentKeys.valueOrNull(),
         )
@@ -4152,7 +4208,16 @@ class ProfileViewModelTest {
     fun `GIVEN a stored key that no longer passes the rules WHEN the profile opens THEN leaves only it out`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(keys = listOf(paymentKey("broken", PaymentKeyType.CPF, "12345678900"), emailKey))
+            prepareScenario(
+                keys = listOf(
+                    paymentKey(
+                        id = "broken",
+                        type = PaymentKeyType.CPF,
+                        value = "12345678900",
+                    ),
+                    emailKey,
+                ),
+            )
 
             // When
             val state = viewModel.uiState.value
@@ -4376,7 +4441,15 @@ class ProfileViewModelTest {
     fun `GIVEN a stored key left out of the list WHEN a tap on it arrives THEN stays on the profile`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(keys = listOf(paymentKey("broken", PaymentKeyType.CPF, "12345678900")))
+            prepareScenario(
+                keys = listOf(
+                    paymentKey(
+                        id = "broken",
+                        type = PaymentKeyType.CPF,
+                        value = "12345678900",
+                    ),
+                ),
+            )
 
             // When
             viewModel.onEvent(ProfileUiEvent.OnPaymentKeyClicked("broken"))
@@ -4755,8 +4828,8 @@ class ProfileViewModelTest {
 
             // When
             notificationPreferences.updatePreference(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -4776,8 +4849,8 @@ class ProfileViewModelTest {
 
             // When
             notificationPreferences.updatePreference(
-                NotificationType.BALANCE_REMINDER,
-                NotificationChannel.PUSH,
+                type = NotificationType.BALANCE_REMINDER,
+                channel = NotificationChannel.PUSH,
                 isEnabled = false,
             )
 
@@ -5006,8 +5079,8 @@ class ProfileViewModelTest {
 
             // When
             notificationPreferences.updatePreference(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -5126,7 +5199,13 @@ class ProfileViewModelTest {
 
             // When
             viewModel.onEvent(
-                ProfileUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", "nonce", null, "auth-code"),
+                ProfileUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.APPLE,
+                    idToken = "token",
+                    rawNonce = "nonce",
+                    fullName = null,
+                    authorizationCode = "auth-code",
+                ),
             )
 
             // Then
@@ -5142,7 +5221,13 @@ class ProfileViewModelTest {
 
             // When
             viewModel.onEvent(
-                ProfileUiEvent.OnIdTokenReceived(AccountProvider.GOOGLE, "token", null, null, null),
+                ProfileUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.GOOGLE,
+                    idToken = "token",
+                    rawNonce = null,
+                    fullName = null,
+                    authorizationCode = null,
+                ),
             )
 
             // Then
@@ -5485,7 +5570,15 @@ class ProfileViewModelTest {
         trackedEvents.clear()
 
         // When
-        viewModel.onEvent(ProfileUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", "nonce", null, null))
+        viewModel.onEvent(
+            ProfileUiEvent.OnIdTokenReceived(
+                provider = AccountProvider.APPLE,
+                idToken = "token",
+                rawNonce = "nonce",
+                fullName = null,
+                authorizationCode = null,
+            ),
+        )
 
         // Then
         assertTrue(trackedEvents.isEmpty())
@@ -7785,7 +7878,11 @@ class ProfileViewModelTest {
         sinceMillis = 1_760_270_400_000L,
     )
 
-    private val pierre = UserProfile("Pierre", AvatarColor.GREEN, null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.GREEN,
+        photo = null,
+    )
 
     // Why: the default comes first, as the repository hands them out.
     private val nubankCard = PayingMethod(
@@ -7806,33 +7903,56 @@ class ProfileViewModelTest {
         addedAt = 2L,
     )
 
-    private val cpfKey = paymentKey("cpf", PaymentKeyType.CPF, "12345678909", isDefault = true)
+    private val cpfKey = paymentKey(
+        id = "cpf",
+        type = PaymentKeyType.CPF,
+        value = "12345678909",
+        isDefault = true,
+    )
 
-    private val emailKey = paymentKey("email", PaymentKeyType.EMAIL, "pierre@email.com")
+    private val emailKey = paymentKey(
+        id = "email",
+        type = PaymentKeyType.EMAIL,
+        value = "pierre@email.com",
+    )
 
-    private val phoneKey = paymentKey("phone", PaymentKeyType.PHONE, "+5511912345678")
+    private val phoneKey = paymentKey(
+        id = "phone",
+        type = PaymentKeyType.PHONE,
+        value = "+5511912345678",
+    )
 
-    private val randomKey = paymentKey("random", PaymentKeyType.RANDOM, "7d9f3c2a-1b4e-4c8d-9a6f-2e5b7c4d1a37")
+    private val randomKey =
+        paymentKey(
+            id = "random",
+            type = PaymentKeyType.RANDOM,
+            value = "7d9f3c2a-1b4e-4c8d-9a6f-2e5b7c4d1a37",
+        )
 
     private val segwitKey = paymentKey(
-        "segwit",
-        PaymentKeyType.ONCHAIN,
-        "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+        id = "segwit",
+        type = PaymentKeyType.ONCHAIN,
+        value = "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
         isDefault = true,
     )
 
     private val taprootKey = paymentKey(
-        "taproot",
-        PaymentKeyType.ONCHAIN,
-        "bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297",
+        id = "taproot",
+        type = PaymentKeyType.ONCHAIN,
+        value = "bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297",
     )
 
-    private val lightningAddressKey = paymentKey("lightning", PaymentKeyType.LIGHTNING, "pierre@getalby.com")
+    private val lightningAddressKey =
+        paymentKey(
+            id = "lightning",
+            type = PaymentKeyType.LIGHTNING,
+            value = "pierre@getalby.com",
+        )
 
     private val lnurlKey = paymentKey(
-        "lnurl",
-        PaymentKeyType.LIGHTNING,
-        "lnurl1dp68gurn8ghj7um9wfmxjcm99e3k7mf0v9cxj0m385ekvcenxc6r2c35xvukxefcv5mkvv34x5ekzd3ev56nyd3hxqu" +
+        id = "lnurl",
+        type = PaymentKeyType.LIGHTNING,
+        value = "lnurl1dp68gurn8ghj7um9wfmxjcm99e3k7mf0v9cxj0m385ekvcenxc6r2c35xvukxefcv5mkvv34x5ekzd3ev56nyd3hxqu" +
             "rzepexejxxepnxscrvwfnv9nxzcn9xq6xyefhvgcxxcmyxymnserxfq5fns",
     )
 

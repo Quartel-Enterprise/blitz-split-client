@@ -2241,9 +2241,9 @@ class EditGroupViewModelTest {
             assertEquals(
                 listOf(
                     Triple(
-                        GROUP_ID,
-                        true,
-                        SimplifyDebtsChange(
+                        first = GROUP_ID,
+                        second = true,
+                        third = SimplifyDebtsChange(
                             before = listOf(
                                 SimplifyDebtsPair(
                                     fromMemberId = ANA,
@@ -2690,7 +2690,7 @@ class EditGroupViewModelTest {
     private val editGroup = Route.EditGroup(GROUP_ID)
 
     private val groupDetail = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -3387,7 +3387,11 @@ class EditGroupViewModelTest {
             navigator = navigator,
             updateGroup = UpdateGroupUseCase(groups) { 1_000L },
             buildReminderCalendarEvent = BuildReminderCalendarEventUseCase(currentTimeMillis = { 1_000L }),
-            setSimplifiesDebts = SetSimplifiesDebtsUseCase(groups, expenses, settlements) { 1_000L },
+            setSimplifiesDebts = SetSimplifiesDebtsUseCase(
+                groupRepository = groups,
+                expenseRepository = expenses,
+                settlementRepository = settlements,
+            ) { 1_000L },
             consumeSimplifyDebtsConflict = ConsumeSimplifyDebtsConflictUseCase(groups),
             observeGroup = if (isRoomRead) ObserveGroupUseCase(groups) else ObserveGroup { roomNeverAnswers },
             observeExpenses = ObserveExpensesUseCase(expenses),

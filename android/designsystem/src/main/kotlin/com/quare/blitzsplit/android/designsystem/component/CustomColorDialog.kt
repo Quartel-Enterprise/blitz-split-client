@@ -101,7 +101,14 @@ private fun ShadeBox(
     draft: ColorDraft,
     onEvent: (CustomColorEvent) -> Unit,
 ) {
-    val hueColor = rgbOf(CustomColor.fromHsv(draft.hue, 1.0, 1.0).rgb)
+    val hueColor = rgbOf(
+        CustomColor
+            .fromHsv(
+                hue = draft.hue,
+                saturation = 1.0,
+                value = 1.0,
+            ).rgb,
+    )
     val label = stringResource(R.string.designsystem_custom_color_shade)
     val state = "${(draft.saturation * 100).roundToInt()}%, ${(draft.value * 100).roundToInt()}%"
 
@@ -136,13 +143,13 @@ private fun ShadeBox(
             y = ((1 - draft.value) * size.height).toFloat(),
         )
         drawCircle(
-            Color.White,
+            color = Color.White,
             radius = 10.dp.toPx(),
             center = center,
             style = Stroke(3.dp.toPx()),
         )
         drawCircle(
-            Color.Black,
+            color = Color.Black,
             radius = 12.dp.toPx(),
             center = center,
             style = Stroke(1.dp.toPx()),
@@ -155,7 +162,16 @@ private fun HueBar(
     draft: ColorDraft,
     onEvent: (CustomColorEvent) -> Unit,
 ) {
-    val hues = (0..6).map { rgbOf(CustomColor.fromHsv(it * 60.0, 1.0, 1.0).rgb) }
+    val hues = (0..6).map {
+        rgbOf(
+            CustomColor
+                .fromHsv(
+                    hue = it * 60.0,
+                    saturation = 1.0,
+                    value = 1.0,
+                ).rgb,
+        )
+    }
     val label = stringResource(R.string.designsystem_custom_color_hue)
     val state = "${draft.hue.roundToInt()}°"
 
@@ -188,7 +204,7 @@ private fun HueBar(
         drawRect(Brush.horizontalGradient(hues))
         val x = (draft.hue / FULL_TURN * size.width).toFloat().coerceIn(0f, size.width)
         drawCircle(
-            Color.White,
+            color = Color.White,
             radius = size.height / 2 - 2.dp.toPx(),
             center = Offset(x, size.height / 2),
             style = Stroke(3.dp.toPx()),
@@ -212,7 +228,11 @@ private fun CodeSection(
                     .size(44.dp)
                     .clip(CircleShape)
                     .background(rgbOf(draft.color.rgb))
-                    .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.outline,
+                        shape = CircleShape,
+                    ),
             )
             OutlinedTextField(
                 value = draft.hexText,

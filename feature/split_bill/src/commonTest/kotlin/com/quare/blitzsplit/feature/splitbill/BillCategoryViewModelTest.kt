@@ -404,9 +404,9 @@ class BillCategoryViewModelTest {
                         weights = mapOf(PIERRE to 3L, ANA to 1L),
                         exceptions = listOf(
                             CategorySplit(
-                                AppCategory.FOOD_MARKET.key,
-                                DefaultSplitMode.EQUAL,
-                                mapOf(PIERRE to 1L, ANA to 1L),
+                                categoryId = AppCategory.FOOD_MARKET.key,
+                                mode = DefaultSplitMode.EQUAL,
+                                weights = mapOf(PIERRE to 1L, ANA to 1L),
                             ),
                         ),
                     ),
@@ -439,9 +439,9 @@ class BillCategoryViewModelTest {
                         weights = mapOf(PIERRE to 1L, ANA to 1L),
                         exceptions = listOf(
                             CategorySplit(
-                                AppCategory.FOOD_MARKET.key,
-                                DefaultSplitMode.SHARES,
-                                mapOf(PIERRE to 3L, ANA to 1L),
+                                categoryId = AppCategory.FOOD_MARKET.key,
+                                mode = DefaultSplitMode.SHARES,
+                                weights = mapOf(PIERRE to 3L, ANA to 1L),
                             ),
                         ),
                     ),
@@ -1143,7 +1143,7 @@ class BillCategoryViewModelTest {
         expenseId: String? = null,
         termChanges: List<CategoryTermChange> = emptyList(),
         below: Route = Route.GroupDetail(
-            GROUP_ID,
+            groupId = GROUP_ID,
             joinedAs = null,
             tab = GroupTab.EXPENSES,
             isOverBill = false,
@@ -1153,7 +1153,7 @@ class BillCategoryViewModelTest {
         expenses = FakeExpenseRepository(initialExpenses = stored)
         categories = FakeCategoryRepository(initialGroupCategories = groupCategories)
         val route = Route.SplitBill(
-            GROUP_ID,
+            groupId = GROUP_ID,
             expenseId = expenseId,
             picksGroupFirst = false,
             scansReceipt = false,

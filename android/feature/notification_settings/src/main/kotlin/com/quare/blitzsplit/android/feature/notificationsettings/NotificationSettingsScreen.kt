@@ -24,7 +24,11 @@ fun NotificationSettingsScreen(viewModel: NotificationSettingsViewModel = koinVi
     }
     val context = LocalContext.current
     // Why: on every return too, since the person may have changed it, or silenced a channel, in the system settings.
-    LifecycleResumeEffect(viewModel, permissionAccess, context) {
+    LifecycleResumeEffect(
+        key1 = viewModel,
+        key2 = permissionAccess,
+        key3 = context,
+    ) {
         viewModel.onEvent(
             NotificationSettingsUiEvent.OnPermissionChecked(permissionAccess.read()),
         )
@@ -35,7 +39,11 @@ fun NotificationSettingsScreen(viewModel: NotificationSettingsViewModel = koinVi
         )
         onPauseOrDispose {}
     }
-    LaunchedEffect(viewModel, permissionAccess, context) {
+    LaunchedEffect(
+        key1 = viewModel,
+        key2 = permissionAccess,
+        key3 = context,
+    ) {
         viewModel.uiAction.collect { action ->
             when (action) {
                 NotificationSettingsUiAction.RequestPermission -> permissionAccess.request()

@@ -23,7 +23,12 @@ internal class JvmAvatarImageEncoder : AvatarImageEncoder {
     override suspend fun invoke(
         source: ByteArray,
         transform: CropTransform,
-    ): ByteArray = createCrop(source, transform, AVATAR_SIZE_PX, AVATAR_SIZE_PX).toJpeg(AVATAR_JPEG_QUALITY)
+    ): ByteArray = createCrop(
+        source = source,
+        transform = transform,
+        width = AVATAR_SIZE_PX,
+        height = AVATAR_SIZE_PX,
+    ).toJpeg(AVATAR_JPEG_QUALITY)
 }
 
 internal class JvmBillCropEncoder : BillCropEncoder {
@@ -33,7 +38,12 @@ internal class JvmBillCropEncoder : BillCropEncoder {
         width: Int,
         height: Int,
     ): BillImage {
-        val output = createCrop(source, transform, width, height)
+        val output = createCrop(
+            source = source,
+            transform = transform,
+            width = width,
+            height = height,
+        )
         return BillImage(
             jpeg = encodeUnderLimit(output::toJpeg),
             width = width,
@@ -42,6 +52,7 @@ internal class JvmBillCropEncoder : BillCropEncoder {
     }
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 private fun createCrop(
     source: ByteArray,
     transform: CropTransform,
@@ -60,6 +71,7 @@ private fun createCrop(
     return output
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 private fun CropTransform.toAffineTransform(): AffineTransform =
     AffineTransform(scaleX, skewY, skewX, scaleY, translateX, translateY)
 
@@ -79,6 +91,7 @@ internal class JvmBillImageEncoder : BillImageEncoder {
 private fun decode(source: ByteArray): BufferedImage =
     ByteArrayInputStream(source).use(ImageIO::read) ?: throw UnsupportedImageException()
 
+@Suppress("ktlint:quare:named-arguments-required")
 private fun BufferedImage.createOnWhite(
     width: Int,
     height: Int,
@@ -90,6 +103,7 @@ private fun BufferedImage.createOnWhite(
     }
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 private fun BufferedImage.toJpeg(quality: Int): ByteArray = ByteArrayOutputStream().use { stream ->
     val writer = ImageIO.getImageWritersByFormatName("jpg").next()
     ImageIO.createImageOutputStream(stream).use { output ->

@@ -307,7 +307,13 @@ class RecoveryCodeViewModelTest {
 
             // When
             viewModel.onEvent(
-                RecoveryCodeUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", "nonce", "Pierre Vieira", null),
+                RecoveryCodeUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.APPLE,
+                    idToken = "token",
+                    rawNonce = "nonce",
+                    fullName = "Pierre Vieira",
+                    authorizationCode = null,
+                ),
             )
 
             // Then
@@ -327,7 +333,13 @@ class RecoveryCodeViewModelTest {
 
             // When
             viewModel.onEvent(
-                RecoveryCodeUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", "nonce", null, null),
+                RecoveryCodeUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.APPLE,
+                    idToken = "token",
+                    rawNonce = "nonce",
+                    fullName = null,
+                    authorizationCode = null,
+                ),
             )
 
             // Then
@@ -347,7 +359,15 @@ class RecoveryCodeViewModelTest {
         )
 
         // When
-        viewModel.onEvent(RecoveryCodeUiEvent.OnIdTokenReceived(AccountProvider.GOOGLE, "token", null, null, null))
+        viewModel.onEvent(
+            RecoveryCodeUiEvent.OnIdTokenReceived(
+                provider = AccountProvider.GOOGLE,
+                idToken = "token",
+                rawNonce = null,
+                fullName = null,
+                authorizationCode = null,
+            ),
+        )
 
         // Then
         assertTrue(viewModel.uiState.value.hasSignInFailed)
@@ -553,7 +573,13 @@ class RecoveryCodeViewModelTest {
 
             // When
             viewModel.onEvent(
-                RecoveryCodeUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", "nonce", "Pierre Vieira", "code"),
+                RecoveryCodeUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.APPLE,
+                    idToken = "token",
+                    rawNonce = "nonce",
+                    fullName = "Pierre Vieira",
+                    authorizationCode = "code",
+                ),
             )
 
             // Then
@@ -569,7 +595,15 @@ class RecoveryCodeViewModelTest {
         )
 
         // When
-        viewModel.onEvent(RecoveryCodeUiEvent.OnIdTokenReceived(AccountProvider.GOOGLE, "token", null, null, null))
+        viewModel.onEvent(
+            RecoveryCodeUiEvent.OnIdTokenReceived(
+                provider = AccountProvider.GOOGLE,
+                idToken = "token",
+                rawNonce = null,
+                fullName = null,
+                authorizationCode = null,
+            ),
+        )
 
         // Then
         assertTrue(trackedEvents.isEmpty())

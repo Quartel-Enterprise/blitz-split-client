@@ -52,8 +52,15 @@ class ProfileRepositoryImpl(
 
     override suspend fun uploadPendingProfile(userId: String): Result<Unit> = suspendRunCatching {
         val pending = local.get()?.takeIf { it.pendingSync && it.ownerUserId == userId } ?: return@suspendRunCatching
-        val photoUrl = pending.pendingPhoto?.let { jpeg -> uploadPhoto(userId, jpeg, pending.updatedAt) }
-            ?: pending.photoUrl
+        val photoUrl =
+            pending.pendingPhoto?.let { jpeg ->
+                uploadPhoto(
+                    userId = userId,
+                    jpeg = jpeg,
+                    updatedAt = pending.updatedAt,
+                )
+            }
+                ?: pending.photoUrl
         upsertWithFreeShareCode(
             entity = pending.copy(photoUrl = photoUrl),
             userId = userId,

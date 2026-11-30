@@ -33,10 +33,19 @@ class SaveSplitAsDefaultUseCase(
                 weights = weights,
                 exceptions = current?.exceptions.orEmpty(),
             )
-            return@suspendRunCatching updateDefaultSplit(groupId, default, incomes).getOrThrow()
+            return@suspendRunCatching updateDefaultSplit(
+                groupId = groupId,
+                defaultSplit = default,
+                incomes = incomes,
+            ).getOrThrow()
         }
         // Why: a group without a default splits equally among everyone, whoever joins included.
-        val base = current ?: GroupDefaultSplit(DefaultSplitMode.EQUAL, emptyMap(), emptyList())
+        val base =
+            current ?: GroupDefaultSplit(
+                mode = DefaultSplitMode.EQUAL,
+                weights = emptyMap(),
+                exceptions = emptyList(),
+            )
         val exception = CategorySplit(
             categoryId = categoryId,
             mode = if (mode == DefaultSplitMode.INCOME) DefaultSplitMode.PERCENT else mode,
@@ -47,6 +56,10 @@ class SaveSplitAsDefaultUseCase(
         } else {
             base.exceptions + exception
         }
-        updateDefaultSplit(groupId, base.copy(exceptions = exceptions), emptyMap()).getOrThrow()
+        updateDefaultSplit(
+            groupId = groupId,
+            defaultSplit = base.copy(exceptions = exceptions),
+            incomes = emptyMap(),
+        ).getOrThrow()
     }
 }

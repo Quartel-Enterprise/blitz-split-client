@@ -44,6 +44,12 @@ class ReceiptRepositoryImpl(
         )
         // Why: only a category the request listed may come back as the bill's.
         val groupCategoryIds = request.categories.mapTo(mutableSetOf()) { it.id }
-        remote.readReceipt(request)?.let { mapper.toDomain(it, currency, groupCategoryIds) }
+        remote.readReceipt(request)?.let {
+            mapper.toDomain(
+                dto = it,
+                currency = currency,
+                groupCategoryIds = groupCategoryIds,
+            )
+        }
     }
 }

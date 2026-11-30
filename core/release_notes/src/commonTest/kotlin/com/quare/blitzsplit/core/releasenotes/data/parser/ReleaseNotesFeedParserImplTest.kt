@@ -83,20 +83,37 @@ class ReleaseNotesFeedParserImplTest {
         val release = parser.parse(json)?.single()
 
         // Then
-        assertEquals(AppVersion(3, 0, 0, beta = null), release?.version)
-        assertEquals(ReleaseDate(2026, 1, 5), release?.date)
+        assertEquals(
+            AppVersion(
+                major = 3,
+                minor = 0,
+                patch = 0,
+                beta = null,
+            ),
+            release?.version,
+        )
+        assertEquals(
+            ReleaseDate(
+                year = 2026,
+                month = 1,
+                day = 5,
+            ),
+            release?.date,
+        )
     }
 
     @Test
     fun `GIVEN the site wrote the versions oldest first WHEN reading the feed THEN gives them newest first`() {
         // Given
         val json = feedJson(
-            releaseJson("3.0.0-beta_9"),
-            releaseJson("3.0.0"),
-            releaseJson("3.0.0-beta_10"),
-            releaseJson("3.1.0-beta_1"),
-            releaseJson("2.9.0"),
-            releaseJson("3.1.0"),
+            releases = arrayOf(
+                releaseJson("3.0.0-beta_9"),
+                releaseJson("3.0.0"),
+                releaseJson("3.0.0-beta_10"),
+                releaseJson("3.1.0-beta_1"),
+                releaseJson("2.9.0"),
+                releaseJson("3.1.0"),
+            ),
         )
 
         // When
@@ -152,10 +169,12 @@ class ReleaseNotesFeedParserImplTest {
     fun `GIVEN a version named in a way the app can not read WHEN reading the feed THEN gives only the others`() {
         // Given
         val json = feedJson(
-            releaseJson("3.2.0-rc1"),
-            releaseJson("3.1.0"),
-            releaseJson("next"),
-            releaseJson("3.0.0"),
+            releases = arrayOf(
+                releaseJson("3.2.0-rc1"),
+                releaseJson("3.1.0"),
+                releaseJson("next"),
+                releaseJson("3.0.0"),
+            ),
         )
 
         // When
@@ -169,25 +188,27 @@ class ReleaseNotesFeedParserImplTest {
     fun `GIVEN a version dated in a way the app can not read WHEN reading the feed THEN gives only the others`() {
         // Given
         val json = feedJson(
-            releaseJson(
-                version = "3.3.0",
-                date = "November 20, 2026",
-            ),
-            releaseJson(
-                version = "3.2.0",
-                date = "2026-11-20T10:00:00Z",
-            ),
-            releaseJson(
-                version = "3.1.0",
-                date = "20/11/2026",
-            ),
-            releaseJson(
-                version = "3.0.1",
-                date = "",
-            ),
-            releaseJson(
-                version = "3.0.0",
-                date = "2026-11-20",
+            releases = arrayOf(
+                releaseJson(
+                    version = "3.3.0",
+                    date = "November 20, 2026",
+                ),
+                releaseJson(
+                    version = "3.2.0",
+                    date = "2026-11-20T10:00:00Z",
+                ),
+                releaseJson(
+                    version = "3.1.0",
+                    date = "20/11/2026",
+                ),
+                releaseJson(
+                    version = "3.0.1",
+                    date = "",
+                ),
+                releaseJson(
+                    version = "3.0.0",
+                    date = "2026-11-20",
+                ),
             ),
         )
 
@@ -244,21 +265,23 @@ class ReleaseNotesFeedParserImplTest {
     fun `GIVEN versions dated on a day their month does not have WHEN reading the feed THEN leaves them out`() {
         // Given
         val json = feedJson(
-            releaseJson(
-                version = "3.3.0",
-                date = "2026-02-29",
-            ),
-            releaseJson(
-                version = "3.2.0",
-                date = "2026-04-31",
-            ),
-            releaseJson(
-                version = "3.1.0",
-                date = "2100-02-29",
-            ),
-            releaseJson(
-                version = "3.0.0",
-                date = "2028-02-29",
+            releases = arrayOf(
+                releaseJson(
+                    version = "3.3.0",
+                    date = "2026-02-29",
+                ),
+                releaseJson(
+                    version = "3.2.0",
+                    date = "2026-04-31",
+                ),
+                releaseJson(
+                    version = "3.1.0",
+                    date = "2100-02-29",
+                ),
+                releaseJson(
+                    version = "3.0.0",
+                    date = "2028-02-29",
+                ),
             ),
         )
 
@@ -273,17 +296,19 @@ class ReleaseNotesFeedParserImplTest {
     fun `GIVEN the same version listed twice WHEN reading the feed THEN gives it once as first listed`() {
         // Given
         val json = feedJson(
-            releaseJson(
-                version = "3.1.0",
-                date = "2026-11-20",
-            ),
-            releaseJson(
-                version = "3.01.0",
-                date = "2026-11-21",
-            ),
-            releaseJson(
-                version = "3.0.0",
-                date = "2026-10-01",
+            releases = arrayOf(
+                releaseJson(
+                    version = "3.1.0",
+                    date = "2026-11-20",
+                ),
+                releaseJson(
+                    version = "3.01.0",
+                    date = "2026-11-21",
+                ),
+                releaseJson(
+                    version = "3.0.0",
+                    date = "2026-10-01",
+                ),
             ),
         )
 
@@ -292,7 +317,18 @@ class ReleaseNotesFeedParserImplTest {
 
         // Then
         assertEquals(
-            listOf("3.1.0" to ReleaseDate(2026, 11, 20), "3.0.0" to ReleaseDate(2026, 10, 1)),
+            listOf(
+                "3.1.0" to ReleaseDate(
+                    year = 2026,
+                    month = 11,
+                    day = 20,
+                ),
+                "3.0.0" to ReleaseDate(
+                    year = 2026,
+                    month = 10,
+                    day = 1,
+                ),
+            ),
             releases?.map { it.version.fullName to it.date },
         )
     }
@@ -301,17 +337,19 @@ class ReleaseNotesFeedParserImplTest {
     fun `GIVEN versions dated in month zero and on day zero WHEN reading the feed THEN leaves them out`() {
         // Given
         val json = feedJson(
-            releaseJson(
-                version = "3.2.0",
-                date = "2026-00-10",
-            ),
-            releaseJson(
-                version = "3.1.0",
-                date = "2026-10-00",
-            ),
-            releaseJson(
-                version = "3.0.0",
-                date = "2026-10-01",
+            releases = arrayOf(
+                releaseJson(
+                    version = "3.2.0",
+                    date = "2026-00-10",
+                ),
+                releaseJson(
+                    version = "3.1.0",
+                    date = "2026-10-00",
+                ),
+                releaseJson(
+                    version = "3.0.0",
+                    date = "2026-10-01",
+                ),
             ),
         )
 

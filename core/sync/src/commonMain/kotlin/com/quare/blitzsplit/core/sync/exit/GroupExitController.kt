@@ -235,7 +235,13 @@ class GroupExitController(
         val myDebts = target.debtsOf(meId).sortedBy { (_, debt) -> debt.fromMemberId != meId }
         return GroupExitDialog.LeaveBlocked(
             groupName = target.group.name,
-            debts = myDebts.map { (currency, debt) -> target.rowOf(currency, debt, meId) },
+            debts = myDebts.map { (currency, debt) ->
+                target.rowOf(
+                    currency = currency,
+                    debt = debt,
+                    meId = meId,
+                )
+            },
             // Why: a currency this version doesn't know takes no new payment, so it offers Ver saldos instead.
             canSettle = myDebts.any { (currency, debt) -> currency.isKnown && debt.fromMemberId == meId },
         )
@@ -243,7 +249,13 @@ class GroupExitController(
 
     private fun deleteBlockedOf(target: GroupExitTarget): GroupExitDialog.DeleteBlocked = GroupExitDialog.DeleteBlocked(
         groupName = target.group.name,
-        debts = target.balances.openDebts.map { (currency, debt) -> target.rowOf(currency, debt, target.meIdOrNull()) },
+        debts = target.balances.openDebts.map { (currency, debt) ->
+            target.rowOf(
+                currency = currency,
+                debt = debt,
+                meId = target.meIdOrNull(),
+            )
+        },
     )
 
     private fun GroupExitTarget.debtsOf(meId: String): List<Pair<GroupCurrency, Debt>> =
@@ -253,7 +265,17 @@ class GroupExitController(
         currency: GroupCurrency,
         debt: Debt,
         meId: String?,
-    ): DebtRow = debtRowOf(debt, currency, group, meId, balances.first { it.currency == currency }.balances)
+    ): DebtRow = debtRowOf(
+        debt = debt,
+        currency = currency,
+        group = group,
+        meId = meId,
+        balances = balances
+            .first {
+                it.currency ==
+                    currency
+            }.balances,
+    )
 
     private fun GroupExitTarget.meIdOrNull(): String? = group.members.firstOrNull { it.isMe }?.id
 }

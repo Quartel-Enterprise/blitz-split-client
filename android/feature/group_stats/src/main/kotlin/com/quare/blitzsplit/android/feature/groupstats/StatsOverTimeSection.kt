@@ -118,8 +118,19 @@ internal fun StatsOverTimeSection(
             StatsChartImage(
                 state = state,
                 money = money,
-                description = chartDescriptionOf(state, dates, money),
-                labelOf = { bar -> dates.toBarLabel(bar, state.grain, state.hasSparseLabels, today) },
+                description = chartDescriptionOf(
+                    state = state,
+                    dates = dates,
+                    money = money,
+                ),
+                labelOf = { bar ->
+                    dates.toBarLabel(
+                        bar = bar,
+                        grain = state.grain,
+                        isSparse = state.hasSparseLabels,
+                        today = today,
+                    )
+                },
                 nameOf = { bar -> dates.toBarName(bar, state.grain) },
                 height = chartHeight,
             )
@@ -128,7 +139,7 @@ internal fun StatsOverTimeSection(
                 // Why: the amount moves to the next line whole when the week's range leaves it no room.
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        label,
+                        text = label,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -147,7 +158,7 @@ internal fun StatsOverTimeSection(
             }
             grainNoteTextOf(state)?.takeIf { showsGrainNote }?.let { note ->
                 Text(
-                    note,
+                    text = note,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -196,7 +207,7 @@ private fun StatsAverageLegendRow(
                 )
             }
             Text(
-                label,
+                text = label,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -317,14 +328,14 @@ internal fun StatsBiggestSection(
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     Text(
-                        expense.description,
+                        text = expense.description,
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     val whenText = "${times.toDateText(expense.spentAt)}, ${times.toTimeText(expense.spentAt)}"
                     val paid = paidTextOrNull(
-                        expense.payers,
+                        payers = expense.payers,
                         isMe = { it.isMe },
                         nameOf = { it.name },
                     )

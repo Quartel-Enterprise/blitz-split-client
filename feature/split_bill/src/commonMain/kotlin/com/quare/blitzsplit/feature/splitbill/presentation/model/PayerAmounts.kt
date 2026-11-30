@@ -23,8 +23,11 @@ data class PayerAmounts(
      */
     val payers: List<ExpensePayer> = rows.mapNotNull { row ->
         AmountInput
-            .parse(row.amountText, currency, showsSats)
-            ?.takeIf { it > 0 }
+            .parse(
+                text = row.amountText,
+                currency = currency,
+                showsSats = showsSats,
+            )?.takeIf { it > 0 }
             ?.let {
                 ExpensePayer(
                     memberId = row.memberId,

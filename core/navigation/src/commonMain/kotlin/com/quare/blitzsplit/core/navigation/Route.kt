@@ -124,7 +124,7 @@ sealed interface Route {
         companion object {
             // Why: the group's Despesas, where a group tapped anywhere opens.
             fun expensesOf(groupId: String): GroupDetail = GroupDetail(
-                groupId,
+                groupId = groupId,
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,

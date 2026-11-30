@@ -152,7 +152,13 @@ internal class MapCategoryEditing(
     private fun openEdit(categoryId: String) {
         uiState.update { state ->
             val groupId = state.categories.groupIdOf(categoryId) ?: return@update state
-            val form = CategoryForm.editingOrNull(state.categories, groupId, categoryId) ?: return@update state
+            val form =
+                CategoryForm.editingOrNull(
+                    categories = state.categories,
+                    groupId = groupId,
+                    categoryId = categoryId,
+                )
+                    ?: return@update state
             state.copy(
                 categoryForm = form,
                 categoryDeletion = null,

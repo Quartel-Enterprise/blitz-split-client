@@ -37,7 +37,11 @@ class FakeGroupIncomeRepository(
         incomes: Map<String, Long>,
         updatedAt: Long,
     ): Result<Unit> {
-        savedIncomes += Triple(groupId, incomes, updatedAt)
+        savedIncomes += Triple(
+            first = groupId,
+            second = incomes,
+            third = updatedAt,
+        )
         saveError?.let { return Result.failure(it) }
         this.incomes.update { byGroup -> byGroup + (groupId to byGroup[groupId].orEmpty() + incomes) }
         hasPendingChanges.value = true

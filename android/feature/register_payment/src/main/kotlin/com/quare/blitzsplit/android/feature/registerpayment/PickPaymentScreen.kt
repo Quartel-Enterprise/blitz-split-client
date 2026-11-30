@@ -385,7 +385,12 @@ private fun createPreviewPerson(
 @DevicePreviews
 @Composable
 private fun PickPaymentContentPreview() {
-    val me = createPreviewPerson("me", "Pierre", AvatarColor.BLUE, isMe = true)
+    val me = createPreviewPerson(
+        id = "me",
+        name = "Pierre",
+        color = AvatarColor.BLUE,
+        isMe = true,
+    )
     BlitzSplitTheme {
         PickPaymentContent(
             state = PickPaymentUiState(
@@ -400,15 +405,27 @@ private fun PickPaymentContentPreview() {
                         currency = GroupCurrency.BRL,
                         pairs = listOf(
                             PickPaymentPair(
-                                from = createPreviewPerson("ana", "Ana", AvatarColor.GREEN),
+                                from = createPreviewPerson(
+                                    id = "ana",
+                                    name = "Ana",
+                                    color = AvatarColor.GREEN,
+                                ),
                                 to = me,
                                 fromMemberId = "ana",
                                 toMemberId = "me",
                                 amountMinor = 16_230L,
                             ),
                             PickPaymentPair(
-                                from = createPreviewPerson("diego", "Diego", AvatarColor.LILAC),
-                                to = createPreviewPerson("bruno", "Bruno", AvatarColor.PEACH),
+                                from = createPreviewPerson(
+                                    id = "diego",
+                                    name = "Diego",
+                                    color = AvatarColor.LILAC,
+                                ),
+                                to = createPreviewPerson(
+                                    id = "bruno",
+                                    name = "Bruno",
+                                    color = AvatarColor.PEACH,
+                                ),
                                 fromMemberId = "diego",
                                 toMemberId = "bruno",
                                 amountMinor = 6_400L,

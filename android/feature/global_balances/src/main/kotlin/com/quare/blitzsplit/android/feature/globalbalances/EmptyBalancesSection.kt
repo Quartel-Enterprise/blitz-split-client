@@ -22,31 +22,31 @@ internal fun EmptyBalancesSection(
     val money = rememberMoneyFormatter(total.currency)
     val (title, body, action) = when (emptyState) {
         BalancesEmptyState.SETTLED -> Triple(
-            stringResource(R.string.global_balances_settled_title),
-            stringResource(R.string.global_balances_settled_body),
-            stringResource(R.string.global_balances_settled_action),
+            first = stringResource(R.string.global_balances_settled_title),
+            second = stringResource(R.string.global_balances_settled_body),
+            third = stringResource(R.string.global_balances_settled_action),
         )
 
         BalancesEmptyState.NOTHING_TO_PAY -> Triple(
-            stringResource(R.string.global_balances_nothing_to_pay_title),
-            pluralStringResource(
+            first = stringResource(R.string.global_balances_nothing_to_pay_title),
+            second = pluralStringResource(
                 R.plurals.global_balances_nothing_to_pay_body,
                 total.toReceiveCount,
                 total.toReceiveCount,
                 money.toText(total.toReceiveMinor),
             ),
-            stringResource(R.string.global_balances_nothing_to_pay_action),
+            third = stringResource(R.string.global_balances_nothing_to_pay_action),
         )
 
         BalancesEmptyState.NOTHING_TO_RECEIVE -> Triple(
-            stringResource(R.string.global_balances_nothing_to_receive_title),
-            pluralStringResource(
+            first = stringResource(R.string.global_balances_nothing_to_receive_title),
+            second = pluralStringResource(
                 R.plurals.global_balances_nothing_to_receive_body,
                 total.toPayCount,
                 total.toPayCount,
                 money.toText(total.toPayMinor),
             ),
-            stringResource(R.string.global_balances_nothing_to_receive_action),
+            third = stringResource(R.string.global_balances_nothing_to_receive_action),
         )
     }
     EmptyStateColumn(

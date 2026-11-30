@@ -4952,10 +4952,19 @@ class GroupRepositoryImplTest {
                 ),
             ),
         )
-        val split = GroupDefaultSplit(DefaultSplitMode.INCOME, mapOf("m-1" to 75L, "m-2" to 25L), emptyList())
+        val split =
+            GroupDefaultSplit(
+                mode = DefaultSplitMode.INCOME,
+                weights = mapOf("m-1" to 75L, "m-2" to 25L),
+                exceptions = emptyList(),
+            )
 
         // When
-        val result = repository.updateDefaultSplit("group-1", split, updatedAt = 9L)
+        val result = repository.updateDefaultSplit(
+            groupId = "group-1",
+            defaultSplit = split,
+            updatedAt = 9L,
+        )
 
         // Then
         assertTrue(result.isSuccess)
@@ -4986,10 +4995,20 @@ class GroupRepositoryImplTest {
         )
         prepareScenario(remoteGroups = listOf(serverRow))
         repository.downloadGroups("user-1").getOrThrow()
-        val split = GroupDefaultSplit(DefaultSplitMode.PERCENT, mapOf("m-1" to 60L, "m-2" to 40L), emptyList())
+        val split =
+            GroupDefaultSplit(
+                mode = DefaultSplitMode.PERCENT,
+                weights = mapOf("m-1" to 60L, "m-2" to 40L),
+                exceptions = emptyList(),
+            )
 
         // When
-        repository.updateDefaultSplit("group-1", split, updatedAt = 9L).getOrThrow()
+        repository
+            .updateDefaultSplit(
+                groupId = "group-1",
+                defaultSplit = split,
+                updatedAt = 9L,
+            ).getOrThrow()
         repository.uploadPendingGroups("user-1").getOrThrow()
 
         // Then
@@ -5014,7 +5033,11 @@ class GroupRepositoryImplTest {
         )
 
         // When
-        val result = repository.updateDefaultSplit("group-1", null, updatedAt = 9L)
+        val result = repository.updateDefaultSplit(
+            groupId = "group-1",
+            defaultSplit = null,
+            updatedAt = 9L,
+        )
 
         // Then
         assertTrue(result.isFailure)

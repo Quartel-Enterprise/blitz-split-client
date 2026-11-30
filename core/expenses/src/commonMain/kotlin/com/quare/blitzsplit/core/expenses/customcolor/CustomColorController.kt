@@ -58,7 +58,13 @@ class CustomColorController(
         when (event) {
             is CustomColorEvent.OnAddClicked -> openDraft(event.current, event.categoryKey)
 
-            is CustomColorEvent.OnHsvChanged -> changeDraft { it.withHsv(event.hue, event.saturation, event.value) }
+            is CustomColorEvent.OnHsvChanged -> changeDraft {
+                it.withHsv(
+                    hue = event.hue,
+                    saturation = event.saturation,
+                    value = event.value,
+                )
+            }
 
             is CustomColorEvent.OnHexChanged -> changeDraft { it.withHexText(event.text) }
 

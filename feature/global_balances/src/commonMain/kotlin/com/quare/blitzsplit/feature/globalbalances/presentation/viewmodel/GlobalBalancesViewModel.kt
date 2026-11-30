@@ -228,7 +228,11 @@ class GlobalBalancesViewModel(
             return
         }
         val state = uiState.value
-        val rows = rowsOf(balances.people, state.filter, expandedById)
+        val rows = rowsOf(
+            people = balances.people,
+            filter = state.filter,
+            expandedById = expandedById,
+        )
         uiState.update {
             it.copy(
                 people = rows.toLoaded(),

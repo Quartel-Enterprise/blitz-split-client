@@ -369,7 +369,12 @@ private fun Modifier.viewfinderCorners(color: Color): Modifier = drawWithContent
         moveTo(inset, arm)
         lineTo(inset, radius)
         arcTo(
-            rect = Rect(inset, inset, inset + radius * 2, inset + radius * 2),
+            rect = Rect(
+                left = inset,
+                top = inset,
+                right = inset + radius * 2,
+                bottom = inset + radius * 2,
+            ),
             startAngleDegrees = 180f,
             sweepAngleDegrees = 90f,
             forceMoveTo = false,

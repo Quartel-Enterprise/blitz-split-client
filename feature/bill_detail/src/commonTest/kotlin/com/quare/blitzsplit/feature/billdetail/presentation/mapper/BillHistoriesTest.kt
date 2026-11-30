@@ -96,7 +96,13 @@ class BillHistoriesTest {
         val renamed = group.copy(members = group.members.map { if (it.id == ANA) it.copy(name = "Ana Paula") else it })
 
         // When
-        val entry = historyOf(events, expense(), renamed, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = events,
+            expense = expense(),
+            group = renamed,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertEquals("Ana Paula", entry.actorName)
@@ -145,7 +151,14 @@ class BillHistoriesTest {
         )
 
         // When
-        val days = historyOf(events, expense(), group, now, TimeZone.UTC)
+        val days =
+            historyOf(
+                events = events,
+                expense = expense(),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+            )
 
         // Then
         assertEquals(listOf(RelativeDay.TODAY, RelativeDay.YESTERDAY, RelativeDay.OTHER), days.map { it.relativeDay })
@@ -176,7 +189,14 @@ class BillHistoriesTest {
         )
 
         // When
-        val days = historyOf(events, expense(), group, now, TimeZone.UTC)
+        val days =
+            historyOf(
+                events = events,
+                expense = expense(),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+            )
 
         // Then
         assertEquals(listOf("newer", "older"), days.single().entries.map { it.id })
@@ -194,7 +214,13 @@ class BillHistoriesTest {
         )
 
         // When
-        val day = historyOf(events, expense(), group, now, saoPaulo).single()
+        val day = historyOf(
+            events = events,
+            expense = expense(),
+            group = group,
+            nowMillis = now,
+            timeZone = saoPaulo,
+        ).single()
 
         // Then
         assertEquals(RelativeDay.YESTERDAY, day.relativeDay)
@@ -207,10 +233,26 @@ class BillHistoriesTest {
         val events = listOf(
             event(
                 changes = listOf(
-                    change(ActivityField.AMOUNT, minor(40_000), minor(48_000)),
-                    change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado")),
-                    change(ActivityField.SPENT_AT, millis(lastWeek), millis(spentAt)),
-                    change(ActivityField.CATEGORY, code(null), code(AppCategory.FOOD_MARKET.key)),
+                    change(
+                        field = ActivityField.AMOUNT,
+                        before = minor(40_000),
+                        after = minor(48_000),
+                    ),
+                    change(
+                        field = ActivityField.DESCRIPTION,
+                        before = text("Feira"),
+                        after = text("Mercado"),
+                    ),
+                    change(
+                        field = ActivityField.SPENT_AT,
+                        before = millis(lastWeek),
+                        after = millis(spentAt),
+                    ),
+                    change(
+                        field = ActivityField.CATEGORY,
+                        before = code(null),
+                        after = code(AppCategory.FOOD_MARKET.key),
+                    ),
                 ),
             ),
         )
@@ -240,7 +282,14 @@ class BillHistoriesTest {
         val events = listOf(
             event(
                 changes = listOf(
-                    change(ActivityField.PAYERS, payers(BRUNO to 48_000), payers(ANA to 30_000, FORMER to 18_000)),
+                    change(
+                        field = ActivityField.PAYERS,
+                        before = payers(BRUNO to 48_000),
+                        after = payers(
+                            ANA to 30_000,
+                            FORMER to 18_000,
+                        ),
+                    ),
                 ),
             ),
         )
@@ -249,7 +298,16 @@ class BillHistoriesTest {
         val entry = entriesOf(events).single()
 
         // Then
-        assertEquals(listOf(BillHistoryChange.Payers(listOf("Bruno"), listOf("Ana", null), emptyList())), entry.changes)
+        assertEquals(
+            listOf(
+                BillHistoryChange.Payers(
+                    before = listOf("Bruno"),
+                    after = listOf("Ana", null),
+                    parts = emptyList(),
+                ),
+            ),
+            entry.changes,
+        )
     }
 
     @Test
@@ -259,9 +317,9 @@ class BillHistoriesTest {
             event(
                 changes = listOf(
                     change(
-                        ActivityField.PAYERS,
-                        payers(ANA to 30_000, BRUNO to 18_000),
-                        payers(
+                        field = ActivityField.PAYERS,
+                        before = payers(ANA to 30_000, BRUNO to 18_000),
+                        after = payers(
                             ANA to 24_000,
                             BRUNO to 24_000,
                         ),
@@ -281,13 +339,13 @@ class BillHistoriesTest {
                     after = listOf("Ana", "Bruno"),
                     parts = listOf(
                         BillHistoryPart(
-                            "Ana",
+                            name = "Ana",
                             isMe = false,
                             beforeMinor = 30_000,
                             afterMinor = 24_000,
                         ),
                         BillHistoryPart(
-                            "Bruno",
+                            name = "Bruno",
                             isMe = false,
                             beforeMinor = 18_000,
                             afterMinor = 24_000,
@@ -306,9 +364,23 @@ class BillHistoriesTest {
             event(
                 changes = listOf(
                     change(
-                        ActivityField.SPLIT,
-                        split(SplitMode.AMOUNT, ANA to 20_000, PIERRE to 14_000, BRUNO to 14_000),
-                        split(SplitMode.AMOUNT, ANA to 20_000, PIERRE to 10_000, BRUNO to 18_000),
+                        field = ActivityField.SPLIT,
+                        before = split(
+                            mode = SplitMode.AMOUNT,
+                            weights = arrayOf(
+                                ANA to 20_000,
+                                PIERRE to 14_000,
+                                BRUNO to 14_000,
+                            ),
+                        ),
+                        after = split(
+                            mode = SplitMode.AMOUNT,
+                            weights = arrayOf(
+                                ANA to 20_000,
+                                PIERRE to 10_000,
+                                BRUNO to 18_000,
+                            ),
+                        ),
                     ),
                 ),
             ),
@@ -325,13 +397,13 @@ class BillHistoriesTest {
                     afterMode = SplitMode.AMOUNT,
                     parts = listOf(
                         BillHistoryPart(
-                            "Pierre",
+                            name = "Pierre",
                             isMe = true,
                             beforeMinor = 14_000,
                             afterMinor = 10_000,
                         ),
                         BillHistoryPart(
-                            "Bruno",
+                            name = "Bruno",
                             isMe = false,
                             beforeMinor = 14_000,
                             afterMinor = 18_000,
@@ -350,9 +422,15 @@ class BillHistoriesTest {
             event(
                 changes = listOf(
                     change(
-                        ActivityField.SPLIT,
-                        split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, BRUNO to 1),
-                        split(SplitMode.SHARES, ANA to 2, PIERRE to 1, BRUNO to 1),
+                        field = ActivityField.SPLIT,
+                        before = split(
+                            mode = SplitMode.EQUAL,
+                            weights = arrayOf(ANA to 1, PIERRE to 1, BRUNO to 1),
+                        ),
+                        after = split(
+                            mode = SplitMode.SHARES,
+                            weights = arrayOf(ANA to 2, PIERRE to 1, BRUNO to 1),
+                        ),
                     ),
                 ),
             ),
@@ -369,19 +447,19 @@ class BillHistoriesTest {
                     afterMode = SplitMode.SHARES,
                     parts = listOf(
                         BillHistoryPart(
-                            "Ana",
+                            name = "Ana",
                             isMe = false,
                             beforeMinor = 16_000,
                             afterMinor = 24_000,
                         ),
                         BillHistoryPart(
-                            "Pierre",
+                            name = "Pierre",
                             isMe = true,
                             beforeMinor = 16_000,
                             afterMinor = 12_000,
                         ),
                         BillHistoryPart(
-                            "Bruno",
+                            name = "Bruno",
                             isMe = false,
                             beforeMinor = 16_000,
                             afterMinor = 12_000,
@@ -399,11 +477,31 @@ class BillHistoriesTest {
         val events = listOf(
             event(
                 changes = listOf(
-                    change(ActivityField.AMOUNT, minor(10_000), minor(48_000)),
                     change(
-                        ActivityField.SPLIT,
-                        split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, BRUNO to 1, CARLA to 0),
-                        split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, BRUNO to 1, CARLA to 1),
+                        field = ActivityField.AMOUNT,
+                        before = minor(10_000),
+                        after = minor(48_000),
+                    ),
+                    change(
+                        field = ActivityField.SPLIT,
+                        before = split(
+                            mode = SplitMode.EQUAL,
+                            weights = arrayOf(
+                                ANA to 1,
+                                PIERRE to 1,
+                                BRUNO to 1,
+                                CARLA to 0,
+                            ),
+                        ),
+                        after = split(
+                            mode = SplitMode.EQUAL,
+                            weights = arrayOf(
+                                ANA to 1,
+                                PIERRE to 1,
+                                BRUNO to 1,
+                                CARLA to 1,
+                            ),
+                        ),
                     ),
                 ),
             ),
@@ -420,25 +518,25 @@ class BillHistoriesTest {
         assertEquals(
             listOf(
                 BillHistoryPart(
-                    "Ana",
+                    name = "Ana",
                     isMe = false,
                     beforeMinor = 3_334,
                     afterMinor = 12_000,
                 ),
                 BillHistoryPart(
-                    "Pierre",
+                    name = "Pierre",
                     isMe = true,
                     beforeMinor = 3_333,
                     afterMinor = 12_000,
                 ),
                 BillHistoryPart(
-                    "Bruno",
+                    name = "Bruno",
                     isMe = false,
                     beforeMinor = 3_333,
                     afterMinor = 12_000,
                 ),
                 BillHistoryPart(
-                    "Carla",
+                    name = "Carla",
                     isMe = false,
                     beforeMinor = null,
                     afterMinor = 12_000,
@@ -455,11 +553,26 @@ class BillHistoriesTest {
             event(
                 amountMinor = 10_000,
                 changes = listOf(
-                    change(ActivityField.PAYERS, payers(ANA to 10_000), payers(BRUNO to 10_000)),
                     change(
-                        ActivityField.SPLIT,
-                        split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, BRUNO to 1),
-                        split(SplitMode.EQUAL, ANA to 0, PIERRE to 1, BRUNO to 1, CARLA to 1),
+                        field = ActivityField.PAYERS,
+                        before = payers(ANA to 10_000),
+                        after = payers(BRUNO to 10_000),
+                    ),
+                    change(
+                        field = ActivityField.SPLIT,
+                        before = split(
+                            mode = SplitMode.EQUAL,
+                            weights = arrayOf(ANA to 1, PIERRE to 1, BRUNO to 1),
+                        ),
+                        after = split(
+                            mode = SplitMode.EQUAL,
+                            weights = arrayOf(
+                                ANA to 0,
+                                PIERRE to 1,
+                                BRUNO to 1,
+                                CARLA to 1,
+                            ),
+                        ),
                     ),
                 ),
             ),
@@ -476,19 +589,19 @@ class BillHistoriesTest {
         assertEquals(
             listOf(
                 BillHistoryPart(
-                    "Ana",
+                    name = "Ana",
                     isMe = false,
                     beforeMinor = 3_334,
                     afterMinor = null,
                 ),
                 BillHistoryPart(
-                    "Bruno",
+                    name = "Bruno",
                     isMe = false,
                     beforeMinor = 3_333,
                     afterMinor = 3_334,
                 ),
                 BillHistoryPart(
-                    "Carla",
+                    name = "Carla",
                     isMe = false,
                     beforeMinor = null,
                     afterMinor = 3_333,
@@ -505,7 +618,13 @@ class BillHistoriesTest {
             event(
                 id = "payer",
                 amountMinor = 10_000,
-                changes = listOf(change(ActivityField.PAYERS, payers(ANA to 10_000), payers(BRUNO to 10_000))),
+                changes = listOf(
+                    change(
+                        field = ActivityField.PAYERS,
+                        before = payers(ANA to 10_000),
+                        after = payers(BRUNO to 10_000),
+                    ),
+                ),
             ),
             event(
                 id = "split",
@@ -513,9 +632,15 @@ class BillHistoriesTest {
                 amountMinor = 10_000,
                 changes = listOf(
                     change(
-                        ActivityField.SPLIT,
-                        split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, CARLA to 1),
-                        split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, BRUNO to 1),
+                        field = ActivityField.SPLIT,
+                        before = split(
+                            mode = SplitMode.EQUAL,
+                            weights = arrayOf(ANA to 1, PIERRE to 1, CARLA to 1),
+                        ),
+                        after = split(
+                            mode = SplitMode.EQUAL,
+                            weights = arrayOf(ANA to 1, PIERRE to 1, BRUNO to 1),
+                        ),
                     ),
                 ),
             ),
@@ -523,8 +648,13 @@ class BillHistoriesTest {
         val bill = expense(payers = listOf(ExpensePayer(BRUNO, 48_000)))
 
         // When
-        val split = historyOf(events, bill, group, now, TimeZone.UTC)
-            .flatMap { it.entries }
+        val split = historyOf(
+            events = events,
+            expense = bill,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).flatMap { it.entries }
             .flatMap { it.changes }
             .filterIsInstance<BillHistoryChange.Split>()
             .single()
@@ -533,13 +663,13 @@ class BillHistoriesTest {
         assertEquals(
             listOf(
                 BillHistoryPart(
-                    "Bruno",
+                    name = "Bruno",
                     isMe = false,
                     beforeMinor = null,
                     afterMinor = 3_333,
                 ),
                 BillHistoryPart(
-                    "Carla",
+                    name = "Carla",
                     isMe = false,
                     beforeMinor = 3_333,
                     afterMinor = null,
@@ -556,9 +686,15 @@ class BillHistoriesTest {
             event(
                 changes = listOf(
                     change(
-                        ActivityField.SPLIT,
-                        split(SplitMode.PERCENT, ANA to 50, PIERRE to 50),
-                        split(SplitMode.PERCENT, ANA to 60, PIERRE to 30),
+                        field = ActivityField.SPLIT,
+                        before = split(
+                            mode = SplitMode.PERCENT,
+                            weights = arrayOf(ANA to 50, PIERRE to 50),
+                        ),
+                        after = split(
+                            mode = SplitMode.PERCENT,
+                            weights = arrayOf(ANA to 60, PIERRE to 30),
+                        ),
                     ),
                 ),
             ),
@@ -569,7 +705,13 @@ class BillHistoriesTest {
 
         // Then
         assertEquals(
-            listOf(BillHistoryChange.Split(SplitMode.PERCENT, SplitMode.PERCENT, parts = emptyList())),
+            listOf(
+                BillHistoryChange.Split(
+                    beforeMode = SplitMode.PERCENT,
+                    afterMode = SplitMode.PERCENT,
+                    parts = emptyList(),
+                ),
+            ),
             entry.changes,
         )
     }
@@ -773,7 +915,14 @@ class BillHistoriesTest {
         )
 
         // When
-        val days = historyOf(events, expense(), group, now, TimeZone.UTC)
+        val days =
+            historyOf(
+                events = events,
+                expense = expense(),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+            )
 
         // Then
         assertTrue(days.isEmpty())
@@ -788,7 +937,13 @@ class BillHistoriesTest {
         )
 
         // When
-        val entry = historyOf(emptyList(), pending, group, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = emptyList(),
+            expense = pending,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertEquals(BillHistoryKind.CREATED, entry.kind)
@@ -816,7 +971,13 @@ class BillHistoriesTest {
         )
 
         // When
-        val entries = historyOf(events, pending, group, now, TimeZone.UTC).single().entries
+        val entries = historyOf(
+            events = events,
+            expense = pending,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries
 
         // Then
         assertEquals(2, entries.size)
@@ -834,7 +995,13 @@ class BillHistoriesTest {
         val events = listOf(
             event(
                 id = "edit",
-                changes = listOf(change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado"))),
+                changes = listOf(
+                    change(
+                        field = ActivityField.DESCRIPTION,
+                        before = text("Feira"),
+                        after = text("Mercado"),
+                    ),
+                ),
             ),
             event(
                 id = "created",
@@ -856,12 +1023,24 @@ class BillHistoriesTest {
         val events = listOf(
             event(
                 id = "edit-2",
-                changes = listOf(change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado"))),
+                changes = listOf(
+                    change(
+                        field = ActivityField.DESCRIPTION,
+                        before = text("Feira"),
+                        after = text("Mercado"),
+                    ),
+                ),
             ),
             event(
                 id = "edit-1",
                 occurredAt = now - 2 * HOUR,
-                changes = listOf(change(ActivityField.AMOUNT, minor(30_000), minor(48_000))),
+                changes = listOf(
+                    change(
+                        field = ActivityField.AMOUNT,
+                        before = minor(30_000),
+                        after = minor(48_000),
+                    ),
+                ),
             ),
         )
 
@@ -883,7 +1062,13 @@ class BillHistoriesTest {
             event(
                 id = "edit",
                 occurredAt = now - 2 * HOUR,
-                changes = listOf(change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado"))),
+                changes = listOf(
+                    change(
+                        field = ActivityField.DESCRIPTION,
+                        before = text("Feira"),
+                        after = text("Mercado"),
+                    ),
+                ),
             ),
         )
 
@@ -897,11 +1082,28 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN the bill changed on the device after the latest edit WHEN building THEN it cannot be undone`() {
         // Given
-        val events = listOf(event(changes = listOf(change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado")))))
+        val events =
+            listOf(
+                event(
+                    changes = listOf(
+                        change(
+                            field = ActivityField.DESCRIPTION,
+                            before = text("Feira"),
+                            after = text("Mercado"),
+                        ),
+                    ),
+                ),
+            )
         val pending = expense(isPending = true)
 
         // When
-        val entries = historyOf(events, pending, group, now, TimeZone.UTC).single().entries
+        val entries = historyOf(
+            events = events,
+            expense = pending,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries
 
         // Then
         assertTrue(entries.none { it.canUndo })
@@ -910,11 +1112,28 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN the bill no longer as the latest edit left it WHEN building the history THEN it cannot be undone`() {
         // Given
-        val events = listOf(event(changes = listOf(change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado")))))
+        val events =
+            listOf(
+                event(
+                    changes = listOf(
+                        change(
+                            field = ActivityField.DESCRIPTION,
+                            before = text("Feira"),
+                            after = text("Mercado"),
+                        ),
+                    ),
+                ),
+            )
         val movedOn = expense(description = "Mercado do Zé")
 
         // When
-        val entry = historyOf(events, movedOn, group, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = events,
+            expense = movedOn,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertFalse(entry.canUndo)
@@ -923,11 +1142,28 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN a bill split by its items WHEN building the history THEN its latest edit cannot be undone`() {
         // Given
-        val events = listOf(event(changes = listOf(change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado")))))
+        val events =
+            listOf(
+                event(
+                    changes = listOf(
+                        change(
+                            field = ActivityField.DESCRIPTION,
+                            before = text("Feira"),
+                            after = text("Mercado"),
+                        ),
+                    ),
+                ),
+            )
         val withItems = expense(items = noItems)
 
         // When
-        val entry = historyOf(events, withItems, group, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = events,
+            expense = withItems,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertFalse(entry.canUndo)
@@ -939,8 +1175,16 @@ class BillHistoriesTest {
         val events = listOf(
             event(
                 changes = listOf(
-                    change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado")),
-                    change(ActivityField.COLOR, code("blue"), code("green")),
+                    change(
+                        field = ActivityField.DESCRIPTION,
+                        before = text("Feira"),
+                        after = text("Mercado"),
+                    ),
+                    change(
+                        field = ActivityField.COLOR,
+                        before = code("blue"),
+                        after = code("green"),
+                    ),
                 ),
             ),
         )
@@ -970,14 +1214,27 @@ class BillHistoriesTest {
         val events = listOf(
             event(
                 changes = listOf(
-                    change(ActivityField.PAYERS, payers(ANA to 48_000), payers(BRUNO to 20_000, ANA to 28_000)),
+                    change(
+                        field = ActivityField.PAYERS,
+                        before = payers(ANA to 48_000),
+                        after = payers(
+                            BRUNO to 20_000,
+                            ANA to 28_000,
+                        ),
+                    ),
                 ),
             ),
         )
         val bill = expense(payers = listOf(ExpensePayer(ANA, 28_000), ExpensePayer(BRUNO, 20_000)))
 
         // When
-        val entry = historyOf(events, bill, group, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = events,
+            expense = bill,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertTrue(entry.canUndo)
@@ -989,14 +1246,27 @@ class BillHistoriesTest {
         val events = listOf(
             event(
                 changes = listOf(
-                    change(ActivityField.PAYERS, payers(ANA to 48_000), payers(ANA to 28_000, BRUNO to 20_000)),
+                    change(
+                        field = ActivityField.PAYERS,
+                        before = payers(ANA to 48_000),
+                        after = payers(
+                            ANA to 28_000,
+                            BRUNO to 20_000,
+                        ),
+                    ),
                 ),
             ),
         )
         val bill = expense(payers = listOf(ExpensePayer(ANA, 18_000), ExpensePayer(BRUNO, 30_000)))
 
         // When
-        val entry = historyOf(events, bill, group, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = events,
+            expense = bill,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertFalse(entry.canUndo)
@@ -1009,16 +1279,28 @@ class BillHistoriesTest {
             event(
                 changes = listOf(
                     change(
-                        ActivityField.SPLIT,
-                        split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, BRUNO to 1),
-                        split(SplitMode.SHARES, BRUNO to 1, PIERRE to 1, ANA to 2),
+                        field = ActivityField.SPLIT,
+                        before = split(
+                            mode = SplitMode.EQUAL,
+                            weights = arrayOf(ANA to 1, PIERRE to 1, BRUNO to 1),
+                        ),
+                        after = split(
+                            mode = SplitMode.SHARES,
+                            weights = arrayOf(BRUNO to 1, PIERRE to 1, ANA to 2),
+                        ),
                     ),
                 ),
             ),
         )
 
         // When
-        val entry = historyOf(events, sharesBill, group, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = events,
+            expense = sharesBill,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertTrue(entry.canUndo)
@@ -1031,16 +1313,28 @@ class BillHistoriesTest {
             event(
                 changes = listOf(
                     change(
-                        ActivityField.SPLIT,
-                        split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, BRUNO to 1),
-                        split(SplitMode.SHARES, ANA to 3, PIERRE to 1, BRUNO to 1),
+                        field = ActivityField.SPLIT,
+                        before = split(
+                            mode = SplitMode.EQUAL,
+                            weights = arrayOf(ANA to 1, PIERRE to 1, BRUNO to 1),
+                        ),
+                        after = split(
+                            mode = SplitMode.SHARES,
+                            weights = arrayOf(ANA to 3, PIERRE to 1, BRUNO to 1),
+                        ),
                     ),
                 ),
             ),
         )
 
         // When
-        val entry = historyOf(events, sharesBill, group, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = events,
+            expense = sharesBill,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertFalse(entry.canUndo)
@@ -1053,9 +1347,19 @@ class BillHistoriesTest {
             event(
                 changes = listOf(
                     change(
-                        ActivityField.SPLIT,
-                        split(SplitMode.AMOUNT, ANA to 16_000, PIERRE to 16_000, BRUNO to 16_000),
-                        split(SplitMode.SHARES, ANA to 1, PIERRE to 1, BRUNO to 1),
+                        field = ActivityField.SPLIT,
+                        before = split(
+                            mode = SplitMode.AMOUNT,
+                            weights = arrayOf(
+                                ANA to 16_000,
+                                PIERRE to 16_000,
+                                BRUNO to 16_000,
+                            ),
+                        ),
+                        after = split(
+                            mode = SplitMode.SHARES,
+                            weights = arrayOf(ANA to 1, PIERRE to 1, BRUNO to 1),
+                        ),
                     ),
                 ),
             ),
@@ -1073,17 +1377,41 @@ class BillHistoriesTest {
         // Given
         val event = event(
             changes = listOf(
-                change(ActivityField.AMOUNT, minor(30_000), minor(48_000)),
-                change(ActivityField.PAYERS, payers(ANA to 30_000), payers(ANA to 48_000)),
-                change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado")),
-                change(ActivityField.CATEGORY, code(null), code(AppCategory.FOOD_MARKET.key)),
-                change(ActivityField.SPENT_AT, millis(lastWeek), millis(spentAt)),
+                change(
+                    field = ActivityField.AMOUNT,
+                    before = minor(30_000),
+                    after = minor(48_000),
+                ),
+                change(
+                    field = ActivityField.PAYERS,
+                    before = payers(ANA to 30_000),
+                    after = payers(ANA to 48_000),
+                ),
+                change(
+                    field = ActivityField.DESCRIPTION,
+                    before = text("Feira"),
+                    after = text("Mercado"),
+                ),
+                change(
+                    field = ActivityField.CATEGORY,
+                    before = code(null),
+                    after = code(AppCategory.FOOD_MARKET.key),
+                ),
+                change(
+                    field = ActivityField.SPENT_AT,
+                    before = millis(lastWeek),
+                    after = millis(spentAt),
+                ),
             ),
         )
         val bill = expense(categoryId = AppCategory.FOOD_MARKET.key)
 
         // When
-        val undo = undoOf(event, bill, group)
+        val undo = undoOf(
+            event = event,
+            expense = bill,
+            group = group,
+        )
 
         // Then
         assertEquals(
@@ -1104,11 +1432,24 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN an edit of the description only WHEN undoing THEN keeps the rest of the bill as it is now`() {
         // Given
-        val event = event(changes = listOf(change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado"))))
+        val event =
+            event(
+                changes = listOf(
+                    change(
+                        field = ActivityField.DESCRIPTION,
+                        before = text("Feira"),
+                        after = text("Mercado"),
+                    ),
+                ),
+            )
         val bill = expense(categoryId = AppCategory.FOOD_MARKET.key)
 
         // When
-        val undo = undoOf(event, bill, group)
+        val undo = undoOf(
+            event = event,
+            expense = bill,
+            group = group,
+        )
 
         // Then
         assertEquals(
@@ -1131,18 +1472,36 @@ class BillHistoriesTest {
         // Given
         val event = event(
             changes = listOf(
-                change(ActivityField.AMOUNT, minor(10_000), minor(48_000)),
-                change(ActivityField.PAYERS, payers(BRUNO to 10_000), payers(ANA to 48_000)),
                 change(
-                    ActivityField.SPLIT,
-                    split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, BRUNO to 1),
-                    split(SplitMode.SHARES, ANA to 2, PIERRE to 1, BRUNO to 1),
+                    field = ActivityField.AMOUNT,
+                    before = minor(10_000),
+                    after = minor(48_000),
+                ),
+                change(
+                    field = ActivityField.PAYERS,
+                    before = payers(BRUNO to 10_000),
+                    after = payers(ANA to 48_000),
+                ),
+                change(
+                    field = ActivityField.SPLIT,
+                    before = split(
+                        mode = SplitMode.EQUAL,
+                        weights = arrayOf(ANA to 1, PIERRE to 1, BRUNO to 1),
+                    ),
+                    after = split(
+                        mode = SplitMode.SHARES,
+                        weights = arrayOf(ANA to 2, PIERRE to 1, BRUNO to 1),
+                    ),
                 ),
             ),
         )
 
         // When
-        val undo = undoOf(event, sharesBill, group)
+        val undo = undoOf(
+            event = event,
+            expense = sharesBill,
+            group = group,
+        )
 
         // Then
         assertEquals(10_000, undo?.amountMinor)
@@ -1155,10 +1514,22 @@ class BillHistoriesTest {
     fun `GIVEN an edit whose old payer left the group WHEN undoing THEN there is nothing to undo`() {
         // Given
         val event =
-            event(changes = listOf(change(ActivityField.PAYERS, payers(FORMER to 48_000), payers(ANA to 48_000))))
+            event(
+                changes = listOf(
+                    change(
+                        field = ActivityField.PAYERS,
+                        before = payers(FORMER to 48_000),
+                        after = payers(ANA to 48_000),
+                    ),
+                ),
+            )
 
         // When
-        val undo = undoOf(event, expense(), group)
+        val undo = undoOf(
+            event = event,
+            expense = expense(),
+            group = group,
+        )
 
         // Then
         assertNull(undo)
@@ -1170,15 +1541,29 @@ class BillHistoriesTest {
         val event = event(
             changes = listOf(
                 change(
-                    ActivityField.SPLIT,
-                    split(SplitMode.AMOUNT, ANA to 20_000, PIERRE to 14_000, BRUNO to 14_000),
-                    split(SplitMode.EQUAL, ANA to 1, PIERRE to 1, BRUNO to 1),
+                    field = ActivityField.SPLIT,
+                    before = split(
+                        mode = SplitMode.AMOUNT,
+                        weights = arrayOf(
+                            ANA to 20_000,
+                            PIERRE to 14_000,
+                            BRUNO to 14_000,
+                        ),
+                    ),
+                    after = split(
+                        mode = SplitMode.EQUAL,
+                        weights = arrayOf(ANA to 1, PIERRE to 1, BRUNO to 1),
+                    ),
                 ),
             ),
         )
 
         // When
-        val undo = undoOf(event, expense(), group)
+        val undo = undoOf(
+            event = event,
+            expense = expense(),
+            group = group,
+        )
 
         // Then
         assertNull(undo)
@@ -1190,7 +1575,11 @@ class BillHistoriesTest {
         val event = event(kind = ActivityKind.BILL_CREATED)
 
         // When
-        val undo = undoOf(event, expense(), group)
+        val undo = undoOf(
+            event = event,
+            expense = expense(),
+            group = group,
+        )
 
         // Then
         assertNull(undo)
@@ -1199,10 +1588,23 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN old payers that do not add up to the old total WHEN undoing THEN there is nothing to undo`() {
         // Given
-        val event = event(changes = listOf(change(ActivityField.AMOUNT, minor(30_000), minor(48_000))))
+        val event =
+            event(
+                changes = listOf(
+                    change(
+                        field = ActivityField.AMOUNT,
+                        before = minor(30_000),
+                        after = minor(48_000),
+                    ),
+                ),
+            )
 
         // When
-        val undo = undoOf(event, expense(), group)
+        val undo = undoOf(
+            event = event,
+            expense = expense(),
+            group = group,
+        )
 
         // Then
         assertNull(undo)
@@ -1211,7 +1613,18 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN an edit that changed the currency WHEN building the history THEN lists the currency change`() {
         // Given
-        val events = listOf(event(changes = listOf(change(ActivityField.CURRENCY, code("BRL"), code("USD")))))
+        val events =
+            listOf(
+                event(
+                    changes = listOf(
+                        change(
+                            field = ActivityField.CURRENCY,
+                            before = code("BRL"),
+                            after = code("USD"),
+                        ),
+                    ),
+                ),
+            )
 
         // When
         val entry = entriesOf(events).single()
@@ -1223,7 +1636,18 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN a currency change with a code this build does not know WHEN building THEN keeps its raw code`() {
         // Given
-        val events = listOf(event(changes = listOf(change(ActivityField.CURRENCY, code("XXX"), code(null)))))
+        val events =
+            listOf(
+                event(
+                    changes = listOf(
+                        change(
+                            field = ActivityField.CURRENCY,
+                            before = code("XXX"),
+                            after = code(null),
+                        ),
+                    ),
+                ),
+            )
 
         // When
         val entry = entriesOf(events).single()
@@ -1235,12 +1659,31 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN a bill in an unknown currency WHEN undoing its latest edit THEN there is nothing to undo`() {
         // Given
-        val event = event(changes = listOf(change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado"))))
+        val event =
+            event(
+                changes = listOf(
+                    change(
+                        field = ActivityField.DESCRIPTION,
+                        before = text("Feira"),
+                        after = text("Mercado"),
+                    ),
+                ),
+            )
         val bill = expense(currency = GroupCurrency.fromCode("XYZ"))
 
         // When
-        val undo = undoOf(event, bill, group)
-        val entry = historyOf(listOf(event), bill, group, now, TimeZone.UTC).single().entries.single()
+        val undo = undoOf(
+            event = event,
+            expense = bill,
+            group = group,
+        )
+        val entry = historyOf(
+            events = listOf(event),
+            expense = bill,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertNull(undo)
@@ -1250,7 +1693,18 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN an edit written before bills had a currency WHEN building the history THEN lists no currency change`() {
         // Given
-        val events = listOf(event(changes = listOf(change(ActivityField.AMOUNT, minor(40_000), minor(48_000)))))
+        val events =
+            listOf(
+                event(
+                    changes = listOf(
+                        change(
+                            field = ActivityField.AMOUNT,
+                            before = minor(40_000),
+                            after = minor(48_000),
+                        ),
+                    ),
+                ),
+            )
 
         // When
         val entry = entriesOf(events).single()
@@ -1266,7 +1720,11 @@ class BillHistoriesTest {
         val bill = usdBill()
 
         // When
-        val undo = undoOf(event, bill, group)
+        val undo = undoOf(
+            event = event,
+            expense = bill,
+            group = group,
+        )
 
         // Then
         assertEquals(10_000, undo?.amountMinor)
@@ -1280,7 +1738,13 @@ class BillHistoriesTest {
         val events = listOf(currencyEvent())
 
         // When
-        val entry = historyOf(events, usdBill(), group, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = events,
+            expense = usdBill(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertTrue(entry.canUndo)
@@ -1293,8 +1757,18 @@ class BillHistoriesTest {
         val bill = usdBill().copy(currency = GroupCurrency.EUR)
 
         // When
-        val undo = undoOf(event, bill, group)
-        val entry = historyOf(listOf(event), bill, group, now, TimeZone.UTC).single().entries.single()
+        val undo = undoOf(
+            event = event,
+            expense = bill,
+            group = group,
+        )
+        val entry = historyOf(
+            events = listOf(event),
+            expense = bill,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertNull(undo)
@@ -1307,7 +1781,11 @@ class BillHistoriesTest {
         val event = currencyEvent(beforeCode = "XXX")
 
         // When
-        val undo = undoOf(event, usdBill(), group)
+        val undo = undoOf(
+            event = event,
+            expense = usdBill(),
+            group = group,
+        )
 
         // Then
         assertNull(undo)
@@ -1319,7 +1797,11 @@ class BillHistoriesTest {
         val event = currencyEvent(beforeCode = null)
 
         // When
-        val undo = undoOf(event, usdBill(), group)
+        val undo = undoOf(
+            event = event,
+            expense = usdBill(),
+            group = group,
+        )
 
         // Then
         assertNull(undo)
@@ -1330,14 +1812,26 @@ class BillHistoriesTest {
         // Given
         val event = event(
             changes = listOf(
-                change(ActivityField.AMOUNT, minor(30_000), minor(48_000)),
-                change(ActivityField.PAYERS, payers(ANA to 30_000), payers(ANA to 48_000)),
+                change(
+                    field = ActivityField.AMOUNT,
+                    before = minor(30_000),
+                    after = minor(48_000),
+                ),
+                change(
+                    field = ActivityField.PAYERS,
+                    before = payers(ANA to 30_000),
+                    after = payers(ANA to 48_000),
+                ),
             ),
         )
         val bill = expense(currency = GroupCurrency.USD)
 
         // When
-        val undo = undoOf(event, bill, group)
+        val undo = undoOf(
+            event = event,
+            expense = bill,
+            group = group,
+        )
 
         // Then
         assertEquals(GroupCurrency.USD, undo?.currency)
@@ -1347,11 +1841,24 @@ class BillHistoriesTest {
     @Test
     fun `GIVEN an edit with no currency change on a bill in USD WHEN undoing THEN keeps the bill currency`() {
         // Given
-        val event = event(changes = listOf(change(ActivityField.DESCRIPTION, text("Feira"), text("Mercado"))))
+        val event =
+            event(
+                changes = listOf(
+                    change(
+                        field = ActivityField.DESCRIPTION,
+                        before = text("Feira"),
+                        after = text("Mercado"),
+                    ),
+                ),
+            )
         val bill = expense(currency = GroupCurrency.USD)
 
         // When
-        val undo = undoOf(event, bill, group)
+        val undo = undoOf(
+            event = event,
+            expense = bill,
+            group = group,
+        )
 
         // Then
         assertEquals(GroupCurrency.USD, undo?.currency)
@@ -1406,7 +1913,13 @@ class BillHistoriesTest {
         )
 
         // When
-        val entry = historyOf(events, expense(), joined, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = events,
+            expense = expense(),
+            group = joined,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertEquals(BRUNO, entry.actorMemberId)
@@ -1440,7 +1953,13 @@ class BillHistoriesTest {
         )
 
         // When
-        val entry = historyOf(emptyList(), pending, group, now, TimeZone.UTC).single().entries.single()
+        val entry = historyOf(
+            events = emptyList(),
+            expense = pending,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single().entries.single()
 
         // Then
         assertEquals(PIERRE, entry.actorMemberId)
@@ -1448,8 +1967,13 @@ class BillHistoriesTest {
 
     private fun millisOf(iso: String): Long = Instant.parse(iso).toEpochMilliseconds()
 
-    private fun entriesOf(events: List<ActivityEvent>): List<BillHistoryEntry> =
-        historyOf(events, expense(), group, now, TimeZone.UTC).flatMap { it.entries }
+    private fun entriesOf(events: List<ActivityEvent>): List<BillHistoryEntry> = historyOf(
+        events = events,
+        expense = expense(),
+        group = group,
+        nowMillis = now,
+        timeZone = TimeZone.UTC,
+    ).flatMap { it.entries }
 
     private val now = millisOf("2026-10-30T15:00:00Z")
     private val spentAt = millisOf("2026-10-30T12:00:00Z")
@@ -1475,9 +1999,21 @@ class BillHistoriesTest {
         splitMode = SplitMode.SHARES,
         payers = listOf(ExpensePayer(ANA, 48_000)),
         shares = listOf(
-            ExpenseShare(ANA, 24_000, weight = 2),
-            ExpenseShare(PIERRE, 12_000, weight = 1),
-            ExpenseShare(BRUNO, 12_000, weight = 1),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 24_000,
+                weight = 2,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 12_000,
+                weight = 1,
+            ),
+            ExpenseShare(
+                memberId = BRUNO,
+                amountMinor = 12_000,
+                weight = 1,
+            ),
         ),
         items = null,
         categoryId = null,
@@ -1496,10 +2032,27 @@ class BillHistoriesTest {
         photo = null,
         currency = GroupCurrency.BRL,
         members = listOf(
-            member(ANA, "Ana", AvatarColor.PEACH),
-            member(PIERRE, "Pierre", AvatarColor.BLUE, isMe = true),
-            member(BRUNO, "Bruno", AvatarColor.GREEN),
-            member(CARLA, "Carla", AvatarColor.LILAC),
+            member(
+                id = ANA,
+                name = "Ana",
+                color = AvatarColor.PEACH,
+            ),
+            member(
+                id = PIERRE,
+                name = "Pierre",
+                color = AvatarColor.BLUE,
+                isMe = true,
+            ),
+            member(
+                id = BRUNO,
+                name = "Bruno",
+                color = AvatarColor.GREEN,
+            ),
+            member(
+                id = CARLA,
+                name = "Carla",
+                color = AvatarColor.LILAC,
+            ),
         ),
         isPending = false,
         inviteCode = null,
@@ -1610,9 +2163,21 @@ class BillHistoriesTest {
     // Why: Ana's BRL 100 became USD 20: the amount and the currency changed in one edit.
     private fun currencyEvent(beforeCode: String? = "BRL"): ActivityEvent = event(
         changes = listOf(
-            change(ActivityField.AMOUNT, minor(10_000), minor(2_000)),
-            change(ActivityField.CURRENCY, code(beforeCode), code("USD")),
-            change(ActivityField.PAYERS, payers(ANA to 10_000), payers(ANA to 2_000)),
+            change(
+                field = ActivityField.AMOUNT,
+                before = minor(10_000),
+                after = minor(2_000),
+            ),
+            change(
+                field = ActivityField.CURRENCY,
+                before = code(beforeCode),
+                after = code("USD"),
+            ),
+            change(
+                field = ActivityField.PAYERS,
+                before = payers(ANA to 10_000),
+                after = payers(ANA to 2_000),
+            ),
         ),
     )
 
@@ -1641,7 +2206,11 @@ class BillHistoriesTest {
         field: ActivityField,
         before: ActivityValue,
         after: ActivityValue,
-    ): ActivityChange = ActivityChange(field, before, after)
+    ): ActivityChange = ActivityChange(
+        field = field,
+        before = before,
+        after = after,
+    )
 
     private fun minor(value: Long): ActivityValue = ActivityValue.none.copy(minor = value)
 

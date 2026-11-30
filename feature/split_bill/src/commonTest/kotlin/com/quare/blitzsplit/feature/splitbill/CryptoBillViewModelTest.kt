@@ -621,8 +621,16 @@ class CryptoBillViewModelTest {
             val bill = bitcoinBill(
                 splitMode = SplitMode.AMOUNT,
                 shares = listOf(
-                    ExpenseShare(PIERRE, 12_000L, weight = 12_000L),
-                    ExpenseShare(ANA, 345L, weight = 345L),
+                    ExpenseShare(
+                        memberId = PIERRE,
+                        amountMinor = 12_000L,
+                        weight = 12_000L,
+                    ),
+                    ExpenseShare(
+                        memberId = ANA,
+                        amountMinor = 345L,
+                        weight = 345L,
+                    ),
                 ),
             )
             prepareScenario(
@@ -1573,7 +1581,7 @@ class CryptoBillViewModelTest {
         groupId: String = BTC_ID,
         scansReceipt: Boolean = false,
     ): Route.SplitBill = Route.SplitBill(
-        groupId,
+        groupId = groupId,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = scansReceipt,
@@ -1581,8 +1589,8 @@ class CryptoBillViewModelTest {
     )
 
     private fun editRoute(): Route.SplitBill = Route.SplitBill(
-        BTC_ID,
-        EXPENSE_ID,
+        groupId = BTC_ID,
+        expenseId = EXPENSE_ID,
         picksGroupFirst = false,
         scansReceipt = false,
         duplicatesExpenseId = null,
@@ -1592,7 +1600,7 @@ class CryptoBillViewModelTest {
         groupId: String,
         scansReceipt: Boolean,
     ): Route.SplitBill = Route.SplitBill(
-        groupId,
+        groupId = groupId,
         expenseId = null,
         picksGroupFirst = true,
         scansReceipt = scansReceipt,
@@ -1604,9 +1612,21 @@ class CryptoBillViewModelTest {
         splitMode: SplitMode = SplitMode.EQUAL,
         payers: List<ExpensePayer> = listOf(ExpensePayer(PIERRE, 12_345L)),
         shares: List<ExpenseShare> = listOf(
-            ExpenseShare(PIERRE, 4_115L, weight = 1L),
-            ExpenseShare(ANA, 4_115L, weight = 1L),
-            ExpenseShare(BRUNO, 4_115L, weight = 1L),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 4_115L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 4_115L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = BRUNO,
+                amountMinor = 4_115L,
+                weight = 1L,
+            ),
         ),
     ): Expense = Expense(
         id = EXPENSE_ID,
@@ -1625,13 +1645,37 @@ class CryptoBillViewModelTest {
         updatedByMemberId = PIERRE,
     )
 
-    private val pierre = member(PIERRE, "Pierre", isMe = true)
-    private val ana = member(ANA, "Ana", isMe = false)
-    private val bruno = member(BRUNO, "Bruno", isMe = false)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        isMe = true,
+    )
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        isMe = false,
+    )
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        isMe = false,
+    )
 
-    private val bitcoin = group(BTC_ID, "Satoshis", GroupCurrency.BTC)
-    private val ether = group(ETH_ID, "Gás", GroupCurrency.ETH)
-    private val trip = group(TRIP_ID, "Viagem Floripa", GroupCurrency.BRL)
+    private val bitcoin = group(
+        id = BTC_ID,
+        name = "Satoshis",
+        currency = GroupCurrency.BTC,
+    )
+    private val ether = group(
+        id = ETH_ID,
+        name = "Gás",
+        currency = GroupCurrency.ETH,
+    )
+    private val trip = group(
+        id = TRIP_ID,
+        name = "Viagem Floripa",
+        currency = GroupCurrency.BRL,
+    )
 
     private fun group(
         id: String,
@@ -1693,7 +1737,7 @@ class CryptoBillViewModelTest {
             if (!route.picksGroupFirst) {
                 it.navigate(
                     Route.GroupDetail(
-                        route.groupId,
+                        groupId = route.groupId,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,

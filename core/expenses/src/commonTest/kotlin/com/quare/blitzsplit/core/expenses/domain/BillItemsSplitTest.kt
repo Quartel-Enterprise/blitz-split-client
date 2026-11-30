@@ -27,7 +27,26 @@ class BillItemsSplitTest {
         val shares = BillItemsSplit.itemSharesOf(beers, payerIds = listOf(BRUNO))
 
         // Then
-        assertEquals(listOf(share(PIERRE, 2_800, 2), share(ANA, 1_400, 1), share(BRUNO, 4_200, 3)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 2_800,
+                    weight = 2,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 1_400,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 4_200,
+                    weight = 3,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -61,7 +80,26 @@ class BillItemsSplitTest {
         val shares = BillItemsSplit.itemSharesOf(water, payerIds = listOf(ANA))
 
         // Then
-        assertEquals(listOf(share(PIERRE, 333, 1), share(ANA, 334, 1), share(BRUNO, 333, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -108,7 +146,23 @@ class BillItemsSplitTest {
         assertEquals(750L, breakdown.couvertMinor)
         assertEquals(7_350L, breakdown.totalMinor)
         assertEquals(
-            listOf(share(PIERRE, 4_650, 4_650), share(ANA, 2_450, 2_450), share(BRUNO, 250, 250)),
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 4_650,
+                    weight = 4_650,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 2_450,
+                    weight = 2_450,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 250,
+                    weight = 250,
+                ),
+            ),
             breakdown.shares,
         )
     }

@@ -1,7 +1,6 @@
 package com.quare.blitzsplit.feature.registerpayment.presentation.viewmodel
 
 import androidx.lifecycle.viewModelScope
-import com.quare.blitzsplit.core.expenses.domain.model.AmountInput
 import com.quare.blitzsplit.core.expenses.domain.model.CurrentTimeZone
 import com.quare.blitzsplit.core.expenses.domain.model.GroupBalances
 import com.quare.blitzsplit.core.expenses.domain.model.RelativeDay
@@ -97,7 +96,12 @@ class RegisterPaymentViewModel(
     val stateWatcher: FlowWatcher<RegisterPaymentUiState> = FlowWatcher(uiState)
     val actionWatcher: FlowWatcher<RegisterPaymentUiAction> = FlowWatcher(uiAction)
 
-    private val saving = PaymentSaving(recordSettlement, settleUp, noteReviewMoment)
+    private val saving =
+        PaymentSaving(
+            recordSettlement = recordSettlement,
+            settleUp = settleUp,
+            noteReviewMoment = noteReviewMoment,
+        )
 
     // Why: the debt is gone (paid elsewhere, the pair or the group gone) while another screen covered this one.
     private var isDebtGone = false
@@ -134,9 +138,20 @@ class RegisterPaymentViewModel(
      * either person or the whole group, which leaves nothing to pay.
      */
     init {
-        navigator.guardUnsavedInput(viewModelScope, route, uiState.map { it.hasUnsavedInput })
-        val targets = observeTarget(observeGroup, observeGroupBalances, observePeopleBalances)
-            .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
+        navigator.guardUnsavedInput(
+            scope = viewModelScope,
+            route = route,
+            hasUnsavedInput = uiState.map { it.hasUnsavedInput },
+        )
+        val targets = observeTarget(
+            observeGroup = observeGroup,
+            observeGroupBalances = observeGroupBalances,
+            observePeopleBalances = observePeopleBalances,
+        ).shareIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            replay = 1,
+        )
         /*
          * Why: the receiver's keys are read again only when the receiver's account changes, not on every new balance.
          * Each answer carries whose keys it holds, so a new receiver waits for theirs instead of showing the last one's.
@@ -146,7 +161,11 @@ class RegisterPaymentViewModel(
             .distinctUntilChanged()
             .flatMapLatest { userId -> keysOf(userId).map { userId to it } }
         // Why: one read of the Pix rule's queries, for both the form's first answer and the live one below.
-        val showsPix = observeShowsPix().shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
+        val showsPix = observeShowsPix().shareIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            replay = 1,
+        )
         /*
          * Why: the form opens once bitcoin's unit is known, so the debt is never filled in the other one first, and
          * once the Pix rule is known, so the form never draws Pix selected for a frame and jumps to Transfer, nor lets
@@ -157,7 +176,13 @@ class RegisterPaymentViewModel(
             emit(observeBitcoinInSats().first())
         }
         combine(targets, keys, observeFirstDownload(), showsSats) { target, (userId, receiverKeys), download, sats ->
-            KeyedTarget(target, userId, receiverKeys, download, sats)
+            KeyedTarget(
+                target = target,
+                userId = userId,
+                keys = receiverKeys,
+                download = download,
+                showsSats = sats,
+            )
         }.filter { it.target?.toUserId == it.userId }
             .onEach { keyed ->
                 // Why: only as the form opens; later the live unit below rules, which a later sync must not undo.
@@ -206,7 +231,11 @@ class RegisterPaymentViewModel(
 
             RegisterPaymentUiEvent.OnFullDebtClicked -> uiState.update {
                 it.copy(
-                    amountText = toAmountText(it.debtMinor, it.currency, it.showsSats),
+                    amountText = toAmountText(
+                        amountMinor = it.debtMinor,
+                        currency = it.currency,
+                        showsSats = it.showsSats,
+                    ),
                     hasEditedAmount = false,
                 )
             }
@@ -278,50 +307,15 @@ class RegisterPaymentViewModel(
 
     private fun createInitialState(): RegisterPaymentUiState {
         val now = currentTimeMillis()
-        return RegisterPaymentUiState(
-            currency = GroupCurrency.BRL,
-            showsSats = false,
-            from = null,
-            to = null,
-            debtMinor = 0L,
-            groupParts = emptyList(),
-            amountText = "",
-            hasEditedAmount = false,
-            method = SettlementMethod.PIX,
-            openedMethod = SettlementMethod.PIX,
-            paidAt = now,
-            openedPaidAt = now,
+        return createInitialRegisterPaymentUiState(
+            route = route,
+            now = now,
             paidDay = relativeDayOf(now),
-            latestPaidAt = now,
-            isOnline = true,
-            isSaving = false,
-            isLoaded = false,
-            receiverKeys = Loadable.Loading,
-            areReceiverKeysUnknown = false,
-            groupName = null,
-            keyMethod = PaymentMethod.PIX,
-            showsPix = true,
-            offersReceiverKeys = (route as? Route.RegisterPayment)?.offersReceiverKeys ?: true,
-            prefersForm = false,
-            pixCode = null,
-            pixQrCode = null,
-            simplifiedNote = null,
-            simplifyChange = null,
         )
     }
 
-    // Why: the Pix rule turning off moves the form off Pix only while nobody picked it.
     private fun applyShowsPix(showsPix: Boolean) {
-        uiState.update {
-            val isMoved = !showsPix && !hasPickedMethod && it.method == SettlementMethod.PIX
-            val method = if (isMoved) SettlementMethod.TRANSFER else it.method
-            // Why: the form opens on the method the rule picks, so that one is not a change.
-            it.copy(
-                showsPix = showsPix,
-                method = method,
-                openedMethod = if (hasPickedMethod) it.openedMethod else method,
-            )
-        }
+        uiState.update { it.withShowsPixApplied(showsPix, hasPickedMethod) }
     }
 
     // Why: someone with no account (a guest, someone gone) has no key; offline, the copy the last sync left.
@@ -356,8 +350,17 @@ class RegisterPaymentViewModel(
             group?.let {
                 // Why: a pair owes in one currency at a time; the form pays the one it was opened for.
                 val balances = byCurrency.firstOrNull { it.currency == route.currency }?.balances
-                    ?: GroupBalances.of(it, emptyList(), emptyList(), route.currency)
-                pairTargetOf(route, it, balances.toShownFor(it))
+                    ?: GroupBalances.of(
+                        group = it,
+                        expenses = emptyList(),
+                        settlements = emptyList(),
+                        currency = route.currency,
+                    )
+                pairTargetOf(
+                    route = route,
+                    group = it,
+                    balances = balances.toShownFor(it),
+                )
             }
         }
 
@@ -416,7 +419,11 @@ class RegisterPaymentViewModel(
                 amountText = if (it.hasEditedAmount && target.groupParts.size <= 1) {
                     it.amountText
                 } else {
-                    toAmountText(target.debtMinor, target.currency, it.showsSats)
+                    toAmountText(
+                        amountMinor = target.debtMinor,
+                        currency = target.currency,
+                        showsSats = it.showsSats,
+                    )
                 },
                 isLoaded = true,
             )
@@ -426,7 +433,13 @@ class RegisterPaymentViewModel(
 
     // Why: 13.5c: the form stays and says so, rather than closing; the Pix may already be gone.
     private fun showsSimplifyChange(target: PaymentTarget?): Boolean {
-        val notice = simplifyChangedNoticeOrNull(target, shownSimplifies, shownDebtMinor) ?: return false
+        val notice =
+            simplifyChangedNoticeOrNull(
+                target = target,
+                shownSimplifies = shownSimplifies,
+                shownDebtMinor = shownDebtMinor,
+            )
+                ?: return false
         isDebtGone = false
         uiState.update { it.copy(simplifyChange = notice) }
         return true
@@ -448,12 +461,7 @@ class RegisterPaymentViewModel(
     // Why: "Hoje" may have become "Ontem" since the form opened, and the picker may now reach a new day.
     private fun refreshPaidAtLimit() {
         val now = currentTimeMillis()
-        uiState.update {
-            it.copy(
-                paidDay = relativeDayOf(it.paidAt),
-                latestPaidAt = now,
-            )
-        }
+        uiState.update { it.withPaidAtLimitRefreshed(now, relativeDayOf(it.paidAt)) }
     }
 
     // Why: a later time today, which the pickers can't rule out, becomes now.
@@ -461,7 +469,7 @@ class RegisterPaymentViewModel(
         val now = currentTimeMillis()
         val paidAt = minOf(epochMillis, now)
         uiState.update {
-            it.copy(
+            it.withPaidAtChanged(
                 paidAt = paidAt,
                 paidDay = relativeDayOf(paidAt),
                 latestPaidAt = now,
@@ -542,21 +550,20 @@ class RegisterPaymentViewModel(
         navigator.openPersonProfile(person.personKey, person.isMe)
     }
 
-    // Why: a language whose separator is neither (Arabic's "٫") would fill in text AmountInput can't read back.
     private fun toAmountText(
         amountMinor: Long,
         currency: GroupCurrency,
         showsSats: Boolean,
-    ): String = AmountInput.format(
+    ): String = formatPaymentAmount(
         amountMinor = amountMinor,
         currency = currency,
         showsSats = showsSats,
-        decimalSeparator = TypedText.amountSeparatorOf(decimalSeparator()),
+        decimalSeparator = decimalSeparator(),
     )
 
-    private fun RegisterPaymentUiState.withShowsSats(showsSats: Boolean): RegisterPaymentUiState = copy(
+    private fun RegisterPaymentUiState.withShowsSats(showsSats: Boolean): RegisterPaymentUiState = withShowsSatsUnit(
         showsSats = showsSats,
-        amountText = TypedText.toUnit(amountText, currency, this.showsSats, showsSats, decimalSeparator()),
+        decimalSeparator = decimalSeparator(),
     )
 
     private fun relativeDayOf(epochMillis: Long): RelativeDay = SpentDay.relativeDayOf(

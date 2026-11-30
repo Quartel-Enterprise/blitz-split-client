@@ -393,7 +393,13 @@ class ExpenseRulesTest {
         val payers = listOf(payer(PIERRE, 1_000L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, payers, halves, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = payers,
+            shares = halves,
+            items = null,
+        )
 
         // Then
         assertTrue(isValid)
@@ -405,7 +411,13 @@ class ExpenseRulesTest {
         val payers = listOf(payer(ANA, 400L), payer(PIERRE, 600L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, payers, halves, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = payers,
+            shares = halves,
+            items = null,
+        )
 
         // Then
         assertTrue(isValid)
@@ -417,7 +429,13 @@ class ExpenseRulesTest {
         val payers = emptyList<ExpensePayer>()
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, payers, halves, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = payers,
+            shares = halves,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -429,7 +447,13 @@ class ExpenseRulesTest {
         val shares = emptyList<ExpenseShare>()
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -441,7 +465,13 @@ class ExpenseRulesTest {
         val payers = listOf(payer(PIERRE, 500L), payer(PIERRE, 500L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, payers, halves, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = payers,
+            shares = halves,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -453,7 +483,13 @@ class ExpenseRulesTest {
         val shares = listOf(share(ANA, 500L), share(ANA, 500L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -465,7 +501,13 @@ class ExpenseRulesTest {
         val payers = listOf(payer(PIERRE, 1_100L), payer(ANA, -100L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, payers, halves, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = payers,
+            shares = halves,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -474,10 +516,28 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN a negative share amount the shares still adding up WHEN checking the split THEN it is invalid`() {
         // Given
-        val shares = listOf(share(PIERRE, 1_100L, weight = 1_100L), share(ANA, -100L, weight = 0L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 1_100L,
+                    weight = 1_100L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = -100L,
+                    weight = 0L,
+                ),
+            )
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.AMOUNT, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.AMOUNT,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -486,10 +546,28 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN a negative weight WHEN checking the split THEN it is invalid`() {
         // Given
-        val shares = listOf(share(PIERRE, 500L, weight = 2L), share(ANA, 500L, weight = -1L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 500L,
+                    weight = 2L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 500L,
+                    weight = -1L,
+                ),
+            )
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.SHARES, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.SHARES,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -501,7 +579,13 @@ class ExpenseRulesTest {
         val payers = listOf(payer(PIERRE, 600L), payer(ANA, 399L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, payers, halves, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = payers,
+            shares = halves,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -513,7 +597,13 @@ class ExpenseRulesTest {
         val payers = listOf(payer(PIERRE, 1_001L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, payers, halves, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = payers,
+            shares = halves,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -525,7 +615,13 @@ class ExpenseRulesTest {
         val shares = listOf(share(PIERRE, 500L), share(ANA, 499L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -537,7 +633,13 @@ class ExpenseRulesTest {
         val shares = listOf(share(PIERRE, 501L), share(ANA, 500L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -546,10 +648,28 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN percentages adding up to 100 WHEN checking a percent split THEN it is valid`() {
         // Given
-        val shares = listOf(share(PIERRE, 300L, weight = 30L), share(ANA, 700L, weight = 70L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 300L,
+                    weight = 30L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 700L,
+                    weight = 70L,
+                ),
+            )
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.PERCENT, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.PERCENT,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertTrue(isValid)
@@ -558,10 +678,28 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN percentages adding up to 99 WHEN checking a percent split THEN it is invalid`() {
         // Given
-        val shares = listOf(share(PIERRE, 300L, weight = 29L), share(ANA, 700L, weight = 70L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 300L,
+                    weight = 29L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 700L,
+                    weight = 70L,
+                ),
+            )
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.PERCENT, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.PERCENT,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -570,10 +708,28 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN percentages adding up to 101 WHEN checking a percent split THEN it is invalid`() {
         // Given
-        val shares = listOf(share(PIERRE, 300L, weight = 31L), share(ANA, 700L, weight = 70L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 300L,
+                    weight = 31L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 700L,
+                    weight = 70L,
+                ),
+            )
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.PERCENT, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.PERCENT,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertFalse(isValid)
@@ -582,11 +738,31 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN weights not adding up to 100 WHEN checking an equal amount or parts split THEN it is valid`() {
         // Given
-        val shares = listOf(share(PIERRE, 333L, weight = 1L), share(ANA, 667L, weight = 2L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 333L,
+                    weight = 1L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 667L,
+                    weight = 2L,
+                ),
+            )
         val modes = listOf(SplitMode.EQUAL, SplitMode.AMOUNT, SplitMode.SHARES)
 
         // When
-        val validity = modes.map { ExpenseRules.isSplitValid(1_000L, it, wholeBillByPierre, shares, null) }
+        val validity = modes.map {
+            ExpenseRules.isSplitValid(
+                amountMinor = 1_000L,
+                splitMode = it,
+                payers = wholeBillByPierre,
+                shares = shares,
+                items = null,
+            )
+        }
 
         // Then
         assertEquals(listOf(true, true, true), validity)
@@ -598,7 +774,13 @@ class ExpenseRulesTest {
         val payers = listOf(payer(PIERRE, 1_000L), payer(ANA, 0L))
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.EQUAL, payers, halves, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.EQUAL,
+            payers = payers,
+            shares = halves,
+            items = null,
+        )
 
         // Then
         assertTrue(isValid)
@@ -607,10 +789,28 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN a share of 0 at 0 percent WHEN checking a percent split THEN it is valid`() {
         // Given
-        val shares = listOf(share(PIERRE, 1_000L, weight = 100L), share(ANA, 0L, weight = 0L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 1_000L,
+                    weight = 100L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 0L,
+                    weight = 0L,
+                ),
+            )
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.PERCENT, wholeBillByPierre, shares, null)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.PERCENT,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertTrue(isValid)
@@ -619,10 +819,28 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN a bill split by its items with the shares they give WHEN checking the split THEN it is valid`() {
         // Given
-        val shares = listOf(share(PIERRE, 500L, weight = 500L), share(ANA, 500L, weight = 500L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 500L,
+                    weight = 500L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 500L,
+                    weight = 500L,
+                ),
+            )
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.ITEMS, wholeBillByPierre, shares, pizzaForTwo)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.ITEMS,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = pizzaForTwo,
+        )
 
         // Then
         assertTrue(isValid)
@@ -631,10 +849,28 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN items whose shares are not the ones saved WHEN checking the split THEN it is not valid`() {
         // Given
-        val shares = listOf(share(PIERRE, 600L, weight = 600L), share(ANA, 400L, weight = 400L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 600L,
+                    weight = 600L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 400L,
+                    weight = 400L,
+                ),
+            )
 
         // When
-        val isValid = ExpenseRules.isSplitValid(1_000L, SplitMode.ITEMS, wholeBillByPierre, shares, pizzaForTwo)
+        val isValid = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.ITEMS,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = pizzaForTwo,
+        )
 
         // Then
         assertFalse(isValid)
@@ -643,11 +879,35 @@ class ExpenseRulesTest {
     @Test
     fun `GIVEN items on a bill split another way or none by items WHEN checking the split THEN it is not valid`() {
         // Given
-        val shares = listOf(share(PIERRE, 500L, weight = 500L), share(ANA, 500L, weight = 500L))
+        val shares =
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 500L,
+                    weight = 500L,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 500L,
+                    weight = 500L,
+                ),
+            )
 
         // When
-        val withItems = ExpenseRules.isSplitValid(1_000L, SplitMode.AMOUNT, wholeBillByPierre, shares, pizzaForTwo)
-        val withoutItems = ExpenseRules.isSplitValid(1_000L, SplitMode.ITEMS, wholeBillByPierre, shares, null)
+        val withItems = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.AMOUNT,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = pizzaForTwo,
+        )
+        val withoutItems = ExpenseRules.isSplitValid(
+            amountMinor = 1_000L,
+            splitMode = SplitMode.ITEMS,
+            payers = wholeBillByPierre,
+            shares = shares,
+            items = null,
+        )
 
         // Then
         assertFalse(withItems)

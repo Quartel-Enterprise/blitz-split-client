@@ -139,7 +139,11 @@ internal fun ContactInviteContent(
                 ).semantics { paneTitle = title },
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            InviteHeader(title, state.hasNoGroups, onEvent)
+            InviteHeader(
+                title = title,
+                hasNoGroups = state.hasNoGroups,
+                onEvent = onEvent,
+            )
             InviteBodyContent(state, onEvent)
         }
 
@@ -157,7 +161,11 @@ internal fun ContactInviteContent(
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                InviteHeader(title, state.hasNoGroups, onEvent)
+                InviteHeader(
+                    title = title,
+                    hasNoGroups = state.hasNoGroups,
+                    onEvent = onEvent,
+                )
                 InviteBodyContent(state, onEvent)
             }
         }
@@ -178,7 +186,11 @@ internal fun ContactInviteContent(
                             .padding(horizontal = 24.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        InviteHeader(title, state.hasNoGroups, onEvent)
+                        InviteHeader(
+                            title = title,
+                            hasNoGroups = state.hasNoGroups,
+                            onEvent = onEvent,
+                        )
                         LinkCard(state)
                     }
                 },

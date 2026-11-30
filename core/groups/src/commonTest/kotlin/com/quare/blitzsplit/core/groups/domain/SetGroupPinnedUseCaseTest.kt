@@ -22,7 +22,16 @@ class SetGroupPinnedUseCaseTest {
 
         // Then
         assertTrue(result.isSuccess)
-        assertEquals(listOf(Triple(GROUP_ID, true, 1_000L)), repository.pinUpdates)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = GROUP_ID,
+                    second = true,
+                    third = 1_000L,
+                ),
+            ),
+            repository.pinUpdates,
+        )
         assertEquals(setOf(GROUP_ID), repository.pinnedGroupIds.value)
     }
 
@@ -38,7 +47,16 @@ class SetGroupPinnedUseCaseTest {
         useCase(GROUP_ID, isPinned = false)
 
         // Then
-        assertEquals(listOf(Triple(GROUP_ID, false, 2_000L)), repository.pinUpdates)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = GROUP_ID,
+                    second = false,
+                    third = 2_000L,
+                ),
+            ),
+            repository.pinUpdates,
+        )
         assertTrue(repository.pinnedGroupIds.value.isEmpty())
     }
 

@@ -73,7 +73,11 @@ private class ShimmerNode(
 
     override fun ContentDrawScope.draw() {
         val sweep = currentValueOf(LocalShimmerSweep)
-        val outline = shape.createOutline(size, layoutDirection, this)
+        val outline = shape.createOutline(
+            size = size,
+            layoutDirection = layoutDirection,
+            density = this,
+        )
         val progress = sweep.progress?.value
         if (progress == null) {
             drawOutline(outline, sweep.baseColor)

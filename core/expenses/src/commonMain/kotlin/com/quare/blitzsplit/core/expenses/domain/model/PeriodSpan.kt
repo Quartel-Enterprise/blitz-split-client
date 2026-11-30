@@ -15,11 +15,22 @@ fun ExpensePeriod.findSpanOrNull(
     wholeSpan: DateSpan?,
     customSpan: DateSpan?,
 ): DateSpan? {
-    val monthStart = LocalDate(today.year, today.month, 1)
+    val monthStart = LocalDate(
+        year = today.year,
+        month = today.month,
+        day = 1,
+    )
     return when (this) {
         ExpensePeriod.ALL -> wholeSpan
 
-        ExpensePeriod.THIS_YEAR -> DateSpan(LocalDate(today.year, 1, 1), today)
+        ExpensePeriod.THIS_YEAR -> DateSpan(
+            LocalDate(
+                year = today.year,
+                month = 1,
+                day = 1,
+            ),
+            today,
+        )
 
         ExpensePeriod.THIS_MONTH -> DateSpan(monthStart, today)
 

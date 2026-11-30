@@ -437,7 +437,7 @@ class DefaultSplitDiscardTest {
     private val defaultSplit = Route.DefaultSplit(GROUP_ID)
 
     private val groupDetail = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -450,9 +450,9 @@ class DefaultSplitDiscardTest {
     )
 
     private val market = CategorySplit(
-        AppCategory.FOOD_MARKET.key,
-        DefaultSplitMode.EQUAL,
-        mapOf(
+        categoryId = AppCategory.FOOD_MARKET.key,
+        mode = DefaultSplitMode.EQUAL,
+        weights = mapOf(
             PIERRE to 1L,
             ANA to 1L,
         ),

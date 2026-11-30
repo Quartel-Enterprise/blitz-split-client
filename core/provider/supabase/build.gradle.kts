@@ -54,7 +54,11 @@ buildkonfig {
     defaultConfigs {
         supabaseDefaults.forEach { (key, default) ->
             val value = providers.gradleProperty(key).orNull ?: System.getenv(key) ?: default
-            buildConfigField(FieldSpec.Type.STRING, key, value)
+            buildConfigField(
+                type = FieldSpec.Type.STRING,
+                name = key,
+                value = value,
+            )
         }
     }
 }

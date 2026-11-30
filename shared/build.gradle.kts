@@ -138,7 +138,7 @@ private val taskBranch: String = if (isReleaseBuild) {
     runCatching {
         providers
             .exec {
-                commandLine("git", "branch", "--show-current")
+                commandLine(listOf("git", "branch", "--show-current"))
                 isIgnoreExitValue = true
             }.standardOutput.asText
             .get()
@@ -150,11 +150,19 @@ buildkonfig {
     packageName = "com.quare.blitzsplit.shared.generated"
     objectName = "SharedConfig"
     defaultConfigs {
-        buildConfigField(FieldSpec.Type.STRING, "TASK_BRANCH", taskBranch)
+        buildConfigField(
+            type = FieldSpec.Type.STRING,
+            name = "TASK_BRANCH",
+            value = taskBranch,
+        )
     }
     targetConfigs {
         create("macosArm64") {
-            buildConfigField(FieldSpec.Type.STRING, "TASK_BRANCH", "")
+            buildConfigField(
+                type = FieldSpec.Type.STRING,
+                name = "TASK_BRANCH",
+                value = "",
+            )
         }
     }
 }

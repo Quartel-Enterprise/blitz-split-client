@@ -14,6 +14,10 @@ class EveryRouteKindTest {
         val sampled = everyRouteKind.map { it::class }.toSet()
 
         // Then
-        assertEquals(emptySet(), kinds - sampled, "Route kinds missing from everyRouteKind")
+        assertEquals(
+            expected = emptySet(),
+            actual = kinds - sampled,
+            message = "Route kinds missing from everyRouteKind",
+        )
     }
 }

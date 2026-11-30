@@ -84,7 +84,11 @@ class DeleteAccountUseCaseTest {
         assertEquals(pierre, profile.profile.value)
     }
 
-    private val pierre = UserProfile("Pierre", AvatarColor.BLUE, photo = null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.BLUE,
+        photo = null,
+    )
     private val google = AccountStatus.Connected(FakeAccountRepository.CONNECTED_USER_ID, AccountProvider.GOOGLE)
 
     private fun TestScope.prepareScenario(deleteError: Throwable? = null) {

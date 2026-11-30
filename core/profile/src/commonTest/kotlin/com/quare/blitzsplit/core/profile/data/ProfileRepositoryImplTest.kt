@@ -37,7 +37,13 @@ class ProfileRepositoryImplTest {
         prepareScenario(now = 1_000L)
 
         // When
-        repository.saveProfile(UserProfile("Pierre", AvatarColor.GREEN, photo = null))
+        repository.saveProfile(
+            UserProfile(
+                displayName = "Pierre",
+                avatarColor = AvatarColor.GREEN,
+                photo = null,
+            ),
+        )
 
         // Then
         val stored = local.row.value
@@ -56,7 +62,14 @@ class ProfileRepositoryImplTest {
         val profile = repository.observeProfile().first()
 
         // Then
-        assertEquals(UserProfile("Pierre", AvatarColor.LILAC, photo = null), profile)
+        assertEquals(
+            UserProfile(
+                displayName = "Pierre",
+                avatarColor = AvatarColor.LILAC,
+                photo = null,
+            ),
+            profile,
+        )
     }
 
     @Test
@@ -136,7 +149,13 @@ class ProfileRepositoryImplTest {
         prepareScenario(now = 1_000L)
 
         // When
-        repository.saveProfile(UserProfile("Pierre", AvatarColor.GREEN, photo = ProfilePhoto.Pending(jpeg)))
+        repository.saveProfile(
+            UserProfile(
+                displayName = "Pierre",
+                avatarColor = AvatarColor.GREEN,
+                photo = ProfilePhoto.Pending(jpeg),
+            ),
+        )
 
         // Then
         val stored = local.row.value
@@ -310,7 +329,16 @@ class ProfileRepositoryImplTest {
     @Test
     fun `GIVEN a remote profile WHEN pulling THEN applies it locally as synced`() = runTest {
         // Given
-        prepareScenario(remoteProfile = ProfileDto("user-1", "Larissa", "peach", null, 99L, null))
+        prepareScenario(
+            remoteProfile = ProfileDto(
+                id = "user-1",
+                displayName = "Larissa",
+                avatarColor = "peach",
+                avatarUrl = null,
+                updatedAt = 99L,
+                shareCode = null,
+            ),
+        )
 
         // When
         repository.downloadProfile(userId = "user-1")
@@ -358,7 +386,14 @@ class ProfileRepositoryImplTest {
         // Given
         prepareScenario(
             stored = entity(pendingSync = false),
-            remoteProfile = ProfileDto("user-1", "Larissa", "peach", null, 99L, null),
+            remoteProfile = ProfileDto(
+                id = "user-1",
+                displayName = "Larissa",
+                avatarColor = "peach",
+                avatarUrl = null,
+                updatedAt = 99L,
+                shareCode = null,
+            ),
         )
 
         // When
@@ -379,7 +414,14 @@ class ProfileRepositoryImplTest {
                     updatedAt = 50L,
                     pendingPhoto = jpeg,
                 ),
-                remoteProfile = ProfileDto("user-2", "Larissa", "peach", null, 10L, "Larissa123"),
+                remoteProfile = ProfileDto(
+                    id = "user-2",
+                    displayName = "Larissa",
+                    avatarColor = "peach",
+                    avatarUrl = null,
+                    updatedAt = 10L,
+                    shareCode = "Larissa123",
+                ),
             )
 
             // When
@@ -420,7 +462,13 @@ class ProfileRepositoryImplTest {
         prepareScenario(stored = entity(pendingSync = false))
 
         // When
-        repository.saveProfile(UserProfile("Pierre Vieira", AvatarColor.GREEN, photo = null))
+        repository.saveProfile(
+            UserProfile(
+                displayName = "Pierre Vieira",
+                avatarColor = AvatarColor.GREEN,
+                photo = null,
+            ),
+        )
 
         // Then
         assertEquals("user-1", local.row.value?.ownerUserId)
@@ -564,7 +612,13 @@ class ProfileRepositoryImplTest {
         )
 
         // When
-        repository.saveProfile(UserProfile("Pierre Vieira", AvatarColor.GREEN, photo = null))
+        repository.saveProfile(
+            UserProfile(
+                displayName = "Pierre Vieira",
+                avatarColor = AvatarColor.GREEN,
+                photo = null,
+            ),
+        )
 
         // Then
         val stored = local.row.value
@@ -986,7 +1040,14 @@ class ProfileRepositoryImplTest {
         userId: String = "user-1",
         updatedAt: Long = 99L,
         shareCode: String? = null,
-    ): ProfileDto = ProfileDto(userId, "Larissa", "peach", null, updatedAt, shareCode)
+    ): ProfileDto = ProfileDto(
+        id = userId,
+        displayName = "Larissa",
+        avatarColor = "peach",
+        avatarUrl = null,
+        updatedAt = updatedAt,
+        shareCode = shareCode,
+    )
 
     private fun prepareScenario(
         now: Long = 0L,

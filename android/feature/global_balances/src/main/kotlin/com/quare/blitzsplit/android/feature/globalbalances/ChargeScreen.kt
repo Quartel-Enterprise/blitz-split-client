@@ -68,6 +68,7 @@ import com.quare.blitzsplit.android.designsystem.R as DesignR
  * Copiar mensagem. Its own route over the screen that opened it (Saldos, a contact's profile): a bottom sheet on a
  * phone, a 560dp dialog elsewhere, with that screen under the scrim (a book's right half, FoldDialog).
  */
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 fun ChargeScreen(
     route: Route.Charge,
@@ -160,7 +161,11 @@ private fun ChargeColumn(
     onEvent: (ChargeUiEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val message = chargeMessageOf(charge, name, pixKey)
+    val message = chargeMessageOf(
+        charge = charge,
+        name = name,
+        pixKey = pixKey,
+    )
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -223,7 +228,7 @@ private fun ChargeColumn(
                 modifier = Modifier.weight(1f),
             ) {
                 Icon(
-                    Icons.Outlined.Share,
+                    imageVector = Icons.Outlined.Share,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )

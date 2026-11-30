@@ -201,7 +201,11 @@ private fun PaymentHeader(
             textAlign = TextAlign.Center,
         )
         Text(
-            text = debtTextOf(state, state.debtMinor, money),
+            text = debtTextOf(
+                state = state,
+                amountMinor = state.debtMinor,
+                money = money,
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,

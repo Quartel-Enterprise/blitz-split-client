@@ -74,7 +74,14 @@ internal fun StatsCategoriesSection(
     if (rows.isEmpty()) return
     val selectedState = remember { mutableStateOf<Int?>(null) }
     // Why: the same keys as iOS and the web: the period and each category's share.
-    LaunchedEffect(state.periodStartMillis, state.periodEndMillis, rows.map { it.category.id to it.percent }) {
+    LaunchedEffect(
+        key1 = state.periodStartMillis,
+        key2 = state.periodEndMillis,
+        key3 = rows.map {
+            it.category.id to
+                it.percent
+        },
+    ) {
         selectedState.value = null
     }
     val pick = CategoryPick(
@@ -114,7 +121,13 @@ internal fun StatsCategoriesSection(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                rows.forEachIndexed { index, row -> LegendLine(row, index, pick) }
+                rows.forEachIndexed { index, row ->
+                    LegendLine(
+                        row = row,
+                        index = index,
+                        pick = pick,
+                    )
+                }
             }
         }
         Column(

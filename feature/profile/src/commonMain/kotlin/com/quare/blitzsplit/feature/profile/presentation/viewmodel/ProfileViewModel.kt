@@ -10,15 +10,12 @@ import com.quare.blitzsplit.core.inappupdate.domain.usecase.CheckForUpdate
 import com.quare.blitzsplit.core.inappupdate.domain.usecase.ShowUpdatePrompt
 import com.quare.blitzsplit.core.model.AccountProvider
 import com.quare.blitzsplit.core.model.AccountStatus
-import com.quare.blitzsplit.core.model.AvatarColor
 import com.quare.blitzsplit.core.model.LegalPage
 import com.quare.blitzsplit.core.model.PaymentKey
 import com.quare.blitzsplit.core.model.PaymentMethod
 import com.quare.blitzsplit.core.model.RecoveryCodePrompt
 import com.quare.blitzsplit.core.model.ThemePreference
 import com.quare.blitzsplit.core.model.UserProfile
-import com.quare.blitzsplit.core.model.toImageUrl
-import com.quare.blitzsplit.core.model.userIdOrNull
 import com.quare.blitzsplit.core.navigation.Navigator
 import com.quare.blitzsplit.core.navigation.Route
 import com.quare.blitzsplit.core.navigation.navigateBackFrom
@@ -61,7 +58,6 @@ import com.quare.blitzsplit.core.sync.domain.usecase.ObserveSyncState
 import com.quare.blitzsplit.core.sync.domain.usecase.RetrySync
 import com.quare.blitzsplit.core.sync.domain.usecase.SignOut
 import com.quare.blitzsplit.core.sync.domain.usecase.SignOutWhenSynced
-import com.quare.blitzsplit.core.utils.RecoveryWords
 import com.quare.blitzsplit.feature.profile.presentation.mapper.toItemOrNull
 import com.quare.blitzsplit.feature.profile.presentation.mapper.toProfileAppInvite
 import com.quare.blitzsplit.feature.profile.presentation.model.PROFILE_SOURCE
@@ -141,15 +137,39 @@ class ProfileViewModel(
             ),
         )
 
-    private val appInviteRow = ProfileAppInviteRow(uiState, navigator, dismissAppInvite, trackEvent, viewModelScope)
-    private val payingMethodRows = ProfilePayingMethodRows(uiState, navigator, trackEvent)
+    private val appInviteRow =
+        ProfileAppInviteRow(
+            uiState = uiState,
+            navigator = navigator,
+            dismissAppInvite = dismissAppInvite,
+            trackEvent = trackEvent,
+            scope = viewModelScope,
+        )
+    private val payingMethodRows =
+        ProfilePayingMethodRows(
+            uiState = uiState,
+            navigator = navigator,
+            trackEvent = trackEvent,
+        )
 
     // Why: Profile's dialogs and sheets, which open only while nothing signs out.
     private val dialogs = ProfileDialogs(uiState, trackEvent)
 
-    private val languagePicker = ProfileLanguagePicker(uiState, updateAppLanguage, trackEvent, ::emit)
+    private val languagePicker =
+        ProfileLanguagePicker(
+            uiState = uiState,
+            updateAppLanguage = updateAppLanguage,
+            trackEvent = trackEvent,
+            emit = ::emit,
+        )
 
-    private val timeFormatPicker = ProfileTimeFormatPicker(uiState, updateTimeFormat, trackEvent, viewModelScope)
+    private val timeFormatPicker =
+        ProfileTimeFormatPicker(
+            uiState = uiState,
+            updateTimeFormat = updateTimeFormat,
+            trackEvent = trackEvent,
+            scope = viewModelScope,
+        )
 
     private val updateCheck = ProfileUpdateCheck(
         uiState = uiState,
@@ -216,7 +236,11 @@ class ProfileViewModel(
             .launchIn(viewModelScope)
         languagePicker.follow(observeAppLanguage, viewModelScope)
         val firstDownload = observeFirstDownload()
-        payingMethodRows.follow(observePayingMethods(), firstDownload, viewModelScope)
+        payingMethodRows.follow(
+            methods = observePayingMethods(),
+            firstDownload = firstDownload,
+            scope = viewModelScope,
+        )
         /*
          * Why: a restored account's keys and notification choices only come with its first full sync. The keys and the
          * Pix rule (docs/product/general.md; without it the Pix keys collapse behind "Add a Pix key") arrive together,
@@ -388,31 +412,12 @@ class ProfileViewModel(
     }
 
     private fun updateProfile(profile: UserProfile?) {
-        uiState.update {
-            it.copy(
-                displayName = profile?.displayName?.trim().orEmpty(),
-                avatarColor = profile?.avatarColor ?: AvatarColor.default,
-                photoUrl = profile?.photo?.toImageUrl(),
-            )
-        }
+        uiState.update { it.withProfile(profile) }
     }
 
     private fun updateAccount(account: AccountSnapshot) {
         recoveryCodePrompt = account.recoveryCodePrompt
-        val connected = account.status as? AccountStatus.Connected
-        val email = account.email?.takeIf { connected != null && it.isNotBlank() }
-        uiState.update {
-            it.copy(
-                accountProvider = connected?.provider,
-                userId = account.status.userIdOrNull(),
-                email = email,
-                // Why: the email's info explains a row that is gone once the account no longer shows an email.
-                dialog = it.dialog.takeUnless { dialog -> dialog == ProfileDialog.EMAIL_INFO && email == null },
-                recoveryWords = account.recoveryCode?.let(RecoveryWords::wordsOf),
-                showsRecoveryCodePrompt = account.recoveryCodePrompt.isShown,
-                isSignOutScheduled = account.signOutWhenSynced,
-            )
-        }
+        uiState.update { it.withAccount(account) }
     }
 
     private fun addPaymentKey(method: PaymentMethod) {
@@ -485,14 +490,7 @@ class ProfileViewModel(
     private fun connectInstead() {
         if (!uiState.value.canConnect) return
         trackEvent("erase_connect_instead_clicked", emptyMap())
-        uiState.update {
-            it.copy(
-                dialog = null,
-                hasConfirmedCodeSaved = false,
-                hasSignOutFailed = false,
-                isConnectExpanded = true,
-            )
-        }
+        uiState.update(ProfileUiState::withConnectInstead)
         providerConnector.expand()
     }
 
@@ -538,21 +536,9 @@ class ProfileViewModel(
     private fun clearSession(onStarted: () -> Unit) {
         if (uiState.value.isSigningOut) return
         onStarted()
-        uiState.update {
-            it.copy(
-                isSigningOut = true,
-                hasSignOutFailed = false,
-            )
-        }
+        uiState.update(ProfileUiState::withSignOutStarted)
         viewModelScope.launch {
-            signOut().onFailure {
-                uiState.update {
-                    it.copy(
-                        isSigningOut = false,
-                        hasSignOutFailed = true,
-                    )
-                }
-            }
+            signOut().onFailure { uiState.update(ProfileUiState::withSignOutFailed) }
         }
     }
 

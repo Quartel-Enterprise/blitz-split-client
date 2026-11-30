@@ -28,9 +28,17 @@ class CategoryMapTest {
     fun `GIVEN a term added one moved and one removed WHEN building the map THEN each counts as changed`() {
         // Given
         val changes = listOf(
-            changeOf("picanha", "group-category-1", isPending = true),
+            changeOf(
+                term = "picanha",
+                categoryId = "group-category-1",
+                isPending = true,
+            ),
             changeOf("uber", AppCategory.LEISURE_PARTIES.key),
-            changeOf("café", null, isPending = true),
+            changeOf(
+                term = "café",
+                categoryId = null,
+                isPending = true,
+            ),
         )
 
         // When
@@ -51,10 +59,14 @@ class CategoryMapTest {
     fun `GIVEN changes restored WHEN building the map THEN the app terms are back as they came`() {
         // Given
         val changes = listOf(
-            changeOf("uber", AppCategory.LEISURE_PARTIES.key, isRestored = true),
             changeOf(
-                "café",
-                null,
+                term = "uber",
+                categoryId = AppCategory.LEISURE_PARTIES.key,
+                isRestored = true,
+            ),
+            changeOf(
+                term = "café",
+                categoryId = null,
                 isRestored = true,
                 isPending = true,
             ),

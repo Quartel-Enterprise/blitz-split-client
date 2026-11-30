@@ -282,8 +282,14 @@ class GroupStatsViewModel(
     }
 
     // Why: the currencies the group has money in, its default first; the chips.
-    private fun findCurrencies(): List<GroupCurrency> =
-        group?.let { GroupBalances.currenciesOf(it, expenses, settlements) }.orEmpty()
+    private fun findCurrencies(): List<GroupCurrency> = group
+        ?.let {
+            GroupBalances.currenciesOf(
+                group = it,
+                expenses = expenses,
+                settlements = settlements,
+            )
+        }.orEmpty()
 
     // Why: the chip picked, or the group's default while none is or the pick has no money anymore.
     private fun currencyOf(group: Group): GroupCurrency =
@@ -301,7 +307,11 @@ class GroupStatsViewModel(
         val span = calculator.findSpanOrNull(period, customSpan) ?: calculator.allSpan
         val spending = calculator.createSpending(span)
         val grain = calculator.findGrain(chart.grain, span)
-        val bars = calculator.createBars(spending, span, grain)
+        val bars = calculator.createBars(
+            spending = spending,
+            span = span,
+            grain = grain,
+        )
         val me = group.members.firstOrNull { it.isMe }
         val myShare = me?.let { spending.consumedByMember[it.id] ?: 0L }
         val memberCount = group.members.size

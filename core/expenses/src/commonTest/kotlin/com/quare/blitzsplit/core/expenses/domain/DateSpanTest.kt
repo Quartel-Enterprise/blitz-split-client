@@ -12,7 +12,18 @@ class DateSpanTest {
     @Test
     fun `GIVEN three months to the day WHEN checking Dia THEN fits`() {
         // Given
-        val span = DateSpan(LocalDate(2026, 7, 29), LocalDate(2026, 10, 29))
+        val span = DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 7,
+                day = 29,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 29,
+            ),
+        )
 
         // When
         val fits = span.canSplitBy(StatsGrain.DAY)
@@ -24,7 +35,18 @@ class DateSpanTest {
     @Test
     fun `GIVEN three months and a day WHEN checking Dia THEN does not fit`() {
         // Given
-        val span = DateSpan(LocalDate(2026, 7, 28), LocalDate(2026, 10, 29))
+        val span = DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 7,
+                day = 28,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 29,
+            ),
+        )
 
         // When
         val fits = span.canSplitBy(StatsGrain.DAY)
@@ -36,7 +58,18 @@ class DateSpanTest {
     @Test
     fun `GIVEN a Saturday to the next Thursday WHEN checking Semana THEN fits two weeks`() {
         // Given
-        val span = DateSpan(LocalDate(2026, 10, 24), LocalDate(2026, 10, 29))
+        val span = DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 24,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 29,
+            ),
+        )
 
         // When
         val fits = span.canSplitBy(StatsGrain.WEEK)
@@ -48,7 +81,18 @@ class DateSpanTest {
     @Test
     fun `GIVEN Monday to Sunday WHEN checking Semana THEN is a single week`() {
         // Given
-        val span = DateSpan(LocalDate(2026, 10, 26), LocalDate(2026, 11, 1))
+        val span = DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 26,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 11,
+                day = 1,
+            ),
+        )
 
         // When
         val fits = span.canSplitBy(StatsGrain.WEEK)
@@ -60,7 +104,18 @@ class DateSpanTest {
     @Test
     fun `GIVEN days of two months in one week WHEN checking Mes and Ano THEN only Mes fits`() {
         // Given
-        val span = DateSpan(LocalDate(2026, 10, 31), LocalDate(2026, 11, 1))
+        val span = DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 31,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 11,
+                day = 1,
+            ),
+        )
 
         // When
         val fits = listOf(span.canSplitBy(StatsGrain.MONTH), span.canSplitBy(StatsGrain.YEAR))
@@ -72,7 +127,18 @@ class DateSpanTest {
     @Test
     fun `GIVEN December to January WHEN checking Ano THEN fits two years`() {
         // Given
-        val span = DateSpan(LocalDate(2025, 12, 31), LocalDate(2026, 1, 1))
+        val span = DateSpan(
+            LocalDate(
+                year = 2025,
+                month = 12,
+                day = 31,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 1,
+                day = 1,
+            ),
+        )
 
         // When
         val fits = span.canSplitBy(StatsGrain.YEAR)
@@ -84,7 +150,18 @@ class DateSpanTest {
     @Test
     fun `GIVEN a trip WHEN splitting by week THEN each week runs Monday to Sunday whole`() {
         // Given
-        val span = DateSpan(LocalDate(2026, 10, 24), LocalDate(2026, 10, 29))
+        val span = DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 24,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 29,
+            ),
+        )
 
         // When
         val weeks = span.splitBy(StatsGrain.WEEK)
@@ -92,8 +169,30 @@ class DateSpanTest {
         // Then
         assertEquals(
             listOf(
-                DateSpan(LocalDate(2026, 10, 19), LocalDate(2026, 10, 25)),
-                DateSpan(LocalDate(2026, 10, 26), LocalDate(2026, 11, 1)),
+                DateSpan(
+                    LocalDate(
+                        year = 2026,
+                        month = 10,
+                        day = 19,
+                    ),
+                    LocalDate(
+                        year = 2026,
+                        month = 10,
+                        day = 25,
+                    ),
+                ),
+                DateSpan(
+                    LocalDate(
+                        year = 2026,
+                        month = 10,
+                        day = 26,
+                    ),
+                    LocalDate(
+                        year = 2026,
+                        month = 11,
+                        day = 1,
+                    ),
+                ),
             ),
             weeks,
         )
@@ -102,7 +201,18 @@ class DateSpanTest {
     @Test
     fun `GIVEN March 2024 to October 2026 WHEN splitting by month and year THEN counts every month and year`() {
         // Given
-        val span = DateSpan(LocalDate(2024, 3, 5), LocalDate(2026, 10, 29))
+        val span = DateSpan(
+            LocalDate(
+                year = 2024,
+                month = 3,
+                day = 5,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 29,
+            ),
+        )
 
         // When
         val months = span.splitBy(StatsGrain.MONTH)
@@ -110,15 +220,54 @@ class DateSpanTest {
 
         // Then
         assertEquals(32, months.size)
-        assertEquals(DateSpan(LocalDate(2024, 3, 1), LocalDate(2024, 3, 31)), months.first())
-        assertEquals(DateSpan(LocalDate(2026, 10, 1), LocalDate(2026, 10, 31)), months.last())
+        assertEquals(
+            DateSpan(
+                LocalDate(
+                    year = 2024,
+                    month = 3,
+                    day = 1,
+                ),
+                LocalDate(
+                    year = 2024,
+                    month = 3,
+                    day = 31,
+                ),
+            ),
+            months.first(),
+        )
+        assertEquals(
+            DateSpan(
+                LocalDate(
+                    year = 2026,
+                    month = 10,
+                    day = 1,
+                ),
+                LocalDate(
+                    year = 2026,
+                    month = 10,
+                    day = 31,
+                ),
+            ),
+            months.last(),
+        )
         assertEquals(listOf(2024, 2025, 2026), years.map { it.start.year })
     }
 
     @Test
     fun `GIVEN three days WHEN splitting by day THEN gives each day`() {
         // Given
-        val span = DateSpan(LocalDate(2026, 2, 27), LocalDate(2026, 3, 1))
+        val span = DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 2,
+                day = 27,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 3,
+                day = 1,
+            ),
+        )
 
         // When
         val days = span.splitBy(StatsGrain.DAY)

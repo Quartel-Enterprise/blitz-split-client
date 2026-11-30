@@ -904,10 +904,24 @@ class BillCommentRepositoryImplTest {
         val sent = remote.inserted.single()
         assertEquals(
             listOf(
-                Triple("Já paguei, Ana", 9L, false),
-                Triple("", null, true),
+                Triple(
+                    first = "Já paguei, Ana",
+                    second = 9L,
+                    third = false,
+                ),
+                Triple(
+                    first = "",
+                    second = null,
+                    third = true,
+                ),
             ),
-            sent.map { Triple(it.body, it.editedAt, it.isDeleted) },
+            sent.map {
+                Triple(
+                    first = it.body,
+                    second = it.editedAt,
+                    third = it.isDeleted,
+                )
+            },
         )
         assertEquals(listOf(false, false), local.entities.value.map { it.pendingSync })
     }

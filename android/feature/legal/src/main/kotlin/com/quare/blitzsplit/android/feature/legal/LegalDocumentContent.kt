@@ -187,6 +187,7 @@ private fun LoadFailedColumn(onRetry: () -> Unit) {
 }
 
 // Why: "November 5, 2026" in the app's language; a day the calendar doesn't have (the site's slip) reads as written.
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 private fun LegalDate.toLongDateText(): String {
     val locale = LocalLocale.current.platformLocale

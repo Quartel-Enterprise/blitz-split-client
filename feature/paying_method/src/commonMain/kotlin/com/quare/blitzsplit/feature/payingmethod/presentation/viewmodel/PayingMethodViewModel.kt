@@ -84,7 +84,11 @@ class PayingMethodViewModel(
                 latest = methods to showsPix
                 update(methods, showsPix)
             }.launchIn(viewModelScope)
-        navigator.guardUnsavedInput(viewModelScope, route, uiState.map { it.hasUnsavedInput })
+        navigator.guardUnsavedInput(
+            scope = viewModelScope,
+            route = route,
+            hasUnsavedInput = uiState.map { it.hasUnsavedInput },
+        )
     }
 
     override fun handleEvent(event: PayingMethodUiEvent) {

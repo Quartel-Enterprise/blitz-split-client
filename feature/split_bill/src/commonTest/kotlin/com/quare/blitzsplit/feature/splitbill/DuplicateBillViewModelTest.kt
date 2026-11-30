@@ -546,7 +546,7 @@ class DuplicateBillViewModelTest {
         }
 
     private val route = Route.SplitBill(
-        GROUP_ID,
+        groupId = GROUP_ID,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = false,
@@ -556,7 +556,7 @@ class DuplicateBillViewModelTest {
     private val underneath = listOf(
         Route.Groups,
         Route.GroupDetail(
-            GROUP_ID,
+            groupId = GROUP_ID,
             joinedAs = null,
             tab = GroupTab.EXPENSES,
             isOverBill = false,
@@ -568,9 +568,21 @@ class DuplicateBillViewModelTest {
     private val yesterdayMillis = Instant.parse("2026-10-29T20:00:00Z").toEpochMilliseconds()
 
     private val savedEqualShares = listOf(
-        ExpenseShare(ANA, 10_400L, weight = 1L),
-        ExpenseShare(PIERRE, 10_400L, weight = 1L),
-        ExpenseShare(BRUNO, 10_400L, weight = 1L),
+        ExpenseShare(
+            memberId = ANA,
+            amountMinor = 10_400L,
+            weight = 1L,
+        ),
+        ExpenseShare(
+            memberId = PIERRE,
+            amountMinor = 10_400L,
+            weight = 1L,
+        ),
+        ExpenseShare(
+            memberId = BRUNO,
+            amountMinor = 10_400L,
+            weight = 1L,
+        ),
     )
 
     // Why: "Mercado", US$ 312,00 Ana paid yesterday in a BRL group, split equally among Ana, Pierre and Bruno.
@@ -594,8 +606,16 @@ class DuplicateBillViewModelTest {
     private val valoresBill = savedBill.copy(
         splitMode = SplitMode.AMOUNT,
         shares = listOf(
-            ExpenseShare(ANA, 20_000L, weight = 20_000L),
-            ExpenseShare(PIERRE, 11_200L, weight = 11_200L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 20_000L,
+                weight = 20_000L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 11_200L,
+                weight = 11_200L,
+            ),
         ),
     )
 
@@ -629,8 +649,16 @@ class DuplicateBillViewModelTest {
         amountMinor = 12_000L,
         payers = listOf(ExpensePayer(ANA, 12_000L)),
         shares = listOf(
-            ExpenseShare(ANA, 6_000L, weight = 6_000L),
-            ExpenseShare(PIERRE, 6_000L, weight = 6_000L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 6_000L,
+                weight = 6_000L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 6_000L,
+                weight = 6_000L,
+            ),
         ),
         items = billItems,
     )
@@ -641,16 +669,29 @@ class DuplicateBillViewModelTest {
         exceptions = emptyList(),
     )
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH, hasJoined = true)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+        hasJoined = true,
+    )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
 
     private val trip = Group(
         id = GROUP_ID,

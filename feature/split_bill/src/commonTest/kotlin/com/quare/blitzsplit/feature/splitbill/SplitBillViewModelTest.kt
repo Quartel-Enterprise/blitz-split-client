@@ -1788,10 +1788,26 @@ class SplitBillViewModelTest {
         assertEquals(SplitMode.SHARES, saved.splitMode)
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 4_000L, weight = 2L),
-                ExpenseShare(PIERRE, 2_000L, weight = 1L),
-                ExpenseShare(BRUNO, 2_000L, weight = 1L),
-                ExpenseShare(CARLA, 2_000L, weight = 1L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 4_000L,
+                    weight = 2L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 2_000L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = BRUNO,
+                    amountMinor = 2_000L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = CARLA,
+                    amountMinor = 2_000L,
+                    weight = 1L,
+                ),
             ),
             saved.shares,
         )
@@ -1820,7 +1836,7 @@ class SplitBillViewModelTest {
         // Given
         prepareScenario()
         typeAmount("100")
-        confirmAmounts(ANA to "60,00", PIERRE to "40,00", BRUNO to "", CARLA to "")
+        confirmAmounts(values = arrayOf(ANA to "60,00", PIERRE to "40,00", BRUNO to "", CARLA to ""))
 
         // When
         typeAmount("200")
@@ -1840,7 +1856,7 @@ class SplitBillViewModelTest {
             // Given
             prepareScenario()
             typeAmount("100")
-            confirmAmounts(ANA to "50,00", PIERRE to "50,00", BRUNO to "", CARLA to "")
+            confirmAmounts(values = arrayOf(ANA to "50,00", PIERRE to "50,00", BRUNO to "", CARLA to ""))
 
             // When
             typeAmount("100,01")
@@ -1860,7 +1876,7 @@ class SplitBillViewModelTest {
             // Given
             prepareScenario()
             typeAmount("100")
-            confirmAmounts(ANA to "33,33", PIERRE to "33,34", BRUNO to "33,33", CARLA to "")
+            confirmAmounts(values = arrayOf(ANA to "33,33", PIERRE to "33,34", BRUNO to "33,33", CARLA to ""))
 
             // When
             typeDigits("1000")
@@ -1879,7 +1895,7 @@ class SplitBillViewModelTest {
             // Given
             prepareScenario()
             typeAmount("100")
-            confirmAmounts(ANA to "33,33", PIERRE to "33,34", BRUNO to "33,33", CARLA to "")
+            confirmAmounts(values = arrayOf(ANA to "33,33", PIERRE to "33,34", BRUNO to "33,33", CARLA to ""))
             typeDigits("1000")
 
             // When
@@ -1901,7 +1917,7 @@ class SplitBillViewModelTest {
             prepareScenario()
             typeAmount("100")
             describe("Mercado")
-            confirmAmounts(ANA to "60,00", PIERRE to "40,00", BRUNO to "", CARLA to "")
+            confirmAmounts(values = arrayOf(ANA to "60,00", PIERRE to "40,00", BRUNO to "", CARLA to ""))
 
             // When
             typeAmount("")
@@ -1918,7 +1934,7 @@ class SplitBillViewModelTest {
             // Given
             prepareScenario()
             typeAmount("100")
-            confirmAmounts(ANA to "60,00", PIERRE to "40,00", BRUNO to "", CARLA to "")
+            confirmAmounts(values = arrayOf(ANA to "60,00", PIERRE to "40,00", BRUNO to "", CARLA to ""))
             typeAmount("")
 
             // When
@@ -2054,7 +2070,7 @@ class SplitBillViewModelTest {
             // Given
             prepareScenario()
             typeAmount("100")
-            confirmAmounts(ANA to "25,00", PIERRE to "25,00", BRUNO to "25,00", CARLA to "25,00")
+            confirmAmounts(values = arrayOf(ANA to "25,00", PIERRE to "25,00", BRUNO to "25,00", CARLA to "25,00"))
 
             // When
             groups.groups.value = listOf(trip.copy(members = trip.members + diego))
@@ -2169,7 +2185,7 @@ class SplitBillViewModelTest {
             prepareScenario()
             typeAmount("100")
             describe("Mercado")
-            confirmAmounts(ANA to "25,00", PIERRE to "25,00", BRUNO to "25,00", CARLA to "25,00")
+            confirmAmounts(values = arrayOf(ANA to "25,00", PIERRE to "25,00", BRUNO to "25,00", CARLA to "25,00"))
 
             // When
             groups.groups.value = listOf(trip.copy(members = listOf(ana, pierre, carla)))
@@ -2192,7 +2208,7 @@ class SplitBillViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2208,9 +2224,9 @@ class SplitBillViewModelTest {
         prepareScenario()
         navigator.navigate(
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
-                GroupTab.MEMBERS,
+                tab = GroupTab.MEMBERS,
                 isOverBill = false,
             ),
         )
@@ -2223,16 +2239,16 @@ class SplitBillViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
                 route,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -2247,9 +2263,9 @@ class SplitBillViewModelTest {
             prepareScenario()
             navigator.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             )
@@ -2263,7 +2279,7 @@ class SplitBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2279,9 +2295,9 @@ class SplitBillViewModelTest {
         prepareScenario()
         navigator.navigate(
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
-                GroupTab.MEMBERS,
+                tab = GroupTab.MEMBERS,
                 isOverBill = false,
             ),
         )
@@ -2294,7 +2310,7 @@ class SplitBillViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2358,7 +2374,7 @@ class SplitBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2387,10 +2403,26 @@ class SplitBillViewModelTest {
         assertEquals(SplitMode.EQUAL, saved.splitMode)
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 7_800L, weight = 1L),
-                ExpenseShare(PIERRE, 7_800L, weight = 1L),
-                ExpenseShare(BRUNO, 7_800L, weight = 1L),
-                ExpenseShare(CARLA, 7_800L, weight = 1L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 7_800L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 7_800L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = BRUNO,
+                    amountMinor = 7_800L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = CARLA,
+                    amountMinor = 7_800L,
+                    weight = 1L,
+                ),
             ),
             saved.shares,
         )
@@ -2412,7 +2444,7 @@ class SplitBillViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2430,7 +2462,7 @@ class SplitBillViewModelTest {
             prepareScenario(
                 openedOver = listOf(
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2449,7 +2481,7 @@ class SplitBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2470,7 +2502,7 @@ class SplitBillViewModelTest {
             describe("Mercado")
             pickPayer(BRUNO)
             viewModel.pickSpentAt(yesterday)
-            confirmAmounts(ANA to "70,00", PIERRE to "", BRUNO to "30,00", CARLA to "")
+            confirmAmounts(values = arrayOf(ANA to "70,00", PIERRE to "", BRUNO to "30,00", CARLA to ""))
 
             // When
             viewModel.onEvent(SplitBillUiEvent.OnSaveClicked)
@@ -2481,8 +2513,16 @@ class SplitBillViewModelTest {
             assertEquals(SplitMode.AMOUNT, saved.splitMode)
             assertEquals(
                 listOf(
-                    ExpenseShare(ANA, 7_000L, weight = 7_000L),
-                    ExpenseShare(BRUNO, 3_000L, weight = 3_000L),
+                    ExpenseShare(
+                        memberId = ANA,
+                        amountMinor = 7_000L,
+                        weight = 7_000L,
+                    ),
+                    ExpenseShare(
+                        memberId = BRUNO,
+                        amountMinor = 3_000L,
+                        weight = 3_000L,
+                    ),
                 ),
                 saved.shares,
             )
@@ -2505,7 +2545,7 @@ class SplitBillViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2553,7 +2593,7 @@ class SplitBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2582,7 +2622,7 @@ class SplitBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2610,7 +2650,7 @@ class SplitBillViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2638,7 +2678,7 @@ class SplitBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2780,9 +2820,9 @@ class SplitBillViewModelTest {
         prepareScenario()
         navigator.navigate(
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
-                GroupTab.MEMBERS,
+                tab = GroupTab.MEMBERS,
                 isOverBill = false,
             ),
         )
@@ -2795,16 +2835,16 @@ class SplitBillViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
                 route,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -3297,7 +3337,7 @@ class SplitBillViewModelTest {
             typeAmount("100")
             describe("Mercado")
             pickPayer(ANA)
-            confirmAmounts(ANA to "60,00", PIERRE to "40,00", BRUNO to "", CARLA to "")
+            confirmAmounts(values = arrayOf(ANA to "60,00", PIERRE to "40,00", BRUNO to "", CARLA to ""))
             trackedEvents.clear()
 
             // When
@@ -3431,7 +3471,7 @@ class SplitBillViewModelTest {
     private fun SplitEditor.valueByMember(): Map<String, String> = rows.associate { it.person.id to it.valueText }
 
     private val route = Route.SplitBill(
-        GROUP_ID,
+        groupId = GROUP_ID,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = false,
@@ -3446,17 +3486,34 @@ class SplitBillViewModelTest {
     // Why: 22:00 of the 29th in São Paulo, while UTC is already on the 30th.
     private val lateEveningInSaoPaulo = Instant.parse("2026-10-30T01:00:00Z").toEpochMilliseconds()
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH, hasJoined = true)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+        hasJoined = true,
+    )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
-    private val diego = member(DIEGO, "Diego", AvatarColor.SAND)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
+    private val diego = member(
+        id = DIEGO,
+        name = "Diego",
+        color = AvatarColor.SAND,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -3509,7 +3566,7 @@ class SplitBillViewModelTest {
         createGate: CompletableDeferred<Unit>? = null,
         openedOver: List<Route> = listOf(
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,

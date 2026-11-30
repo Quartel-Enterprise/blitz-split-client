@@ -763,7 +763,11 @@ class SyncCoordinatorRealtimeTest {
         assertEquals(listOf(FLORIPA), groups.downloadedGroupIds)
     }
 
-    private val pierre = UserProfile("Pierre", AvatarColor.BLUE, photo = null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.BLUE,
+        photo = null,
+    )
 
     private fun event(
         kind: ActivityKind?,

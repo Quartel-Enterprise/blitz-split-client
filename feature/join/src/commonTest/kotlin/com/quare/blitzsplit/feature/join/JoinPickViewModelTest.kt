@@ -108,7 +108,7 @@ class JoinPickViewModelTest {
             assertEquals(
                 listOf(
                     InviteTarget(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -131,7 +131,7 @@ class JoinPickViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -153,7 +153,7 @@ class JoinPickViewModelTest {
             listOf(
                 Route.Home,
                 Route.JoinInvite(
-                    CODE,
+                    code = CODE,
                     memberCode = null,
                     inviterCode = null,
                 ),
@@ -181,7 +181,7 @@ class JoinPickViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -235,7 +235,7 @@ class JoinPickViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Bruno",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -264,7 +264,7 @@ class JoinPickViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Bruno",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -290,7 +290,7 @@ class JoinPickViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Bruno",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -316,7 +316,7 @@ class JoinPickViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Bruno",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -349,7 +349,7 @@ class JoinPickViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -396,7 +396,7 @@ class JoinPickViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -421,7 +421,7 @@ class JoinPickViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -448,7 +448,7 @@ class JoinPickViewModelTest {
             listOf(
                 Route.Home,
                 Route.JoinInvite(
-                    CODE,
+                    code = CODE,
                     memberCode = null,
                     inviterCode = null,
                 ),
@@ -534,7 +534,7 @@ class JoinPickViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -629,7 +629,7 @@ class JoinPickViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Daniel",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -681,7 +681,7 @@ class JoinPickViewModelTest {
             listOf(
                 Route.Home,
                 Route.JoinInvite(
-                    CODE,
+                    code = CODE,
                     memberCode = null,
                     inviterCode = null,
                 ),
@@ -897,7 +897,7 @@ class JoinPickViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Daniel",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1178,7 +1178,7 @@ class JoinPickViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -1364,30 +1364,30 @@ class JoinPickViewModelTest {
     }
 
     private val pierre = InviteMember(
-        "member-1",
-        "Pierre",
-        AvatarColor.BLUE,
+        id = "member-1",
+        name = "Pierre",
+        avatarColor = AvatarColor.BLUE,
         hasJoined = true,
         photoUrl = null,
     )
     private val ana = InviteMember(
-        ANA_ID,
-        "Ana",
-        AvatarColor.PEACH,
+        id = ANA_ID,
+        name = "Ana",
+        avatarColor = AvatarColor.PEACH,
         hasJoined = true,
         photoUrl = null,
     )
     private val bruno = InviteMember(
-        BRUNO_ID,
-        "Bruno",
-        AvatarColor.GREEN,
+        id = BRUNO_ID,
+        name = "Bruno",
+        avatarColor = AvatarColor.GREEN,
         hasJoined = false,
         photoUrl = null,
     )
     private val carla = InviteMember(
-        CARLA_ID,
-        "Carla",
-        AvatarColor.LILAC,
+        id = CARLA_ID,
+        name = "Carla",
+        avatarColor = AvatarColor.LILAC,
         hasJoined = false,
         photoUrl = null,
     )
@@ -1449,7 +1449,7 @@ class JoinPickViewModelTest {
         navigator = BackStackNavigator(startRoute = root).also {
             it.navigate(
                 Route.JoinInvite(
-                    CODE,
+                    code = CODE,
                     memberCode = null,
                     inviterCode = null,
                 ),
@@ -1466,7 +1466,11 @@ class JoinPickViewModelTest {
             getInvite = GetInviteUseCase(invites),
             joinGroup = JoinGroup { joined, choice ->
                 joinCalls++
-                invites.joinGroup(joined.code, choice, AvatarColor.default)
+                invites.joinGroup(
+                    code = joined.code,
+                    choice = choice,
+                    avatarColor = AvatarColor.default,
+                )
             },
             checkMemberName = CheckMemberNameUseCase(),
             observeAccountStatus = { accountStatuses },

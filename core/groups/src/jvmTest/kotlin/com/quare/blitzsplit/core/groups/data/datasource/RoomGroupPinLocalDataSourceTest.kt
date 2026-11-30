@@ -159,7 +159,7 @@ class RoomGroupPinLocalDataSourceTest {
 
             // When
             dataSource.applyRemote(
-                GROUP_1,
+                groupId = GROUP_1,
                 isPinned = true,
                 remoteUpdatedAt = 4_000L,
             )
@@ -177,7 +177,7 @@ class RoomGroupPinLocalDataSourceTest {
 
         // When
         dataSource.applyRemote(
-            GROUP_NOT_ON_DEVICE,
+            groupId = GROUP_NOT_ON_DEVICE,
             isPinned = true,
             remoteUpdatedAt = 4_000L,
         )
@@ -201,7 +201,7 @@ class RoomGroupPinLocalDataSourceTest {
 
         // When
         dataSource.applyRemote(
-            GROUP_1,
+            groupId = GROUP_1,
             isPinned = false,
             remoteUpdatedAt = 5_000L,
         )
@@ -226,7 +226,7 @@ class RoomGroupPinLocalDataSourceTest {
 
         // When
         dataSource.applyRemote(
-            GROUP_1,
+            groupId = GROUP_1,
             isPinned = true,
             remoteUpdatedAt = 2_000L,
         )
@@ -251,7 +251,7 @@ class RoomGroupPinLocalDataSourceTest {
 
         // When
         dataSource.applyRemote(
-            GROUP_1,
+            groupId = GROUP_1,
             isPinned = true,
             remoteUpdatedAt = 2_000L,
         )
@@ -286,7 +286,7 @@ class RoomGroupPinLocalDataSourceTest {
 
             // When
             dataSource.applyRemote(
-                GROUP_1,
+                groupId = GROUP_1,
                 isPinned = true,
                 remoteUpdatedAt = 5_000L,
             )

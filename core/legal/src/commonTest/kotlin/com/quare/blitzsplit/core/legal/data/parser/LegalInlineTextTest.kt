@@ -235,7 +235,7 @@ class LegalInlineTextTest {
         assertEquals(
             listOf(
                 span(
-                    "Terms",
+                    text = "Terms",
                     isBold = true,
                     link = LegalLink.Page(
                         page = LegalPage.TERMS_OF_USE,
@@ -261,7 +261,7 @@ class LegalInlineTextTest {
             listOf(
                 span("the ", link = link),
                 span(
-                    "whole",
+                    text = "whole",
                     isBold = true,
                     link = link,
                 ),
@@ -331,7 +331,7 @@ class LegalInlineTextTest {
             listOf(
                 span("Read the "),
                 span(
-                    "Terms",
+                    text = "Terms",
                     isBold = true,
                     link = LegalLink.Page(LegalPage.TERMS_OF_USE, null),
                 ),

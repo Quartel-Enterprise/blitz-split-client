@@ -44,7 +44,11 @@ fun getHomePeopleLayout(
     blockWidth: Double,
     isTouch: Boolean,
 ): JsHomePeopleLayout {
-    val layout = HomePeopleLayout.of(peopleCount, blockWidth.toFloat(), isTouch)
+    val layout = HomePeopleLayout.of(
+        peopleCount = peopleCount,
+        blockWidth = blockWidth.toFloat(),
+        isTouch = isTouch,
+    )
     return JsHomePeopleLayout(
         mode = layout.mode.name,
         shownCount = layout.shownCount,

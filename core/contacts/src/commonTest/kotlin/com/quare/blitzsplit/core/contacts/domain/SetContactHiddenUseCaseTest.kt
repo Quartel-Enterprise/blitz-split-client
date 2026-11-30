@@ -26,7 +26,7 @@ class SetContactHiddenUseCaseTest {
         assertEquals(
             listOf(
                 HiddenContact(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 500L,
                 ),
@@ -43,7 +43,7 @@ class SetContactHiddenUseCaseTest {
             now = 900L,
             stored = listOf(
                 HiddenContact(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 500L,
                 ),
@@ -58,7 +58,7 @@ class SetContactHiddenUseCaseTest {
         assertEquals(
             listOf(
                 HiddenContact(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = false,
                     hiddenAt = 500L,
                 ),

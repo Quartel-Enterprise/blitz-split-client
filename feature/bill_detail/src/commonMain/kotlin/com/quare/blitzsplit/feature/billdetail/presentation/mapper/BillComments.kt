@@ -22,7 +22,12 @@ internal fun threadsOf(
     group: Group,
     nowMillis: Long,
     timeZone: TimeZone,
-): List<BillCommentThread> = threadsOf(comments, group.members, nowMillis, timeZone)
+): List<BillCommentThread> = threadsOf(
+    comments = comments,
+    members = group.members,
+    nowMillis = nowMillis,
+    timeZone = timeZone,
+)
 
 // Why: a bill's link page knows no member, so every comment goes by the name it was written under.
 internal fun threadsOf(
@@ -34,7 +39,14 @@ internal fun threadsOf(
     val ids = comments.mapTo(HashSet()) { it.id }
     val (replies, tops) = comments.partition { it.threadId != null && it.threadId in ids }
     val repliesByThread = replies.filterNot { it.isDeleted }.groupBy { it.threadId }
-    val rowOf = { comment: BillComment -> rowOf(comment, members, nowMillis, timeZone) }
+    val rowOf = { comment: BillComment ->
+        rowOf(
+            comment = comment,
+            members = members,
+            nowMillis = nowMillis,
+            timeZone = timeZone,
+        )
+    }
     return tops.mapNotNull { top ->
         val threadReplies = repliesByThread[top.id].orEmpty()
         if (top.isDeleted && threadReplies.isEmpty()) return@mapNotNull null

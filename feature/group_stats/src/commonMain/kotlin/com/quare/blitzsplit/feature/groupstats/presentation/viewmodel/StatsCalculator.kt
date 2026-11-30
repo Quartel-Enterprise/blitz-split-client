@@ -62,7 +62,7 @@ internal class StatsCalculator(
         period: StatsPeriod,
         customSpan: DateSpan?,
     ): DateSpan? = period.expensePeriod.findSpanOrNull(
-        today,
+        today = today,
         wholeSpan = allSpan,
         customSpan = customSpan,
     )
@@ -76,7 +76,11 @@ internal class StatsCalculator(
         else -> StatsRangeStyle.MONTHS
     }
 
-    fun createSpending(span: DateSpan): GroupSpending = GroupSpending.of(expenses, span, timeZone)
+    fun createSpending(span: DateSpan): GroupSpending = GroupSpending.of(
+        expenses = expenses,
+        span = span,
+        timeZone = timeZone,
+    )
 
     // Why: "Ano" compares the years of the whole period, so it also shows where picking it switches to that period.
     fun isEnabled(

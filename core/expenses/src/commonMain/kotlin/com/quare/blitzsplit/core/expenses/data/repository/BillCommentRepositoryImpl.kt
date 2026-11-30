@@ -40,7 +40,13 @@ class BillCommentRepositoryImpl(
         body: String,
         editedAt: Long,
     ): Result<Unit> = suspendRunCatching {
-        check(local.updateComment(id, body, editedAt)) { "No comment $id to edit" }
+        check(
+            local.updateComment(
+                id = id,
+                body = body,
+                editedAt = editedAt,
+            ),
+        ) { "No comment $id to edit" }
     }
 
     override suspend fun deleteComment(id: String): Result<Unit> = suspendRunCatching {

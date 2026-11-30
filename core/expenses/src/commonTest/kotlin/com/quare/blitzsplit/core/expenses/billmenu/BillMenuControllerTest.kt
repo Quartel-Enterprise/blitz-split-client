@@ -48,10 +48,23 @@ class BillMenuControllerTest {
         val option = BillMenuOption.EDIT
 
         // When
-        controller.open(option, GROUP_ID, "dinner")
+        controller.open(
+            option = option,
+            groupId = GROUP_ID,
+            expenseId = "dinner",
+        )
 
         // Then
-        assertEquals(listOf(Triple(BillMenuOption.EDIT, GROUP_ID, "dinner")), opened)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = BillMenuOption.EDIT,
+                    second = GROUP_ID,
+                    third = "dinner",
+                ),
+            ),
+            opened,
+        )
         assertEquals(listOf(BillMenuStep.EDIT_OPENED), tracked)
     }
 
@@ -63,10 +76,23 @@ class BillMenuControllerTest {
             val option = BillMenuOption.DUPLICATE
 
             // When
-            controller.open(option, GROUP_ID, "dinner")
+            controller.open(
+                option = option,
+                groupId = GROUP_ID,
+                expenseId = "dinner",
+            )
 
             // Then
-            assertEquals(listOf(Triple(BillMenuOption.DUPLICATE, GROUP_ID, "dinner")), opened)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = BillMenuOption.DUPLICATE,
+                        second = GROUP_ID,
+                        third = "dinner",
+                    ),
+                ),
+                opened,
+            )
             assertEquals(listOf(BillMenuStep.DUPLICATE_OPENED), tracked)
         }
 
@@ -77,10 +103,23 @@ class BillMenuControllerTest {
         val option = BillMenuOption.SHARE
 
         // When
-        controller.open(option, GROUP_ID, "dinner")
+        controller.open(
+            option = option,
+            groupId = GROUP_ID,
+            expenseId = "dinner",
+        )
 
         // Then
-        assertEquals(listOf(Triple(BillMenuOption.SHARE, GROUP_ID, "dinner")), opened)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = BillMenuOption.SHARE,
+                    second = GROUP_ID,
+                    third = "dinner",
+                ),
+            ),
+            opened,
+        )
         assertEquals(listOf(BillMenuStep.SHARE_OPENED), tracked)
     }
 
@@ -92,7 +131,11 @@ class BillMenuControllerTest {
             val option = BillMenuOption.EDIT
 
             // When
-            controller.open(option, GROUP_ID, "dinner")
+            controller.open(
+                option = option,
+                groupId = GROUP_ID,
+                expenseId = "dinner",
+            )
 
             // Then
             assertTrue(opened.isEmpty())
@@ -107,7 +150,11 @@ class BillMenuControllerTest {
             val option = BillMenuOption.EDIT
 
             // When
-            controller.open(option, GROUP_ID, "dinner")
+            controller.open(
+                option = option,
+                groupId = GROUP_ID,
+                expenseId = "dinner",
+            )
 
             // Then
             assertTrue(opened.isEmpty())
@@ -122,7 +169,11 @@ class BillMenuControllerTest {
             val option = BillMenuOption.DUPLICATE
 
             // When
-            controller.open(option, GROUP_ID, "dinner")
+            controller.open(
+                option = option,
+                groupId = GROUP_ID,
+                expenseId = "dinner",
+            )
 
             // Then
             assertTrue(opened.isEmpty())
@@ -137,10 +188,23 @@ class BillMenuControllerTest {
             val option = BillMenuOption.SHARE
 
             // When
-            controller.open(option, GROUP_ID, "dinner")
+            controller.open(
+                option = option,
+                groupId = GROUP_ID,
+                expenseId = "dinner",
+            )
 
             // Then
-            assertEquals(listOf(Triple(BillMenuOption.SHARE, GROUP_ID, "dinner")), opened)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = BillMenuOption.SHARE,
+                        second = GROUP_ID,
+                        third = "dinner",
+                    ),
+                ),
+                opened,
+            )
             assertEquals(listOf(BillMenuStep.SHARE_OPENED), tracked)
         }
 
@@ -155,10 +219,23 @@ class BillMenuControllerTest {
             val option = BillMenuOption.EDIT
 
             // When
-            controller.open(option, GROUP_ID, "dinner")
+            controller.open(
+                option = option,
+                groupId = GROUP_ID,
+                expenseId = "dinner",
+            )
 
             // Then
-            assertEquals(listOf(Triple(BillMenuOption.EDIT, GROUP_ID, "dinner")), opened)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = BillMenuOption.EDIT,
+                        second = GROUP_ID,
+                        third = "dinner",
+                    ),
+                ),
+                opened,
+            )
             assertTrue(tracked.isEmpty())
         }
 
@@ -629,7 +706,11 @@ class BillMenuControllerTest {
     private val thisAfternoon = 2_000_000L
 
     private val ana = member(ANA, "Ana")
-    private val pierre = member(PIERRE, "Pierre", isMe = true)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        isMe = true,
+    )
     private val bruno = member(BRUNO, "Bruno")
 
     private val trip = Group(
@@ -739,12 +820,20 @@ class BillMenuControllerTest {
         controller = BillMenuController(
             useCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
                 deleteExpense = DeleteExpenseUseCase(expenses, InMemoryDeletedBillRepository()) { thisAfternoon },
             ),
             scope = backgroundScope,
             openOption = { option, groupId, expenseId ->
-                opened += Triple(option, groupId, expenseId)
+                opened += Triple(
+                    first = option,
+                    second = groupId,
+                    third = expenseId,
+                )
                 screenOpens
             },
             track = tracked::add,

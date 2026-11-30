@@ -142,7 +142,7 @@ fun CategoryFormContent(
             if (editor.showsOfflineNotice) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(
-                        Icons.Outlined.CloudOff,
+                        imageVector = Icons.Outlined.CloudOff,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -326,7 +326,7 @@ private fun PreviewRow(editor: CategoryEditor) {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        editor.form.icon.imageVector,
+                        imageVector = editor.form.icon.imageVector,
                         contentDescription = null,
                         modifier = Modifier.size(22.dp),
                     )

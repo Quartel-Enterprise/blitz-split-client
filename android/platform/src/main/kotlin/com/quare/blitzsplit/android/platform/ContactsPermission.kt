@@ -65,5 +65,11 @@ fun rememberContactsPermissionAccess(onResult: (isGranted: Boolean) -> Unit): Co
     val context = LocalContext.current
     val activity = LocalActivity.current
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission(), onResult)
-    return remember(context, activity, launcher) { ContactsPermissionAccess(context, activity, launcher) }
+    return remember(context, activity, launcher) {
+        ContactsPermissionAccess(
+            context = context,
+            activity = activity,
+            launcher = launcher,
+        )
+    }
 }

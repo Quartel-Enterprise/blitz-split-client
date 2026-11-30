@@ -13,7 +13,7 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN enough random bytes WHEN making a code THEN returns exactly that many characters`() {
         // Given
-        prepareScenario(bytes(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13))
+        prepareScenario(bytes(values = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)))
         val length = 8
 
         // When
@@ -26,7 +26,7 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN a length of zero WHEN making a code THEN returns an empty code`() {
         // Given
-        prepareScenario(bytes(0, 1, 2))
+        prepareScenario(bytes(values = intArrayOf(0, 1, 2)))
         val length = 0
 
         // When
@@ -39,7 +39,7 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN a negative length WHEN making a code THEN rejects it`() {
         // Given
-        prepareScenario(bytes(0, 1, 2))
+        prepareScenario(bytes(values = intArrayOf(0, 1, 2)))
         val length = -1
 
         // When
@@ -52,7 +52,7 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN the bytes at each edge of the alphabet WHEN making a code THEN maps them in A-Z a-z 0-9 order`() {
         // Given
-        prepareScenario(bytes(0, 25, 26, 51, 52, 61))
+        prepareScenario(bytes(values = intArrayOf(0, 25, 26, 51, 52, 61)))
         val length = 6
 
         // When
@@ -65,7 +65,7 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN a byte past the alphabet WHEN making a code THEN wraps around to its start`() {
         // Given
-        prepareScenario(bytes(62, 63, 124, 186))
+        prepareScenario(bytes(values = intArrayOf(62, 63, 124, 186)))
         val length = 4
 
         // When
@@ -91,7 +91,7 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN bytes from 248 to 255 WHEN making a code THEN drops them so no character is likelier`() {
         // Given
-        prepareScenario(bytes(248, 249, 250, 251, 252, 253, 254, 255, 1, 2))
+        prepareScenario(bytes(values = intArrayOf(248, 249, 250, 251, 252, 253, 254, 255, 1, 2)))
         val length = 2
 
         // When
@@ -117,7 +117,7 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN a batch of only dropped bytes WHEN making a code THEN asks the source for more`() {
         // Given
-        prepareScenario(bytes(255, 254, 248), bytes(3, 4))
+        prepareScenario(bytes(values = intArrayOf(255, 254, 248)), bytes(3, 4))
         val length = 2
 
         // When
@@ -131,7 +131,7 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN an empty batch first WHEN making a code THEN asks the source again`() {
         // Given
-        prepareScenario(ByteArray(0), bytes(5, 6, 7))
+        prepareScenario(ByteArray(0), bytes(values = intArrayOf(5, 6, 7)))
         val length = 3
 
         // When
@@ -145,7 +145,13 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN a code longer than a batch WHEN making it THEN fills it from several batches`() {
         // Given
-        prepareScenario(bytes(0, 1, 2), bytes(255, 3, 4, 5), bytes(6, 7, 8, 9, 10))
+        prepareScenario(
+            batches = arrayOf(
+                bytes(values = intArrayOf(0, 1, 2)),
+                bytes(values = intArrayOf(255, 3, 4, 5)),
+                bytes(values = intArrayOf(6, 7, 8, 9, 10)),
+            ),
+        )
         val length = 9
 
         // When
@@ -159,7 +165,7 @@ class SecureRandomCodeTest {
     @Test
     fun `GIVEN more bytes than the code needs WHEN making it THEN uses only as many characters as asked`() {
         // Given
-        prepareScenario(bytes(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13), bytes(14, 15))
+        prepareScenario(bytes(values = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)), bytes(14, 15))
         val length = 3
 
         // When

@@ -29,7 +29,7 @@ class GroupPinRepositoryImplTest {
 
         // When
         val result = repository.updatePinned(
-            GROUP_1,
+            groupId = GROUP_1,
             isPinned = true,
             updatedAt = 1_000L,
         )
@@ -53,7 +53,7 @@ class GroupPinRepositoryImplTest {
 
         // When
         repository.updatePinned(
-            GROUP_1,
+            groupId = GROUP_1,
             isPinned = false,
             updatedAt = 5_000L,
         )
@@ -77,7 +77,7 @@ class GroupPinRepositoryImplTest {
 
             // When
             repository.updatePinned(
-                GROUP_1,
+                groupId = GROUP_1,
                 isPinned = false,
                 updatedAt = 5_000L,
             )
@@ -99,14 +99,14 @@ class GroupPinRepositoryImplTest {
             // Given
             prepareScenario()
             repository.updatePinned(
-                GROUP_1,
+                groupId = GROUP_1,
                 isPinned = true,
                 updatedAt = 1_000L,
             )
 
             // When
             repository.updatePinned(
-                GROUP_1,
+                groupId = GROUP_1,
                 isPinned = false,
                 updatedAt = 1_000L,
             )
@@ -137,7 +137,7 @@ class GroupPinRepositoryImplTest {
 
         // When
         repository.updatePinned(
-            GROUP_1,
+            groupId = GROUP_1,
             isPinned = true,
             updatedAt = 3_000L,
         )
@@ -154,7 +154,7 @@ class GroupPinRepositoryImplTest {
 
         // When
         val result = repository.updatePinned(
-            GROUP_1,
+            groupId = GROUP_1,
             isPinned = true,
             updatedAt = 1_000L,
         )
@@ -258,8 +258,16 @@ class GroupPinRepositoryImplTest {
         assertTrue(result.isSuccess)
         assertEquals(
             listOf(
-                Triple(GROUP_1, true, 4_000L),
-                Triple(GROUP_2, false, 6_000L),
+                Triple(
+                    first = GROUP_1,
+                    second = true,
+                    third = 4_000L,
+                ),
+                Triple(
+                    first = GROUP_2,
+                    second = false,
+                    third = 6_000L,
+                ),
             ),
             local.appliedRemote,
         )
@@ -384,7 +392,7 @@ class GroupPinRepositoryImplTest {
         )
         remote.onUpsert = {
             repository.updatePinned(
-                GROUP_1,
+                groupId = GROUP_1,
                 isPinned = false,
                 updatedAt = 3_000L,
             )
@@ -437,7 +445,12 @@ class GroupPinRepositoryImplTest {
         uploadError: Throwable? = null,
     ) {
         local = FakeGroupPinLocalDataSource(saveError, stored)
-        remote = FakeGroupPinRemoteDataSource(serverPins, fetchError, uploadError)
+        remote =
+            FakeGroupPinRemoteDataSource(
+                serverPins = serverPins,
+                fetchError = fetchError,
+                uploadError = uploadError,
+            )
         repository = GroupPinRepositoryImpl(
             local = local,
             remote = remote,
@@ -490,7 +503,11 @@ private class FakeGroupPinLocalDataSource(
         isPinned: Boolean,
         remoteUpdatedAt: Long,
     ) {
-        appliedRemote += Triple(groupId, isPinned, remoteUpdatedAt)
+        appliedRemote += Triple(
+            first = groupId,
+            second = isPinned,
+            third = remoteUpdatedAt,
+        )
     }
 }
 

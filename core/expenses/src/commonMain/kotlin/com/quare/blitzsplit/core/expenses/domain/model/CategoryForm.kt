@@ -60,7 +60,11 @@ data class CategoryForm(
     fun isNameTakenIn(categories: CategoryTree): Boolean {
         val trimmed = name.trim()
         if (trimmed.isEmpty()) return false
-        return categories.hasGroupName(parentId, trimmed, categoryId) ||
+        return categories.hasGroupName(
+            parentId = parentId,
+            name = trimmed,
+            exceptId = categoryId,
+        ) ||
             categories.all.any { it.app != null && it.parentId == parentId && CategoryNames.isNamed(it, trimmed) }
     }
 

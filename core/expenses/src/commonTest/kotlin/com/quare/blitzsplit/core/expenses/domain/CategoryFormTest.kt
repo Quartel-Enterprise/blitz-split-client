@@ -19,7 +19,12 @@ class CategoryFormTest {
         val parentId = AppCategory.FOOD.key
 
         // When
-        val form = CategoryForm.create(tree, GROUP_ID, parentId, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = parentId,
+            name = "Feira",
+        )
 
         // Then
         assertEquals(AppCategory.FOOD.key, form.parentId)
@@ -38,7 +43,12 @@ class CategoryFormTest {
         val parentId = "praia"
 
         // When
-        val form = CategoryForm.create(tree, GROUP_ID, parentId, "Quiosque")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = parentId,
+            name = "Quiosque",
+        )
 
         // Then
         assertEquals("praia", form.parentId)
@@ -51,7 +61,12 @@ class CategoryFormTest {
         val parentId = AppCategory.FOOD_MARKET.key
 
         // When
-        val form = CategoryForm.create(tree, GROUP_ID, parentId, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = parentId,
+            name = "Feira",
+        )
 
         // Then
         assertNull(form.parentId)
@@ -65,7 +80,12 @@ class CategoryFormTest {
         val parentId = AppCategory.OTHER.key
 
         // When
-        val form = CategoryForm.create(tree, GROUP_ID, parentId, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = parentId,
+            name = "Feira",
+        )
 
         // Then
         assertNull(form.parentId)
@@ -78,7 +98,12 @@ class CategoryFormTest {
         val parentId = "of-a-group-gone"
 
         // When
-        val form = CategoryForm.create(tree, GROUP_ID, parentId, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = parentId,
+            name = "Feira",
+        )
 
         // Then
         assertNull(form.parentId)
@@ -91,7 +116,12 @@ class CategoryFormTest {
         val categories = CategoryTree.of(listOf(praia.copy(isDeleted = true)))
 
         // When
-        val form = CategoryForm.create(categories, GROUP_ID, "praia", "Quiosque")
+        val form = CategoryForm.create(
+            categories = categories,
+            groupId = GROUP_ID,
+            parentId = "praia",
+            name = "Quiosque",
+        )
 
         // Then
         assertNull(form.parentId)
@@ -104,7 +134,12 @@ class CategoryFormTest {
         val name = "  " + "a".repeat(40) + "  "
 
         // When
-        val form = CategoryForm.create(tree, GROUP_ID, null, name)
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = null,
+            name = name,
+        )
 
         // Then
         assertEquals("a".repeat(30), form.name)
@@ -116,7 +151,12 @@ class CategoryFormTest {
         val name = "  Pet  "
 
         // When
-        val form = CategoryForm.create(tree, GROUP_ID, null, name)
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = null,
+            name = name,
+        )
 
         // Then
         assertEquals("Pet", form.name)
@@ -128,7 +168,11 @@ class CategoryFormTest {
         val categoryId = "churrasco"
 
         // When
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, categoryId)
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = categoryId,
+        )
 
         // Then
         assertEquals("churrasco", form?.categoryId)
@@ -147,7 +191,11 @@ class CategoryFormTest {
         val categoryId = "praia"
 
         // When
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, categoryId)
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = categoryId,
+        )
 
         // Then
         assertNull(form?.parentId)
@@ -161,7 +209,11 @@ class CategoryFormTest {
         val categoryId = AppCategory.FOOD_MARKET.key
 
         // When
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, categoryId)
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = categoryId,
+        )
 
         // Then
         assertNull(form)
@@ -173,7 +225,11 @@ class CategoryFormTest {
         val categoryId = "of-a-group-gone"
 
         // When
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, categoryId)
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = categoryId,
+        )
 
         // Then
         assertNull(form)
@@ -185,7 +241,11 @@ class CategoryFormTest {
         val categories = CategoryTree.of(listOf(churrasco.copy(isDeleted = true)))
 
         // When
-        val form = CategoryForm.editingOrNull(categories, GROUP_ID, "churrasco")
+        val form = CategoryForm.editingOrNull(
+            categories = categories,
+            groupId = GROUP_ID,
+            categoryId = "churrasco",
+        )
 
         // Then
         assertNull(form)
@@ -218,7 +278,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN a subcategory WHEN picking an icon THEN nothing changes`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "Feira",
+        )
 
         // When
         val picked = form.withIcon(CategoryIcon.SUN)
@@ -256,7 +321,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN a subcategory WHEN picking no parent THEN it becomes a main category keeping its icon`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "Feira",
+        )
 
         // When
         val moved = form.withParent(tree, null)
@@ -269,7 +339,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN a subcategory WHEN picking an unknown parent THEN it becomes a main category keeping its icon`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "Feira",
+        )
 
         // When
         val moved = form.withParent(tree, "of-a-group-gone")
@@ -309,7 +384,11 @@ class CategoryFormTest {
     fun `GIVEN a main group category without subcategories WHEN putting it inside itself THEN it stays a main one`() {
         // Given
         val categories = CategoryTree.of(listOf(praia))
-        val form = CategoryForm.editingOrNull(categories, GROUP_ID, "praia")!!
+        val form = CategoryForm.editingOrNull(
+            categories = categories,
+            groupId = GROUP_ID,
+            categoryId = "praia",
+        )!!
 
         // When
         val moved = form.withParent(categories, "praia")
@@ -322,7 +401,11 @@ class CategoryFormTest {
     @Test
     fun `GIVEN a main category with subcategories WHEN putting it inside another THEN nothing changes`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "praia")!!
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "praia",
+        )!!
 
         // When
         val moved = form.withParent(tree, AppCategory.FOOD.key)
@@ -347,7 +430,11 @@ class CategoryFormTest {
     @Test
     fun `GIVEN a main group category being edited WHEN listing the parents THEN it is not among them`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "praia")!!
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "praia",
+        )!!
 
         // When
         val parents = form.findParentsIn(tree).map { it.id }
@@ -361,7 +448,11 @@ class CategoryFormTest {
     @Test
     fun `GIVEN a main category with subcategories WHEN asking if the parent is locked THEN it is`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "praia")!!
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "praia",
+        )!!
 
         // When
         val isLocked = form.isParentLockedIn(tree)
@@ -374,7 +465,11 @@ class CategoryFormTest {
     fun `GIVEN a new category or a subcategory WHEN asking if the parent is locked THEN it is not`() {
         // Given
         val new = newMain()
-        val subcategory = CategoryForm.editingOrNull(tree, GROUP_ID, "churrasco")!!
+        val subcategory = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "churrasco",
+        )!!
 
         // When
         val newIsLocked = new.isParentLockedIn(tree)
@@ -388,7 +483,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN a group subcategory with the same name in other case WHEN checking the name THEN it is taken`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, " CHURRASCO ")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = " CHURRASCO ",
+        )
 
         // When
         val isTaken = form.isNameTakenIn(tree)
@@ -401,7 +501,12 @@ class CategoryFormTest {
     fun `GIVEN a group category with accents WHEN checking the name typed without them THEN it is taken`() {
         // Given
         val categories = CategoryTree.of(listOf(churrasco.copy(name = "Café da manhã")))
-        val form = CategoryForm.create(categories, GROUP_ID, AppCategory.FOOD.key, "cafe da manha")
+        val form = CategoryForm.create(
+            categories = categories,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "cafe da manha",
+        )
 
         // When
         val isTaken = form.isNameTakenIn(categories)
@@ -413,7 +518,11 @@ class CategoryFormTest {
     @Test
     fun `GIVEN the category being edited WHEN checking its own name THEN it is not taken`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "churrasco")!!
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "churrasco",
+        )!!
 
         // When
         val isTaken = form.isNameTakenIn(tree)
@@ -425,7 +534,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN a group category under another parent WHEN checking the same name THEN it is not taken`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.HOME.key, "Churrasco")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.HOME.key,
+            name = "Churrasco",
+        )
 
         // When
         val isTaken = form.isNameTakenIn(tree)
@@ -437,7 +551,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN Mercado in Alimentacao WHEN checking mercado there THEN it is taken`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "mercado")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "mercado",
+        )
 
         // When
         val isTaken = form.isNameTakenIn(tree)
@@ -449,7 +568,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN Groceries is the English name of Mercado WHEN checking it in Alimentacao THEN it is taken`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "Groceries")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "Groceries",
+        )
 
         // When
         val isTaken = form.isNameTakenIn(tree)
@@ -461,7 +585,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN Mercado in Alimentacao WHEN checking mercado in Casa THEN it is not taken`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.HOME.key, "Mercado")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.HOME.key,
+            name = "Mercado",
+        )
 
         // When
         val isTaken = form.isNameTakenIn(tree)
@@ -473,7 +602,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN the app main category Alimentacao WHEN checking a new main category with its name THEN it is taken`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, null, "alimentacao")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = null,
+            name = "alimentacao",
+        )
 
         // When
         val isTaken = form.isNameTakenIn(tree)
@@ -533,7 +667,12 @@ class CategoryFormTest {
     @Test
     fun `GIVEN a taken name WHEN asking if it can be saved THEN it cannot`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "Churrasco")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "Churrasco",
+        )
 
         // When
         val canSave = form.canSaveIn(tree)
@@ -554,7 +693,12 @@ class CategoryFormTest {
         assertFalse(canSave)
     }
 
-    private fun newMain(): CategoryForm = CategoryForm.create(tree, GROUP_ID, null, "")
+    private fun newMain(): CategoryForm = CategoryForm.create(
+        categories = tree,
+        groupId = GROUP_ID,
+        parentId = null,
+        name = "",
+    )
 
     private val churrasco = GroupCategory(
         id = "churrasco",

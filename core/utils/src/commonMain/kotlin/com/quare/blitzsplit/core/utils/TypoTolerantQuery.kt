@@ -31,14 +31,24 @@ class TypoTolerantQuery private constructor(
         get() = folded.isEmpty()
 
     // Why: only the exact finds, without the typo tables, so a search pays for typos only when nothing is exact.
-    fun toExactOnly(): TypoTolerantQuery = TypoTolerantQuery(folded, words, allowsTypos = false)
+    fun toExactOnly(): TypoTolerantQuery = TypoTolerantQuery(
+        folded = folded,
+        words = words,
+        allowsTypos = false,
+    )
 
     // Why: null when the query is empty or the text is too far from it.
     fun findIn(text: String): Found? {
         if (isEmpty) return null
         val foldedText = TextFolding.toFolded(text)
         val start = foldedText.indexOf(folded)
-        if (start >= 0) return Found(start, start + folded.length, typos = 0)
+        if (start >= 0) {
+            return Found(
+                start = start,
+                end = start + folded.length,
+                typos = 0,
+            )
+        }
         return findByWordsIn(foldedText)
     }
 
@@ -50,12 +60,20 @@ class TypoTolerantQuery private constructor(
         var end = Int.MIN_VALUE
         var typos = 0
         for (word in words) {
-            val found = closestWordOf(word, text, textWords) ?: return null
+            val found = closestWordOf(
+                word = word,
+                text = text,
+                textWords = textWords,
+            ) ?: return null
             start = minOf(start, found.start)
             end = maxOf(end, found.end)
             typos += found.typos
         }
-        return Found(start, end, typos)
+        return Found(
+            start = start,
+            end = end,
+            typos = typos,
+        )
     }
 
     private fun closestWordOf(
@@ -67,13 +85,33 @@ class TypoTolerantQuery private constructor(
         var closest: Found? = null
         for (range in textWords) {
             val startsWithWord = range.last + 1 - range.first >= word.length &&
-                text.regionMatches(range.first, word, 0, word.length)
+                text.regionMatches(
+                    thisOffset = range.first,
+                    other = word,
+                    otherOffset = 0,
+                    length = word.length,
+                )
             val typos = when {
                 startsWithWord -> 0
+
                 allowed == 0 -> continue
-                else -> prefixTyposOf(word, text, range, allowed) ?: continue
+
+                else -> prefixTyposOf(
+                    word = word,
+                    text = text,
+                    textWord = range,
+                    allowed = allowed,
+                ) ?: continue
             }
-            if (closest == null || typos < closest.typos) closest = Found(range.first, range.last + 1, typos)
+            if (closest == null ||
+                typos < closest.typos
+            ) {
+                closest = Found(
+                    start = range.first,
+                    end = range.last + 1,
+                    typos = typos,
+                )
+            }
             if (typos == 0) break
         }
         return closest

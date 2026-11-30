@@ -76,7 +76,11 @@ internal fun toJsGroupHeader(header: GroupHeader): JsGroupHeader = JsGroupHeader
     isPinned = header.isPinned,
 )
 
-internal fun toJsGroupFace(face: GroupFace): JsGroupFace = JsGroupFace(face.initials, face.color.code, face.photoUrl)
+internal fun toJsGroupFace(face: GroupFace): JsGroupFace = JsGroupFace(
+    initials = face.initials,
+    color = face.color.code,
+    photoUrl = face.photoUrl,
+)
 
 internal fun toJsMemberBalance(balance: MemberBalance): JsMemberBalance = JsMemberBalance(
     receivesMinor = balance.receivesMinor.toDouble(),

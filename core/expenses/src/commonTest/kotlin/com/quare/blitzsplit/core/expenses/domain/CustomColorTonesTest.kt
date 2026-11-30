@@ -30,7 +30,14 @@ class CustomColorTonesTest {
         val tones = colors.mapValues { (_, rgb) -> CustomColor(rgb).toTones() }
 
         // Then
-        tones.forEach { (name, it) -> assertAtLeast(7.0, it.lightContent, it.lightContainer, "$name light content") }
+        tones.forEach { (name, it) ->
+            assertAtLeast(
+                minimum = 7.0,
+                foreground = it.lightContent,
+                background = it.lightContainer,
+                what = "$name light content",
+            )
+        }
     }
 
     @Test
@@ -42,7 +49,14 @@ class CustomColorTonesTest {
         val tones = colors.mapValues { (_, rgb) -> CustomColor(rgb).toTones() }
 
         // Then
-        tones.forEach { (name, it) -> assertAtLeast(7.0, it.darkContent, it.darkContainer, "$name dark content") }
+        tones.forEach { (name, it) ->
+            assertAtLeast(
+                minimum = 7.0,
+                foreground = it.darkContent,
+                background = it.darkContainer,
+                what = "$name dark content",
+            )
+        }
     }
 
     @Test
@@ -66,7 +80,14 @@ class CustomColorTonesTest {
         val tones = colors.mapValues { (_, rgb) -> CustomColor(rgb).toTones() }
 
         // Then
-        tones.forEach { (name, it) -> assertAtLeast(4.5, it.lightData, WHITE, "$name light data") }
+        tones.forEach { (name, it) ->
+            assertAtLeast(
+                minimum = 4.5,
+                foreground = it.lightData,
+                background = WHITE,
+                what = "$name light data",
+            )
+        }
     }
 
     @Test
@@ -78,7 +99,14 @@ class CustomColorTonesTest {
         val tones = colors.mapValues { (_, rgb) -> CustomColor(rgb).toTones() }
 
         // Then
-        tones.forEach { (name, it) -> assertAtLeast(7.0, it.darkData, DARK_CARD, "$name dark data") }
+        tones.forEach { (name, it) ->
+            assertAtLeast(
+                minimum = 7.0,
+                foreground = it.darkData,
+                background = DARK_CARD,
+                what = "$name dark data",
+            )
+        }
     }
 
     @Test

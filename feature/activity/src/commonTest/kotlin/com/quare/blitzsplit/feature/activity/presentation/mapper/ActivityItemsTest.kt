@@ -929,8 +929,11 @@ class ActivityItemsTest {
         )
 
         // When
-        val change = entriesOf(feed, groups, CategoryTree.ofGroups(listOf(beach)))
-            .single()
+        val change = entriesOf(
+            feed = feed,
+            groups = groups,
+            categories = CategoryTree.ofGroups(listOf(beach)),
+        ).single()
             .item.changes
             .single()
 
@@ -1071,7 +1074,11 @@ class ActivityItemsTest {
         )
 
         // When
-        val days = daysOf(items, NOW, TimeZone.UTC)
+        val days = daysOf(
+            items = items,
+            nowMillis = NOW,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf(RelativeDay.TODAY, RelativeDay.YESTERDAY, RelativeDay.OTHER), days.map { it.relativeDay })
@@ -1104,7 +1111,11 @@ class ActivityItemsTest {
         )
 
         // When
-        val days = daysOf(items, NOW, TimeZone.UTC)
+        val days = daysOf(
+            items = items,
+            nowMillis = NOW,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(RelativeDay.TODAY, days.first().relativeDay)
@@ -1124,7 +1135,11 @@ class ActivityItemsTest {
 
         // When
         // Why: a fixed offset, since the browser's tests have no time zone database to read a region from.
-        val days = daysOf(items, NOW, TimeZone.of("UTC-03:00"))
+        val days = daysOf(
+            items = items,
+            nowMillis = NOW,
+            timeZone = TimeZone.of("UTC-03:00"),
+        )
 
         // Then
         assertEquals(RelativeDay.YESTERDAY, days.single().relativeDay)
@@ -1136,7 +1151,11 @@ class ActivityItemsTest {
         val items = emptyList<ActivityItem>()
 
         // When
-        val days = daysOf(items, NOW, TimeZone.UTC)
+        val days = daysOf(
+            items = items,
+            nowMillis = NOW,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertTrue(days.isEmpty())
@@ -1187,13 +1206,33 @@ class ActivityItemsTest {
             events = listOf(
                 simplifyEvent(
                     debtsBefore = listOf(
-                        debt(CARLA_APE, BRUNO_APE, 6_400L),
-                        debt(BRUNO_APE, ME_APE, 6_400L),
-                        debt(ANA_APE, ME_APE, 5_000L),
+                        debt(
+                            from = CARLA_APE,
+                            to = BRUNO_APE,
+                            amountMinor = 6_400L,
+                        ),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 6_400L,
+                        ),
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 5_000L,
+                        ),
                     ),
                     debtsAfter = listOf(
-                        debt(CARLA_APE, ME_APE, 6_400L),
-                        debt(ANA_APE, ME_APE, 5_000L),
+                        debt(
+                            from = CARLA_APE,
+                            to = ME_APE,
+                            amountMinor = 6_400L,
+                        ),
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 5_000L,
+                        ),
                     ),
                 ),
             ),
@@ -1208,8 +1247,16 @@ class ActivityItemsTest {
                 paymentsBefore = 3,
                 paymentsAfter = 2,
                 myChanges = listOf(
-                    debtChange("Carla", 0L, 6_400L),
-                    debtChange("Bruno", 6_400L, 0L),
+                    debtChange(
+                        name = "Carla",
+                        beforeMinor = 0L,
+                        afterMinor = 6_400L,
+                    ),
+                    debtChange(
+                        name = "Bruno",
+                        beforeMinor = 6_400L,
+                        afterMinor = 0L,
+                    ),
                 ),
             ),
             simplification,
@@ -1223,10 +1270,24 @@ class ActivityItemsTest {
             events = listOf(
                 simplifyEvent(
                     code = ActivityEvent.SIMPLIFY_OFF,
-                    debtsBefore = listOf(debt(ME_APE, BRUNO_APE, 3_000L)),
+                    debtsBefore = listOf(
+                        debt(
+                            from = ME_APE,
+                            to = BRUNO_APE,
+                            amountMinor = 3_000L,
+                        ),
+                    ),
                     debtsAfter = listOf(
-                        debt(ME_APE, ANA_APE, 3_000L),
-                        debt(ANA_APE, BRUNO_APE, 3_000L),
+                        debt(
+                            from = ME_APE,
+                            to = ANA_APE,
+                            amountMinor = 3_000L,
+                        ),
+                        debt(
+                            from = ANA_APE,
+                            to = BRUNO_APE,
+                            amountMinor = 3_000L,
+                        ),
                     ),
                 ),
             ),
@@ -1241,8 +1302,16 @@ class ActivityItemsTest {
         // Then
         assertEquals(
             setOf(
-                debtChange("Ana", 0L, -3_000L),
-                debtChange("Bruno", -3_000L, 0L),
+                debtChange(
+                    name = "Ana",
+                    beforeMinor = 0L,
+                    afterMinor = -3_000L,
+                ),
+                debtChange(
+                    name = "Bruno",
+                    beforeMinor = -3_000L,
+                    afterMinor = 0L,
+                ),
             ),
             changes?.toSet(),
         )
@@ -1255,12 +1324,28 @@ class ActivityItemsTest {
             events = listOf(
                 simplifyEvent(
                     debtsBefore = listOf(
-                        debt(ANA_APE, ME_APE, 5_000L),
-                        debt(BRUNO_APE, ME_APE, 2_000L),
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 5_000L,
+                        ),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                        ),
                     ),
                     debtsAfter = listOf(
-                        debt(ANA_APE, ME_APE, 1_000L),
-                        debt(BRUNO_APE, ME_APE, 9_000L),
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 1_000L,
+                        ),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 9_000L,
+                        ),
                     ),
                 ),
             ),
@@ -1275,8 +1360,16 @@ class ActivityItemsTest {
         // Then
         assertEquals(
             listOf(
-                debtChange("Bruno", 2_000L, 9_000L),
-                debtChange("Ana", 5_000L, 1_000L),
+                debtChange(
+                    name = "Bruno",
+                    beforeMinor = 2_000L,
+                    afterMinor = 9_000L,
+                ),
+                debtChange(
+                    name = "Ana",
+                    beforeMinor = 5_000L,
+                    afterMinor = 1_000L,
+                ),
             ),
             changes,
         )
@@ -1289,10 +1382,24 @@ class ActivityItemsTest {
             events = listOf(
                 simplifyEvent(
                     debtsBefore = listOf(
-                        debt(ANA_APE, ME_APE, 5_000L),
-                        debt(BRUNO_APE, CARLA_APE, 2_000L),
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 5_000L,
+                        ),
+                        debt(
+                            from = BRUNO_APE,
+                            to = CARLA_APE,
+                            amountMinor = 2_000L,
+                        ),
                     ),
-                    debtsAfter = listOf(debt(ANA_APE, ME_APE, 5_000L)),
+                    debtsAfter = listOf(
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 5_000L,
+                        ),
+                    ),
                 ),
             ),
         )
@@ -1314,7 +1421,13 @@ class ActivityItemsTest {
             events = listOf(
                 simplifyEvent(
                     debtsBefore = emptyList(),
-                    debtsAfter = listOf(debt(BRUNO_APE, ME_APE, 2_000L)),
+                    debtsAfter = listOf(
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                        ),
+                    ),
                     memberNames = mapOf(BRUNO_APE to "Bruno antigo"),
                 ),
             ),
@@ -1337,7 +1450,13 @@ class ActivityItemsTest {
         val feed = feed(
             events = listOf(
                 simplifyEvent(
-                    debtsBefore = listOf(debt("gone-member", ME_APE, 2_000L)),
+                    debtsBefore = listOf(
+                        debt(
+                            from = "gone-member",
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                        ),
+                    ),
                     debtsAfter = emptyList(),
                     memberNames = mapOf("gone-member" to "Elisa"),
                 ),
@@ -1352,7 +1471,14 @@ class ActivityItemsTest {
             ?.single()
 
         // Then
-        assertEquals(debtChange("Elisa", 2_000L, 0L), change)
+        assertEquals(
+            debtChange(
+                name = "Elisa",
+                beforeMinor = 2_000L,
+                afterMinor = 0L,
+            ),
+            change,
+        )
     }
 
     @Test
@@ -1361,7 +1487,13 @@ class ActivityItemsTest {
         val feed = feed(
             events = listOf(
                 simplifyEvent(
-                    debtsBefore = listOf(debt("gone-member", ME_APE, 2_000L)),
+                    debtsBefore = listOf(
+                        debt(
+                            from = "gone-member",
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                        ),
+                    ),
                     debtsAfter = emptyList(),
                 ),
             ),
@@ -1375,7 +1507,14 @@ class ActivityItemsTest {
             ?.single()
 
         // Then
-        assertEquals(debtChange(null, 2_000L, 0L), change)
+        assertEquals(
+            debtChange(
+                name = null,
+                beforeMinor = 2_000L,
+                afterMinor = 0L,
+            ),
+            change,
+        )
     }
 
     @Test
@@ -1387,10 +1526,24 @@ class ActivityItemsTest {
                     groupId = PRAIA,
                     groupName = "Praia",
                     debtsBefore = listOf(
-                        debt("ana-praia", "me-praia", 5_000L),
-                        debt("bruno-praia", "ana-praia", 5_000L),
+                        debt(
+                            from = "ana-praia",
+                            to = "me-praia",
+                            amountMinor = 5_000L,
+                        ),
+                        debt(
+                            from = "bruno-praia",
+                            to = "ana-praia",
+                            amountMinor = 5_000L,
+                        ),
                     ),
-                    debtsAfter = listOf(debt("bruno-praia", "me-praia", 5_000L)),
+                    debtsAfter = listOf(
+                        debt(
+                            from = "bruno-praia",
+                            to = "me-praia",
+                            amountMinor = 5_000L,
+                        ),
+                    ),
                     memberNames = mapOf("ana-praia" to "Ana", "bruno-praia" to "Bruno", "me-praia" to "Pierre"),
                 ),
             ),
@@ -1444,7 +1597,13 @@ class ActivityItemsTest {
                 event(
                     id = "edit",
                     kind = ActivityKind.GROUP_EDITED,
-                    debtsBefore = listOf(debt(ANA_APE, ME_APE, 5_000L)),
+                    debtsBefore = listOf(
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 5_000L,
+                        ),
+                    ),
                 ),
             ),
         )
@@ -1486,8 +1645,20 @@ class ActivityItemsTest {
         val feed = feed(
             events = listOf(
                 simplifyEvent(
-                    debtsBefore = listOf(debt(BRUNO_APE, ME_APE, 2_000L)),
-                    debtsAfter = listOf(debt(ANA_APE, ME_APE, 2_000L)),
+                    debtsBefore = listOf(
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                        ),
+                    ),
+                    debtsAfter = listOf(
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                        ),
+                    ),
                 ),
             ),
         )
@@ -1846,8 +2017,22 @@ class ActivityItemsTest {
         val feed = feed(
             events = listOf(
                 simplifyEvent(
-                    debtsBefore = listOf(debt(BRUNO_APE, ME_APE, 5_000L, currency = "USD")),
-                    debtsAfter = listOf(debt(BRUNO_APE, ME_APE, 5_000L, currency = "BRL")),
+                    debtsBefore = listOf(
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 5_000L,
+                            currency = "USD",
+                        ),
+                    ),
+                    debtsAfter = listOf(
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 5_000L,
+                            currency = "BRL",
+                        ),
+                    ),
                 ),
             ),
         )
@@ -1861,8 +2046,18 @@ class ActivityItemsTest {
         // Then
         assertEquals(
             listOf(
-                ActivityDebtChange("Bruno", 0L, 5_000L, GroupCurrency.BRL),
-                ActivityDebtChange("Bruno", 5_000L, 0L, GroupCurrency.USD),
+                ActivityDebtChange(
+                    name = "Bruno",
+                    beforeMinor = 0L,
+                    afterMinor = 5_000L,
+                    currency = GroupCurrency.BRL,
+                ),
+                ActivityDebtChange(
+                    name = "Bruno",
+                    beforeMinor = 5_000L,
+                    afterMinor = 0L,
+                    currency = GroupCurrency.USD,
+                ),
             ),
             changes,
         )
@@ -1875,12 +2070,32 @@ class ActivityItemsTest {
             events = listOf(
                 simplifyEvent(
                     debtsBefore = listOf(
-                        debt(BRUNO_APE, ME_APE, 1_000L, currency = "BRL"),
-                        debt(BRUNO_APE, ME_APE, 3_000L, currency = "USD"),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 1_000L,
+                            currency = "BRL",
+                        ),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 3_000L,
+                            currency = "USD",
+                        ),
                     ),
                     debtsAfter = listOf(
-                        debt(BRUNO_APE, ME_APE, 4_000L, currency = "BRL"),
-                        debt(BRUNO_APE, ME_APE, 2_000L, currency = "USD"),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 4_000L,
+                            currency = "BRL",
+                        ),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                            currency = "USD",
+                        ),
                     ),
                 ),
             ),
@@ -1895,8 +2110,18 @@ class ActivityItemsTest {
         // Then
         assertEquals(
             listOf(
-                ActivityDebtChange("Bruno", 1_000L, 4_000L, GroupCurrency.BRL),
-                ActivityDebtChange("Bruno", 3_000L, 2_000L, GroupCurrency.USD),
+                ActivityDebtChange(
+                    name = "Bruno",
+                    beforeMinor = 1_000L,
+                    afterMinor = 4_000L,
+                    currency = GroupCurrency.BRL,
+                ),
+                ActivityDebtChange(
+                    name = "Bruno",
+                    beforeMinor = 3_000L,
+                    afterMinor = 2_000L,
+                    currency = GroupCurrency.USD,
+                ),
             ),
             changes,
         )
@@ -1911,10 +2136,30 @@ class ActivityItemsTest {
                     groupId = FLORIPA,
                     groupName = "Viagem Floripa",
                     debtsAfter = listOf(
-                        debt("diego-floripa", "me-floripa", 1_000L, currency = "JPY"),
-                        debt("diego-floripa", "me-floripa", 2_000L, currency = "EUR"),
-                        debt("diego-floripa", "me-floripa", 3_000L, currency = "USD"),
-                        debt("diego-floripa", "me-floripa", 4_000L, currency = "BRL"),
+                        debt(
+                            from = "diego-floripa",
+                            to = "me-floripa",
+                            amountMinor = 1_000L,
+                            currency = "JPY",
+                        ),
+                        debt(
+                            from = "diego-floripa",
+                            to = "me-floripa",
+                            amountMinor = 2_000L,
+                            currency = "EUR",
+                        ),
+                        debt(
+                            from = "diego-floripa",
+                            to = "me-floripa",
+                            amountMinor = 3_000L,
+                            currency = "USD",
+                        ),
+                        debt(
+                            from = "diego-floripa",
+                            to = "me-floripa",
+                            amountMinor = 4_000L,
+                            currency = "BRL",
+                        ),
                     ),
                 ),
             ),
@@ -1939,10 +2184,27 @@ class ActivityItemsTest {
         val feed = feed(
             events = listOf(
                 simplifyEvent(
-                    debtsBefore = listOf(debt(BRUNO_APE, ME_APE, 2_000L, currency = null)),
+                    debtsBefore = listOf(
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                            currency = null,
+                        ),
+                    ),
                     debtsAfter = listOf(
-                        debt(BRUNO_APE, ME_APE, 2_000L, currency = "BRL"),
-                        debt(ANA_APE, ME_APE, 500L, currency = null),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                            currency = "BRL",
+                        ),
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 500L,
+                            currency = null,
+                        ),
                     ),
                 ),
             ),
@@ -1955,7 +2217,17 @@ class ActivityItemsTest {
             ?.myChanges
 
         // Then
-        assertEquals(listOf(ActivityDebtChange("Ana", 0L, 500L, GroupCurrency.BRL)), changes)
+        assertEquals(
+            listOf(
+                ActivityDebtChange(
+                    name = "Ana",
+                    beforeMinor = 0L,
+                    afterMinor = 500L,
+                    currency = GroupCurrency.BRL,
+                ),
+            ),
+            changes,
+        )
     }
 
     @Test
@@ -1965,11 +2237,33 @@ class ActivityItemsTest {
             events = listOf(
                 simplifyEvent(
                     debtsBefore = listOf(
-                        debt(BRUNO_APE, ME_APE, 1_000L, currency = "BRL"),
-                        debt(BRUNO_APE, ME_APE, 1_000L, currency = "USD"),
-                        debt(ANA_APE, ME_APE, 1_000L, currency = "EUR"),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 1_000L,
+                            currency = "BRL",
+                        ),
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 1_000L,
+                            currency = "USD",
+                        ),
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 1_000L,
+                            currency = "EUR",
+                        ),
                     ),
-                    debtsAfter = listOf(debt(ANA_APE, ME_APE, 1_000L, currency = "EUR")),
+                    debtsAfter = listOf(
+                        debt(
+                            from = ANA_APE,
+                            to = ME_APE,
+                            amountMinor = 1_000L,
+                            currency = "EUR",
+                        ),
+                    ),
                 ),
             ),
         )
@@ -1989,8 +2283,22 @@ class ActivityItemsTest {
             events = listOf(
                 simplifyEvent(
                     groupId = PRAIA,
-                    debtsBefore = listOf(debt(BRUNO_APE, ME_APE, 1_000L, currency = "BRL")),
-                    debtsAfter = listOf(debt(BRUNO_APE, ME_APE, 2_000L, currency = "USD")),
+                    debtsBefore = listOf(
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 1_000L,
+                            currency = "BRL",
+                        ),
+                    ),
+                    debtsAfter = listOf(
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                            currency = "USD",
+                        ),
+                    ),
                 ),
             ),
         )
@@ -2014,15 +2322,41 @@ class ActivityItemsTest {
                 type = GroupType.HOME,
                 color = AvatarColor.PEACH,
                 currency = GroupCurrency.BRL,
-                member(ANA_APE, "Ana", AvatarColor.GREEN, userId = "ana"),
-                member(BRUNO_APE, "Bruno", AvatarColor.LILAC, userId = "bruno"),
+                members = arrayOf(
+                    member(
+                        id = ANA_APE,
+                        name = "Ana",
+                        color = AvatarColor.GREEN,
+                        userId = "ana",
+                    ),
+                    member(
+                        id = BRUNO_APE,
+                        name = "Bruno",
+                        color = AvatarColor.LILAC,
+                        userId = "bruno",
+                    ),
+                ),
             ),
         )
         val feed = feed(
             events = listOf(
                 simplifyEvent(
-                    debtsBefore = listOf(debt(BRUNO_APE, ME_APE, 1_000L, currency = "BRL")),
-                    debtsAfter = listOf(debt(BRUNO_APE, ME_APE, 2_000L, currency = "USD")),
+                    debtsBefore = listOf(
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 1_000L,
+                            currency = "BRL",
+                        ),
+                    ),
+                    debtsAfter = listOf(
+                        debt(
+                            from = BRUNO_APE,
+                            to = ME_APE,
+                            amountMinor = 2_000L,
+                            currency = "USD",
+                        ),
+                    ),
                 ),
             ),
         )
@@ -2043,16 +2377,33 @@ class ActivityItemsTest {
             type = GroupType.HOME,
             color = AvatarColor.PEACH,
             currency = GroupCurrency.BRL,
-            member(
-                ME_APE,
-                "Pierre",
-                AvatarColor.BLUE,
-                userId = "pierre",
-                isMe = true,
+            members = arrayOf(
+                member(
+                    id = ME_APE,
+                    name = "Pierre",
+                    color = AvatarColor.BLUE,
+                    userId = "pierre",
+                    isMe = true,
+                ),
+                member(
+                    id = ANA_APE,
+                    name = "Ana",
+                    color = AvatarColor.GREEN,
+                    userId = "ana",
+                ),
+                member(
+                    id = BRUNO_APE,
+                    name = "Bruno",
+                    color = AvatarColor.LILAC,
+                    userId = "bruno",
+                ),
+                member(
+                    id = CARLA_APE,
+                    name = "Carla",
+                    color = AvatarColor.SAND,
+                    userId = null,
+                ),
             ),
-            member(ANA_APE, "Ana", AvatarColor.GREEN, userId = "ana"),
-            member(BRUNO_APE, "Bruno", AvatarColor.LILAC, userId = "bruno"),
-            member(CARLA_APE, "Carla", AvatarColor.SAND, userId = null),
         ),
         group(
             id = FLORIPA,
@@ -2060,14 +2411,21 @@ class ActivityItemsTest {
             type = GroupType.TRIP,
             color = AvatarColor.GREEN,
             currency = GroupCurrency.USD,
-            member(
-                "me-floripa",
-                "Pierre",
-                AvatarColor.BLUE,
-                userId = "pierre",
-                isMe = true,
+            members = arrayOf(
+                member(
+                    id = "me-floripa",
+                    name = "Pierre",
+                    color = AvatarColor.BLUE,
+                    userId = "pierre",
+                    isMe = true,
+                ),
+                member(
+                    id = "diego-floripa",
+                    name = "Diego",
+                    color = AvatarColor.SAND,
+                    userId = "diego",
+                ),
             ),
-            member("diego-floripa", "Diego", AvatarColor.SAND, userId = "diego"),
         ),
     )
 
@@ -2122,7 +2480,11 @@ class ActivityItemsTest {
     private fun entriesOf(
         feed: ActivityFeed,
         groups: List<Group>,
-    ): List<FeedEntry> = entriesOf(feed, groups, CategoryTree.appOnly)
+    ): List<FeedEntry> = entriesOf(
+        feed = feed,
+        groups = groups,
+        categories = CategoryTree.appOnly,
+    )
 
     private fun feed(
         events: List<ActivityEvent> = emptyList(),

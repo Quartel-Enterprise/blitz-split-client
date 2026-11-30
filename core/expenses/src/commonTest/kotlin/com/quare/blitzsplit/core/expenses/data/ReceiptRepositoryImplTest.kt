@@ -43,7 +43,11 @@ class ReceiptRepositoryImplTest {
         prepareScenario()
 
         // When
-        repository.readReceipt(jpeg, GroupCurrency.EUR, noReceiptCategoryHints)
+        repository.readReceipt(
+            jpeg = jpeg,
+            currency = GroupCurrency.EUR,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         assertEquals(
@@ -66,7 +70,11 @@ class ReceiptRepositoryImplTest {
         val hints = ReceiptCategoryHints.of(CategoryTree.of(listOf(pet, racao, reforma)), emptyList())
 
         // When
-        repository.readReceipt(jpeg, GroupCurrency.BRL, hints)
+        repository.readReceipt(
+            jpeg = jpeg,
+            currency = GroupCurrency.BRL,
+            hints = hints,
+        )
 
         // Then
         assertEquals(
@@ -108,7 +116,11 @@ class ReceiptRepositoryImplTest {
         )
 
         // When
-        repository.readReceipt(jpeg, GroupCurrency.BRL, hints)
+        repository.readReceipt(
+            jpeg = jpeg,
+            currency = GroupCurrency.BRL,
+            hints = hints,
+        )
 
         // Then
         assertEquals(
@@ -146,7 +158,11 @@ class ReceiptRepositoryImplTest {
         )
 
         // When
-        repository.readReceipt(jpeg, GroupCurrency.BRL, hints)
+        repository.readReceipt(
+            jpeg = jpeg,
+            currency = GroupCurrency.BRL,
+            hints = hints,
+        )
 
         // Then
         assertEquals(
@@ -169,7 +185,11 @@ class ReceiptRepositoryImplTest {
             val hints = ReceiptCategoryHints.of(CategoryTree.of(listOf(pet, reforma)), emptyList())
 
             // When
-            val result = repository.readReceipt(jpeg, GroupCurrency.BRL, hints)
+            val result = repository.readReceipt(
+                jpeg = jpeg,
+                currency = GroupCurrency.BRL,
+                hints = hints,
+            )
 
             // Then
             assertEquals("pet", result.getOrThrow()?.categoryId)
@@ -183,7 +203,11 @@ class ReceiptRepositoryImplTest {
             val hints = ReceiptCategoryHints.of(CategoryTree.of(listOf(pet, reforma)), emptyList())
 
             // When
-            val result = repository.readReceipt(jpeg, GroupCurrency.BRL, hints)
+            val result = repository.readReceipt(
+                jpeg = jpeg,
+                currency = GroupCurrency.BRL,
+                hints = hints,
+            )
 
             // Then
             assertEquals("reforma", result.getOrThrow()?.categoryId)
@@ -197,7 +221,11 @@ class ReceiptRepositoryImplTest {
             val hints = ReceiptCategoryHints.of(CategoryTree.of(listOf(pet)), emptyList())
 
             // When
-            val result = repository.readReceipt(jpeg, GroupCurrency.BRL, hints)
+            val result = repository.readReceipt(
+                jpeg = jpeg,
+                currency = GroupCurrency.BRL,
+                hints = hints,
+            )
 
             // Then
             val reading = assertNotNull(result.getOrThrow())
@@ -212,7 +240,11 @@ class ReceiptRepositoryImplTest {
             prepareScenario(answer = supermarketDto.copy(category = "pet"))
 
             // When
-            val result = repository.readReceipt(jpeg, GroupCurrency.BRL, noReceiptCategoryHints)
+            val result = repository.readReceipt(
+                jpeg = jpeg,
+                currency = GroupCurrency.BRL,
+                hints = noReceiptCategoryHints,
+            )
 
             // Then
             assertNull(assertNotNull(result.getOrThrow()).categoryId)
@@ -224,7 +256,11 @@ class ReceiptRepositoryImplTest {
         prepareScenario(answer = supermarketDto)
 
         // When
-        val result = repository.readReceipt(jpeg, GroupCurrency.BRL, noReceiptCategoryHints)
+        val result = repository.readReceipt(
+            jpeg = jpeg,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         assertEquals(
@@ -232,7 +268,11 @@ class ReceiptRepositoryImplTest {
                 totalMinor = 8_743L,
                 description = "Supermercado Bom Preço",
                 categoryId = "food.market",
-                date = LocalDate(2026, 10, 30),
+                date = LocalDate(
+                    year = 2026,
+                    month = 10,
+                    day = 30,
+                ),
                 time = LocalTime(19, 42),
                 items = listOf(
                     ReceiptItem(
@@ -258,7 +298,11 @@ class ReceiptRepositoryImplTest {
         prepareScenario(answer = null)
 
         // When
-        val result = repository.readReceipt(jpeg, GroupCurrency.BRL, noReceiptCategoryHints)
+        val result = repository.readReceipt(
+            jpeg = jpeg,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         assertTrue(result.isSuccess)
@@ -271,7 +315,11 @@ class ReceiptRepositoryImplTest {
         prepareScenario(answer = supermarketDto.copy(totalMinor = 0L))
 
         // When
-        val result = repository.readReceipt(jpeg, GroupCurrency.BRL, noReceiptCategoryHints)
+        val result = repository.readReceipt(
+            jpeg = jpeg,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         assertTrue(result.isSuccess)
@@ -284,7 +332,11 @@ class ReceiptRepositoryImplTest {
         prepareScenario(error = IllegalStateException("offline"))
 
         // When
-        val result = repository.readReceipt(jpeg, GroupCurrency.BRL, noReceiptCategoryHints)
+        val result = repository.readReceipt(
+            jpeg = jpeg,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         assertIs<IllegalStateException>(result.exceptionOrNull())
@@ -296,7 +348,11 @@ class ReceiptRepositoryImplTest {
         prepareScenario(error = RuntimeException("429 Too Many Requests"))
 
         // When
-        val result = repository.readReceipt(jpeg, GroupCurrency.BRL, noReceiptCategoryHints)
+        val result = repository.readReceipt(
+            jpeg = jpeg,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         assertTrue(result.isFailure)
@@ -309,7 +365,11 @@ class ReceiptRepositoryImplTest {
 
         // When
         val failure = assertFailsWith<CancellationException> {
-            repository.readReceipt(jpeg, GroupCurrency.BRL, noReceiptCategoryHints)
+            repository.readReceipt(
+                jpeg = jpeg,
+                currency = GroupCurrency.BRL,
+                hints = noReceiptCategoryHints,
+            )
         }
 
         // Then

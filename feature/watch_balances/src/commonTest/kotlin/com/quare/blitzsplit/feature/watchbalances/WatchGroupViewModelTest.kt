@@ -61,25 +61,90 @@ class WatchGroupViewModelTest {
 
     // Why: in Floripa, in reais, you owe Carla R$ 98,00 and Ana owes you R$ 30,00.
     private val youOweCarla = balances(
-        person("Carla", pair(FLORIPA, "carla", -9_800L), pair(APE, "carla-ape", 50_000L), face = carlaFace),
-        person("Ana", pair(FLORIPA, "ana", 3_000L)),
-        person(
-            "Carla",
-            pair(FLORIPA, "carla", -100_000L),
-            currency = GroupCurrency.USD,
-            face = carlaFace,
+        people = arrayOf(
+            person(
+                name = "Carla",
+                groups = arrayOf(
+                    pair(
+                        groupId = FLORIPA,
+                        memberId = "carla",
+                        amountMinor = -9_800L,
+                    ),
+                    pair(
+                        groupId = APE,
+                        memberId = "carla-ape",
+                        amountMinor = 50_000L,
+                    ),
+                ),
+                face = carlaFace,
+            ),
+            person(
+                "Ana",
+                pair(
+                    groupId = FLORIPA,
+                    memberId = "ana",
+                    amountMinor = 3_000L,
+                ),
+            ),
+            person(
+                name = "Carla",
+                groups = arrayOf(
+                    pair(
+                        groupId = FLORIPA,
+                        memberId = "carla",
+                        amountMinor = -100_000L,
+                    ),
+                ),
+                currency = GroupCurrency.USD,
+                face = carlaFace,
+            ),
         ),
     )
 
     // Why: in Floripa, in reais, you owe Carla R$ 98,00 and Bia R$ 20,00.
     private val youOweTwo = balances(
-        person("Carla", pair(FLORIPA, "carla", -9_800L), face = carlaFace),
-        person("Bia", pair(FLORIPA, "bia", -2_000L)),
+        person(
+            name = "Carla",
+            groups = arrayOf(
+                pair(
+                    groupId = FLORIPA,
+                    memberId = "carla",
+                    amountMinor = -9_800L,
+                ),
+            ),
+            face = carlaFace,
+        ),
+        person(
+            "Bia",
+            pair(
+                groupId = FLORIPA,
+                memberId = "bia",
+                amountMinor = -2_000L,
+            ),
+        ),
     )
 
-    private val onlyOwedToYou = balances(person("Ana", pair(FLORIPA, "ana", 3_000L)))
+    private val onlyOwedToYou = balances(
+        person(
+            "Ana",
+            pair(
+                groupId = FLORIPA,
+                memberId = "ana",
+                amountMinor = 3_000L,
+            ),
+        ),
+    )
 
-    private val settled = balances(person("Carla", pair(APE, "carla-ape", 50_000L)))
+    private val settled = balances(
+        person(
+            "Carla",
+            pair(
+                groupId = APE,
+                memberId = "carla-ape",
+                amountMinor = 50_000L,
+            ),
+        ),
+    )
 
     private val carlaDebt = WatchDebt(
         memberId = "carla",
@@ -125,7 +190,18 @@ class WatchGroupViewModelTest {
     fun `GIVEN someone no longer in the group WHEN it opens THEN their pair shows without a name`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(balances = balances(person(null, pair(FLORIPA, "gone", -4_000L))))
+            prepareScenario(
+                balances = balances(
+                    person(
+                        null,
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "gone",
+                            amountMinor = -4_000L,
+                        ),
+                    ),
+                ),
+            )
 
             // When
             val debt = viewModel.uiState.value.debts
@@ -158,7 +234,7 @@ class WatchGroupViewModelTest {
                 money = mapOf(
                     FLORIPA to moneyWith(
                         settlement(
-                            FLORIPA,
+                            groupId = FLORIPA,
                             isPending = true,
                             currency = GroupCurrency.USD,
                         ),
@@ -570,7 +646,16 @@ class WatchGroupViewModelTest {
         prepareScenario()
 
         // When
-        peopleBalances.value = balances(person("Ana", pair(APE, "ana-ape", 3_000L)))
+        peopleBalances.value = balances(
+            person(
+                "Ana",
+                pair(
+                    groupId = APE,
+                    memberId = "ana-ape",
+                    amountMinor = 3_000L,
+                ),
+            ),
+        )
 
         // Then
         assertEquals(listOf(Route.Home, Route.WatchBalances), navigator.backStack.value)
@@ -615,8 +700,25 @@ class WatchGroupViewModelTest {
 
             // When
             peopleBalances.value = balances(
-                person("Carla", pair(FLORIPA, "carla", -5_000L), face = carlaFace),
-                person("Ana", pair(FLORIPA, "ana", 3_000L)),
+                person(
+                    name = "Carla",
+                    groups = arrayOf(
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = -5_000L,
+                        ),
+                    ),
+                    face = carlaFace,
+                ),
+                person(
+                    "Ana",
+                    pair(
+                        groupId = FLORIPA,
+                        memberId = "ana",
+                        amountMinor = 3_000L,
+                    ),
+                ),
             )
 
             // Then
@@ -661,7 +763,16 @@ class WatchGroupViewModelTest {
             route = route,
             navigator = navigator,
             recordSettlement = { groupId, fromMemberId, toMemberId, amountMinor, currency, method, paidAt ->
-                recordedCalls += RecordedCall(groupId, fromMemberId, toMemberId, amountMinor, currency, method, paidAt)
+                recordedCalls +=
+                    RecordedCall(
+                        groupId = groupId,
+                        fromMemberId = fromMemberId,
+                        toMemberId = toMemberId,
+                        amountMinor = amountMinor,
+                        currency = currency,
+                        method = method,
+                        paidAt = paidAt,
+                    )
                 recordGate?.await()
                 recordResult
             },

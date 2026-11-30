@@ -104,7 +104,15 @@ class FakeBillShareLinkRepository(
     ): Result<SharedBillComment> {
         commentGate?.await()
         commentError?.let { return Result.failure(it) }
-        postedComments += PostedSharedBillComment(code, id, body, threadId, replyToName, authorName)
+        postedComments +=
+            PostedSharedBillComment(
+                code = code,
+                id = id,
+                body = body,
+                threadId = threadId,
+                replyToName = replyToName,
+                authorName = authorName,
+            )
         return Result.success(commentOutcome)
     }
 
@@ -115,7 +123,11 @@ class FakeBillShareLinkRepository(
     ): Result<SharedBillComment> {
         changeGate?.await()
         changeError?.let { return Result.failure(it) }
-        editedComments += Triple(code, id, body)
+        editedComments += Triple(
+            first = code,
+            second = id,
+            third = body,
+        )
         return Result.success(changeOutcome)
     }
 
@@ -136,7 +148,11 @@ class FakeBillShareLinkRepository(
     ): Result<SharedBillComment> {
         changeGate?.await()
         changeError?.let { return Result.failure(it) }
-        likedComments += Triple(code, id, isLiked)
+        likedComments += Triple(
+            first = code,
+            second = id,
+            third = isLiked,
+        )
         return Result.success(changeOutcome)
     }
 

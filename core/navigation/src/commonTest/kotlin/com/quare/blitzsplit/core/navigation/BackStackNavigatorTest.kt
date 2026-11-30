@@ -144,7 +144,7 @@ class BackStackNavigatorTest {
         prepareScenario(startRoute = Route.Groups)
         navigator.navigate(
             Route.GroupDetail(
-                "trip",
+                groupId = "trip",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -156,7 +156,7 @@ class BackStackNavigatorTest {
         navigator.replaceAbove(
             size = 1,
             route = Route.GroupDetail(
-                "flat",
+                groupId = "flat",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -168,7 +168,7 @@ class BackStackNavigatorTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    "flat",
+                    groupId = "flat",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -199,14 +199,14 @@ class BackStackNavigatorTest {
         prepareScenario(startRoute = Route.Home)
         navigator.navigate(
             Route.GroupDetail(
-                "trip",
+                groupId = "trip",
                 joinedAs = null,
                 tab = GroupTab.MEMBERS,
                 isOverBill = false,
             ),
         )
         val group = Route.GroupDetail(
-            "flat",
+            groupId = "flat",
             joinedAs = null,
             tab = GroupTab.EXPENSES,
             isOverBill = false,

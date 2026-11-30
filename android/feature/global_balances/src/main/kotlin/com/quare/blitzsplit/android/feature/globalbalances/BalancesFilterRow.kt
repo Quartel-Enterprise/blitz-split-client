@@ -105,7 +105,11 @@ private fun SegmentAmountText(
     val money = rememberMoneyFormatter(total.currency)
     val amountMinor = amountOf(filter, total)
     AmountText(
-        text = segmentTextOf(filter, amountMinor, money),
+        text = segmentTextOf(
+            filter = filter,
+            amountMinor = amountMinor,
+            money = money,
+        ),
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold,
         color = when {
@@ -140,7 +144,19 @@ private fun labelOf(filter: BalancesFilter): Int = when (filter) {
 }
 
 private fun shapeOf(index: Int): RoundedCornerShape = when (index) {
-    0 -> RoundedCornerShape(outerCorner, innerCorner, innerCorner, outerCorner)
-    BalancesFilter.entries.lastIndex -> RoundedCornerShape(innerCorner, outerCorner, outerCorner, innerCorner)
+    0 -> RoundedCornerShape(
+        topStart = outerCorner,
+        topEnd = innerCorner,
+        bottomEnd = innerCorner,
+        bottomStart = outerCorner,
+    )
+
+    BalancesFilter.entries.lastIndex -> RoundedCornerShape(
+        topStart = innerCorner,
+        topEnd = outerCorner,
+        bottomEnd = outerCorner,
+        bottomStart = innerCorner,
+    )
+
     else -> RoundedCornerShape(innerCorner)
 }

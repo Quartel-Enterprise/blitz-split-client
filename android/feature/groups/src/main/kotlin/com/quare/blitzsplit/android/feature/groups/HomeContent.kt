@@ -198,17 +198,41 @@ private fun HomePane(
         homeLayout == HomeLayout.TWO_COLUMNS -> Row(modifier = Modifier.fillMaxSize()) {
             val firstWidth = if (metrics.isCompact) phoneFirstColumnWidth else tabletFirstColumnWidth
             ScrollingColumn(modifier = Modifier.width(firstWidth + metrics.gutter * 2)) {
-                HomeFirstColumn(state, onEvent, metrics)
+                HomeFirstColumn(
+                    state = state,
+                    onEvent = onEvent,
+                    metrics = metrics,
+                )
             }
             ScrollingColumn(modifier = Modifier.weight(1f)) {
-                HomeSecondColumn(state, onEvent, metrics)
+                HomeSecondColumn(
+                    state = state,
+                    onEvent = onEvent,
+                    metrics = metrics,
+                )
             }
         }
 
         // Why: the book's halves meet on the hinge, which neither column crosses.
         homeLayout == HomeLayout.BOOK -> TwoHalvesLayout(
-            start = { ScrollingColumn { HomeFirstColumn(state, onEvent, metrics) } },
-            end = { ScrollingColumn { HomeSecondColumn(state, onEvent, metrics) } },
+            start = {
+                ScrollingColumn {
+                    HomeFirstColumn(
+                        state = state,
+                        onEvent = onEvent,
+                        metrics = metrics,
+                    )
+                }
+            },
+            end = {
+                ScrollingColumn {
+                    HomeSecondColumn(
+                        state = state,
+                        onEvent = onEvent,
+                        metrics = metrics,
+                    )
+                }
+            },
             modifier = Modifier.fillMaxSize(),
         )
 
@@ -217,8 +241,16 @@ private fun HomePane(
             top = {
                 Row(modifier = Modifier.fillMaxSize()) {
                     ScrollingColumn(modifier = Modifier.weight(1f)) {
-                        HomeColumnHeader(state, onEvent, metrics)
-                        HomePeopleSection(state, onEvent, metrics)
+                        HomeColumnHeader(
+                            state = state,
+                            onEvent = onEvent,
+                            metrics = metrics,
+                        )
+                        HomePeopleSection(
+                            state = state,
+                            onEvent = onEvent,
+                            metrics = metrics,
+                        )
                         HomeSummaryCard(
                             state = state,
                             onEvent = onEvent,
@@ -227,17 +259,29 @@ private fun HomePane(
                         )
                     }
                     ScrollingColumn(modifier = Modifier.weight(1f)) {
-                        HomeGroupsSection(state, onEvent, metrics)
+                        HomeGroupsSection(
+                            state = state,
+                            onEvent = onEvent,
+                            metrics = metrics,
+                        )
                     }
                 }
             },
             bottom = {
                 Row(modifier = Modifier.fillMaxSize()) {
                     ScrollingColumn(modifier = Modifier.weight(1f)) {
-                        HomeShortcutsSection(state, onEvent, metrics)
+                        HomeShortcutsSection(
+                            state = state,
+                            onEvent = onEvent,
+                            metrics = metrics,
+                        )
                     }
                     ScrollingColumn(modifier = Modifier.weight(1f)) {
-                        HomeBillsSection(state, onEvent, metrics)
+                        HomeBillsSection(
+                            state = state,
+                            onEvent = onEvent,
+                            metrics = metrics,
+                        )
                     }
                 }
             },
@@ -278,16 +322,32 @@ private fun HomeSingleColumn(
                 state = state,
                 modifier = Modifier.padding(horizontal = metrics.gutter),
             )
-            HomePeopleSection(state, onEvent, metrics)
+            HomePeopleSection(
+                state = state,
+                onEvent = onEvent,
+                metrics = metrics,
+            )
             HomeSummaryCard(
                 state = state,
                 onEvent = onEvent,
                 metrics = metrics,
                 modifier = Modifier.padding(horizontal = metrics.gutter),
             )
-            HomeShortcutsSection(state, onEvent, metrics)
-            HomeGroupsSection(state, onEvent, metrics)
-            HomeBillsSection(state, onEvent, metrics)
+            HomeShortcutsSection(
+                state = state,
+                onEvent = onEvent,
+                metrics = metrics,
+            )
+            HomeGroupsSection(
+                state = state,
+                onEvent = onEvent,
+                metrics = metrics,
+            )
+            HomeBillsSection(
+                state = state,
+                onEvent = onEvent,
+                metrics = metrics,
+            )
             BottomClearanceSpacer(splitBillFabClearance)
         }
     }
@@ -300,15 +360,27 @@ private fun ColumnScope.HomeFirstColumn(
     onEvent: (HomeUiEvent) -> Unit,
     metrics: HomeMetrics,
 ) {
-    HomeColumnHeader(state, onEvent, metrics)
-    HomePeopleSection(state, onEvent, metrics)
+    HomeColumnHeader(
+        state = state,
+        onEvent = onEvent,
+        metrics = metrics,
+    )
+    HomePeopleSection(
+        state = state,
+        onEvent = onEvent,
+        metrics = metrics,
+    )
     HomeSummaryCard(
         state = state,
         onEvent = onEvent,
         metrics = metrics,
         modifier = Modifier.padding(horizontal = metrics.gutter),
     )
-    HomeShortcutsSection(state, onEvent, metrics)
+    HomeShortcutsSection(
+        state = state,
+        onEvent = onEvent,
+        metrics = metrics,
+    )
 }
 
 // Why: the groups and the latest bills, a little lower, level with the first column's sections.
@@ -318,8 +390,16 @@ private fun ColumnScope.HomeSecondColumn(
     onEvent: (HomeUiEvent) -> Unit,
     metrics: HomeMetrics,
 ) {
-    HomeGroupsSection(state, onEvent, metrics)
-    HomeBillsSection(state, onEvent, metrics)
+    HomeGroupsSection(
+        state = state,
+        onEvent = onEvent,
+        metrics = metrics,
+    )
+    HomeBillsSection(
+        state = state,
+        onEvent = onEvent,
+        metrics = metrics,
+    )
 }
 
 // Why: the shortcuts, and the recovery code's or the notifications' card under them while it shows.

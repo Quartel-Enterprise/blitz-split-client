@@ -12,12 +12,8 @@ import com.quare.blitzsplit.core.model.GroupTab
 import com.quare.blitzsplit.core.navigation.Route
 import com.quare.blitzsplit.core.presentation.bridge.FlowWatcher
 import com.quare.blitzsplit.core.presentation.bridge.ViewModelHolder
-import com.quare.blitzsplit.feature.groupdetail.presentation.model.DayEntry
-import com.quare.blitzsplit.feature.groupdetail.presentation.model.ExpenseDay
-import com.quare.blitzsplit.feature.groupdetail.presentation.model.ExpenseRow
 import com.quare.blitzsplit.feature.groupdetail.presentation.model.GroupDetailUiAction
 import com.quare.blitzsplit.feature.groupdetail.presentation.model.GroupDetailUiEvent
-import com.quare.blitzsplit.feature.groupdetail.presentation.model.PaymentRow
 import com.quare.blitzsplit.feature.groupdetail.presentation.viewmodel.GroupDetailViewModel
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
@@ -227,8 +223,13 @@ class GroupDetailPresenter(
                         mapCategory = teach.mapCategory?.let(::toJsCategory),
                         mapCategoryParent = teach.mapCategoryParent?.let(::toJsCategory),
                         words = teach.words
-                            .map { JsTeachWord(it.term, it.key, it.currentCategory?.let(::toJsCategory)) }
-                            .toTypedArray(),
+                            .map {
+                                JsTeachWord(
+                                    term = it.term,
+                                    key = it.key,
+                                    currentCategory = it.currentCategory?.let(::toJsCategory),
+                                )
+                            }.toTypedArray(),
                         selectedKey = teach.selectedKey,
                         isPickingWord = teach.isPickingWord,
                         isSaving = teach.isSaving,
@@ -272,7 +273,11 @@ class GroupDetailPresenter(
     // Why: the file "Export group data" made, which the page downloads.
     fun observeExports(onExport: (JsGroupExportFile) -> Unit): JsWatch {
         val files = viewModel.uiAction.filterIsInstance<GroupDetailUiAction.SaveExport>().map { action ->
-            JsGroupExportFile(action.file.fileName, action.file.mimeType, action.file.bytes)
+            JsGroupExportFile(
+                fileName = action.file.fileName,
+                mimeType = action.file.mimeType,
+                bytes = action.file.bytes,
+            )
         }
         val watch = FlowWatcher(files).observe(onExport)
         return JsWatch(watch::cancel)
@@ -534,52 +539,6 @@ class GroupDetailPresenter(
         holder.clear()
     }
 }
-
-private fun toJsExpenseDay(day: ExpenseDay): JsExpenseDay = JsExpenseDay(
-    dayStartMillis = day.dayStartMillis.toDouble(),
-    relativeDay = toJsRelativeDay(day.relativeDay),
-    entries = day.entries.map(::toJsDayEntry).toTypedArray(),
-)
-
-private fun toJsDayEntry(entry: DayEntry): JsDayEntry = JsDayEntry(
-    id = entry.id,
-    expense = (entry as? ExpenseRow)?.let(::toJsExpenseRow),
-    payment = (entry as? PaymentRow)?.let(::toJsPaymentRow),
-)
-
-private fun toJsExpenseRow(row: ExpenseRow): JsExpenseRow = JsExpenseRow(
-    id = row.id,
-    description = row.description,
-    spentAt = row.spentAt.toDouble(),
-    payers = row.payers
-        .map {
-            JsExpenseRowPayer(
-                name = it.name,
-                isMe = it.isMe,
-            )
-        }.toTypedArray(),
-    totalMinor = row.totalMinor.toDouble(),
-    currency = row.currency.code,
-    fractionDigits = row.currency.fractionDigits,
-    myBalanceMinor = row.myBalanceMinor?.toDouble(),
-    category = toJsCategory(row.category),
-    isPending = row.isPending,
-)
-
-private fun toJsPaymentRow(row: PaymentRow): JsPaymentRow = JsPaymentRow(
-    id = row.id,
-    paidAt = row.paidAt.toDouble(),
-    paidDay = toJsRelativeDay(row.paidDay),
-    fromName = row.fromName,
-    fromIsMe = row.fromIsMe,
-    toName = row.toName,
-    toIsMe = row.toIsMe,
-    amountMinor = row.amountMinor.toDouble(),
-    currency = row.currency.code,
-    fractionDigits = row.currency.fractionDigits,
-    method = row.method.code,
-    isPending = row.isPending,
-)
 
 internal fun toJsGroupTab(tab: GroupTab): String = when (tab) {
     GroupTab.EXPENSES -> "expenses"

@@ -7,7 +7,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 class PushLinkTest {
-    private val billRoute = Route.BillDetail(GROUP_ID, TARGET_ID, focusCommentId = null)
+    private val billRoute = Route.BillDetail(
+        groupId = GROUP_ID,
+        expenseId = TARGET_ID,
+        focusCommentId = null,
+    )
 
     @Test
     fun `GIVEN a link with every parameter WHEN reading it THEN keeps the kind event group and target`() {
@@ -18,7 +22,15 @@ class PushLinkTest {
         val link = PushLink.of(url)
 
         // Then
-        assertEquals(PushLink("bill_created", EVENT_ID, GROUP_ID, TARGET_ID), link)
+        assertEquals(
+            PushLink(
+                kind = "bill_created",
+                eventId = EVENT_ID,
+                groupId = GROUP_ID,
+                targetId = TARGET_ID,
+            ),
+            link,
+        )
     }
 
     @Test
@@ -30,7 +42,15 @@ class PushLinkTest {
         val link = PushLink.of(url)
 
         // Then
-        assertEquals(PushLink("bill_edited", EVENT_ID, GROUP_ID, TARGET_ID), link)
+        assertEquals(
+            PushLink(
+                kind = "bill_edited",
+                eventId = EVENT_ID,
+                groupId = GROUP_ID,
+                targetId = TARGET_ID,
+            ),
+            link,
+        )
     }
 
     @Test
@@ -44,9 +64,9 @@ class PushLinkTest {
         // Then
         assertEquals(
             PushLink(
-                "charge_sent",
+                kind = "charge_sent",
                 eventId = null,
-                GROUP_ID,
+                groupId = GROUP_ID,
                 targetId = null,
             ),
             link,
@@ -64,9 +84,9 @@ class PushLinkTest {
         // Then
         assertEquals(
             PushLink(
-                "member_joined",
+                kind = "member_joined",
                 eventId = null,
-                GROUP_ID,
+                groupId = GROUP_ID,
                 targetId = null,
             ),
             link,
@@ -84,9 +104,9 @@ class PushLinkTest {
         // Then
         assertEquals(
             PushLink(
-                "payment_undone",
+                kind = "payment_undone",
                 eventId = null,
-                GROUP_ID,
+                groupId = GROUP_ID,
                 targetId = null,
             ),
             link,
@@ -104,9 +124,9 @@ class PushLinkTest {
         // Then
         assertEquals(
             PushLink(
-                "added_to_group",
+                kind = "added_to_group",
                 eventId = null,
-                GROUP_ID,
+                groupId = GROUP_ID,
                 targetId = null,
             ),
             link,
@@ -122,7 +142,15 @@ class PushLinkTest {
         val link = PushLink.of(url)
 
         // Then
-        assertEquals(PushLink("comment_added", eventId = null, GROUP_ID, TARGET_ID), link)
+        assertEquals(
+            PushLink(
+                kind = "comment_added",
+                eventId = null,
+                groupId = GROUP_ID,
+                targetId = TARGET_ID,
+            ),
+            link,
+        )
     }
 
     @Test
@@ -136,7 +164,7 @@ class PushLinkTest {
         // Then
         assertEquals(
             PushLink(
-                "settle_reminders",
+                kind = "settle_reminders",
                 eventId = null,
                 groupId = null,
                 targetId = null,
@@ -156,7 +184,7 @@ class PushLinkTest {
         // Then
         assertEquals(
             PushLink(
-                "bill_created",
+                kind = "bill_created",
                 eventId = null,
                 groupId = null,
                 targetId = null,
@@ -174,7 +202,15 @@ class PushLinkTest {
         val link = PushLink.of(url)
 
         // Then
-        assertEquals(PushLink("bill_created", eventId = null, GROUP_ID, TARGET_ID), link)
+        assertEquals(
+            PushLink(
+                kind = "bill_created",
+                eventId = null,
+                groupId = GROUP_ID,
+                targetId = TARGET_ID,
+            ),
+            link,
+        )
     }
 
     @Test
@@ -567,7 +603,7 @@ class PushLinkTest {
     }
 
     private fun groupRoute(tab: GroupTab): Route = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = tab,
         isOverBill = false,
@@ -590,7 +626,12 @@ class PushLinkTest {
         kind: String,
         groupId: String? = GROUP_ID,
         targetId: String? = TARGET_ID,
-    ): PushLink = PushLink(kind, EVENT_ID, groupId, targetId)
+    ): PushLink = PushLink(
+        kind = kind,
+        eventId = EVENT_ID,
+        groupId = groupId,
+        targetId = targetId,
+    )
 
     private companion object {
         const val EVENT_ID = "event-1"

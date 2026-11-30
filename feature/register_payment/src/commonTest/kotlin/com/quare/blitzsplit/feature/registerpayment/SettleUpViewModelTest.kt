@@ -113,8 +113,18 @@ class SettleUpViewModelTest {
         // Given
         prepareScenario(
             bills = listOf(
-                owes(FLORIPA, ME_FLORIPA, CARLA_FLORIPA, 5_000L),
-                owes(APE, CARLA_APE, ME_APE, 1_000L),
+                owes(
+                    groupId = FLORIPA,
+                    fromMemberId = ME_FLORIPA,
+                    toMemberId = CARLA_FLORIPA,
+                    amountMinor = 5_000L,
+                ),
+                owes(
+                    groupId = APE,
+                    fromMemberId = CARLA_APE,
+                    toMemberId = ME_APE,
+                    amountMinor = 1_000L,
+                ),
             ),
         )
 
@@ -182,7 +192,7 @@ class SettleUpViewModelTest {
             )
             assertEquals(
                 RecordedPayment.SettledUp(
-                    recorded.map { it.id },
+                    settlementIds = recorded.map { it.id },
                     personName = "Carla",
                     isPaidByMe = false,
                 ),
@@ -212,7 +222,16 @@ class SettleUpViewModelTest {
     fun `GIVEN a settling up in one group WHEN paying part of it THEN records that part in its group`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(bills = listOf(owes(FLORIPA, CARLA_FLORIPA, ME_FLORIPA, 9_840L)))
+            prepareScenario(
+                bills = listOf(
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = CARLA_FLORIPA,
+                        toMemberId = ME_FLORIPA,
+                        amountMinor = 9_840L,
+                    ),
+                ),
+            )
             viewModel.onEvent(RegisterPaymentUiEvent.OnAmountChanged("40,00"))
 
             // When
@@ -285,7 +304,14 @@ class SettleUpViewModelTest {
     fun `GIVEN you owe Carla in one group WHEN settling up opens THEN names that group`() = runTest(testDispatcher) {
         // Given
         prepareScenario(
-            bills = listOf(owes(APE, ME_APE, CARLA_APE, 9_800L)),
+            bills = listOf(
+                owes(
+                    groupId = APE,
+                    fromMemberId = ME_APE,
+                    toMemberId = CARLA_APE,
+                    amountMinor = 9_800L,
+                ),
+            ),
             carlaKeys = listOf(carlaPhoneKey),
         )
 
@@ -372,7 +398,7 @@ class SettleUpViewModelTest {
             )
             assertEquals(
                 RecordedPayment.SettledUp(
-                    recorded.map { it.id },
+                    settlementIds = recorded.map { it.id },
                     personName = "Carla",
                     isPaidByMe = true,
                 ),
@@ -385,7 +411,14 @@ class SettleUpViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(
-                bills = listOf(owes(APE, ME_APE, CARLA_APE, 9_800L)),
+                bills = listOf(
+                    owes(
+                        groupId = APE,
+                        fromMemberId = ME_APE,
+                        toMemberId = CARLA_APE,
+                        amountMinor = 9_800L,
+                    ),
+                ),
                 carlaKeys = listOf(carlaPhoneKey),
             )
             viewModel.onEvent(RegisterPaymentUiEvent.OnAmountChanged("10,00"))
@@ -559,7 +592,16 @@ class SettleUpViewModelTest {
     fun `GIVEN a settling up in one group WHEN paying part of it THEN tracks one partial payment`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(bills = listOf(owes(FLORIPA, CARLA_FLORIPA, ME_FLORIPA, 9_840L)))
+            prepareScenario(
+                bills = listOf(
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = CARLA_FLORIPA,
+                        toMemberId = ME_FLORIPA,
+                        amountMinor = 9_840L,
+                    ),
+                ),
+            )
             viewModel.onEvent(RegisterPaymentUiEvent.OnAmountChanged("40,00"))
 
             // When
@@ -630,7 +672,16 @@ class SettleUpViewModelTest {
     fun `GIVEN a settling up in one group with part typed WHEN tapping close THEN asks to discard`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(bills = listOf(owes(FLORIPA, CARLA_FLORIPA, ME_FLORIPA, 9_840L)))
+            prepareScenario(
+                bills = listOf(
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = CARLA_FLORIPA,
+                        toMemberId = ME_FLORIPA,
+                        amountMinor = 9_840L,
+                    ),
+                ),
+            )
             viewModel.onEvent(RegisterPaymentUiEvent.OnAmountChanged("40,00"))
 
             // When
@@ -734,7 +785,16 @@ class SettleUpViewModelTest {
     fun `GIVEN a settling up in one group WHEN paying part of it THEN notes one payment in that group`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(bills = listOf(owes(FLORIPA, CARLA_FLORIPA, ME_FLORIPA, 9_840L)))
+            prepareScenario(
+                bills = listOf(
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = CARLA_FLORIPA,
+                        toMemberId = ME_FLORIPA,
+                        amountMinor = 9_840L,
+                    ),
+                ),
+            )
             viewModel.onEvent(RegisterPaymentUiEvent.OnAmountChanged("40,00"))
 
             // When
@@ -748,7 +808,16 @@ class SettleUpViewModelTest {
     fun `GIVEN a settling up in one group WHEN paying all of it THEN notes one payment in that group`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(bills = listOf(owes(CHURRASCO, CARLA_CHURRASCO, ME_CHURRASCO, 3_250L)))
+            prepareScenario(
+                bills = listOf(
+                    owes(
+                        groupId = CHURRASCO,
+                        fromMemberId = CARLA_CHURRASCO,
+                        toMemberId = ME_CHURRASCO,
+                        amountMinor = 3_250L,
+                    ),
+                ),
+            )
 
             // When
             viewModel.onEvent(RegisterPaymentUiEvent.OnConfirmClicked)
@@ -762,7 +831,14 @@ class SettleUpViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(
-                bills = listOf(owes(APE, ME_APE, CARLA_APE, 9_800L)),
+                bills = listOf(
+                    owes(
+                        groupId = APE,
+                        fromMemberId = ME_APE,
+                        toMemberId = CARLA_APE,
+                        amountMinor = 9_800L,
+                    ),
+                ),
                 carlaKeys = listOf(carlaPhoneKey),
             )
 
@@ -851,14 +927,39 @@ class SettleUpViewModelTest {
 
     // Why: you owe Carla 50,00 in Floripa while she owes you 10,00 in the Apê: a net of 40,00 you pay her.
     private val youOweCarlaAcrossGroups = listOf(
-        owes(FLORIPA, ME_FLORIPA, CARLA_FLORIPA, 5_000L),
-        owes(APE, CARLA_APE, ME_APE, 1_000L),
+        owes(
+            groupId = FLORIPA,
+            fromMemberId = ME_FLORIPA,
+            toMemberId = CARLA_FLORIPA,
+            amountMinor = 5_000L,
+        ),
+        owes(
+            groupId = APE,
+            fromMemberId = CARLA_APE,
+            toMemberId = ME_APE,
+            amountMinor = 1_000L,
+        ),
     )
 
     private val defaultBills = listOf(
-        owes(FLORIPA, CARLA_FLORIPA, ME_FLORIPA, 9_840L),
-        owes(APE, ME_APE, CARLA_APE, 9_800L),
-        owes(CHURRASCO, CARLA_CHURRASCO, ME_CHURRASCO, 3_250L),
+        owes(
+            groupId = FLORIPA,
+            fromMemberId = CARLA_FLORIPA,
+            toMemberId = ME_FLORIPA,
+            amountMinor = 9_840L,
+        ),
+        owes(
+            groupId = APE,
+            fromMemberId = ME_APE,
+            toMemberId = CARLA_APE,
+            amountMinor = 9_800L,
+        ),
+        owes(
+            groupId = CHURRASCO,
+            fromMemberId = CARLA_CHURRASCO,
+            toMemberId = ME_CHURRASCO,
+            amountMinor = 3_250L,
+        ),
     )
 
     private fun owes(
@@ -874,7 +975,13 @@ class SettleUpViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.AMOUNT,
         payers = listOf(ExpensePayer(toMemberId, amountMinor)),
-        shares = listOf(ExpenseShare(fromMemberId, amountMinor, amountMinor)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = fromMemberId,
+                amountMinor = amountMinor,
+                weight = amountMinor,
+            ),
+        ),
         items = null,
         categoryId = null,
         spentAt = 0L,
@@ -898,9 +1005,9 @@ class SettleUpViewModelTest {
         currency = GroupCurrency.BRL,
         members = listOf(
             GroupMember(
-                meId,
-                "Pierre",
-                AvatarColor.GREEN,
+                id = meId,
+                name = "Pierre",
+                avatarColor = AvatarColor.GREEN,
                 isMe = true,
                 hasJoined = true,
                 userId = ME_USER,
@@ -908,9 +1015,9 @@ class SettleUpViewModelTest {
                 photoUrl = null,
             ),
             GroupMember(
-                carlaId,
-                "Carla",
-                AvatarColor.LILAC,
+                id = carlaId,
+                name = "Carla",
+                avatarColor = AvatarColor.LILAC,
                 isMe = false,
                 hasJoined = carlaUserId != null,
                 userId = carlaUserId,
@@ -949,9 +1056,24 @@ class SettleUpViewModelTest {
         }
         groups = FakeGroupRepository(
             initialGroups = listOf(
-                group(FLORIPA, ME_FLORIPA, CARLA_FLORIPA, carlaUserId),
-                group(APE, ME_APE, CARLA_APE, carlaUserId),
-                group(CHURRASCO, ME_CHURRASCO, CARLA_CHURRASCO, carlaUserId),
+                group(
+                    id = FLORIPA,
+                    meId = ME_FLORIPA,
+                    carlaId = CARLA_FLORIPA,
+                    carlaUserId = carlaUserId,
+                ),
+                group(
+                    id = APE,
+                    meId = ME_APE,
+                    carlaId = CARLA_APE,
+                    carlaUserId = carlaUserId,
+                ),
+                group(
+                    id = CHURRASCO,
+                    meId = ME_CHURRASCO,
+                    carlaId = CARLA_CHURRASCO,
+                    carlaUserId = carlaUserId,
+                ),
             ),
         )
         expenses = FakeExpenseRepository(initialExpenses = bills)
@@ -977,7 +1099,11 @@ class SettleUpViewModelTest {
             observeMemberPaymentKeys = ObserveMemberPaymentKeysUseCase(paymentKeys),
             encodeQrCode = EncodeQrCodeUseCase(),
             observeGroup = ObserveGroupUseCase(groups),
-            observeGroupBalances = ObserveGroupBalancesUseCase(expenses, settlements, groups),
+            observeGroupBalances = ObserveGroupBalancesUseCase(
+                expenseRepository = expenses,
+                settlementRepository = settlements,
+                groupRepository = groups,
+            ),
             observePeopleBalances = ObservePeopleBalancesUseCase(
                 observeGroups = ObserveGroupsUseCase(groups),
                 observeGroupsMoney = money,

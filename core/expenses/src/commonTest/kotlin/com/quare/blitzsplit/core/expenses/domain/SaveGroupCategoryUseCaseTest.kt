@@ -24,7 +24,15 @@ class SaveGroupCategoryUseCaseTest {
         val name = "  Pet  "
 
         // When
-        val id = save(null, GROUP_ID, name, null, CategoryIcon.PAW, CategoryColor.TEAL.tint, "me").getOrThrow()
+        val id = save(
+            categoryId = null,
+            groupId = GROUP_ID,
+            name = name,
+            parentId = null,
+            icon = CategoryIcon.PAW,
+            color = CategoryColor.TEAL.tint,
+            createdByMemberId = "me",
+        ).getOrThrow()
 
         // Then
         val stored = repository.groupCategories.value.single()
@@ -38,7 +46,15 @@ class SaveGroupCategoryUseCaseTest {
         val parentId = "food"
 
         // When
-        save(null, GROUP_ID, "Feira", parentId, CategoryIcon.PAW, CategoryColor.TEAL.tint, "me")
+        save(
+            categoryId = null,
+            groupId = GROUP_ID,
+            name = "Feira",
+            parentId = parentId,
+            icon = CategoryIcon.PAW,
+            color = CategoryColor.TEAL.tint,
+            createdByMemberId = "me",
+        )
 
         // Then
         assertNull(
@@ -54,7 +70,16 @@ class SaveGroupCategoryUseCaseTest {
         val name = "   "
 
         // When
-        val result = save(null, GROUP_ID, name, null, CategoryIcon.PAW, CategoryColor.TEAL.tint, "me")
+        val result =
+            save(
+                categoryId = null,
+                groupId = GROUP_ID,
+                name = name,
+                parentId = null,
+                icon = CategoryIcon.PAW,
+                color = CategoryColor.TEAL.tint,
+                createdByMemberId = "me",
+            )
 
         // Then
         assertTrue(result.isFailure)
@@ -67,25 +92,44 @@ class SaveGroupCategoryUseCaseTest {
             // Given
             repository.groupCategories.value = listOf(
                 GroupCategory(
-                    "cat-1",
-                    GROUP_ID,
-                    null,
-                    "Pet",
-                    CategoryIcon.PAW,
-                    null,
-                    "ana",
+                    id = "cat-1",
+                    groupId = GROUP_ID,
+                    parentId = null,
+                    name = "Pet",
+                    icon = CategoryIcon.PAW,
+                    color = null,
+                    createdByMemberId = "ana",
                     isDeleted = false,
                     isPending = false,
                 ),
             )
 
             // When
-            save("cat-1", GROUP_ID, "Bichos", "home", CategoryIcon.PAW, CategoryColor.TEAL.tint, "me")
+            save(
+                categoryId = "cat-1",
+                groupId = GROUP_ID,
+                name = "Bichos",
+                parentId = "home",
+                icon = CategoryIcon.PAW,
+                color = CategoryColor.TEAL.tint,
+                createdByMemberId = "me",
+            )
             val edited = repository.observeGroupCategories(GROUP_ID).first().single()
             DeleteGroupCategoryUseCase(repository) { 2_000L }("cat-1")
 
             // Then
-            assertEquals(Triple("Bichos", "home", null), Triple(edited.name, edited.parentId, edited.icon))
+            assertEquals(
+                Triple(
+                    first = "Bichos",
+                    second = "home",
+                    third = null,
+                ),
+                Triple(
+                    first = edited.name,
+                    second = edited.parentId,
+                    third = edited.icon,
+                ),
+            )
             assertTrue(
                 repository.groupCategories.value
                     .single()
@@ -99,7 +143,16 @@ class SaveGroupCategoryUseCaseTest {
         val parentId = "other"
 
         // When
-        val result = save(null, GROUP_ID, "Feira", parentId, CategoryIcon.PAW, CategoryColor.TEAL.tint, "me")
+        val result =
+            save(
+                categoryId = null,
+                groupId = GROUP_ID,
+                name = "Feira",
+                parentId = parentId,
+                icon = CategoryIcon.PAW,
+                color = CategoryColor.TEAL.tint,
+                createdByMemberId = "me",
+            )
 
         // Then
         assertTrue(result.isFailure)
@@ -112,7 +165,16 @@ class SaveGroupCategoryUseCaseTest {
         repository.groupCategories.value = listOf(category("pet", parentId = null), category("vet", parentId = "pet"))
 
         // When
-        val result = save(null, GROUP_ID, "Banho", "vet", CategoryIcon.PAW, CategoryColor.TEAL.tint, "me")
+        val result =
+            save(
+                categoryId = null,
+                groupId = GROUP_ID,
+                name = "Banho",
+                parentId = "vet",
+                icon = CategoryIcon.PAW,
+                color = CategoryColor.TEAL.tint,
+                createdByMemberId = "me",
+            )
 
         // Then
         assertTrue(result.isFailure)
@@ -124,7 +186,15 @@ class SaveGroupCategoryUseCaseTest {
         repository.groupCategories.value = listOf(category("pet", parentId = null))
 
         // When
-        val id = save(null, GROUP_ID, "Banho", "pet", CategoryIcon.PAW, CategoryColor.TEAL.tint, "me").getOrThrow()
+        val id = save(
+            categoryId = null,
+            groupId = GROUP_ID,
+            name = "Banho",
+            parentId = "pet",
+            icon = CategoryIcon.PAW,
+            color = CategoryColor.TEAL.tint,
+            createdByMemberId = "me",
+        ).getOrThrow()
 
         // Then
         assertEquals(
@@ -140,14 +210,23 @@ class SaveGroupCategoryUseCaseTest {
         // Given
         repository.groupCategories.value = listOf(
             category(
-                "pet",
+                id = "pet",
                 parentId = null,
                 isDeleted = true,
             ),
         )
 
         // When
-        val result = save(null, GROUP_ID, "Banho", "pet", CategoryIcon.PAW, CategoryColor.TEAL.tint, "me")
+        val result =
+            save(
+                categoryId = null,
+                groupId = GROUP_ID,
+                name = "Banho",
+                parentId = "pet",
+                icon = CategoryIcon.PAW,
+                color = CategoryColor.TEAL.tint,
+                createdByMemberId = "me",
+            )
 
         // Then
         assertTrue(result.isFailure)
@@ -161,7 +240,16 @@ class SaveGroupCategoryUseCaseTest {
                 listOf(category("pet", parentId = null), category("vet", parentId = "pet"))
 
             // When
-            val result = save("pet", GROUP_ID, "Pet", "home", CategoryIcon.PAW, CategoryColor.TEAL.tint, "me")
+            val result =
+                save(
+                    categoryId = "pet",
+                    groupId = GROUP_ID,
+                    name = "Pet",
+                    parentId = "home",
+                    icon = CategoryIcon.PAW,
+                    color = CategoryColor.TEAL.tint,
+                    createdByMemberId = "me",
+                )
 
             // Then
             assertTrue(result.isFailure)

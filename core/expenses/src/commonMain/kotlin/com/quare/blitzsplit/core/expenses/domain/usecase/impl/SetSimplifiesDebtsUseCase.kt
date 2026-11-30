@@ -33,8 +33,17 @@ class SetSimplifiesDebtsUseCase(
         val settlements = settlementRepository.observeSettlements(groupId).first()
         // Why: each currency simplifies on its own; their pairs are listed side by side, never added.
         val raws = GroupBalances
-            .currenciesOf(group, expenses, settlements)
-            .map { GroupBalances.createUnsimplified(expenses, settlements, it) }
+            .currenciesOf(
+                group = group,
+                expenses = expenses,
+                settlements = settlements,
+            ).map {
+                GroupBalances.createUnsimplified(
+                    expenses = expenses,
+                    settlements = settlements,
+                    currency = it,
+                )
+            }
         val simplified = raws.map { it.toSimplified(group.members.map { member -> member.id }) }
         val before = if (group.simplifiesDebts) simplified else raws
         val after = if (simplifiesDebts) simplified else raws

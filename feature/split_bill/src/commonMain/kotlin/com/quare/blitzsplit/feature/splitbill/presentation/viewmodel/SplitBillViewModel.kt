@@ -1,7 +1,6 @@
 package com.quare.blitzsplit.feature.splitbill.presentation.viewmodel
 
 import androidx.lifecycle.viewModelScope
-import com.quare.blitzsplit.core.expenses.domain.model.BillDeletion
 import com.quare.blitzsplit.core.expenses.domain.model.CurrentTimeZone
 import com.quare.blitzsplit.core.expenses.domain.model.Expense
 import com.quare.blitzsplit.core.expenses.domain.model.SettledPairChange
@@ -39,7 +38,6 @@ import com.quare.blitzsplit.feature.splitbill.presentation.model.SPLIT_BILL_SOUR
 import com.quare.blitzsplit.feature.splitbill.presentation.model.SplitBillUiAction
 import com.quare.blitzsplit.feature.splitbill.presentation.model.SplitBillUiEvent
 import com.quare.blitzsplit.feature.splitbill.presentation.model.SplitBillUiState
-import com.quare.blitzsplit.feature.splitbill.presentation.model.SplitEditor
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -56,21 +54,20 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import software.quare.connectivity.NetworkConnectivityObserver
 
 class SplitBillViewModel(
     private val route: Route.SplitBill,
-    private val createExpense: CreateExpense,
-    private val updateExpense: UpdateExpense,
-    private val deleteExpense: DeleteExpense,
     private val noticeBillGone: NoticeBillGone,
     private val currentTimeMillis: CurrentTimeMillis,
     private val currentTimeZone: CurrentTimeZone,
     private val decimalSeparator: DeviceDecimalSeparator,
-    private val offerCategoryTeach: OfferCategoryTeach,
-    private val saveSplitAsDefault: SaveSplitAsDefault,
-    private val noteReviewMoment: NoteReviewMoment,
+    createExpense: CreateExpense,
+    updateExpense: UpdateExpense,
+    deleteExpense: DeleteExpense,
+    offerCategoryTeach: OfferCategoryTeach,
+    saveSplitAsDefault: SaveSplitAsDefault,
+    noteReviewMoment: NoteReviewMoment,
     readReceipt: ReadReceipt,
     attachBillImage: AttachBillImage,
     takePickedReceipt: TakePickedReceipt,
@@ -111,13 +108,38 @@ class SplitBillViewModel(
     private var shownGroupId: String? = null
 
     // Why: "Rachar em qual grupo?" (7.1i), whose "Continuar" moves a new bill to the group picked.
-    private val groupPicking = GroupPicking(uiState, route, groupId, trackEvent)
+    private val groupPicking =
+        GroupPicking(
+            uiState = uiState,
+            route = route,
+            groupId = groupId,
+            trackEvent = trackEvent,
+        )
 
     private val tracking = SplitFormTracking(uiState, trackEvent)
-    private val spentAtPicking = SpentAtPicking(uiState, currentTimeMillis, currentTimeZone)
+    private val spentAtPicking =
+        SpentAtPicking(
+            uiState = uiState,
+            currentTimeMillis = currentTimeMillis,
+            currentTimeZone = currentTimeZone,
+        )
     private val paidWith =
-        PaidWithPicking(uiState, route, paidWithUseCases, trackEvent, exits, uiAction::emit, viewModelScope)
-    private val payerPicking = PayerPicking(uiState, { separator }, trackEvent, paidWith)
+        PaidWithPicking(
+            uiState = uiState,
+            route = route,
+            useCases = paidWithUseCases,
+            trackEvent = trackEvent,
+            exits = exits,
+            emit = uiAction::emit,
+            scope = viewModelScope,
+        )
+    private val payerPicking =
+        PayerPicking(
+            uiState = uiState,
+            separator = { separator },
+            trackEvent = trackEvent,
+            paidWith = paidWith,
+        )
 
     // Why: the group or the bill went while another screen covered this one, which leaves once it is on top again.
     private var isGroupGone = false
@@ -159,6 +181,17 @@ class SplitBillViewModel(
         trackEvent = trackEvent,
     )
 
+    private val splitEditing = SplitEditing(
+        uiState = uiState,
+        separator = { separator },
+        tracking = tracking,
+        items = items,
+        onSplitConfirmed = { anchor ->
+            hasPickedSplit = true
+            amountAnchor = anchor
+        },
+    )
+
     // Why: the group as last shown, which a change of the bill's category shows again with that category's split.
     private var shownGroup: Group? = null
 
@@ -183,7 +216,13 @@ class SplitBillViewModel(
         categoryTerms = { categoryEditing.terms },
         onRead = { read ->
             categoryEditing.rematch {
-                it.withReceiptRead(read, separator, currentTimeMillis(), currentTimeZone()).withBillTotal()
+                it
+                    .withReceiptRead(
+                        reading = read,
+                        decimalSeparator = separator,
+                        now = currentTimeMillis(),
+                        timeZone = currentTimeZone(),
+                    ).withBillTotal()
             }
         },
         onRemoved = { categoryEditing.rematch { it.copy(receiptCategoryId = null) } },
@@ -192,17 +231,46 @@ class SplitBillViewModel(
         trackEvent = trackEvent,
     )
 
+    private val persistence = SplitBillPersistence(
+        scope = viewModelScope,
+        uiState = uiState,
+        uiAction = uiAction,
+        expenseId = route.expenseId,
+        routeGroupId = route.groupId,
+        createExpense = createExpense,
+        updateExpense = updateExpense,
+        deleteExpense = deleteExpense,
+        noteReviewMoment = noteReviewMoment,
+        paidWith = paidWith,
+        receipt = receipt,
+        saveSplitAsDefault = saveSplitAsDefault,
+        tracking = tracking,
+        exits = exits,
+        offerCategoryTeach = offerCategoryTeach,
+    )
+
     // Why: the bill being edited as last read, whose version tells someone else's save from the one the form opened.
     private var editedExpense: Expense? = null
 
     // Why: one read of the bill's group, shared by the form and by what a change to the bill unsettles.
     private val group: SharedFlow<Group?> = groupId
         .flatMapLatest { observeGroup(it) }
-        .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
+        .shareIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            replay = 1,
+        )
 
     // Why: the payments a change to the bill unsettles (7.4b), only while editing, since only a saved bill can.
     private val settledPairs = route.expenseId?.let {
-        SettledPairs(viewModelScope, it, route.groupId, group, observeExpenses, observeSettlements)
+        SettledPairs(
+            scope = viewModelScope,
+            expenseId = it,
+            groupId = route.groupId,
+            group = group,
+            observeExpenses = observeExpenses,
+            observeSettlements = observeSettlements,
+        )
     }
 
     // Why: what "Apagar esta conta?" says deleting the bill unsettles, read from that one source when it opens.
@@ -230,15 +298,18 @@ class SplitBillViewModel(
                 // Why: the form is as it opened once filled in; nothing typed after that is unsaved until it differs.
                 uiState.update { if (it.isLoaded && it.openedInputs == null) it.copy(openedInputs = it.inputs) else it }
             }.launchIn(viewModelScope)
-        navigator.guardUnsavedInput(viewModelScope, route, uiState.map { it.hasUnsavedInput })
+        navigator.guardUnsavedInput(
+            scope = viewModelScope,
+            route = route,
+            hasUnsavedInput = uiState.map { it.hasUnsavedInput },
+        )
         categoryEditing.observe(groupId)
         observeBitcoinInSats()
-            .onEach { sats -> uiState.update { it.withShowsSats(sats, separator) } }
-            .launchIn(viewModelScope)
+            .onEach { sats ->
+                uiState.update { it.withShowsSats(sats, separator) }
+            }.launchIn(viewModelScope)
         if (settledPairs == null) {
-            observeGroupsByActivity()
-                .onEach(groupPicking::show)
-                .launchIn(viewModelScope)
+            observeGroupsByActivity().onEach(groupPicking::show).launchIn(viewModelScope)
         } else {
             settledPairs.showIn(uiState)
         }
@@ -252,8 +323,9 @@ class SplitBillViewModel(
             }.launchIn(viewModelScope)
         connectivityObserver
             .observe()
-            .onEach { isOnline -> uiState.update { it.copy(isOnline = isOnline) } }
-            .launchIn(viewModelScope)
+            .onEach { isOnline ->
+                uiState.update { it.copy(isOnline = isOnline) }
+            }.launchIn(viewModelScope)
     }
 
     override fun handleEvent(event: SplitBillUiEvent) {
@@ -267,7 +339,13 @@ class SplitBillViewModel(
 
     private fun handleFormEvent(event: SplitBillUiEvent) {
         when (event) {
-            is SplitBillUiEvent.OnAmountChanged -> changeAmount(event.text)
+            is SplitBillUiEvent.OnAmountChanged -> uiState.update {
+                it.withAmountTyped(
+                    text = event.text,
+                    amountAnchor = amountAnchor,
+                    decimalSeparator = separator,
+                )
+            }
 
             is SplitBillUiEvent.OnCurrencyPicked -> changeCurrency(event.currency)
 
@@ -287,50 +365,29 @@ class SplitBillViewModel(
 
             is SplitBillUiEvent.SpentAt -> spentAtPicking.onEvent(event)
 
-            SplitBillUiEvent.OnSplitClicked -> openSplit()
+            SplitBillUiEvent.OnSplitClicked -> splitEditing.open()
 
             SplitBillUiEvent.OnReceiptItemsClicked -> items.openFromReceipt()
 
-            is SplitBillUiEvent.OnSplitModeClicked -> {
-                tracking.trackSplitModeSelected(event.mode)
-                if (event.mode == SplitMode.ITEMS) {
-                    items.openInSplit()
-                } else {
-                    editSplit { it.toMode(event.mode, separator, uiState.value.incomes) }
-                }
-            }
+            is SplitBillUiEvent.OnSplitModeClicked -> splitEditing.selectMode(event.mode)
 
-            is SplitBillUiEvent.OnPersonToggled -> {
-                tracking.trackPersonToggled(event.memberId)
-                editSplit { it.withPersonToggled(event.memberId) }
-            }
+            is SplitBillUiEvent.OnPersonToggled -> splitEditing.togglePerson(event.memberId)
 
-            SplitBillUiEvent.OnEveryoneToggled -> {
-                tracking.trackEveryoneToggled()
-                editSplit { it.withEveryoneToggled() }
-            }
+            SplitBillUiEvent.OnEveryoneToggled -> splitEditing.toggleEveryone()
 
-            is SplitBillUiEvent.OnPersonValueChanged -> editSplit {
-                it.withValueTyped(event.memberId, event.text, separator)
-            }
+            is SplitBillUiEvent.OnPersonValueChanged -> splitEditing.changePersonValue(event.memberId, event.text)
 
-            is SplitBillUiEvent.OnPartsIncreased -> editSplit { it.withPartsChanged(event.memberId, +1) }
+            is SplitBillUiEvent.OnPartsIncreased -> splitEditing.changeParts(event.memberId, +1)
 
-            is SplitBillUiEvent.OnPartsDecreased -> editSplit { it.withPartsChanged(event.memberId, -1) }
+            is SplitBillUiEvent.OnPartsDecreased -> splitEditing.changeParts(event.memberId, -1)
 
-            SplitBillUiEvent.OnSplitResetToDefault -> uiState.update { it.withSplitEditorReset() }
+            SplitBillUiEvent.OnSplitResetToDefault -> splitEditing.resetToDefault()
 
-            SplitBillUiEvent.OnSplitAsDefaultToggled -> {
-                tracking.trackSplitAsDefaultToggled()
-                uiState.update { it.withSplitAsDefaultToggled() }
-            }
+            SplitBillUiEvent.OnSplitAsDefaultToggled -> splitEditing.toggleSplitAsDefault()
 
-            SplitBillUiEvent.OnSplitDone -> confirmSplit()
+            SplitBillUiEvent.OnSplitDone -> splitEditing.confirm()
 
-            SplitBillUiEvent.OnSplitDismissed -> {
-                items.forget()
-                uiState.update { it.copy(splitEditor = null) }
-            }
+            SplitBillUiEvent.OnSplitDismissed -> splitEditing.dismiss()
 
             is SplitBillUiEvent.Items -> items.onEvent(event)
 
@@ -374,15 +431,7 @@ class SplitBillViewModel(
             group == null -> handleGroupGone()
 
             route.expenseId == null -> {
-                if (expense != null && !hasFilledDuplicate) {
-                    // Why: "Duplicar" copies the original once, as the form opens, spent now, its split kept.
-                    hasFilledDuplicate = true
-                    hasPickedSplit = true
-                    duplicatedCategoryId = expense.categoryId
-                    fill(group, expense.copy(spentAt = currentTimeMillis()))
-                    // Why: now has moved on since the form opened, so the pickers' limit reaches the copy's time.
-                    uiState.update { it.withSpentAtLimitRefreshed(currentTimeMillis(), currentTimeZone()) }
-                }
+                if (expense != null && !hasFilledDuplicate) fillDuplicate(group, expense)
                 show(group)
             }
 
@@ -391,23 +440,41 @@ class SplitBillViewModel(
             else -> {
                 isBillMissing = false
                 val previous = editedExpense
-                val isFirstRead = previous == null
-                if (isFirstRead) {
+                if (previous == null) {
                     fill(group, expense)
                 } else {
-                    uiState.update { it.withChangeNoticed(group, previous, expense) }
+                    uiState.update {
+                        it.withChangeNoticed(
+                            group = group,
+                            previous = previous,
+                            expense = expense,
+                        )
+                    }
                 }
                 editedExpense = expense
-                // Why: like Conta, "Apagar esta conta?" says what deleting it changes as the bill is now.
                 val meId = group.members.firstOrNull { it.isMe }?.id
-                uiState.update { state ->
-                    state.copy(
-                        deletion = state.deletion?.let { BillDeletion.of(expense, meId, deletionSettledPair) },
+                uiState.update {
+                    it.withDeletionRefreshed(
+                        expense = expense,
+                        meId = meId,
+                        settledPair = deletionSettledPair,
                     )
                 }
                 show(group)
             }
         }
+    }
+
+    // Why: "Duplicar" copies the original once, as the form opens, spent now, its split kept.
+    private fun fillDuplicate(
+        group: Group,
+        expense: Expense,
+    ) {
+        hasFilledDuplicate = true
+        hasPickedSplit = true
+        duplicatedCategoryId = expense.categoryId
+        fill(group, expense.copy(spentAt = currentTimeMillis()))
+        uiState.update { it.withSpentAtLimitRefreshed(currentTimeMillis(), currentTimeZone()) }
     }
 
     // Why: a new bill whose picked group went goes back to the group it was opened for, and closes once that one went.
@@ -438,7 +505,15 @@ class SplitBillViewModel(
         group: Group,
         expense: Expense,
     ) {
-        uiState.update { it.toFilledWith(group, expense, separator, currentTimeMillis(), currentTimeZone()) }
+        uiState.update {
+            it.toFilledWith(
+                group = group,
+                expense = expense,
+                decimalSeparator = separator,
+                now = currentTimeMillis(),
+                timeZone = currentTimeZone(),
+            )
+        }
         val split = uiState.value.split
         amountAnchor = if (split.mode == SplitMode.AMOUNT) expense.amountMinor to split.entries else null
     }
@@ -463,25 +538,15 @@ class SplitBillViewModel(
             total to entries.filter { entry -> people.any { it.id == entry.memberId } }
         }
         uiState.update { current ->
-            val state = if (isAnotherGroup) current.toStartInAnotherGroup() else current
-            val shown = state.withGroupShown(group, people, separator)
-            val withSplit = shown.withSplitAmong(
+            current.withGroupAndSplitShown(
+                group = group,
                 people = people,
-                defaultSplit = group.defaultSplit,
-                followsDefault = !state.isEditing && !hasPickedSplit,
+                isAnotherGroup = isAnotherGroup,
+                hasPickedSplit = hasPickedSplit,
+                amountAnchor = amountAnchor,
                 decimalSeparator = separator,
             )
-            // Why: another currency converts the typed amount to its own minor unit, which the split must add up to.
-            withSplit
-                .withItemsAmong(people)
-                .withBillTotal()
-                .withSplitAsDefaultSettled()
-                .withReceiptRequestSettled()
         }
-    }
-
-    private fun changeAmount(text: String) {
-        uiState.update { it.withAmountTyped(text, amountAnchor, separator) }
     }
 
     // Why: the currency beside "Valor" (CurrencyEdits) re-bases the bill as another group's currency does.
@@ -501,97 +566,32 @@ class SplitBillViewModel(
 
     private fun SplitBillUiState.withBillTotal(): SplitBillUiState = withBillTotal(amountAnchor, separator)
 
-    private fun editSplit(change: (SplitEditor) -> SplitEditor) {
-        uiState.update { state ->
-            state.copy(splitEditor = state.splitEditor?.let(change)?.withShares()).withSplitAsDefaultSettled()
-        }
-    }
-
-    // Why: a bill split by its items opens Dividir straight on "Itens da conta".
-    private fun openSplit() {
-        uiState.update { it.withSplitOpened() }
-        if (uiState.value.split.mode == SplitMode.ITEMS) items.open()
-    }
-
-    private fun confirmSplit() {
-        val editor = uiState.value.splitEditor?.takeIf { it.addsUp } ?: return
-        if (editor.mode == SplitMode.ITEMS) return
-        tracking.trackSplitConfirmed(editor)
-        items.forget()
-        hasPickedSplit = true
-        amountAnchor = if (editor.mode == SplitMode.AMOUNT) editor.totalMinor to editor.entries else null
-        uiState.update { it.withSplitConfirmed(editor) }
-    }
-
     private fun save() {
         val state = uiState.value
-        if (!state.canSave) return
-        // Why: until the group picked in "Rachar em qual grupo?" is read, who pays and splits are the last group's.
-        if (state.groupId != groupId.value) return
+        if (!state.canSave || state.groupId != groupId.value) return
         val amountMinor = state.amountMinor ?: return
         val shares = state.split.shares ?: return
-        val payers = state.payersToSave
-        uiState.update { it.copy(isSaving = true) }
-        viewModelScope.launch {
-            val expenseId = route.expenseId
-            val result = if (expenseId == null) {
-                createExpense.saveNew(state, amountMinor, payers, shares, noteReviewMoment).map { id ->
-                    paidWith.saveTo(id, state)
-                    receipt.attachTo(id, state)
-                    saveSplitAsDefault.saveOf(state)
-                    state.findTeachOfferUnlessKept(id, duplicatedCategoryId)
-                }
-            } else {
-                updateExpense
-                    .saveEdit(expenseId, route.groupId, state, amountMinor, payers, shares, editedExpense?.items)
-                    .onSuccess { paidWith.saveTo(expenseId, state) }
-                    .map { null }
-            }
-            result
-                .onSuccess { teachOffer ->
-                    tracking.trackSaved(
-                        state,
-                        isNew = expenseId == null,
-                        payers = payers.size,
-                    )
-                    // Why: "Ensinar ao mapa?" (9.3e) only on the group the bill lands on, never later.
-                    if (expenseId == null && exits.isLandingOnGroup(state.groupId)) {
-                        teachOffer?.let(offerCategoryTeach::invoke)
-                    }
-                    if (expenseId == null) exits.leaveToBillGroup(state.groupId) else exits.leaveSettled()
-                }.onFailure {
-                    uiState.update { it.copy(isSaving = false) }
-                    uiAction.emit(SplitBillUiAction.ShowSaveError)
-                }
-        }
+        persistence.save(
+            state = state,
+            amountMinor = amountMinor,
+            shares = shares,
+            editedExpense = editedExpense,
+            duplicatedCategoryId = duplicatedCategoryId,
+        )
     }
 
     private fun askToDelete() {
         val expense = editedExpense ?: return
         if (!uiState.value.canDelete) return
         trackEvent("bill_delete_clicked", mapOf("source" to SPLIT_BILL_SOURCE))
-        uiState.update { it.copy(deletion = BillDeletion.of(expense, it.meId, deletionSettledPair)) }
+        uiState.update { it.withDeletionAsked(expense, deletionSettledPair) }
     }
 
     private fun delete() {
-        val expenseId = route.expenseId ?: return
-        val state = uiState.value
-        if (state.deletion == null || state.isDeleting) return
-        uiState.update { it.copy(isDeleting = true) }
-        viewModelScope.launch {
-            deleteExpense(expenseId)
-                .onSuccess { exits.leaveToGroup() }
-                .onFailure {
-                    uiState.update {
-                        it.copy(
-                            deletion = null,
-                            isDeleting = false,
-                        )
-                    }
-                    // Why: a sync deleted it meanwhile, so the form would edit a bill that is gone.
-                    if (isBillMissing) handleBillGone() else uiAction.emit(SplitBillUiAction.ShowDeleteError)
-                }
-        }
+        persistence.delete(
+            isBillMissing = { isBillMissing },
+            onBillGone = ::handleBillGone,
+        )
     }
 
     private val separator: Char

@@ -22,7 +22,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto()
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(
@@ -30,7 +34,11 @@ class ReceiptMapperImplTest {
                 totalMinor = 8_743L,
                 description = "Supermercado Bom Preço",
                 categoryId = "food.market",
-                date = LocalDate(2026, 10, 30),
+                date = LocalDate(
+                    year = 2026,
+                    month = 10,
+                    day = 30,
+                ),
                 time = LocalTime(19, 42),
                 items = listOf(
                     ReceiptItem(
@@ -90,7 +98,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -111,7 +123,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(totalMinor = 0L)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNull(reading)
@@ -123,7 +139,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(totalMinor = -8_743L)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNull(reading)
@@ -135,7 +155,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(totalMinor = 1L)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(1L, reading?.totalMinor)
@@ -147,7 +171,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(totalMinor = 10_000_000_000L)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(10_000_000_000L, reading?.totalMinor)
@@ -159,7 +187,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(totalMinor = 10_000_000_001L)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNull(reading)
@@ -171,7 +203,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(totalMinor = 100_000_001L)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.JPY, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.JPY,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNull(reading)
@@ -183,7 +219,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(totalMinor = 100_000_000L)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.JPY, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.JPY,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(100_000_000L, reading?.totalMinor)
@@ -195,7 +235,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(description = "  Supermercado Bom Preço \n")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals("Supermercado Bom Preço", reading?.description)
@@ -207,7 +251,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(description = "   ")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -220,7 +268,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(description = null)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -233,7 +285,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(description = "A".repeat(150))
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals("A".repeat(100), reading?.description)
@@ -245,7 +301,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(description = "B".repeat(99) + " Filial Centro")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals("B".repeat(99), reading?.description)
@@ -257,7 +317,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(description = "C".repeat(99) + "🛒 mercado")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals("C".repeat(99), reading?.description)
@@ -269,7 +333,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(category = "food")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals("food", reading?.categoryId)
@@ -281,7 +349,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(category = "food.supermarket")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -294,7 +366,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(category = "food.market")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, setOf("pet", "reforma"))
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = setOf("pet", "reforma"),
+        )
 
         // Then
         assertEquals("food.market", reading?.categoryId)
@@ -306,7 +382,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(category = "pet")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, setOf("pet", "reforma"))
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = setOf("pet", "reforma"),
+        )
 
         // Then
         assertEquals("pet", reading?.categoryId)
@@ -318,7 +398,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(category = "praia")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, setOf("pet", "reforma"))
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = setOf("pet", "reforma"),
+        )
 
         // Then
         assertNotNull(reading)
@@ -331,7 +415,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(category = "pet")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -344,7 +432,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(category = "food.supermarket")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, setOf("pet"))
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = setOf("pet"),
+        )
 
         // Then
         assertNotNull(reading)
@@ -357,7 +449,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(category = null)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -373,7 +469,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -388,7 +488,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(date = "30/10/2026")
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -404,7 +508,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -421,11 +529,22 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
-        assertEquals(LocalDate(2026, 10, 30), reading.date)
+        assertEquals(
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 30,
+            ),
+            reading.date,
+        )
         assertNull(reading.time)
     }
 
@@ -438,11 +557,22 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
-        assertEquals(LocalDate(2026, 10, 30), reading.date)
+        assertEquals(
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 30,
+            ),
+            reading.date,
+        )
         assertNull(reading.time)
     }
 
@@ -465,7 +595,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(listOf("ARROZ TIPO 1 5KG"), reading?.items?.map { it.name })
@@ -485,7 +619,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(listOf("LEITE INTEGRAL 1L"), reading?.items?.map { it.name })
@@ -505,7 +643,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(listOf("D".repeat(60)), reading?.items?.map { it.name })
@@ -525,7 +667,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(emptyList(), reading?.items)
@@ -545,7 +691,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(emptyList(), reading?.items)
@@ -565,10 +715,23 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
-        assertEquals(listOf(ReceiptItem("PREGO 2CM", 999L, 5L)), reading?.items)
+        assertEquals(
+            listOf(
+                ReceiptItem(
+                    name = "PREGO 2CM",
+                    quantity = 999L,
+                    unitPriceMinor = 5L,
+                ),
+            ),
+            reading?.items,
+        )
     }
 
     @Test
@@ -585,7 +748,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(emptyList(), reading?.items)
@@ -605,7 +772,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(emptyList(), reading?.items)
@@ -625,7 +796,11 @@ class ReceiptMapperImplTest {
         )
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -640,7 +815,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(items = emptyList())
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertNotNull(reading)
@@ -654,7 +833,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(servicePercent = -10L)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(0L, reading?.servicePercent)
@@ -666,7 +849,11 @@ class ReceiptMapperImplTest {
         val dto = supermarketDto(servicePercent = 150L)
 
         // When
-        val reading = mapper.toDomain(dto, GroupCurrency.BRL, emptySet())
+        val reading = mapper.toDomain(
+            dto = dto,
+            currency = GroupCurrency.BRL,
+            groupCategoryIds = emptySet(),
+        )
 
         // Then
         assertEquals(100L, reading?.servicePercent)

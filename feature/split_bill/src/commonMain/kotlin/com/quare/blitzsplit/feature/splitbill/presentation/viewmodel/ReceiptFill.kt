@@ -32,7 +32,15 @@ internal fun SplitBillUiState.withReceiptRead(
     )
     val date = reading.date ?: return filled
     // Why: a day printed without its time keeps the time "Quando" had; a later time today becomes now.
-    val time = reading.time ?: return filled.withSpentDayPicked(date, now, timeZone)
+    val time = reading.time ?: return filled.withSpentDayPicked(
+        date = date,
+        now = now,
+        timeZone = timeZone,
+    )
     val printedAt = LocalDateTime(date, time).toInstant(timeZone).toEpochMilliseconds()
-    return filled.withSpentAt(printedAt, now, timeZone)
+    return filled.withSpentAt(
+        epochMillis = printedAt,
+        now = now,
+        timeZone = timeZone,
+    )
 }

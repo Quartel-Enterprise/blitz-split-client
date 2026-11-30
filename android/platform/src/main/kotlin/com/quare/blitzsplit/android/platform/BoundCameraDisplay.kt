@@ -117,7 +117,11 @@ internal fun BoundCameraDisplay(
         }
     }
     // Why: turning the phone only turns the picture and what the uses see; rebinding would close and reopen the camera.
-    LaunchedEffect(preview, extra, rotation) {
+    LaunchedEffect(
+        key1 = preview,
+        key2 = extra,
+        key3 = rotation,
+    ) {
         preview?.targetRotation = rotation
         extra?.onRotation(rotation)
     }

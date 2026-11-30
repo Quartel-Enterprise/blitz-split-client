@@ -46,7 +46,11 @@ internal fun periodHintOf(
     if (start == null || end == null) return stringResource(R.string.group_stats_period_custom_hint)
     return stringResource(
         R.string.group_stats_period_hint,
-        dates.toRangeText(option.rangeStyle, start, end),
+        dates.toRangeText(
+            style = option.rangeStyle,
+            startMillis = start,
+            endMillis = end,
+        ),
         expenseCountTextOf(option.expenseCount),
     )
 }

@@ -492,7 +492,12 @@ class EditProfileViewModelTest {
             heldSave.complete(Unit)
 
             // Then
-            val expected = UserProfile("Pierre Vieira", AvatarColor.SAND, ProfilePhoto.Remote(GOOGLE_PHOTO_URL))
+            val expected =
+                UserProfile(
+                    displayName = "Pierre Vieira",
+                    avatarColor = AvatarColor.SAND,
+                    photo = ProfilePhoto.Remote(GOOGLE_PHOTO_URL),
+                )
             assertEquals(listOf(expected), profiles.savedProfiles)
             assertEquals(ProfilePhoto.Remote(GOOGLE_PHOTO_URL), viewModel.uiState.value.photo)
         }
@@ -751,7 +756,12 @@ class EditProfileViewModelTest {
         viewModel.onEvent(EditProfileUiEvent.OnSaveClicked)
 
         // Then
-        val expected = UserProfile("Pierre Vieira", AvatarColor.PEACH, ProfilePhoto.Pending(jpegOf(photoSource)))
+        val expected =
+            UserProfile(
+                displayName = "Pierre Vieira",
+                avatarColor = AvatarColor.PEACH,
+                photo = ProfilePhoto.Pending(jpegOf(photoSource)),
+            )
         assertEquals(listOf(expected), profiles.savedProfiles)
     }
 
@@ -1566,7 +1576,12 @@ class EditProfileViewModelTest {
         socialProvider = AccountProvider.APPLE,
         photoUrl = null,
     )
-    private val pierre = UserProfile("Pierre", AvatarColor.SAND, ProfilePhoto.Remote(GOOGLE_PHOTO_URL))
+    private val pierre =
+        UserProfile(
+            displayName = "Pierre",
+            avatarColor = AvatarColor.SAND,
+            photo = ProfilePhoto.Remote(GOOGLE_PHOTO_URL),
+        )
     private val pierreWithoutPhoto = pierre.copy(photo = null)
     private val pierreWithUpload = pierre.copy(photo = ProfilePhoto.Remote(UPLOADED_PHOTO_URL))
     private val photoSource = byteArrayOf(1, 2, 3)

@@ -20,17 +20,44 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class PeopleBalancesByCurrencyTest {
-    private val me = member("me", "Pierre", isMe = true)
-    private val carla = member("carla", "Carla", userId = "carla")
+    private val me = member(
+        id = "me",
+        name = "Pierre",
+        isMe = true,
+    )
+    private val carla = member(
+        id = "carla",
+        name = "Carla",
+        userId = "carla",
+    )
 
     @Test
     fun `GIVEN one group with bills in reais and dollars WHEN netting THEN shows the person once per currency`() {
         // Given
-        val groups = listOf(group("floripa", me, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                owes("floripa", carla.id, me.id, 1_000L, GroupCurrency.BRL, id = "b1"),
-                owes("floripa", carla.id, me.id, 500L, GroupCurrency.USD, id = "b2"),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                    currency = GroupCurrency.BRL,
+                    id = "b1",
+                ),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 500L,
+                    currency = GroupCurrency.USD,
+                    id = "b2",
+                ),
             ),
         )
 
@@ -48,11 +75,30 @@ class PeopleBalancesByCurrencyTest {
     @Test
     fun `GIVEN one group with bills in two currencies WHEN looking a person up THEN finds each currency apart`() {
         // Given
-        val groups = listOf(group("floripa", me, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                owes("floripa", carla.id, me.id, 1_000L, GroupCurrency.BRL, id = "b1"),
-                owes("floripa", me.id, carla.id, 500L, GroupCurrency.USD, id = "b2"),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                    currency = GroupCurrency.BRL,
+                    id = "b1",
+                ),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = me.id,
+                    toMemberId = carla.id,
+                    amountMinor = 500L,
+                    currency = GroupCurrency.USD,
+                    id = "b2",
+                ),
             ),
         )
         val balances = PeopleBalances.of(groups, money)
@@ -69,11 +115,30 @@ class PeopleBalancesByCurrencyTest {
     @Test
     fun `GIVEN one group with bills in two currencies WHEN settling up THEN each leg carries its own currency`() {
         // Given
-        val groups = listOf(group("floripa", me, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                owes("floripa", carla.id, me.id, 1_000L, GroupCurrency.BRL, id = "b1"),
-                owes("floripa", me.id, carla.id, 500L, GroupCurrency.USD, id = "b2"),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                    currency = GroupCurrency.BRL,
+                    id = "b1",
+                ),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = me.id,
+                    toMemberId = carla.id,
+                    amountMinor = 500L,
+                    currency = GroupCurrency.USD,
+                    id = "b2",
+                ),
             ),
         )
 
@@ -83,8 +148,20 @@ class PeopleBalancesByCurrencyTest {
         // Then
         assertEquals(
             listOf(
-                SettlementLeg("floripa", carla.id, me.id, 1_000L, GroupCurrency.BRL),
-                SettlementLeg("floripa", me.id, carla.id, 500L, GroupCurrency.USD),
+                SettlementLeg(
+                    groupId = "floripa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                    currency = GroupCurrency.BRL,
+                ),
+                SettlementLeg(
+                    groupId = "floripa",
+                    fromMemberId = me.id,
+                    toMemberId = carla.id,
+                    amountMinor = 500L,
+                    currency = GroupCurrency.USD,
+                ),
             ),
             legs,
         )
@@ -93,11 +170,30 @@ class PeopleBalancesByCurrencyTest {
     @Test
     fun `GIVEN one group with bills in two currencies WHEN totaling THEN lists each currency once with its own sums`() {
         // Given
-        val groups = listOf(group("floripa", me, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                owes("floripa", carla.id, me.id, 1_000L, GroupCurrency.BRL, id = "b1"),
-                owes("floripa", me.id, carla.id, 500L, GroupCurrency.USD, id = "b2"),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                    currency = GroupCurrency.BRL,
+                    id = "b1",
+                ),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = me.id,
+                    toMemberId = carla.id,
+                    amountMinor = 500L,
+                    currency = GroupCurrency.USD,
+                    id = "b2",
+                ),
             ),
         )
 
@@ -116,9 +212,29 @@ class PeopleBalancesByCurrencyTest {
     @Test
     fun `GIVEN a currency in two groups and another in one WHEN totaling THEN the one in more groups comes first`() {
         // Given
-        val groups = listOf(group("floripa", me, carla), group("lisboa", me, carla, currency = GroupCurrency.USD))
+        val groups =
+            listOf(
+                group(
+                    id = "floripa",
+                    members = arrayOf(me, carla),
+                ),
+                group(
+                    id = "lisboa",
+                    members = arrayOf(me, carla),
+                    currency = GroupCurrency.USD,
+                ),
+            )
         val money = mapOf(
-            "floripa" to moneyOf(owes("floripa", carla.id, me.id, 1_000L, GroupCurrency.USD)),
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                        currency = GroupCurrency.USD,
+                    ),
+                ),
         )
 
         // When
@@ -132,7 +248,13 @@ class PeopleBalancesByCurrencyTest {
     @Test
     fun `GIVEN a group with no bills WHEN totaling THEN still lists its default currency with nothing owed`() {
         // Given
-        val groups = listOf(group("lisboa", me, carla, currency = GroupCurrency.EUR))
+        val groups = listOf(
+            group(
+                id = "lisboa",
+                members = arrayOf(me, carla),
+                currency = GroupCurrency.EUR,
+            ),
+        )
 
         // When
         val balances = PeopleBalances.of(groups, emptyMap())
@@ -146,11 +268,31 @@ class PeopleBalancesByCurrencyTest {
     @Test
     fun `GIVEN a group whose bills are all in other currencies WHEN totaling THEN lists its own as well`() {
         // Given
-        val groups = listOf(group("lisboa", me, carla, currency = GroupCurrency.EUR))
+        val groups = listOf(
+            group(
+                id = "lisboa",
+                members = arrayOf(me, carla),
+                currency = GroupCurrency.EUR,
+            ),
+        )
         val money = mapOf(
             "lisboa" to moneyOf(
-                owes("lisboa", carla.id, me.id, 1_000L, GroupCurrency.BRL, id = "b1"),
-                owes("lisboa", carla.id, me.id, 300L, GroupCurrency.USD, id = "b2"),
+                owes(
+                    groupId = "lisboa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                    currency = GroupCurrency.BRL,
+                    id = "b1",
+                ),
+                owes(
+                    groupId = "lisboa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 300L,
+                    currency = GroupCurrency.USD,
+                    id = "b2",
+                ),
             ),
         )
 
@@ -169,11 +311,32 @@ class PeopleBalancesByCurrencyTest {
     @Test
     fun `GIVEN a payment in a currency no bill uses WHEN netting THEN shows it as its own balance and total`() {
         // Given
-        val groups = listOf(group("floripa", me, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to GroupMoney(
-                expenses = listOf(owes("floripa", carla.id, me.id, 1_000L, GroupCurrency.BRL)),
-                settlements = listOf(paid("floripa", me.id, carla.id, 300L, GroupCurrency.CAD)),
+                expenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                        currency = GroupCurrency.BRL,
+                    ),
+                ),
+                settlements = listOf(
+                    paid(
+                        groupId = "floripa",
+                        fromMemberId = me.id,
+                        toMemberId = carla.id,
+                        amountMinor = 300L,
+                        currency = GroupCurrency.CAD,
+                    ),
+                ),
                 pendingDeletionCount = 0,
             ),
         )
@@ -190,11 +353,32 @@ class PeopleBalancesByCurrencyTest {
     @Test
     fun `GIVEN a payment in euros as large as a debt in reais WHEN netting THEN the debt in reais stays`() {
         // Given
-        val groups = listOf(group("floripa", me, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to GroupMoney(
-                expenses = listOf(owes("floripa", carla.id, me.id, 1_000L, GroupCurrency.BRL)),
-                settlements = listOf(paid("floripa", carla.id, me.id, 1_000L, GroupCurrency.EUR)),
+                expenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                        currency = GroupCurrency.BRL,
+                    ),
+                ),
+                settlements = listOf(
+                    paid(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                        currency = GroupCurrency.EUR,
+                    ),
+                ),
                 pendingDeletionCount = 0,
             ),
         )
@@ -210,11 +394,30 @@ class PeopleBalancesByCurrencyTest {
     @Test
     fun `GIVEN bills in two currencies with someone who left WHEN netting THEN shows them gone once per currency`() {
         // Given
-        val groups = listOf(group("floripa", me, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                owes("floripa", "ex-member", me.id, 1_000L, GroupCurrency.BRL, id = "b1"),
-                owes("floripa", "ex-member", me.id, 200L, GroupCurrency.USD, id = "b2"),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = "ex-member",
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                    currency = GroupCurrency.BRL,
+                    id = "b1",
+                ),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = "ex-member",
+                    toMemberId = me.id,
+                    amountMinor = 200L,
+                    currency = GroupCurrency.USD,
+                    id = "b2",
+                ),
             ),
         )
 
@@ -292,7 +495,13 @@ class PeopleBalancesByCurrencyTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.AMOUNT,
         payers = listOf(ExpensePayer(toMemberId, amountMinor)),
-        shares = listOf(ExpenseShare(fromMemberId, amountMinor, weight = amountMinor)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = fromMemberId,
+                amountMinor = amountMinor,
+                weight = amountMinor,
+            ),
+        ),
         items = null,
         categoryId = null,
         spentAt = 0L,
@@ -324,11 +533,30 @@ class PeopleBalancesByCurrencyTest {
     fun `GIVEN bills in reais and in an unknown currency WHEN netting THEN keeps the unknown one apart`() {
         // Given
         val unknown = GroupCurrency.fromCode("XYZ")
-        val groups = listOf(group("floripa", me, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                owes("floripa", carla.id, me.id, 1_000L, GroupCurrency.BRL, id = "b1"),
-                owes("floripa", carla.id, me.id, 500L, unknown, id = "b2"),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                    currency = GroupCurrency.BRL,
+                    id = "b1",
+                ),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = carla.id,
+                    toMemberId = me.id,
+                    amountMinor = 500L,
+                    currency = unknown,
+                    id = "b2",
+                ),
             ),
         )
 

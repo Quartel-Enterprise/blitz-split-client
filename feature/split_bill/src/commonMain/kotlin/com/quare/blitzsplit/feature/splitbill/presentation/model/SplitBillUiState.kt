@@ -186,7 +186,11 @@ data class SplitBillUiState(
         get() = paidWith.method?.id?.takeIf { showsPaidWith }
 
     val amountMinor: Long?
-        get() = AmountInput.parse(amountText, currency, showsSats)
+        get() = AmountInput.parse(
+            text = amountText,
+            currency = currency,
+            showsSats = showsSats,
+        )
 
     val isAmountValid: Boolean
         get() = ExpenseRules.isAmountValid(amountMinor, currency)
@@ -529,7 +533,11 @@ data class SplitBillUiState(
         categories = categories,
         groupName = groupName,
         creatorName = people.firstOrNull { it.id == form.createdByMemberId }?.name,
-        usage = CategoryEditor.usageOf(categories, form.categoryId, categoryUsage),
+        usage = CategoryEditor.usageOf(
+            categories = categories,
+            categoryId = form.categoryId,
+            usageByCategory = categoryUsage,
+        ),
         deletion = categoryDeletion,
         isOnline = isOnline,
     )

@@ -222,7 +222,13 @@ internal class BillDetailComments(
         val comment = findCommentOrNull(commentId)?.takeIf { it.canChange } ?: return
         if (!uiState.value.areActionsEnabled) return
         trackEvent("comment_edit_clicked", sourceParams)
-        show(edit.start(comment.id, comment.body, composerOf(uiState.value)))
+        show(
+            edit.start(
+                commentId = comment.id,
+                body = comment.body,
+                composer = composerOf(uiState.value),
+            ),
+        )
     }
 
     private fun stopEditing() {
@@ -239,7 +245,17 @@ internal class BillDetailComments(
         show(restored)
         scope.launch {
             editBillComment(commentId, body).onFailure {
-                if (composerOf(uiState.value) == restored) show(edit.start(commentId, body, restored))
+                if (composerOf(uiState.value) ==
+                    restored
+                ) {
+                    show(
+                        edit.start(
+                            commentId = commentId,
+                            body = body,
+                            composer = restored,
+                        ),
+                    )
+                }
                 emit(BillDetailUiAction.ShowCommentChangeError)
             }
         }

@@ -70,8 +70,25 @@ class SettlementRepositoryImplTest {
 
         // Then
         assertEquals(
-            listOf(Triple("payment-1", GROUP_ID, 5L), Triple("payment-2", "group-2", 8L)),
-            settlements.map { Triple(it.id, it.groupId, it.updatedAt) },
+            listOf(
+                Triple(
+                    first = "payment-1",
+                    second = GROUP_ID,
+                    third = 5L,
+                ),
+                Triple(
+                    first = "payment-2",
+                    second = "group-2",
+                    third = 8L,
+                ),
+            ),
+            settlements.map {
+                Triple(
+                    first = it.id,
+                    second = it.groupId,
+                    third = it.updatedAt,
+                )
+            },
         )
     }
 
@@ -270,10 +287,24 @@ class SettlementRepositoryImplTest {
             assertTrue(result.isSuccess)
             assertEquals(
                 listOf(
-                    Triple("payment-new", 5L, "user-1"),
-                    Triple("payment-undone", 8L, "user-2"),
+                    Triple(
+                        first = "payment-new",
+                        second = 5L,
+                        third = "user-1",
+                    ),
+                    Triple(
+                        first = "payment-undone",
+                        second = 8L,
+                        third = "user-2",
+                    ),
                 ),
-                local.syncedRows.map { Triple(it.id, it.updatedAt, it.createdBy) },
+                local.syncedRows.map {
+                    Triple(
+                        first = it.id,
+                        second = it.updatedAt,
+                        third = it.createdBy,
+                    )
+                },
             )
             assertFalse(repository.observeHasPendingChanges().first())
         }
@@ -488,7 +519,11 @@ class SettlementRepositoryImplTest {
         fetchError: Throwable? = null,
     ) {
         local = FakeSettlementLocalDataSource(insertError, stored)
-        remote = FakeSettlementRemoteDataSource(serverRows, upsertError, fetchError)
+        remote = FakeSettlementRemoteDataSource(
+            rows = serverRows,
+            upsertError = upsertError,
+            fetchError = fetchError,
+        )
         repository = SettlementRepositoryImpl(
             local = local,
             remote = remote,

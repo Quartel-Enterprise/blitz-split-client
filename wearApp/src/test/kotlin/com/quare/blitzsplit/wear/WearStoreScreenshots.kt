@@ -130,7 +130,11 @@ internal class WearStoreScreenshots {
                     onEvent = {},
                 )
             }
-            capture(directory, "02_group", scrollsToEnd = true) {
+            capture(
+                directory = directory,
+                name = "02_group",
+                scrollsToEnd = true,
+            ) {
                 WatchGroupContent(
                     state = WearSampleStates.createGroup(trip, ::photoOf),
                     onEvent = {},
@@ -141,6 +145,7 @@ internal class WearStoreScreenshots {
         }
     }
 
+    @Suppress("ktlint:quare:named-arguments-required")
     private fun capture(
         directory: File,
         name: String,
@@ -185,7 +190,7 @@ internal class WearStoreScreenshots {
         AlertDialogContent(
             icon = {
                 Icon(
-                    Icons.Outlined.Payments,
+                    imageVector = Icons.Outlined.Payments,
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),
                 )

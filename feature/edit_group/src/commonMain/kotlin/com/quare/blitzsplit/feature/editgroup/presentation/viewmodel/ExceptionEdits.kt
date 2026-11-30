@@ -118,7 +118,11 @@ internal fun DefaultSplitUiState.withExceptionRemoved(): DefaultSplitUiState {
     )
 }
 
-private fun newcomerOf(mode: DefaultSplitMode): Long = GroupDefaultSplit(mode, emptyMap(), emptyList()).weightOf("")
+private fun newcomerOf(mode: DefaultSplitMode): Long = GroupDefaultSplit(
+    mode = mode,
+    weights = emptyMap(),
+    exceptions = emptyList(),
+).weightOf("")
 
 private fun DefaultSplitPerson.toExceptionPerson(
     mode: DefaultSplitMode,

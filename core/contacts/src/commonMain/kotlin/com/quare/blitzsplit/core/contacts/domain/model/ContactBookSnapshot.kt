@@ -18,5 +18,10 @@ data class ContactBookSnapshot(
     fun historyOf(
         contact: Contact,
         categories: CategoryTree,
-    ): List<ContactHistoryItem> = ContactHistory.of(contact, groups, money, categories)
+    ): List<ContactHistoryItem> = ContactHistory.of(
+        contact = contact,
+        groups = groups,
+        money = money,
+        categories = categories,
+    )
 }

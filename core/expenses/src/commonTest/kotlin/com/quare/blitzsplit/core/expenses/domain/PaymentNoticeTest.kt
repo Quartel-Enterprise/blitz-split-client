@@ -19,7 +19,7 @@ class PaymentNoticeTest {
 
         // When
         val notice = PaymentNotice.of(
-            settlement,
+            settlement = settlement,
             meId = PIERRE,
             nameOf = names::get,
         )
@@ -43,7 +43,7 @@ class PaymentNoticeTest {
 
         // When
         val notice = PaymentNotice.of(
-            settlement,
+            settlement = settlement,
             meId = ANA,
             nameOf = names::get,
         )
@@ -59,7 +59,7 @@ class PaymentNoticeTest {
 
         // When
         val notice = PaymentNotice.of(
-            settlement,
+            settlement = settlement,
             meId = BRUNO,
             nameOf = names::get,
         )
@@ -75,7 +75,7 @@ class PaymentNoticeTest {
 
         // When
         val notice = PaymentNotice.of(
-            settlement,
+            settlement = settlement,
             meId = null,
             nameOf = names::get,
         )
@@ -92,7 +92,7 @@ class PaymentNoticeTest {
 
         // When
         val notice = PaymentNotice.of(
-            settlement,
+            settlement = settlement,
             meId = PIERRE,
             nameOf = namesWithoutAna::get,
         )
@@ -110,7 +110,7 @@ class PaymentNoticeTest {
 
         // When
         val notice = PaymentNotice.of(
-            settlement,
+            settlement = settlement,
             meId = PIERRE,
             nameOf = namesWithoutBruno::get,
         )

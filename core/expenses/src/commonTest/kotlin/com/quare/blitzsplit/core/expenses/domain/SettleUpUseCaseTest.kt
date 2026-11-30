@@ -39,7 +39,15 @@ class SettleUpUseCaseTest {
         assertEquals(recorded.map { it.id }, result.getOrThrow())
         assertEquals(
             legs,
-            recorded.map { SettlementLeg(it.groupId, it.fromMemberId, it.toMemberId, it.amountMinor, it.currency) },
+            recorded.map {
+                SettlementLeg(
+                    groupId = it.groupId,
+                    fromMemberId = it.fromMemberId,
+                    toMemberId = it.toMemberId,
+                    amountMinor = it.amountMinor,
+                    currency = it.currency,
+                )
+            },
         )
         assertTrue(recorded.all { it.method == SettlementMethod.CASH && it.paidAt == PAID_AT && it.isPending })
         assertTrue(recorded.all { it.updatedAt == NOW })
@@ -52,9 +60,9 @@ class SettleUpUseCaseTest {
 
         // When
         val ids = useCase(
-            legs,
-            SettlementMethod.PIX,
-            PAID_AT,
+            legs = legs,
+            method = SettlementMethod.PIX,
+            paidAt = PAID_AT,
             personName = "Bruno",
             isPaidByMe = true,
         ).getOrThrow()
@@ -77,9 +85,9 @@ class SettleUpUseCaseTest {
 
         // When
         val result = useCase(
-            legs,
-            SettlementMethod.PIX,
-            PAID_AT,
+            legs = legs,
+            method = SettlementMethod.PIX,
+            paidAt = PAID_AT,
             personName = "Carla",
             isPaidByMe = false,
         )
@@ -94,14 +102,14 @@ class SettleUpUseCaseTest {
 
     private val legs = listOf(
         SettlementLeg(
-            "floripa",
+            groupId = "floripa",
             fromMemberId = "carla-1",
             toMemberId = "me-1",
             currency = GroupCurrency.BRL,
             amountMinor = 9_840L,
         ),
         SettlementLeg(
-            "ape",
+            groupId = "ape",
             fromMemberId = "me-2",
             toMemberId = "carla-2",
             currency = GroupCurrency.BRL,

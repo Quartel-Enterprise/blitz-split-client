@@ -140,7 +140,11 @@ class ActivityViewModel(
             .onEach { (newFeed, newGroups, categories) ->
                 feed = newFeed
                 groups = newGroups
-                entries = entriesOf(newFeed, newGroups, categories)
+                entries = entriesOf(
+                    feed = newFeed,
+                    groups = newGroups,
+                    categories = categories,
+                )
                 isFeedRead = true
                 feedVersion++
                 show()
@@ -295,7 +299,11 @@ class ActivityViewModel(
         val draft = state.filterDraft
         uiState.update {
             it.copy(
-                days = daysOf(shown, currentTimeMillis(), currentTimeZone()),
+                days = daysOf(
+                    items = shown,
+                    nowMillis = currentTimeMillis(),
+                    timeZone = currentTimeZone(),
+                ),
                 unreadCount = feed.unreadCount,
                 draftResultCount = draft?.let(::countOf) ?: 0,
                 groups = groups.map { group ->
@@ -376,7 +384,7 @@ class ActivityViewModel(
     ) {
         navigator.navigate(
             Route.GroupDetail(
-                groupId,
+                groupId = groupId,
                 joinedAs = null,
                 tab = tab,
                 isOverBill = false,

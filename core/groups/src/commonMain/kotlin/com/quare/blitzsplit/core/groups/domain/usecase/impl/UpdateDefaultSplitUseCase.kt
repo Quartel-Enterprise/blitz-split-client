@@ -27,7 +27,12 @@ class UpdateDefaultSplitUseCase(
         val now = currentTimeMillis()
         // Why: the incomes first, so a failure leaves the default as it was rather than without the incomes it gives.
         if (defaultSplit.mode == DefaultSplitMode.INCOME && incomes.isNotEmpty()) {
-            incomeRepository.saveIncomes(groupId, incomes, now).getOrThrow()
+            incomeRepository
+                .saveIncomes(
+                    groupId = groupId,
+                    incomes = incomes,
+                    updatedAt = now,
+                ).getOrThrow()
         }
         repository
             .updateDefaultSplit(

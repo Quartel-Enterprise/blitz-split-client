@@ -138,9 +138,21 @@ class CategoryTreeTest {
         val tree = CategoryTree.of(listOf(churrasco, praia))
 
         // When
-        val taken = tree.hasGroupName(AppCategory.FOOD.key, " churrasco ", exceptId = null)
-        val elsewhere = tree.hasGroupName(AppCategory.HOME.key, "Churrasco", exceptId = null)
-        val itself = tree.hasGroupName(AppCategory.FOOD.key, "Churrasco", exceptId = "churrasco")
+        val taken = tree.hasGroupName(
+            parentId = AppCategory.FOOD.key,
+            name = " churrasco ",
+            exceptId = null,
+        )
+        val elsewhere = tree.hasGroupName(
+            parentId = AppCategory.HOME.key,
+            name = "Churrasco",
+            exceptId = null,
+        )
+        val itself = tree.hasGroupName(
+            parentId = AppCategory.FOOD.key,
+            name = "Churrasco",
+            exceptId = "churrasco",
+        )
 
         // Then
         assertTrue(taken)
@@ -208,7 +220,13 @@ class CategoryTreeTest {
         assertEquals("churrasco-2", tree.findOrNull("churrasco-2")?.id)
         assertNull(tree.findOrNull("churrasco"))
         assertNull(tree.findOrNull("praia"))
-        assertFalse(tree.hasGroupName(AppCategory.FOOD.key, "Churrasco", exceptId = "churrasco-2"))
+        assertFalse(
+            tree.hasGroupName(
+                parentId = AppCategory.FOOD.key,
+                name = "Churrasco",
+                exceptId = "churrasco-2",
+            ),
+        )
     }
 
     @Test

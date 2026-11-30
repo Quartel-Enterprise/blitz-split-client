@@ -65,11 +65,15 @@ data class SettledPairChange(
             val currency = saved.currency
             val inCurrency = settlements.filter { it.currency == currency }
             val others = expenses.filter { it.id != saved.id && it.currency == currency }
-            val before = GroupBalances.createUnsimplified(others + saved, inCurrency, currency)
+            val before = GroupBalances.createUnsimplified(
+                expenses = others + saved,
+                settlements = inCurrency,
+                currency = currency,
+            )
             val after = GroupBalances.createUnsimplified(
-                others + listOfNotNull(changed?.takeIf { it.currency == currency }),
-                inCurrency,
-                currency,
+                expenses = others + listOfNotNull(changed?.takeIf { it.currency == currency }),
+                settlements = inCurrency,
+                currency = currency,
             )
             val spentAt = changed?.spentAt ?: saved.spentAt
             val settlement = inCurrency
@@ -93,7 +97,15 @@ data class SettledPairChange(
             settlements: List<Settlement>,
         ): SettledPairChange? {
             val saved = expenses.firstOrNull { it.id == expenseId } ?: return null
-            return group?.let { findOrNull(saved, null, it, expenses, settlements) }
+            return group?.let {
+                findOrNull(
+                    saved = saved,
+                    changed = null,
+                    group = it,
+                    expenses = expenses,
+                    settlements = settlements,
+                )
+            }
         }
 
         private fun of(

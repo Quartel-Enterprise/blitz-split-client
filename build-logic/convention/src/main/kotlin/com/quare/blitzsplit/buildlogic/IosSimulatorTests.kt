@@ -159,6 +159,7 @@ abstract class IosSimulator : BuildService<IosSimulator.Parameters> {
                         return device
                     }
                 }
+                @Suppress("ktlint:quare:named-arguments-required")
                 logger.warn(
                     "The ${family.runtimeName} simulator still lists no available device after {}. Its state now:\n{}",
                     toWholeSeconds(start.elapsedNow()),
@@ -201,9 +202,23 @@ abstract class IosSimulator : BuildService<IosSimulator.Parameters> {
             if (!hasFinished) started.destroyForcibly().waitFor()
             val waited = toWholeSeconds(timeout)
             val status = if (hasFinished) "exit code ${started.exitValue()}" else "no answer in $waited"
-            return CommandResult(arguments, status, output.readText(), errors.readText(), !hasFinished, false)
+            return CommandResult(
+                arguments = arguments,
+                status = status,
+                output = output.readText(),
+                errors = errors.readText(),
+                hasTimedOut = !hasFinished,
+                hasFailedToRun = false,
+            )
         } catch (e: IOException) {
-            return CommandResult(arguments, "could not run: $e", "", "", false, true)
+            return CommandResult(
+                arguments = arguments,
+                status = "could not run: $e",
+                output = "",
+                errors = "",
+                hasTimedOut = false,
+                hasFailedToRun = true,
+            )
         } finally {
             // A wait interrupted by a cancelled build would leave a simctl that hangs running.
             process?.takeIf { it.isAlive }?.destroyForcibly()

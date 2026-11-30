@@ -1203,7 +1203,12 @@ class ProfilePhotoViewModelTest {
         email = null,
         linkedProviders = listOf(AccountProvider.GOOGLE),
     )
-    private val pierre = UserProfile("Pierre", AvatarColor.SAND, ProfilePhoto.Remote(UPLOADED_PHOTO_URL))
+    private val pierre =
+        UserProfile(
+            displayName = "Pierre",
+            avatarColor = AvatarColor.SAND,
+            photo = ProfilePhoto.Remote(UPLOADED_PHOTO_URL),
+        )
     private val pierreWithoutPhoto = pierre.copy(photo = null)
     private val renamed = pierre.copy(
         displayName = "Ana",

@@ -12,9 +12,25 @@ internal object GroupExportTables {
     ): List<ExportTable> {
         val names = namesOf(export, words)
         return listOf(
-            tableOf(words.bills, buildBillColumns(export, words, names), export.bills),
-            tableOf(words.payments, buildPaymentColumns(words, names), export.payments),
-            tableOf(words.balances, buildBalanceColumns(words, names), buildBalanceRows(export)),
+            tableOf(
+                title = words.bills,
+                columns = buildBillColumns(
+                    export = export,
+                    words = words,
+                    names = names,
+                ),
+                rows = export.bills,
+            ),
+            tableOf(
+                title = words.payments,
+                columns = buildPaymentColumns(words, names),
+                rows = export.payments,
+            ),
+            tableOf(
+                title = words.balances,
+                columns = buildBalanceColumns(words, names),
+                rows = buildBalanceRows(export),
+            ),
         )
     }
 

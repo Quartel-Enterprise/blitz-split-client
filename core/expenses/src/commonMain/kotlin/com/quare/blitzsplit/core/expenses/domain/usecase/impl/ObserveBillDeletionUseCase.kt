@@ -28,7 +28,12 @@ class ObserveBillDeletionUseCase(
         BillDeletion.of(
             expense = expense,
             myMemberId = group?.members?.firstOrNull { it.isMe }?.id,
-            settledPair = SettledPairChange.findDeletionOrNull(expenseId, group, groupExpenses, groupSettlements),
+            settledPair = SettledPairChange.findDeletionOrNull(
+                expenseId = expenseId,
+                group = group,
+                expenses = groupExpenses,
+                settlements = groupSettlements,
+            ),
         )
     }.distinctUntilChanged()
 }

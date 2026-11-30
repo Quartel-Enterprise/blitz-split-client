@@ -86,7 +86,11 @@ class GlanceBalance(
                 ),
                 locale = Locale.getDefault(),
             )
-            return GlanceBalance(total, money, showsSats)
+            return GlanceBalance(
+                total = total,
+                money = money,
+                showsSats = showsSats,
+            )
         }
     }
 }

@@ -372,7 +372,13 @@ class AppViewModel(
             if (location is BillLocation.Deleted) noticeBillGone(groupId, target.expenseId)
             navigator.navigate(Route.GroupDetail.expensesOf(groupId))
             if (location is BillLocation.Found && location.isOnDevice) {
-                navigator.navigate(Route.BillDetail(groupId, target.expenseId, focusCommentId = target.commentId))
+                navigator.navigate(
+                    Route.BillDetail(
+                        groupId = groupId,
+                        expenseId = target.expenseId,
+                        focusCommentId = target.commentId,
+                    ),
+                )
             }
         }
     }
@@ -404,13 +410,21 @@ class AppViewModel(
         val routes = link.routesAbove
         if (routes.isEmpty()) return
         viewModelScope.launch {
-            val openedCount = openPushRoutes(link, routes, isSynced = false) ?: return@launch
+            val openedCount = openPushRoutes(
+                link = link,
+                routes = routes,
+                isSynced = false,
+            ) ?: return@launch
             if (openedCount == routes.size) return@launch
             val top = navigator.backStack.value
             val missing = routes.drop(openedCount)
             withTimeoutOrNull(PUSH_LINK_SYNC_SECONDS.seconds) { awaitPushRoutes(link, missing) }
             if (navigator.backStack.value != top) return@launch
-            openPushRoutes(link, missing, isSynced = true)
+            openPushRoutes(
+                link = link,
+                routes = missing,
+                isSynced = true,
+            )
         }
     }
 

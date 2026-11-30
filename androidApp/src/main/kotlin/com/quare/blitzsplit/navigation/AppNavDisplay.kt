@@ -542,9 +542,11 @@ fun AppNavDisplay(appViewModel: AppViewModel = koinViewModel()) {
     HomeBarsLayout(stackKeys = entries.map { it.contentKey }) {
         SharedTransitionLayout {
             CompositionLocalProvider(
-                LocalSharedTransitionScope provides this,
-                LocalProfileFlight provides profileFlight,
-                LocalBillOpensAsDialog provides opensBillOverGroup,
+                values = arrayOf(
+                    LocalSharedTransitionScope provides this,
+                    LocalProfileFlight provides profileFlight,
+                    LocalBillOpensAsDialog provides opensBillOverGroup,
+                ),
             ) {
                 val onBack = { appViewModel.navigator.navigateBack() }
                 val sceneState = rememberSceneState(
@@ -554,7 +556,11 @@ fun AppNavDisplay(appViewModel: AppViewModel = koinViewModel()) {
                     onBack = onBack,
                 )
                 val navigationEventState = rememberNavigationEventState(sceneState)
-                NavigationBackHandler(sceneState, navigationEventState, onBackCompleted = onBack)
+                NavigationBackHandler(
+                    sceneState = sceneState,
+                    state = navigationEventState,
+                    onBackCompleted = onBack,
+                )
                 CompositionLocalProvider(
                     LocalIsBackPreview provides { key ->
                         navigationEventState.transitionState is NavigationEventTransitionState.InProgress &&

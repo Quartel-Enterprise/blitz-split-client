@@ -733,7 +733,11 @@ class SyncCoordinatorExpiryTest {
 
     private val anonymous = AccountStatus.Anonymous(FakeAccountRepository.ANONYMOUS_USER_ID)
     private val google = AccountStatus.Connected(FakeAccountRepository.CONNECTED_USER_ID, AccountProvider.GOOGLE)
-    private val pierre = UserProfile("Pierre", AvatarColor.BLUE, photo = null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.BLUE,
+        photo = null,
+    )
     private val pixKey = PaymentKey(
         id = "pix-email",
         type = PaymentKeyType.EMAIL,

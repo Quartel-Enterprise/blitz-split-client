@@ -28,7 +28,12 @@ internal fun MutableStateFlow<ProfileUiState>.observeSyncSummary(
     update {
         it.copy(
             isOnline = online,
-            syncStatus = syncStatusOf(state, awaitsFull, online, it.syncStatus),
+            syncStatus = syncStatusOf(
+                syncState = state,
+                awaitsFullSync = awaitsFull,
+                isOnline = online,
+                previous = it.syncStatus,
+            ),
             pendingChanges = listOfNotNull(
                 PendingChange.PROFILE.takeIf { pendingProfile },
                 PendingChange.PAYMENT_KEYS.takeIf { pendingKeys },

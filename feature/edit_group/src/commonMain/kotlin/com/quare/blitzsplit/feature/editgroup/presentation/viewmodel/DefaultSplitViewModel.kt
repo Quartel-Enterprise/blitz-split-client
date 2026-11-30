@@ -92,7 +92,11 @@ class DefaultSplitViewModel(
      * the people follow it: who joins comes in as the rules start them, who is removed goes.
      */
     init {
-        navigator.guardUnsavedInput(viewModelScope, route, uiState.map { it.hasUnsavedInput })
+        navigator.guardUnsavedInput(
+            scope = viewModelScope,
+            route = route,
+            hasUnsavedInput = uiState.map { it.hasUnsavedInput },
+        )
         // Why: the form opens once bitcoin's unit is known, so no income is filled in the other one first.
         val showsSats = flow { emit(observeBitcoinInSats().first()) }
         combine(observeGroup(route.groupId), showsSats, ::Pair)
@@ -241,7 +245,11 @@ class DefaultSplitViewModel(
                 people = group.members.map { member ->
                     byId[member.id]?.withMember(member) ?: personOf(
                         member = member,
-                        saved = GroupDefaultSplit(state.mode, emptyMap(), emptyList()),
+                        saved = GroupDefaultSplit(
+                            mode = state.mode,
+                            weights = emptyMap(),
+                            exceptions = emptyList(),
+                        ),
                     ).copy(isNew = saved != null)
                 },
             )
@@ -287,7 +295,13 @@ class DefaultSplitViewModel(
                         if (income == null || person.incomeText.isNotEmpty()) {
                             person
                         } else {
-                            person.copy(incomeText = formatAmount(income, state.currency, state.showsSats))
+                            person.copy(
+                                incomeText = formatAmount(
+                                    amountMinor = income,
+                                    currency = state.currency,
+                                    showsSats = state.showsSats,
+                                ),
+                            )
                         }
                     },
                 )
@@ -428,16 +442,24 @@ class DefaultSplitViewModel(
         uiState.update { state ->
             val next = transform(state)
             val figures = DefaultSplitFigures.of(
-                next.mode,
-                next.people,
-                next.incomeFallback,
-                next.currency,
-                next.showsSats,
+                mode = next.mode,
+                people = next.people,
+                incomeFallback = next.incomeFallback,
+                currency = next.currency,
+                showsSats = next.showsSats,
             )
             next.copy(
                 figures = figures,
-                hasChanges = next.isChangedFrom(opened, figures, countsNewPeople = true),
-                hasEdits = next.isChangedFrom(opened, figures, countsNewPeople = false),
+                hasChanges = next.isChangedFrom(
+                    opened = opened,
+                    figures = figures,
+                    countsNewPeople = true,
+                ),
+                hasEdits = next.isChangedFrom(
+                    opened = opened,
+                    figures = figures,
+                    countsNewPeople = false,
+                ),
             )
         }
     }
@@ -449,7 +471,11 @@ class DefaultSplitViewModel(
         countsNewPeople: Boolean,
     ): Boolean {
         if (opened == null) return false
-        val split = GroupDefaultSplit(mode, figures.weights, exceptions)
+        val split = GroupDefaultSplit(
+            mode = mode,
+            weights = figures.weights,
+            exceptions = exceptions,
+        )
         return split.mode != opened.split.mode ||
             people.any { split.weightOf(it.id) != opened.split.weightOf(it.id) } ||
             (countsNewPeople && people.any { it.isNew }) ||

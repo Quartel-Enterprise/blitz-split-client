@@ -158,9 +158,9 @@ class JoinGroupUseCaseTest {
             val withJ = invite.copy(
                 members =
                     invite.members + InviteMember(
-                        "j",
-                        "J",
-                        AvatarColor.SAND,
+                        id = "j",
+                        name = "J",
+                        avatarColor = AvatarColor.SAND,
                         hasJoined = false,
                         photoUrl = null,
                     ),
@@ -495,7 +495,11 @@ class JoinGroupUseCaseTest {
     private val asNewMember = JoinChoice.AsNewMember("  Bruno ")
     private val joined = JoinOutcome.Joined(invite.groupId)
     private val alreadyMember = JoinOutcome.AlreadyMember(invite.groupId, memberId = ana.id)
-    private val pierre = UserProfile("Pierre", AvatarColor.LILAC, photo = null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.LILAC,
+        photo = null,
+    )
 
     private fun TestScope.prepareScenario(
         status: AccountStatus = AccountStatus.LocalOnly,

@@ -22,10 +22,34 @@ object BillItemsSplit {
         if (item.quantity !in 1..MAX_QUANTITY || item.unitPriceMinor <= 0) return null
         val total = item.totalMinor
         return when (item.mode) {
-            ItemSplitMode.EQUAL -> BillSplit.split(total, SplitMode.EQUAL, item.entries, payerIds)
-            ItemSplitMode.SHARES -> BillSplit.split(total, SplitMode.SHARES, item.entries, payerIds)
-            ItemSplitMode.AMOUNT -> BillSplit.split(total, SplitMode.AMOUNT, item.entries, payerIds)
-            ItemSplitMode.PERCENT -> BillSplit.split(total, SplitMode.PERCENT, item.entries, payerIds)
+            ItemSplitMode.EQUAL -> BillSplit.split(
+                totalMinor = total,
+                mode = SplitMode.EQUAL,
+                entries = item.entries,
+                payerIds = payerIds,
+            )
+
+            ItemSplitMode.SHARES -> BillSplit.split(
+                totalMinor = total,
+                mode = SplitMode.SHARES,
+                entries = item.entries,
+                payerIds = payerIds,
+            )
+
+            ItemSplitMode.AMOUNT -> BillSplit.split(
+                totalMinor = total,
+                mode = SplitMode.AMOUNT,
+                entries = item.entries,
+                payerIds = payerIds,
+            )
+
+            ItemSplitMode.PERCENT -> BillSplit.split(
+                totalMinor = total,
+                mode = SplitMode.PERCENT,
+                entries = item.entries,
+                payerIds = payerIds,
+            )
+
             ItemSplitMode.UNITS -> unitSharesOf(item)
         }
     }
@@ -64,8 +88,16 @@ object BillItemsSplit {
                 value = consumed[it] ?: 0L,
             )
         }
-        val service = splitProportionally(serviceMinor, weights, payerIds)
-        val extra = splitProportionally(split.extraMinor, weights, payerIds)
+        val service = splitProportionally(
+            amountMinor = serviceMinor,
+            weights = weights,
+            payerIds = payerIds,
+        )
+        val extra = splitProportionally(
+            amountMinor = split.extraMinor,
+            weights = weights,
+            payerIds = payerIds,
+        )
         val atTable = split.couvertMemberIds.toSet()
         val people = memberIds.map { memberId ->
             ItemsPersonTotal(

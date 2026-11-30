@@ -567,7 +567,11 @@ class GroupsViewModel(
         val item = groupsWithMoney.firstOrNull { it.group.id == groupId } ?: return null
         return GroupExitTarget(
             group = item.group,
-            balances = GroupBalances.getByCurrency(item.group, item.expenses, item.settlements),
+            balances = GroupBalances.getByCurrency(
+                group = item.group,
+                expenses = item.expenses,
+                settlements = item.settlements,
+            ),
             billCount = item.expenses.size,
         )
     }

@@ -121,8 +121,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(firstDownload = pendingDownload)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -213,8 +213,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.GRANTED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PAYMENTS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PAYMENTS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = false,
             )
 
@@ -223,7 +223,13 @@ class NotificationSettingsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(NotificationType.PAYMENTS, NotificationChannel.PUSH, false)),
+                listOf(
+                    Triple(
+                        first = NotificationType.PAYMENTS,
+                        second = NotificationChannel.PUSH,
+                        third = false,
+                    ),
+                ),
                 preferences.updates,
             )
             assertFalse(viewModel.uiState.value.isEnabled(NotificationType.PAYMENTS, NotificationChannel.PUSH))
@@ -237,8 +243,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.GRANTED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -247,7 +253,13 @@ class NotificationSettingsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(NotificationType.PEOPLE_AND_GROUPS, NotificationChannel.PUSH, true)),
+                listOf(
+                    Triple(
+                        first = NotificationType.PEOPLE_AND_GROUPS,
+                        second = NotificationChannel.PUSH,
+                        third = true,
+                    ),
+                ),
                 preferences.updates,
             )
             assertTrue(viewModel.uiState.value.isEnabled(NotificationType.PEOPLE_AND_GROUPS, NotificationChannel.PUSH))
@@ -260,8 +272,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.NOT_DETERMINED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -279,8 +291,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.NOT_DETERMINED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.PUSH,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = false,
             )
 
@@ -298,8 +310,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = null)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -337,8 +349,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.DENIED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -356,8 +368,8 @@ class NotificationSettingsViewModelTest {
         // Given
         prepareScenario(permission = NotificationPermission.DENIED)
         val toggled = NotificationSettingsUiEvent.OnToggled(
-            NotificationType.BILLS,
-            NotificationChannel.PUSH,
+            type = NotificationType.BILLS,
+            channel = NotificationChannel.PUSH,
             isEnabled = false,
         )
 
@@ -444,8 +456,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.GRANTED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PAYMENTS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PAYMENTS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = false,
             )
 
@@ -471,8 +483,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.NOT_DETERMINED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -488,8 +500,8 @@ class NotificationSettingsViewModelTest {
         // Given
         prepareScenario(permission = null)
         val toggled = NotificationSettingsUiEvent.OnToggled(
-            NotificationType.PEOPLE_AND_GROUPS,
-            NotificationChannel.PUSH,
+            type = NotificationType.PEOPLE_AND_GROUPS,
+            channel = NotificationChannel.PUSH,
             isEnabled = true,
         )
 
@@ -505,8 +517,8 @@ class NotificationSettingsViewModelTest {
         // Given
         prepareScenario(permission = NotificationPermission.DENIED)
         val toggled = NotificationSettingsUiEvent.OnToggled(
-            NotificationType.BILLS,
-            NotificationChannel.PUSH,
+            type = NotificationType.BILLS,
+            channel = NotificationChannel.PUSH,
             isEnabled = false,
         )
 
@@ -523,8 +535,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(firstDownload = pendingDownload)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -588,8 +600,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.DENIED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = false,
             )
 
@@ -597,7 +609,16 @@ class NotificationSettingsViewModelTest {
             viewModel.onEvent(toggled)
 
             // Then
-            assertEquals(listOf(Triple(NotificationType.BILLS, NotificationChannel.IN_APP, false)), preferences.updates)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = NotificationType.BILLS,
+                        second = NotificationChannel.IN_APP,
+                        third = false,
+                    ),
+                ),
+                preferences.updates,
+            )
             assertFalse(viewModel.uiState.value.isEnabled(NotificationType.BILLS, NotificationChannel.IN_APP))
             assertTrue(viewModel.uiState.value.isEnabled(NotificationType.PAYMENTS, NotificationChannel.IN_APP))
             assertTrue(actions.isEmpty())
@@ -612,8 +633,8 @@ class NotificationSettingsViewModelTest {
                 savedInApp = emptySet(),
             )
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.COMMENTS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.COMMENTS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = true,
             )
 
@@ -622,7 +643,13 @@ class NotificationSettingsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(NotificationType.COMMENTS, NotificationChannel.IN_APP, true)),
+                listOf(
+                    Triple(
+                        first = NotificationType.COMMENTS,
+                        second = NotificationChannel.IN_APP,
+                        third = true,
+                    ),
+                ),
                 preferences.updates,
             )
             assertTrue(viewModel.uiState.value.isEnabled(NotificationType.COMMENTS, NotificationChannel.IN_APP))
@@ -635,8 +662,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.DENIED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = false,
             )
 
@@ -665,8 +692,8 @@ class NotificationSettingsViewModelTest {
                 savedInApp = emptySet(),
             )
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PAYMENTS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.PAYMENTS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = true,
             )
 
@@ -675,7 +702,13 @@ class NotificationSettingsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(NotificationType.PAYMENTS, NotificationChannel.IN_APP, true)),
+                listOf(
+                    Triple(
+                        first = NotificationType.PAYMENTS,
+                        second = NotificationChannel.IN_APP,
+                        third = true,
+                    ),
+                ),
                 preferences.updates,
             )
             assertTrue(actions.isEmpty())
@@ -687,8 +720,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.GRANTED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = false,
             )
 
@@ -708,8 +741,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.GRANTED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BALANCE_REMINDER,
-                NotificationChannel.IN_APP,
+                type = NotificationType.BALANCE_REMINDER,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = true,
             )
 
@@ -728,8 +761,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.NOT_DETERMINED)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BALANCE_REMINDER,
-                NotificationChannel.IN_APP,
+                type = NotificationType.BALANCE_REMINDER,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = true,
             )
 
@@ -748,8 +781,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = null)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = false,
             )
 
@@ -771,8 +804,8 @@ class NotificationSettingsViewModelTest {
                 firstDownload = pendingDownload,
             )
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = false,
             )
 
@@ -791,14 +824,14 @@ class NotificationSettingsViewModelTest {
             prepareScenario(permission = NotificationPermission.DENIED)
             viewModel.onEvent(
                 NotificationSettingsUiEvent.OnToggled(
-                    NotificationType.BILLS,
-                    NotificationChannel.PUSH,
+                    type = NotificationType.BILLS,
+                    channel = NotificationChannel.PUSH,
                     isEnabled = false,
                 ),
             )
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = false,
             )
 
@@ -806,7 +839,16 @@ class NotificationSettingsViewModelTest {
             viewModel.onEvent(toggled)
 
             // Then
-            assertEquals(listOf(Triple(NotificationType.BILLS, NotificationChannel.IN_APP, false)), preferences.updates)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = NotificationType.BILLS,
+                        second = NotificationChannel.IN_APP,
+                        third = false,
+                    ),
+                ),
+                preferences.updates,
+            )
             assertEquals(
                 listOf(NotificationChannel.IN_APP),
                 trackedEvents.map { (_, params) -> params["channel"] },
@@ -826,12 +868,20 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.DENIED)
             viewModel.onEvent(
-                NotificationSettingsUiEvent.OnToggled(NotificationType.COMMENTS, NotificationChannel.IN_APP, false),
+                NotificationSettingsUiEvent.OnToggled(
+                    type = NotificationType.COMMENTS,
+                    channel = NotificationChannel.IN_APP,
+                    isEnabled = false,
+                ),
             )
 
             // When
             viewModel.onEvent(
-                NotificationSettingsUiEvent.OnToggled(NotificationType.COMMENTS, NotificationChannel.IN_APP, true),
+                NotificationSettingsUiEvent.OnToggled(
+                    type = NotificationType.COMMENTS,
+                    channel = NotificationChannel.IN_APP,
+                    isEnabled = true,
+                ),
             )
 
             // Then
@@ -848,13 +898,17 @@ class NotificationSettingsViewModelTest {
             // When
             viewModel.onEvent(
                 NotificationSettingsUiEvent.OnToggled(
-                    NotificationType.PEOPLE_AND_GROUPS,
-                    NotificationChannel.PUSH,
-                    true,
+                    type = NotificationType.PEOPLE_AND_GROUPS,
+                    channel = NotificationChannel.PUSH,
+                    isEnabled = true,
                 ),
             )
             viewModel.onEvent(
-                NotificationSettingsUiEvent.OnToggled(NotificationType.BILLS, NotificationChannel.IN_APP, false),
+                NotificationSettingsUiEvent.OnToggled(
+                    type = NotificationType.BILLS,
+                    channel = NotificationChannel.IN_APP,
+                    isEnabled = false,
+                ),
             )
 
             // Then
@@ -890,8 +944,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.REFUSED_ONCE)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -911,8 +965,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.REFUSED_ONCE)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.PUSH,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = false,
             )
 
@@ -932,8 +986,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(permission = NotificationPermission.REFUSED_ONCE)
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = false,
             )
 
@@ -941,7 +995,16 @@ class NotificationSettingsViewModelTest {
             viewModel.onEvent(toggled)
 
             // Then
-            assertEquals(listOf(Triple(NotificationType.BILLS, NotificationChannel.IN_APP, false)), preferences.updates)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = NotificationType.BILLS,
+                        second = NotificationChannel.IN_APP,
+                        third = false,
+                    ),
+                ),
+                preferences.updates,
+            )
             assertFalse(viewModel.uiState.value.isEnabled(NotificationType.BILLS, NotificationChannel.IN_APP))
             assertTrue(viewModel.uiState.value.isEnabled(NotificationType.PAYMENTS, NotificationChannel.IN_APP))
             assertEquals(
@@ -1186,8 +1249,8 @@ class NotificationSettingsViewModelTest {
             // Given
             prepareScenario(systemBlocked = setOf(NotificationType.BILLS))
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.PUSH,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = false,
             )
 
@@ -1210,8 +1273,8 @@ class NotificationSettingsViewModelTest {
                 systemBlocked = setOf(NotificationType.PEOPLE_AND_GROUPS),
             )
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PEOPLE_AND_GROUPS,
-                NotificationChannel.PUSH,
+                type = NotificationType.PEOPLE_AND_GROUPS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = true,
             )
 
@@ -1229,8 +1292,8 @@ class NotificationSettingsViewModelTest {
         // Given
         prepareScenario(systemBlocked = setOf(NotificationType.BILLS))
         val toggled = NotificationSettingsUiEvent.OnToggled(
-            NotificationType.BILLS,
-            NotificationChannel.IN_APP,
+            type = NotificationType.BILLS,
+            channel = NotificationChannel.IN_APP,
             isEnabled = false,
         )
 
@@ -1238,7 +1301,16 @@ class NotificationSettingsViewModelTest {
         viewModel.onEvent(toggled)
 
         // Then
-        assertEquals(listOf(Triple(NotificationType.BILLS, NotificationChannel.IN_APP, false)), preferences.updates)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = NotificationType.BILLS,
+                    second = NotificationChannel.IN_APP,
+                    third = false,
+                ),
+            ),
+            preferences.updates,
+        )
         assertFalse(viewModel.uiState.value.isEnabled(NotificationType.BILLS, NotificationChannel.IN_APP))
         assertEquals(listOf("notification_toggled"), trackedEvents.map { (name, _) -> name })
     }
@@ -1525,7 +1597,13 @@ class NotificationSettingsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(NotificationType.PEOPLE_AND_GROUPS, NotificationChannel.PUSH, true)),
+                listOf(
+                    Triple(
+                        first = NotificationType.PEOPLE_AND_GROUPS,
+                        second = NotificationChannel.PUSH,
+                        third = true,
+                    ),
+                ),
                 preferences.updates,
             )
             assertEquals(listOf<NotificationSettingsUiAction>(NotificationSettingsUiAction.RequestPermission), actions)
@@ -1537,8 +1615,8 @@ class NotificationSettingsViewModelTest {
         // Given
         prepareScenario(permission = NotificationPermission.PROVISIONAL)
         val toggled = NotificationSettingsUiEvent.OnToggled(
-            NotificationType.BILLS,
-            NotificationChannel.PUSH,
+            type = NotificationType.BILLS,
+            channel = NotificationChannel.PUSH,
             isEnabled = false,
         )
 
@@ -1546,7 +1624,16 @@ class NotificationSettingsViewModelTest {
         viewModel.onEvent(toggled)
 
         // Then
-        assertEquals(listOf(Triple(NotificationType.BILLS, NotificationChannel.PUSH, false)), preferences.updates)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = NotificationType.BILLS,
+                    second = NotificationChannel.PUSH,
+                    third = false,
+                ),
+            ),
+            preferences.updates,
+        )
         assertTrue(actions.isEmpty())
     }
 
@@ -1559,8 +1646,8 @@ class NotificationSettingsViewModelTest {
                 savedInApp = emptySet(),
             )
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.COMMENTS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.COMMENTS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = true,
             )
 
@@ -1569,7 +1656,13 @@ class NotificationSettingsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(NotificationType.COMMENTS, NotificationChannel.IN_APP, true)),
+                listOf(
+                    Triple(
+                        first = NotificationType.COMMENTS,
+                        second = NotificationChannel.IN_APP,
+                        third = true,
+                    ),
+                ),
                 preferences.updates,
             )
             assertTrue(actions.isEmpty())
@@ -2513,8 +2606,8 @@ class NotificationSettingsViewModelTest {
                 devicePush = false,
             )
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.BILLS,
-                NotificationChannel.PUSH,
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.PUSH,
                 isEnabled = false,
             )
 
@@ -2536,8 +2629,8 @@ class NotificationSettingsViewModelTest {
                 devicePush = false,
             )
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.COMMENTS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.COMMENTS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = false,
             )
 
@@ -2546,7 +2639,13 @@ class NotificationSettingsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(NotificationType.COMMENTS, NotificationChannel.IN_APP, false)),
+                listOf(
+                    Triple(
+                        first = NotificationType.COMMENTS,
+                        second = NotificationChannel.IN_APP,
+                        third = false,
+                    ),
+                ),
                 preferences.updates,
             )
             assertEquals(listOf(NotificationType.BILLS), inAppRowsShownOn())
@@ -2563,8 +2662,8 @@ class NotificationSettingsViewModelTest {
                 devicePush = false,
             )
             val toggled = NotificationSettingsUiEvent.OnToggled(
-                NotificationType.PAYMENTS,
-                NotificationChannel.IN_APP,
+                type = NotificationType.PAYMENTS,
+                channel = NotificationChannel.IN_APP,
                 isEnabled = true,
             )
 
@@ -2573,7 +2672,13 @@ class NotificationSettingsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(NotificationType.PAYMENTS, NotificationChannel.IN_APP, true)),
+                listOf(
+                    Triple(
+                        first = NotificationType.PAYMENTS,
+                        second = NotificationChannel.IN_APP,
+                        third = true,
+                    ),
+                ),
                 preferences.updates,
             )
             assertTrue(actions.isEmpty())
@@ -2618,7 +2723,11 @@ class NotificationSettingsViewModelTest {
     }
 
     private fun pushOn(type: NotificationType): NotificationSettingsUiEvent.OnToggled =
-        NotificationSettingsUiEvent.OnToggled(type, NotificationChannel.PUSH, isEnabled = true)
+        NotificationSettingsUiEvent.OnToggled(
+            type = type,
+            channel = NotificationChannel.PUSH,
+            isEnabled = true,
+        )
 
     private fun answered(isGranted: Boolean): Pair<String, Map<String, Any>> =
         "notification_permission_answered" to mapOf("source" to "notification_settings", "is_granted" to isGranted)

@@ -31,8 +31,8 @@ class JvmBillCropEncoderTest {
 
             // When
             val image = encoder(
-                source,
-                transform,
+                source = source,
+                transform = transform,
                 width = 600,
                 height = 600,
             )

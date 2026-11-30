@@ -142,9 +142,27 @@ class GroupDetailCurrenciesViewModelTest {
             // Given
             prepareScenario(
                 storedExpenses = listOf(
-                    bill("r1", BRUNO, 2_000, PIERRE, GroupCurrency.BRL),
-                    bill("e1", BRUNO, 2_000, PIERRE, GroupCurrency.EUR),
-                    bill("e2", BRUNO, 2_000, PIERRE, GroupCurrency.EUR),
+                    bill(
+                        id = "r1",
+                        paidBy = BRUNO,
+                        amountMinor = 2_000,
+                        sharedWith = PIERRE,
+                        currency = GroupCurrency.BRL,
+                    ),
+                    bill(
+                        id = "e1",
+                        paidBy = BRUNO,
+                        amountMinor = 2_000,
+                        sharedWith = PIERRE,
+                        currency = GroupCurrency.EUR,
+                    ),
+                    bill(
+                        id = "e2",
+                        paidBy = BRUNO,
+                        amountMinor = 2_000,
+                        sharedWith = PIERRE,
+                        currency = GroupCurrency.EUR,
+                    ),
                     usdPierreOwesBruno,
                 ),
             )
@@ -162,8 +180,20 @@ class GroupDetailCurrenciesViewModelTest {
             // Given
             prepareScenario(
                 storedExpenses = listOf(
-                    bill("e1", BRUNO, 2_000, PIERRE, GroupCurrency.EUR),
-                    bill("r1", BRUNO, 2_000, PIERRE, GroupCurrency.BRL),
+                    bill(
+                        id = "e1",
+                        paidBy = BRUNO,
+                        amountMinor = 2_000,
+                        sharedWith = PIERRE,
+                        currency = GroupCurrency.EUR,
+                    ),
+                    bill(
+                        id = "r1",
+                        paidBy = BRUNO,
+                        amountMinor = 2_000,
+                        sharedWith = PIERRE,
+                        currency = GroupCurrency.BRL,
+                    ),
                 ),
             )
 
@@ -231,7 +261,7 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(
                     usdPierreOwesBruno,
                     bill(
-                        "beer",
+                        id = "beer",
                         paidBy = ANA,
                         amountMinor = 4_000,
                         sharedWith = CARLA,
@@ -348,7 +378,7 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(usdPierreOwesBruno, eurAnaOwesPierre),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-usd",
+                        id = "pay-usd",
                         from = PIERRE,
                         to = BRUNO,
                         amountMinor = 3_000,
@@ -371,7 +401,7 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(usdPierreOwesBruno, eurAnaOwesPierre),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-usd",
+                        id = "pay-usd",
                         from = PIERRE,
                         to = BRUNO,
                         amountMinor = 3_000,
@@ -395,13 +425,13 @@ class GroupDetailCurrenciesViewModelTest {
             storedExpenses = listOf(usdPierreOwesBruno, eurAnaOwesPierre),
             storedSettlements = listOf(
                 settlement(
-                    "pay-usd",
+                    id = "pay-usd",
                     from = PIERRE,
                     to = BRUNO,
                     amountMinor = 3_000,
                 ),
                 settlement(
-                    "pay-eur",
+                    id = "pay-eur",
                     from = ANA,
                     to = PIERRE,
                     amountMinor = 5_000,
@@ -425,7 +455,7 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(usdPierreOwesBruno),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-eur",
+                        id = "pay-eur",
                         from = PIERRE,
                         to = BRUNO,
                         amountMinor = 3_000,
@@ -457,13 +487,13 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(usdPierreOwesBruno, eurAnaOwesPierre),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-usd",
+                        id = "pay-usd",
                         from = PIERRE,
                         to = BRUNO,
                         amountMinor = 3_000,
                     ),
                     settlement(
-                        "pay-eur",
+                        id = "pay-eur",
                         from = ANA,
                         to = PIERRE,
                         amountMinor = 5_000,
@@ -508,7 +538,7 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(usdPierreOwesBruno, eurAnaOwesPierre),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-eur",
+                        id = "pay-eur",
                         from = ANA,
                         to = PIERRE,
                         amountMinor = 2_000,
@@ -536,14 +566,14 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(usdPierreOwesBruno, eurAnaOwesPierre),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-eur",
+                        id = "pay-eur",
                         from = ANA,
                         to = PIERRE,
                         amountMinor = 2_000,
                         currency = GroupCurrency.EUR,
                     ),
                     settlement(
-                        "pay-usd",
+                        id = "pay-usd",
                         from = PIERRE,
                         to = BRUNO,
                         amountMinor = 1_000,
@@ -575,13 +605,13 @@ class GroupDetailCurrenciesViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "diego-bruno",
+                        id = "diego-bruno",
                         paidBy = BRUNO,
                         amountMinor = 8_000,
                         sharedWith = DIEGO,
                     ),
                     bill(
-                        "bruno-pierre",
+                        id = "bruno-pierre",
                         paidBy = PIERRE,
                         amountMinor = 8_000,
                         sharedWith = BRUNO,
@@ -711,7 +741,7 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(
                     eurAnaOwesPierre,
                     bill(
-                        "market",
+                        id = "market",
                         paidBy = PIERRE,
                         amountMinor = 10_000,
                         sharedWith = ANA,
@@ -783,7 +813,7 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(usdPierreOwesBruno, eurAnaOwesPierre),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-usd",
+                        id = "pay-usd",
                         from = PIERRE,
                         to = BRUNO,
                         amountMinor = 3_000,
@@ -807,13 +837,13 @@ class GroupDetailCurrenciesViewModelTest {
                 storedExpenses = listOf(usdPierreOwesBruno, eurAnaOwesPierre),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-usd",
+                        id = "pay-usd",
                         from = PIERRE,
                         to = BRUNO,
                         amountMinor = 3_000,
                     ),
                     settlement(
-                        "pay-eur",
+                        id = "pay-eur",
                         from = ANA,
                         to = PIERRE,
                         amountMinor = 5_000,
@@ -861,35 +891,52 @@ class GroupDetailCurrenciesViewModelTest {
         Route.Groups,
         route,
         Route.RegisterPayment(
-            GROUP_ID,
-            PIERRE,
-            to,
+            groupId = GROUP_ID,
+            fromMemberId = PIERRE,
+            toMemberId = to,
             currency = currency,
             offersReceiverKeys = true,
         ),
     )
 
     private val route = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
-        GroupTab.BALANCES,
+        tab = GroupTab.BALANCES,
         isOverBill = false,
     )
 
     private val nowMillis = Instant.parse("2026-10-30T15:00:00Z").toEpochMilliseconds()
     private val paidAt = Instant.parse("2026-10-30T13:00:00Z").toEpochMilliseconds()
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH, hasJoined = true)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+        hasJoined = true,
+    )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
-    private val diego = member(DIEGO, "Diego", AvatarColor.SAND)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
+    private val diego = member(
+        id = DIEGO,
+        name = "Diego",
+        color = AvatarColor.SAND,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -987,7 +1034,7 @@ class GroupDetailCurrenciesViewModelTest {
 
     // Why: in dollars Pierre owes Bruno 3.000.
     private val usdPierreOwesBruno = bill(
-        "hotel",
+        id = "hotel",
         paidBy = BRUNO,
         amountMinor = 6_000,
         sharedWith = PIERRE,
@@ -995,7 +1042,7 @@ class GroupDetailCurrenciesViewModelTest {
 
     // Why: in euros Ana owes Pierre 5.000.
     private val eurAnaOwesPierre = bill(
-        "taxi",
+        id = "taxi",
         paidBy = PIERRE,
         amountMinor = 10_000,
         sharedWith = ANA,
@@ -1004,7 +1051,7 @@ class GroupDetailCurrenciesViewModelTest {
 
     // Why: in euros Pierre owes Carla 4.000.
     private val eurPierreOwesCarla = bill(
-        "dinner",
+        id = "dinner",
         paidBy = CARLA,
         amountMinor = 8_000,
         sharedWith = PIERRE,
@@ -1050,8 +1097,16 @@ class GroupDetailCurrenciesViewModelTest {
             buildReminderCalendarEvent = BuildReminderCalendarEventUseCase(currentTimeMillis = { 1_000L }),
             billMenuUseCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
-                deleteExpense = DeleteExpenseUseCase(expenses, deletedBills, currentTimeMillis = { nowMillis }),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
+                deleteExpense = DeleteExpenseUseCase(
+                    repository = expenses,
+                    deletedBills = deletedBills,
+                    currentTimeMillis = { nowMillis },
+                ),
             ),
             observeDeletedBillNotice = ObserveDeletedBillNoticeUseCase(deletedBills),
             observeAddPersonRequest = ObserveAddPersonRequest { flowOf(null) },

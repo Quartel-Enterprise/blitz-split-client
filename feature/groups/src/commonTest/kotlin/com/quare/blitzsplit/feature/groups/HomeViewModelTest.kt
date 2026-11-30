@@ -325,7 +325,7 @@ class HomeViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                     ),
@@ -655,7 +655,7 @@ class HomeViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "fresh",
+                        id = "fresh",
                         groupId = "old",
                         spentAt = hoursAgo(1),
                     ),
@@ -1349,7 +1349,7 @@ class HomeViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "fresh",
+                        id = "fresh",
                         groupId = "old",
                         spentAt = hoursAgo(1),
                     ),
@@ -1404,26 +1404,26 @@ class HomeViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "ana",
+                        id = "ana",
                         groupId = "a",
                         amountMinor = 9000L,
                         splitOver = listOf("Pierre", "Ana"),
                     ),
                     bill(
-                        "bruno",
+                        id = "bruno",
                         groupId = "a",
                         amountMinor = 1000L,
                         splitOver = listOf("Pierre", "Bruno"),
                     ),
                     bill(
-                        "carla",
+                        id = "carla",
                         groupId = "b",
                         paidBy = "Carla",
                         amountMinor = 600L,
                         splitOver = listOf("Pierre", "Carla"),
                     ),
                     bill(
-                        "diego",
+                        id = "diego",
                         groupId = "b",
                         paidBy = "Diego",
                         amountMinor = 3000L,
@@ -1453,7 +1453,7 @@ class HomeViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                     ),
@@ -1490,12 +1490,12 @@ class HomeViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                     ),
                     bill(
-                        "taxi",
+                        id = "taxi",
                         groupId = "trip",
                         paidBy = "Ana",
                         amountMinor = 600L,
@@ -1534,7 +1534,7 @@ class HomeViewModelTest {
             storedGroups = listOf(trio()),
             storedExpenses = listOf(
                 bill(
-                    "dinner",
+                    id = "dinner",
                     paidBy = "Ana",
                     amountMinor = 9000L,
                 ),
@@ -1556,7 +1556,7 @@ class HomeViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                     ),
@@ -1565,7 +1565,7 @@ class HomeViewModelTest {
             settlements.settlements.update {
                 it +
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 3000L,
@@ -1599,12 +1599,12 @@ class HomeViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = "Ana",
                         amountMinor = 9000L,
                     ),
                     bill(
-                        "taxi",
+                        id = "taxi",
                         groupId = "trip",
                         amountMinor = 600L,
                     ),
@@ -1724,7 +1724,7 @@ class HomeViewModelTest {
                         paidBy = "Ana",
                     ),
                     bill(
-                        "lunch",
+                        id = "lunch",
                         paidBy = "Bruno",
                         amountMinor = 6000L,
                     ),
@@ -1759,7 +1759,7 @@ class HomeViewModelTest {
                         paidBy = "Ana",
                     ),
                     bill(
-                        "taxi",
+                        id = "taxi",
                         groupId = "trip",
                         paidBy = "Ana",
                         amountMinor = 600L,
@@ -2003,7 +2003,7 @@ class HomeViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "gas",
+                        id = "gas",
                         groupId = "settled",
                         paidBy = "Ana",
                         amountMinor = 6000L,
@@ -2013,7 +2013,7 @@ class HomeViewModelTest {
                 ),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         groupId = "settled",
                         from = "Pierre",
                         to = "Ana",
@@ -2039,7 +2039,7 @@ class HomeViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "gas",
+                        id = "gas",
                         paidBy = "Ana",
                         amountMinor = 6000L,
                         splitOver = listOf("Ana", "Pierre"),
@@ -2047,7 +2047,7 @@ class HomeViewModelTest {
                 ),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 3000L,
@@ -2114,7 +2114,7 @@ class HomeViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "gas",
+                        id = "gas",
                         paidBy = "Ana",
                         amountMinor = 6000L,
                         splitOver = listOf("Ana", "Pierre"),
@@ -2122,7 +2122,7 @@ class HomeViewModelTest {
                 ),
                 storedSettlements = listOf(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 3000L,
@@ -2166,7 +2166,7 @@ class HomeViewModelTest {
                 listOf(
                     Route.Home,
                     Route.GroupDetail(
-                        "trio",
+                        groupId = "trio",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2203,7 +2203,7 @@ class HomeViewModelTest {
             listOf(
                 Route.Home,
                 Route.GroupDetail(
-                    "trio",
+                    groupId = "trio",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2224,26 +2224,26 @@ class HomeViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "others",
+                        id = "others",
                         paidBy = "Ana",
                         splitOver = listOf("Ana", "Bruno"),
                         spentAt = hoursAgo(1),
                     ),
                     bill("h1", spentAt = hoursAgo(2)),
                     bill(
-                        "t1",
+                        id = "t1",
                         groupId = "trip",
                         spentAt = hoursAgo(3),
                     ),
                     bill("h2", spentAt = hoursAgo(20)),
                     bill(
-                        "t2",
+                        id = "t2",
                         groupId = "trip",
                         spentAt = hoursAgo(22),
                     ),
                     bill("h3", spentAt = daysAgo(3)),
                     bill(
-                        "t3",
+                        id = "t3",
                         groupId = "trip",
                         spentAt = daysAgo(4),
                     ),
@@ -2325,7 +2325,11 @@ class HomeViewModelTest {
         assertEquals(
             listOf(
                 Route.Home,
-                Route.BillDetail("trio", "dinner", focusCommentId = null),
+                Route.BillDetail(
+                    groupId = "trio",
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
             ),
             navigator.backStack.value,
         )
@@ -2348,7 +2352,11 @@ class HomeViewModelTest {
             assertEquals(
                 listOf(
                     Route.Home,
-                    Route.BillDetail("trio", "lunch", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "trio",
+                        expenseId = "lunch",
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -2680,7 +2688,11 @@ class HomeViewModelTest {
             // Given
             prepareScenario(
                 status = AccountStatus.Connected("pierre", AccountProvider.GOOGLE),
-                profile = UserProfile("  pierre ", AvatarColor.GREEN, null),
+                profile = UserProfile(
+                    displayName = "  pierre ",
+                    avatarColor = AvatarColor.GREEN,
+                    photo = null,
+                ),
             )
 
             // When
@@ -3155,7 +3167,7 @@ class HomeViewModelTest {
             navigator.navigate(Route.PickPayment)
             navigator.replaceTop(registerPayment)
             val paid = payment(
-                "paid",
+                id = "paid",
                 from = "Ana",
                 to = "Pierre",
                 amountMinor = 3000L,
@@ -3185,7 +3197,7 @@ class HomeViewModelTest {
             prepareScenario(storedGroups = listOf(trio()))
             navigator.navigate(
                 Route.GroupDetail(
-                    "trio",
+                    groupId = "trio",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -3195,7 +3207,7 @@ class HomeViewModelTest {
             recordedPayments.post(
                 RecordedPayment.InGroup(
                     payment(
-                        "paid",
+                        id = "paid",
                         from = "Ana",
                         to = "Pierre",
                         amountMinor = 3000L,
@@ -3219,7 +3231,7 @@ class HomeViewModelTest {
             navigator.navigate(Route.SettleUp("name:ana", GroupCurrency.BRL))
             recordedPayments.post(
                 RecordedPayment.SettledUp(
-                    listOf("p1", "p2"),
+                    settlementIds = listOf("p1", "p2"),
                     personName = "Ana",
                     isPaidByMe = true,
                 ),
@@ -3248,13 +3260,13 @@ class HomeViewModelTest {
                 storedGroups = listOf(trio()),
                 storedSettlements = listOf(
                     payment(
-                        "p1",
+                        id = "p1",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 100L,
                     ),
                     payment(
-                        "p2",
+                        id = "p2",
                         from = "Pierre",
                         to = "Ana",
                         amountMinor = 200L,
@@ -3263,7 +3275,7 @@ class HomeViewModelTest {
             )
             recordedPayments.post(
                 RecordedPayment.SettledUp(
-                    listOf("p1", "p2"),
+                    settlementIds = listOf("p1", "p2"),
                     personName = "Ana",
                     isPaidByMe = true,
                 ),
@@ -3284,7 +3296,7 @@ class HomeViewModelTest {
         prepareScenario(storedGroups = listOf(trio()))
         recordedPayments.post(
             RecordedPayment.SettledUp(
-                listOf("p1"),
+                settlementIds = listOf("p1"),
                 personName = "Ana",
                 isPaidByMe = true,
             ),
@@ -3316,7 +3328,7 @@ class HomeViewModelTest {
         prepareScenario(storedGroups = listOf(trio()))
         recordedPayments.post(
             RecordedPayment.SettledUp(
-                listOf("p1"),
+                settlementIds = listOf("p1"),
                 personName = "Ana",
                 isPaidByMe = true,
             ),
@@ -5592,7 +5604,11 @@ class HomeViewModelTest {
 
     private val fromHome: Map<String, Any> = mapOf("source" to "home")
 
-    private val pierre = UserProfile("Pierre", AvatarColor.GREEN, null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.GREEN,
+        photo = null,
+    )
 
     private val barbecue = GroupCategory(
         id = "barbecue",
@@ -6544,7 +6560,13 @@ class HomeViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer("member-$paidBy", amountMinor)),
-        shares = splitOver.map { ExpenseShare("member-$it", amountMinor / splitOver.size, 1L) },
+        shares = splitOver.map {
+            ExpenseShare(
+                memberId = "member-$it",
+                amountMinor = amountMinor / splitOver.size,
+                weight = 1L,
+            )
+        },
         spentAt = spentAt,
         isPending = isPending,
         updatedAt = spentAt,
@@ -6692,7 +6714,11 @@ class HomeViewModelTest {
             observeMapCategories = ObserveMapCategoriesUseCase(categories),
             billMenuUseCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
                 deleteExpense = DeleteExpenseUseCase(expenses, InMemoryDeletedBillRepository()) { clockMillis },
             ),
         )

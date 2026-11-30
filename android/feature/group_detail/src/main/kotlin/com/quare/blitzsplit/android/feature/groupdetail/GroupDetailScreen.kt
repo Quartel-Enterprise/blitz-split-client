@@ -32,6 +32,7 @@ import com.quare.blitzsplit.android.designsystem.R as DesignR
  * so back from any of them leaves the group. Membros comes from another module, asked for on every tab so it is read
  * by the time it is picked.
  */
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 fun GroupDetailScreen(
     route: Route.GroupDetail,

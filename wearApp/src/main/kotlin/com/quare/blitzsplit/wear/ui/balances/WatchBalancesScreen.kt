@@ -361,7 +361,7 @@ private fun SettledMessage() {
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
-            Icons.Outlined.Check,
+            imageVector = Icons.Outlined.Check,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
         )
@@ -419,7 +419,7 @@ private fun createPreviewState(isSettled: Boolean): WatchBalancesUiState = Watch
     } else {
         listOf(
             WatchTotal(
-                GroupCurrency.BRL,
+                currency = GroupCurrency.BRL,
                 netMinor = 18_640,
                 toReceiveMinor = 31_240,
                 toPayMinor = 12_600,
@@ -430,9 +430,36 @@ private fun createPreviewState(isSettled: Boolean): WatchBalancesUiState = Watch
         emptyList()
     } else {
         listOf(
-            WatchGroupRow("1", "Viagem Floripa", "VF", AvatarColor.BLUE, null, GroupCurrency.BRL, 21_490, false),
-            WatchGroupRow("2", "Apê 302", "A3", AvatarColor.LILAC, null, GroupCurrency.BRL, -9_800, true),
-            WatchGroupRow("3", "Churrasco de sábado", "CS", AvatarColor.GREEN, null, GroupCurrency.BRL, 6_950, false),
+            WatchGroupRow(
+                groupId = "1",
+                name = "Viagem Floripa",
+                initials = "VF",
+                color = AvatarColor.BLUE,
+                photoUrl = null,
+                currency = GroupCurrency.BRL,
+                netMinor = 21_490,
+                isQueued = false,
+            ),
+            WatchGroupRow(
+                groupId = "2",
+                name = "Apê 302",
+                initials = "A3",
+                color = AvatarColor.LILAC,
+                photoUrl = null,
+                currency = GroupCurrency.BRL,
+                netMinor = -9_800,
+                isQueued = true,
+            ),
+            WatchGroupRow(
+                groupId = "3",
+                name = "Churrasco de sábado",
+                initials = "CS",
+                color = AvatarColor.GREEN,
+                photoUrl = null,
+                currency = GroupCurrency.BRL,
+                netMinor = 6_950,
+                isQueued = false,
+            ),
         )
     },
     isOnline = isSettled,

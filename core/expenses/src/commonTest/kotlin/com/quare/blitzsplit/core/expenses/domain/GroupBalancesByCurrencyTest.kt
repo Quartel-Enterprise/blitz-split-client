@@ -26,20 +26,39 @@ class GroupBalancesByCurrencyTest {
         // Given
         val group = group(currency = GroupCurrency.BRL)
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL),
-            owes(BRUNO, CARLA, 700L, GroupCurrency.USD),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+            ),
+            owes(
+                fromMemberId = BRUNO,
+                toMemberId = CARLA,
+                amountMinor = 700L,
+                currency = GroupCurrency.USD,
+            ),
         )
 
         // When
         val balances = GroupBalances.of(
-            group,
-            expenses,
+            group = group,
+            expenses = expenses,
             settlements = emptyList(),
             currency = group.currency,
         )
 
         // Then
-        assertEquals(listOf(Debt(ANA, BRUNO, 100L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+            ),
+            balances.debts,
+        )
     }
 
     @Test
@@ -47,15 +66,39 @@ class GroupBalancesByCurrencyTest {
         // Given
         val group = group(currency = GroupCurrency.BRL)
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL),
-            owes(BRUNO, CARLA, 700L, GroupCurrency.USD),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+            ),
+            owes(
+                fromMemberId = BRUNO,
+                toMemberId = CARLA,
+                amountMinor = 700L,
+                currency = GroupCurrency.USD,
+            ),
         )
 
         // When
-        val balances = GroupBalances.of(group, expenses, emptyList(), GroupCurrency.USD)
+        val balances = GroupBalances.of(
+            group = group,
+            expenses = expenses,
+            settlements = emptyList(),
+            currency = GroupCurrency.USD,
+        )
 
         // Then
-        assertEquals(listOf(Debt(BRUNO, CARLA, 700L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = CARLA,
+                    amountMinor = 700L,
+                ),
+            ),
+            balances.debts,
+        )
         assertTrue(balances.hasBills)
     }
 
@@ -63,14 +106,44 @@ class GroupBalancesByCurrencyTest {
     fun `GIVEN a debt in reais WHEN a payment in euros covers its amount THEN the debt in reais stays whole`() {
         // Given
         val group = group(currency = GroupCurrency.BRL)
-        val expenses = listOf(owes(ANA, BRUNO, 100L, GroupCurrency.BRL))
-        val settlements = listOf(payment(ANA, BRUNO, 100L, GroupCurrency.EUR))
+        val expenses =
+            listOf(
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.BRL,
+                ),
+            )
+        val settlements =
+            listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.EUR,
+                ),
+            )
 
         // When
-        val balances = GroupBalances.of(group, expenses, settlements, currency = group.currency)
+        val balances = GroupBalances.of(
+            group = group,
+            expenses = expenses,
+            settlements = settlements,
+            currency = group.currency,
+        )
 
         // Then
-        assertEquals(listOf(Debt(ANA, BRUNO, 100L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+            ),
+            balances.debts,
+        )
         assertFalse(balances.isEveryoneSettled)
     }
 
@@ -78,14 +151,44 @@ class GroupBalancesByCurrencyTest {
     fun `GIVEN a payment in euros WHEN computing the balances in euros THEN it stands alone without any bill`() {
         // Given
         val group = group(currency = GroupCurrency.BRL)
-        val expenses = listOf(owes(ANA, BRUNO, 100L, GroupCurrency.BRL))
-        val settlements = listOf(payment(ANA, BRUNO, 100L, GroupCurrency.EUR))
+        val expenses =
+            listOf(
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.BRL,
+                ),
+            )
+        val settlements =
+            listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.EUR,
+                ),
+            )
 
         // When
-        val balances = GroupBalances.of(group, expenses, settlements, GroupCurrency.EUR)
+        val balances = GroupBalances.of(
+            group = group,
+            expenses = expenses,
+            settlements = settlements,
+            currency = GroupCurrency.EUR,
+        )
 
         // Then
-        assertEquals(listOf(Debt(BRUNO, ANA, 100L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = ANA,
+                    amountMinor = 100L,
+                ),
+            ),
+            balances.debts,
+        )
         assertFalse(balances.hasBills)
     }
 
@@ -94,17 +197,48 @@ class GroupBalancesByCurrencyTest {
         // Given
         val group = group(currency = GroupCurrency.BRL)
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL),
-            owes(ANA, BRUNO, 100L, GroupCurrency.USD),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.USD,
+            ),
         )
-        val settlements = listOf(payment(ANA, BRUNO, 100L, GroupCurrency.USD))
+        val settlements =
+            listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.USD,
+                ),
+            )
 
         // When
-        val byCurrency = GroupBalances.getByCurrency(group, expenses, settlements)
+        val byCurrency = GroupBalances.getByCurrency(
+            group = group,
+            expenses = expenses,
+            settlements = settlements,
+        )
 
         // Then
         assertEquals(listOf(GroupCurrency.BRL, GroupCurrency.USD), byCurrency.map { it.currency })
-        assertEquals(listOf(Debt(ANA, BRUNO, 100L)), byCurrency[0].balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+            ),
+            byCurrency[0].balances.debts,
+        )
         assertTrue(byCurrency[1].balances.isEveryoneSettled)
     }
 
@@ -115,7 +249,7 @@ class GroupBalancesByCurrencyTest {
 
         // When
         val byCurrency = GroupBalances.getByCurrency(
-            group,
+            group = group,
             expenses = emptyList(),
             settlements = emptyList(),
         )
@@ -136,13 +270,34 @@ class GroupBalancesByCurrencyTest {
         // Given
         val group = group(currency = GroupCurrency.EUR)
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.USD),
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL, id = "b2"),
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL, id = "b3"),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.USD,
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+                id = "b2",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+                id = "b3",
+            ),
         )
 
         // When
-        val byCurrency = GroupBalances.getByCurrency(group, expenses, settlements = emptyList())
+        val byCurrency = GroupBalances.getByCurrency(
+            group = group,
+            expenses = expenses,
+            settlements = emptyList(),
+        )
 
         // Then
         assertEquals(listOf(GroupCurrency.EUR, GroupCurrency.BRL, GroupCurrency.USD), byCurrency.map { it.currency })
@@ -160,14 +315,42 @@ class GroupBalancesByCurrencyTest {
         // Given
         val group = group(currency = GroupCurrency.BRL)
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.EUR, id = "b1"),
-            owes(ANA, BRUNO, 100L, GroupCurrency.USD, id = "b2"),
-            owes(ANA, BRUNO, 100L, GroupCurrency.USD, id = "b3"),
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL, id = "b4"),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.EUR,
+                id = "b1",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.USD,
+                id = "b2",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.USD,
+                id = "b3",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+                id = "b4",
+            ),
         )
 
         // When
-        val currencies = GroupBalances.currenciesOf(group, expenses, settlements = emptyList())
+        val currencies = GroupBalances.currenciesOf(
+            group = group,
+            expenses = expenses,
+            settlements = emptyList(),
+        )
 
         // Then
         assertEquals(listOf(GroupCurrency.BRL, GroupCurrency.USD, GroupCurrency.EUR), currencies)
@@ -178,13 +361,35 @@ class GroupBalancesByCurrencyTest {
         // Given
         val group = group(currency = GroupCurrency.BRL)
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.USD, id = "b1"),
-            owes(ANA, BRUNO, 100L, GroupCurrency.GBP, id = "b2"),
-            owes(ANA, BRUNO, 100L, GroupCurrency.EUR, id = "b3"),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.USD,
+                id = "b1",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.GBP,
+                id = "b2",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.EUR,
+                id = "b3",
+            ),
         )
 
         // When
-        val currencies = GroupBalances.currenciesOf(group, expenses, settlements = emptyList())
+        val currencies = GroupBalances.currenciesOf(
+            group = group,
+            expenses = expenses,
+            settlements = emptyList(),
+        )
 
         // Then
         assertEquals(listOf(GroupCurrency.BRL, GroupCurrency.EUR, GroupCurrency.GBP, GroupCurrency.USD), currencies)
@@ -194,30 +399,84 @@ class GroupBalancesByCurrencyTest {
     fun `GIVEN a currency used only by a payment WHEN listing the currencies THEN lists it after those with bills`() {
         // Given
         val group = group(currency = GroupCurrency.BRL)
-        val expenses = listOf(owes(ANA, BRUNO, 100L, GroupCurrency.USD))
-        val settlements = listOf(payment(BRUNO, ANA, 50L, GroupCurrency.CAD))
+        val expenses =
+            listOf(
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.USD,
+                ),
+            )
+        val settlements =
+            listOf(
+                payment(
+                    fromMemberId = BRUNO,
+                    toMemberId = ANA,
+                    amountMinor = 50L,
+                    currency = GroupCurrency.CAD,
+                ),
+            )
 
         // When
-        val byCurrency = GroupBalances.getByCurrency(group, expenses, settlements)
+        val byCurrency = GroupBalances.getByCurrency(
+            group = group,
+            expenses = expenses,
+            settlements = settlements,
+        )
 
         // Then
         assertEquals(
             listOf(GroupCurrency.BRL, GroupCurrency.USD, GroupCurrency.CAD),
             byCurrency.map { it.currency },
         )
-        assertEquals(listOf(Debt(ANA, BRUNO, 50L)), byCurrency.last().balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 50L,
+                ),
+            ),
+            byCurrency.last().balances.debts,
+        )
     }
 
     @Test
     fun `GIVEN a currency used by bills and payments WHEN listing the currencies THEN lists it once`() {
         // Given
         val group = group(currency = GroupCurrency.BRL)
-        val expenses = listOf(owes(ANA, BRUNO, 100L, GroupCurrency.USD))
+        val expenses =
+            listOf(
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.USD,
+                ),
+            )
         val settlements =
-            listOf(payment(ANA, BRUNO, 40L, GroupCurrency.USD), payment(ANA, BRUNO, 10L, GroupCurrency.BRL))
+            listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 40L,
+                    currency = GroupCurrency.USD,
+                ),
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 10L,
+                    currency = GroupCurrency.BRL,
+                ),
+            )
 
         // When
-        val currencies = GroupBalances.currenciesOf(group, expenses, settlements)
+        val currencies = GroupBalances.currenciesOf(
+            group = group,
+            expenses = expenses,
+            settlements = settlements,
+        )
 
         // Then
         assertEquals(listOf(GroupCurrency.BRL, GroupCurrency.USD), currencies)
@@ -231,20 +490,74 @@ class GroupBalancesByCurrencyTest {
             simplifiesDebts = true,
         )
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL, id = "b1"),
-            owes(BRUNO, CARLA, 100L, GroupCurrency.BRL, id = "b2"),
-            owes(ANA, CARLA, 30L, GroupCurrency.USD, id = "b3"),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+                id = "b1",
+            ),
+            owes(
+                fromMemberId = BRUNO,
+                toMemberId = CARLA,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+                id = "b2",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = CARLA,
+                amountMinor = 30L,
+                currency = GroupCurrency.USD,
+                id = "b3",
+            ),
         )
 
         // When
-        val byCurrency = GroupBalances.getByCurrency(group, expenses, settlements = emptyList())
+        val byCurrency = GroupBalances.getByCurrency(
+            group = group,
+            expenses = expenses,
+            settlements = emptyList(),
+        )
 
         // Then
         val reais = byCurrency.first { it.currency == GroupCurrency.BRL }.balances
-        assertEquals(listOf(Debt(ANA, CARLA, 100L)), reais.debts)
-        assertEquals(listOf(Debt(ANA, BRUNO, 100L), Debt(BRUNO, CARLA, 100L)), reais.unsimplifiedDebts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = CARLA,
+                    amountMinor = 100L,
+                ),
+            ),
+            reais.debts,
+        )
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+                Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = CARLA,
+                    amountMinor = 100L,
+                ),
+            ),
+            reais.unsimplifiedDebts,
+        )
         val dollars = byCurrency.first { it.currency == GroupCurrency.USD }.balances
-        assertEquals(listOf(Debt(ANA, CARLA, 30L)), dollars.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = CARLA,
+                    amountMinor = 30L,
+                ),
+            ),
+            dollars.debts,
+        )
     }
 
     @Test
@@ -255,16 +568,48 @@ class GroupBalancesByCurrencyTest {
             simplifiesDebts = true,
         )
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL),
-            owes(BRUNO, CARLA, 100L, GroupCurrency.USD),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+            ),
+            owes(
+                fromMemberId = BRUNO,
+                toMemberId = CARLA,
+                amountMinor = 100L,
+                currency = GroupCurrency.USD,
+            ),
         )
 
         // When
-        val byCurrency = GroupBalances.getByCurrency(group, expenses, settlements = emptyList())
+        val byCurrency = GroupBalances.getByCurrency(
+            group = group,
+            expenses = expenses,
+            settlements = emptyList(),
+        )
 
         // Then
-        assertEquals(listOf(Debt(ANA, BRUNO, 100L)), byCurrency[0].balances.debts)
-        assertEquals(listOf(Debt(BRUNO, CARLA, 100L)), byCurrency[1].balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+            ),
+            byCurrency[0].balances.debts,
+        )
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = CARLA,
+                    amountMinor = 100L,
+                ),
+            ),
+            byCurrency[1].balances.debts,
+        )
     }
 
     @Test
@@ -272,16 +617,50 @@ class GroupBalancesByCurrencyTest {
         // Given
         val group = group(currency = GroupCurrency.BRL)
         val expenses = listOf(
-            owes(ANA, EX_MEMBER, 100L, GroupCurrency.BRL, id = "b1"),
-            owes(ANA, EX_MEMBER, 20L, GroupCurrency.USD, id = "b2"),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = EX_MEMBER,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+                id = "b1",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = EX_MEMBER,
+                amountMinor = 20L,
+                currency = GroupCurrency.USD,
+                id = "b2",
+            ),
         )
 
         // When
-        val byCurrency = GroupBalances.getByCurrency(group, expenses, settlements = emptyList())
+        val byCurrency = GroupBalances.getByCurrency(
+            group = group,
+            expenses = expenses,
+            settlements = emptyList(),
+        )
 
         // Then
-        assertEquals(listOf(Debt(ANA, EX_MEMBER, 100L)), byCurrency[0].balances.debts)
-        assertEquals(listOf(Debt(ANA, EX_MEMBER, 20L)), byCurrency[1].balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = EX_MEMBER,
+                    amountMinor = 100L,
+                ),
+            ),
+            byCurrency[0].balances.debts,
+        )
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = EX_MEMBER,
+                    amountMinor = 20L,
+                ),
+            ),
+            byCurrency[1].balances.debts,
+        )
     }
 
     @Test
@@ -300,8 +679,18 @@ class GroupBalancesByCurrencyTest {
     fun `GIVEN a group gone with two currencies WHEN listing by currency THEN lists one balance per currency`() {
         // Given
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL),
-            owes(BRUNO, CARLA, 700L, GroupCurrency.USD),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+            ),
+            owes(
+                fromMemberId = BRUNO,
+                toMemberId = CARLA,
+                amountMinor = 700L,
+                currency = GroupCurrency.USD,
+            ),
         )
 
         // When
@@ -309,17 +698,53 @@ class GroupBalancesByCurrencyTest {
 
         // Then
         assertEquals(listOf(GroupCurrency.BRL, GroupCurrency.USD), byCurrency.map { it.currency })
-        assertEquals(listOf(Debt(ANA, BRUNO, 100L)), byCurrency[0].balances.debts)
-        assertEquals(listOf(Debt(BRUNO, CARLA, 700L)), byCurrency[1].balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+            ),
+            byCurrency[0].balances.debts,
+        )
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = CARLA,
+                    amountMinor = 700L,
+                ),
+            ),
+            byCurrency[1].balances.debts,
+        )
     }
 
     @Test
     fun `GIVEN a group gone with more bills in dollars WHEN listing by currency THEN lists the most used first`() {
         // Given
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL, id = "b1"),
-            owes(ANA, BRUNO, 100L, GroupCurrency.USD, id = "b2"),
-            owes(ANA, BRUNO, 100L, GroupCurrency.USD, id = "b3"),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+                id = "b1",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.USD,
+                id = "b2",
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.USD,
+                id = "b3",
+            ),
         )
 
         // When
@@ -333,9 +758,24 @@ class GroupBalancesByCurrencyTest {
     fun `GIVEN a group gone with as many bills in each currency WHEN listing by currency THEN orders them by code`() {
         // Given
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.USD),
-            owes(ANA, BRUNO, 100L, GroupCurrency.EUR),
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.USD,
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.EUR,
+            ),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+            ),
         )
 
         // When
@@ -348,15 +788,40 @@ class GroupBalancesByCurrencyTest {
     @Test
     fun `GIVEN a group gone with a payment in a currency without bills WHEN listing by currency THEN lists it last`() {
         // Given
-        val expenses = listOf(owes(ANA, BRUNO, 100L, GroupCurrency.USD))
-        val settlements = listOf(payment(BRUNO, ANA, 50L, GroupCurrency.BRL))
+        val expenses =
+            listOf(
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.USD,
+                ),
+            )
+        val settlements =
+            listOf(
+                payment(
+                    fromMemberId = BRUNO,
+                    toMemberId = ANA,
+                    amountMinor = 50L,
+                    currency = GroupCurrency.BRL,
+                ),
+            )
 
         // When
         val byCurrency = GroupBalances.getUnsimplifiedByCurrency(expenses, settlements)
 
         // Then
         assertEquals(listOf(GroupCurrency.USD, GroupCurrency.BRL), byCurrency.map { it.currency })
-        assertEquals(listOf(Debt(ANA, BRUNO, 50L)), byCurrency.last().balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 50L,
+                ),
+            ),
+            byCurrency.last().balances.debts,
+        )
         assertFalse(byCurrency.last().balances.hasBills)
     }
 
@@ -364,8 +829,20 @@ class GroupBalancesByCurrencyTest {
     fun `GIVEN a group gone with a chain WHEN listing by currency THEN keeps the pairs as the bills make them`() {
         // Given
         val expenses = listOf(
-            owes(ANA, BRUNO, 100L, GroupCurrency.BRL, id = "b1"),
-            owes(BRUNO, CARLA, 100L, GroupCurrency.BRL, id = "b2"),
+            owes(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+                id = "b1",
+            ),
+            owes(
+                fromMemberId = BRUNO,
+                toMemberId = CARLA,
+                amountMinor = 100L,
+                currency = GroupCurrency.BRL,
+                id = "b2",
+            ),
         )
 
         // When
@@ -373,31 +850,86 @@ class GroupBalancesByCurrencyTest {
 
         // Then
         val balances = byCurrency.single().balances
-        assertEquals(listOf(Debt(ANA, BRUNO, 100L), Debt(BRUNO, CARLA, 100L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+                Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = CARLA,
+                    amountMinor = 100L,
+                ),
+            ),
+            balances.debts,
+        )
         assertFalse(balances.isSimplified)
     }
 
     @Test
     fun `GIVEN a payment in euros WHEN creating the unsimplified balance in reais THEN ignores the payment`() {
         // Given
-        val expenses = listOf(owes(ANA, BRUNO, 100L, GroupCurrency.BRL))
-        val settlements = listOf(payment(ANA, BRUNO, 100L, GroupCurrency.EUR))
+        val expenses =
+            listOf(
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.BRL,
+                ),
+            )
+        val settlements =
+            listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.EUR,
+                ),
+            )
 
         // When
-        val balances = GroupBalances.createUnsimplified(expenses, settlements, GroupCurrency.BRL)
+        val balances = GroupBalances.createUnsimplified(
+            expenses = expenses,
+            settlements = settlements,
+            currency = GroupCurrency.BRL,
+        )
 
         // Then
-        assertEquals(listOf(Debt(ANA, BRUNO, 100L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+            ),
+            balances.debts,
+        )
         assertTrue(balances.hasBills)
     }
 
     @Test
     fun `GIVEN a bill in dollars WHEN creating the unsimplified balance in reais THEN has no bills and nothing owed`() {
         // Given
-        val expenses = listOf(owes(ANA, BRUNO, 100L, GroupCurrency.USD))
+        val expenses =
+            listOf(
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.USD,
+                ),
+            )
 
         // When
-        val balances = GroupBalances.createUnsimplified(expenses, settlements = emptyList(), GroupCurrency.BRL)
+        val balances = GroupBalances.createUnsimplified(
+            expenses = expenses,
+            settlements = emptyList(),
+            currency = GroupCurrency.BRL,
+        )
 
         // Then
         assertFalse(balances.hasBills)
@@ -407,11 +939,37 @@ class GroupBalancesByCurrencyTest {
     @Test
     fun `GIVEN a payment in dollars covering the debt WHEN creating the balance in dollars THEN settles it`() {
         // Given
-        val expenses = listOf(owes(ANA, BRUNO, 100L, GroupCurrency.USD), owes(ANA, BRUNO, 80L, GroupCurrency.BRL))
-        val settlements = listOf(payment(ANA, BRUNO, 100L, GroupCurrency.USD))
+        val expenses =
+            listOf(
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.USD,
+                ),
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 80L,
+                    currency = GroupCurrency.BRL,
+                ),
+            )
+        val settlements =
+            listOf(
+                payment(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    currency = GroupCurrency.USD,
+                ),
+            )
 
         // When
-        val balances = GroupBalances.createUnsimplified(expenses, settlements, GroupCurrency.USD)
+        val balances = GroupBalances.createUnsimplified(
+            expenses = expenses,
+            settlements = settlements,
+            currency = GroupCurrency.USD,
+        )
 
         // Then
         assertTrue(balances.isEveryoneSettled)
@@ -469,7 +1027,13 @@ class GroupBalancesByCurrencyTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.AMOUNT,
         payers = listOf(ExpensePayer(toMemberId, amountMinor)),
-        shares = listOf(ExpenseShare(fromMemberId, amountMinor, weight = amountMinor)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = fromMemberId,
+                amountMinor = amountMinor,
+                weight = amountMinor,
+            ),
+        ),
         items = null,
         categoryId = null,
         spentAt = 1_000L,

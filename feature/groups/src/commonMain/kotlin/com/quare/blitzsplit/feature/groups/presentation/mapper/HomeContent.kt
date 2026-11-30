@@ -123,7 +123,11 @@ internal fun billDaysOf(
     .map { (date, dated) ->
         HomeBillDay(
             dayStartMillis = SpentDay.startOf(date, clock.timeZone),
-            relativeDay = SpentDay.relativeDayOf(date, clock.nowMillis, clock.timeZone),
+            relativeDay = SpentDay.relativeDayOf(
+                date = date,
+                nowMillis = clock.nowMillis,
+                timeZone = clock.timeZone,
+            ),
             bills = dated.map { it.bill },
         )
     }

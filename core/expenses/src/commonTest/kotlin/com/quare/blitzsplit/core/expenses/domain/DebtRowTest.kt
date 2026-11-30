@@ -25,15 +25,22 @@ class DebtRowTest {
 
         // When
         val row = debtRowOf(
-            debt,
-            GroupCurrency.BRL,
-            group,
+            debt = debt,
+            currency = GroupCurrency.BRL,
+            group = group,
             meId = CARLA,
             balances = balances,
         )
 
         // Then
-        assertEquals(Debt(ANA, CARLA, 100L), debt)
+        assertEquals(
+            Debt(
+                fromMemberId = ANA,
+                toMemberId = CARLA,
+                amountMinor = 100L,
+            ),
+            debt,
+        )
         assertTrue(row.isSimplified)
         assertEquals(DebtKind.OWES_YOU, row.kind)
         assertEquals("Ana", row.fromName)
@@ -42,14 +49,29 @@ class DebtRowTest {
     @Test
     fun `GIVEN a pair a bill made in a simplified group WHEN drawing its row THEN it is not marked simplified`() {
         // Given
-        val balances = raw(Debt(ANA, DIEGO, 50L), Debt(BRUNO, CARLA, 50L)).toSimplified(memberOrder)
-        val debt = Debt(ANA, DIEGO, 50L)
+        val balances = raw(
+            Debt(
+                fromMemberId = ANA,
+                toMemberId = DIEGO,
+                amountMinor = 50L,
+            ),
+            Debt(
+                fromMemberId = BRUNO,
+                toMemberId = CARLA,
+                amountMinor = 50L,
+            ),
+        ).toSimplified(memberOrder)
+        val debt = Debt(
+            fromMemberId = ANA,
+            toMemberId = DIEGO,
+            amountMinor = 50L,
+        )
 
         // When
         val row = debtRowOf(
-            debt,
-            GroupCurrency.BRL,
-            group,
+            debt = debt,
+            currency = GroupCurrency.BRL,
+            group = group,
             meId = PIERRE,
             balances = balances,
         )
@@ -62,13 +84,17 @@ class DebtRowTest {
     fun `GIVEN simplifying off WHEN drawing a row THEN it is not marked simplified`() {
         // Given
         val balances = chain()
-        val debt = Debt(ANA, BRUNO, 100L)
+        val debt = Debt(
+            fromMemberId = ANA,
+            toMemberId = BRUNO,
+            amountMinor = 100L,
+        )
 
         // When
         val row = debtRowOf(
-            debt,
-            GroupCurrency.BRL,
-            group,
+            debt = debt,
+            currency = GroupCurrency.BRL,
+            group = group,
             meId = PIERRE,
             balances = balances,
         )
@@ -80,13 +106,17 @@ class DebtRowTest {
     @Test
     fun `GIVEN a pair in dollars in a group in reais WHEN drawing its row THEN the row carries the dollars`() {
         // Given
-        val debt = Debt(ANA, BRUNO, 700L)
+        val debt = Debt(
+            fromMemberId = ANA,
+            toMemberId = BRUNO,
+            amountMinor = 700L,
+        )
 
         // When
         val row = debtRowOf(
-            debt,
-            GroupCurrency.USD,
-            group,
+            debt = debt,
+            currency = GroupCurrency.USD,
+            group = group,
             meId = PIERRE,
             balances = raw(debt),
         )
@@ -126,7 +156,18 @@ class DebtRowTest {
     )
 
     // Why: Ana owes Bruno and Bruno owes Carla the same, which simplifying turns into Ana paying Carla.
-    private fun chain(): GroupBalances = raw(Debt(ANA, BRUNO, 100L), Debt(BRUNO, CARLA, 100L))
+    private fun chain(): GroupBalances = raw(
+        Debt(
+            fromMemberId = ANA,
+            toMemberId = BRUNO,
+            amountMinor = 100L,
+        ),
+        Debt(
+            fromMemberId = BRUNO,
+            toMemberId = CARLA,
+            amountMinor = 100L,
+        ),
+    )
 
     private fun raw(vararg debts: Debt): GroupBalances = GroupBalances(
         debts = debts.toList(),

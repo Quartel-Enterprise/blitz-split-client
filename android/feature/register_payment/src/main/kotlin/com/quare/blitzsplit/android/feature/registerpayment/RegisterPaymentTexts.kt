@@ -45,7 +45,11 @@ internal fun amountHelpOf(
     return when {
         state.showsOverDebtError -> stringResource(
             R.string.register_payment_over_debt,
-            debtTextOf(state, state.debtMinor, money),
+            debtTextOf(
+                state = state,
+                amountMinor = state.debtMinor,
+                money = money,
+            ),
         )
 
         remaining != null -> pairTextOf(

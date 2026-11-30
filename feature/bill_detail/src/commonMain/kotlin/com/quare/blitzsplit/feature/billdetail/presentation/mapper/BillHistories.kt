@@ -53,18 +53,45 @@ internal fun historyOf(
     nowMillis: Long,
     timeZone: TimeZone,
 ): List<BillHistoryDay> {
-    val undoId = events.firstOrNull()?.takeIf { undoOf(it, expense, group) != null }?.id
+    val undoId = events
+        .firstOrNull()
+        ?.takeIf {
+            undoOf(
+                event = it,
+                expense = expense,
+                group = group,
+            ) != null
+        }?.id
     val payersAfter = payersAfterEachOf(events, expense)
-    val entries = listOfNotNull(pendingEntryOf(events, expense, group, nowMillis)) +
-        buildAttachmentRuns(events).mapNotNull { (event, count) ->
-            entryOf(event, count, group, expense, undoId, payersAfter.getValue(event.id))
-        }
+    val entries =
+        listOfNotNull(
+            pendingEntryOf(
+                events = events,
+                expense = expense,
+                group = group,
+                nowMillis = nowMillis,
+            ),
+        ) +
+            buildAttachmentRuns(events).mapNotNull { (event, count) ->
+                entryOf(
+                    event = event,
+                    attachmentCount = count,
+                    group = group,
+                    expense = expense,
+                    undoId = undoId,
+                    payerIds = payersAfter.getValue(event.id),
+                )
+            }
     return entries
         .groupBy { SpentDay.dateOf(it.occurredAt, timeZone) }
         .map { (date, dayEntries) ->
             BillHistoryDay(
                 dayStartMillis = SpentDay.startOf(date, timeZone),
-                relativeDay = SpentDay.relativeDayOf(date, nowMillis, timeZone),
+                relativeDay = SpentDay.relativeDayOf(
+                    date = date,
+                    nowMillis = nowMillis,
+                    timeZone = timeZone,
+                ),
                 entries = dayEntries,
             )
         }.sortedByDescending { it.dayStartMillis }
@@ -168,7 +195,11 @@ private fun pendingEntryOf(
     val me = group.members.firstOrNull { it.isMe }
     // Why: any event about it means the server has it, also once its creation is older than the device keeps.
     val isNew = events.isEmpty()
-    val actor = actorOf(me, me?.name, isMe = true)
+    val actor = actorOf(
+        member = me,
+        fallbackName = me?.name,
+        isMe = true,
+    )
     return BillHistoryEntry(
         id = "pending:${expense.id}",
         kind = if (isNew) BillHistoryKind.CREATED else BillHistoryKind.EDITED,
@@ -248,7 +279,11 @@ private fun entryOf(
     val members = group.members
     val actorMember = event.actorMemberId?.let { id -> members.firstOrNull { it.id == id } }
         ?: event.actorUserId?.let { userId -> members.firstOrNull { it.userId == userId } }
-    val actor = actorOf(actorMember, event.actorName, isMe = actorMember?.isMe == true)
+    val actor = actorOf(
+        member = actorMember,
+        fallbackName = event.actorName,
+        isMe = actorMember?.isMe == true,
+    )
     return BillHistoryEntry(
         id = event.id,
         kind = kind,
@@ -259,7 +294,12 @@ private fun entryOf(
         actorIsMe = actorMember?.isMe == true,
         actorMemberId = actorMember?.id,
         occurredAt = event.occurredAt,
-        changes = changesOf(event, group, expense, payerIds),
+        changes = changesOf(
+            event = event,
+            group = group,
+            expense = expense,
+            payerIds = payerIds,
+        ),
         amountMinor = event.amountMinor.takeIf { kind == BillHistoryKind.CREATED },
         splitMode = event.code?.takeIf { kind == BillHistoryKind.CREATED }?.let(SplitMode::fromCodeOrNull),
         sharesCount = event.sharesCount.takeIf { kind == BillHistoryKind.CREATED },
@@ -297,7 +337,14 @@ private fun changesOf(
 
             ActivityField.PAYERS -> payersChangeOf(change, group)
 
-            ActivityField.SPLIT -> splitChangeOf(change, byField, event, group, expense, payerIds)
+            ActivityField.SPLIT -> splitChangeOf(
+                change = change,
+                byField = byField,
+                event = event,
+                group = group,
+                expense = expense,
+                payerIds = payerIds,
+            )
 
             else -> null
         }
@@ -313,7 +360,15 @@ private fun payersChangeOf(
     group: Group,
 ): BillHistoryChange.Payers? {
     val isSamePayers = change.before.memberIds.toSet() == change.after.memberIds.toSet()
-    val parts = if (isSamePayers) partsOf(change.before, change.after, group) else emptyList()
+    val parts = if (isSamePayers) {
+        partsOf(
+            before = change.before,
+            after = change.after,
+            group = group,
+        )
+    } else {
+        emptyList()
+    }
     if (isSamePayers && (change.after.memberIds.size < 2 || parts.isEmpty())) return null
     return BillHistoryChange.Payers(
         before = namesOf(change.before, group),
@@ -347,7 +402,11 @@ private fun splitChangeOf(
         totalMinor = afterTotal,
         payerIds = payers?.after?.memberValues?.map { it.memberId } ?: payerIds,
     )
-    val parts = movedPartsOf(before, after, group)
+    val parts = movedPartsOf(
+        before = before,
+        after = after,
+        group = group,
+    )
     return BillHistoryChange.Split(
         beforeMode = change.before.code?.let(SplitMode::fromCodeOrNull),
         afterMode = change.after.code?.let(SplitMode::fromCodeOrNull),

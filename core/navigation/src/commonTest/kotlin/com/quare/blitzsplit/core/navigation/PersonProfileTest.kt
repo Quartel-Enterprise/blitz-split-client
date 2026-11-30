@@ -22,7 +22,11 @@ class PersonProfileTest {
         assertEquals(
             listOf(
                 Route.Home,
-                Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null),
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
                 Route.ContactProfile(PERSON_KEY),
             ),
             navigator.backStack.value,
@@ -42,7 +46,15 @@ class PersonProfileTest {
 
         // Then
         assertEquals(
-            listOf(Route.Home, Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null), Route.Profile),
+            listOf(
+                Route.Home,
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
+                Route.Profile,
+            ),
             navigator.backStack.value,
         )
     }
@@ -60,7 +72,15 @@ class PersonProfileTest {
 
         // Then
         assertEquals(
-            listOf(Route.Home, Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null), Route.Profile),
+            listOf(
+                Route.Home,
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
+                Route.Profile,
+            ),
             navigator.backStack.value,
         )
     }
@@ -78,7 +98,14 @@ class PersonProfileTest {
 
         // Then
         assertEquals(
-            listOf(Route.Home, Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null)),
+            listOf(
+                Route.Home,
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
+            ),
             navigator.backStack.value,
         )
     }
@@ -134,7 +161,13 @@ class PersonProfileTest {
     private fun prepareScenario() {
         navigator =
             BackStackNavigator(startRoute = Route.Home).also {
-                it.navigate(Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null))
+                it.navigate(
+                    Route.BillDetail(
+                        groupId = GROUP_ID,
+                        expenseId = EXPENSE_ID,
+                        focusCommentId = null,
+                    ),
+                )
             }
     }
 

@@ -31,7 +31,11 @@ class ObserveGroupBalancesUseCase(
         if (group == null) {
             GroupBalances.getUnsimplifiedByCurrency(expenses, settlements)
         } else {
-            GroupBalances.getByCurrency(group, expenses, settlements)
+            GroupBalances.getByCurrency(
+                group = group,
+                expenses = expenses,
+                settlements = settlements,
+            )
         }
     }.distinctUntilChanged()
 }

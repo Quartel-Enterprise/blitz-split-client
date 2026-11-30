@@ -203,7 +203,11 @@ private fun SharedBillBillSection(
         category = state.category,
         categoryParent = state.categoryParent,
         description = state.description,
-        spentAtText = spentAtTextOf(state.spentAt, state.spentDay, dates),
+        spentAtText = spentAtTextOf(
+            spentAt = state.spentAt,
+            spentDay = state.spentDay,
+            dates = dates,
+        ),
         totalText = money.toText(state.totalMinor),
         payers = state.payers,
         onLonePayerClick = null,

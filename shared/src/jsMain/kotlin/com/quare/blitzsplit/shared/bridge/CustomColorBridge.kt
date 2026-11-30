@@ -115,7 +115,13 @@ class JsCustomColorActions internal constructor(
         saturation: Double,
         value: Double,
     ) {
-        send(CustomColorEvent.OnHsvChanged(hue, saturation, value))
+        send(
+            CustomColorEvent.OnHsvChanged(
+                hue = hue,
+                saturation = saturation,
+                value = value,
+            ),
+        )
     }
 
     fun changeHex(text: String) {

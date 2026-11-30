@@ -46,8 +46,11 @@ data class BalanceSnapshot(
         ): List<OpenGroupBalance> {
             val me = group.members.firstOrNull { it.isMe } ?: return emptyList()
             return GroupBalances
-                .getByCurrency(group, money.expenses, money.settlements)
-                .map { (currency, balances) ->
+                .getByCurrency(
+                    group = group,
+                    expenses = money.expenses,
+                    settlements = money.settlements,
+                ).map { (currency, balances) ->
                     OpenGroupBalance(
                         groupId = group.id,
                         name = group.name,

@@ -27,7 +27,12 @@ class SimplifyConfirmationsTest {
         val group = group(members = listOf(ana, bruno, pierre))
 
         // When
-        val confirmation = simplifyConfirmationOf(group, balancesOf(anaOwesBruno, brunoOwesPierre), emptyList())
+        val confirmation =
+            simplifyConfirmationOf(
+                group = group,
+                raws = balancesOf(anaOwesBruno, brunoOwesPierre),
+                settlements = emptyList(),
+            )
 
         // Then
         assertEquals(listOf(PIERRE, ANA, BRUNO), confirmation.people.map { it.memberId })
@@ -43,7 +48,11 @@ class SimplifyConfirmationsTest {
         )
 
         // When
-        val confirmation = simplifyConfirmationOf(group, raws, emptyList())
+        val confirmation = simplifyConfirmationOf(
+            group = group,
+            raws = raws,
+            settlements = emptyList(),
+        )
 
         // Then
         assertEquals(listOf(GroupCurrency.BRL, GroupCurrency.USD), confirmation.currencies.map { it.currency })
@@ -59,7 +68,12 @@ class SimplifyConfirmationsTest {
         val queued = settlement(GroupCurrency.EUR)
 
         // When
-        val confirmation = simplifyConfirmationOf(group, balancesOf(anaOwesBruno), listOf(queued))
+        val confirmation =
+            simplifyConfirmationOf(
+                group = group,
+                raws = balancesOf(anaOwesBruno),
+                settlements = listOf(queued),
+            )
 
         // Then
         assertEquals(listOf(GroupCurrency.EUR), confirmation.queuedPayments.map { it.currency })
@@ -77,9 +91,9 @@ class SimplifyConfirmationsTest {
 
         // When
         val confirmation = simplifyConfirmationOf(
-            group,
-            balancesOf(anaOwesBruno, brunoOwesPierre, exMemberOwesAna),
-            emptyList(),
+            group = group,
+            raws = balancesOf(debts = arrayOf(anaOwesBruno, brunoOwesPierre, exMemberOwesAna)),
+            settlements = emptyList(),
         )
 
         // Then
@@ -124,7 +138,12 @@ class SimplifyConfirmationsTest {
         )
 
         // When
-        val confirmation = simplifyConfirmationOf(group, balancesOf(anaOwesBruno, brunoOwesCarla), emptyList())
+        val confirmation =
+            simplifyConfirmationOf(
+                group = group,
+                raws = balancesOf(anaOwesBruno, brunoOwesCarla),
+                settlements = emptyList(),
+            )
 
         // Then
         assertFalse(confirmation.isTurningOn)

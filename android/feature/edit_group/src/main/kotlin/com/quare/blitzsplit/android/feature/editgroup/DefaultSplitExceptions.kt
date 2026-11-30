@@ -108,7 +108,7 @@ internal fun ExceptionsSection(
     }
     TextButton(onClick = { onEvent(DefaultSplitUiEvent.OnAddExceptionClicked) }) {
         Icon(
-            Icons.Outlined.Add,
+            imageVector = Icons.Outlined.Add,
             contentDescription = null,
             modifier = Modifier.size(18.dp),
         )
@@ -241,7 +241,11 @@ private fun ExceptionFormColumn(
             onEvent = onEvent,
         )
         Text(
-            text = exceptionStatusOf(state, editor, money),
+            text = exceptionStatusOf(
+                state = state,
+                editor = editor,
+                money = money,
+            ),
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             style = MaterialTheme.typography.bodySmall,
             color = if (editor.showsPercentError || state.isExceptionCategoryTaken) {
@@ -304,7 +308,7 @@ private fun CategoryChipRow(
                 ) {
                     if (category.id == selectedId) {
                         Icon(
-                            Icons.Outlined.Check,
+                            imageVector = Icons.Outlined.Check,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp),
                         )

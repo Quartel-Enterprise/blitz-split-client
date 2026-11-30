@@ -112,12 +112,34 @@ class PickPaymentViewModelTest {
             // Then
             assertEquals(
                 listOf(
-                    Triple(PIERRE, ANA, 5_000L),
-                    Triple(BRUNO, PIERRE, 3_000L),
-                    Triple(DIEGO, BRUNO, 9_000L),
-                    Triple(ANA, DIEGO, 1_000L),
+                    Triple(
+                        first = PIERRE,
+                        second = ANA,
+                        third = 5_000L,
+                    ),
+                    Triple(
+                        first = BRUNO,
+                        second = PIERRE,
+                        third = 3_000L,
+                    ),
+                    Triple(
+                        first = DIEGO,
+                        second = BRUNO,
+                        third = 9_000L,
+                    ),
+                    Triple(
+                        first = ANA,
+                        second = DIEGO,
+                        third = 1_000L,
+                    ),
                 ),
-                pairs.map { Triple(it.fromMemberId, it.toMemberId, it.amountMinor) },
+                pairs.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.amountMinor,
+                    )
+                },
             )
         }
 
@@ -167,11 +189,11 @@ class PickPaymentViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        TRIP,
-                        "gone-bill",
+                        groupId = TRIP,
+                        id = "gone-bill",
                         payer = GONE,
                         debtor = ANA,
-                        2_000L,
+                        amountMinor = 2_000L,
                     ),
                 ),
             )
@@ -196,18 +218,18 @@ class PickPaymentViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        TRIP,
-                        "dinner",
+                        groupId = TRIP,
+                        id = "dinner",
                         payer = ANA,
                         debtor = PIERRE,
-                        10_000L,
+                        amountMinor = 10_000L,
                     ),
                     bill(
-                        TRIP,
-                        "taxi",
+                        groupId = TRIP,
+                        id = "taxi",
                         payer = PIERRE,
                         debtor = ANA,
-                        3_000L,
+                        amountMinor = 3_000L,
                     ),
                 ),
             )
@@ -219,8 +241,20 @@ class PickPaymentViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(PIERRE, ANA, 7_000L)),
-                pairs.map { Triple(it.fromMemberId, it.toMemberId, it.amountMinor) },
+                listOf(
+                    Triple(
+                        first = PIERRE,
+                        second = ANA,
+                        third = 7_000L,
+                    ),
+                ),
+                pairs.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.amountMinor,
+                    )
+                },
             )
         }
 
@@ -230,24 +264,32 @@ class PickPaymentViewModelTest {
             // Given
             prepareScenario(
                 storedGroups = listOf(
-                    group(APE, "Apê 302", updatedAt = 30L),
-                    group(TRIP, "Viagem Floripa", updatedAt = 10L),
+                    group(
+                        id = APE,
+                        name = "Apê 302",
+                        updatedAt = 30L,
+                    ),
+                    group(
+                        id = TRIP,
+                        name = "Viagem Floripa",
+                        updatedAt = 10L,
+                    ),
                 ),
                 storedExpenses = listOf(
                     bill(
-                        APE,
-                        "rent",
+                        groupId = APE,
+                        id = "rent",
                         payer = ANA,
                         debtor = PIERRE,
-                        1_000L,
+                        amountMinor = 1_000L,
                         updatedAt = 20L,
                     ),
                     bill(
-                        TRIP,
-                        "dinner",
+                        groupId = TRIP,
+                        id = "dinner",
                         payer = ANA,
                         debtor = PIERRE,
-                        1_000L,
+                        amountMinor = 1_000L,
                         updatedAt = 50L,
                     ),
                 ),
@@ -273,26 +315,26 @@ class PickPaymentViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        TRIP,
-                        "dinner",
+                        groupId = TRIP,
+                        id = "dinner",
                         payer = ANA,
                         debtor = PIERRE,
-                        1_000L,
+                        amountMinor = 1_000L,
                     ),
                     bill(
-                        APE,
-                        "rent",
+                        groupId = APE,
+                        id = "rent",
                         payer = ANA,
                         debtor = PIERRE,
-                        4_000L,
+                        amountMinor = 4_000L,
                     ),
                 ),
                 storedSettlements = listOf(
                     settlement(
-                        APE,
+                        groupId = APE,
                         from = PIERRE,
                         to = ANA,
-                        4_000L,
+                        amountMinor = 4_000L,
                     ),
                 ),
             )
@@ -334,19 +376,19 @@ class PickPaymentViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        TRIP,
-                        "dinner",
+                        groupId = TRIP,
+                        id = "dinner",
                         payer = ANA,
                         debtor = PIERRE,
-                        1_000L,
+                        amountMinor = 1_000L,
                     ),
                 ),
                 storedSettlements = listOf(
                     settlement(
-                        TRIP,
+                        groupId = TRIP,
                         from = PIERRE,
                         to = ANA,
-                        1_000L,
+                        amountMinor = 1_000L,
                     ),
                 ),
             )
@@ -366,10 +408,10 @@ class PickPaymentViewModelTest {
             // Given
             prepareScenario()
             val payment = settlement(
-                TRIP,
+                groupId = TRIP,
                 from = PIERRE,
                 to = ANA,
-                5_000L,
+                amountMinor = 5_000L,
             )
 
             // When
@@ -380,8 +422,30 @@ class PickPaymentViewModelTest {
                 .single()
                 .pairs
             assertEquals(
-                listOf(Triple(BRUNO, PIERRE, 3_000L), Triple(DIEGO, BRUNO, 9_000L), Triple(ANA, DIEGO, 1_000L)),
-                pairs.map { Triple(it.fromMemberId, it.toMemberId, it.amountMinor) },
+                listOf(
+                    Triple(
+                        first = BRUNO,
+                        second = PIERRE,
+                        third = 3_000L,
+                    ),
+                    Triple(
+                        first = DIEGO,
+                        second = BRUNO,
+                        third = 9_000L,
+                    ),
+                    Triple(
+                        first = ANA,
+                        second = DIEGO,
+                        third = 1_000L,
+                    ),
+                ),
+                pairs.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.amountMinor,
+                    )
+                },
             )
         }
 
@@ -393,18 +457,18 @@ class PickPaymentViewModelTest {
                 storedGroups = listOf(group(TRIP, "Viagem Floripa"), group(APE, "Apê 302")),
                 storedExpenses = listOf(
                     bill(
-                        TRIP,
-                        "dinner",
+                        groupId = TRIP,
+                        id = "dinner",
                         payer = ANA,
                         debtor = PIERRE,
-                        1_000L,
+                        amountMinor = 1_000L,
                     ),
                     bill(
-                        APE,
-                        "rent",
+                        groupId = APE,
+                        id = "rent",
                         payer = ANA,
                         debtor = PIERRE,
-                        4_000L,
+                        amountMinor = 4_000L,
                     ),
                 ),
             )
@@ -426,7 +490,7 @@ class PickPaymentViewModelTest {
             // Given
             prepareScenario()
             val tap = PickPaymentUiEvent.OnPairClicked(
-                TRIP,
+                groupId = TRIP,
                 fromMemberId = BRUNO,
                 toMemberId = PIERRE,
                 currency = GroupCurrency.BRL,
@@ -440,7 +504,7 @@ class PickPaymentViewModelTest {
                 listOf(
                     Route.Home,
                     Route.RegisterPayment(
-                        TRIP,
+                        groupId = TRIP,
                         fromMemberId = BRUNO,
                         toMemberId = PIERRE,
                         currency = GroupCurrency.BRL,
@@ -457,14 +521,14 @@ class PickPaymentViewModelTest {
         prepareScenario()
         settlements.settlements.update {
             it + settlement(
-                TRIP,
+                groupId = TRIP,
                 from = PIERRE,
                 to = ANA,
-                5_000L,
+                amountMinor = 5_000L,
             )
         }
         val staleTap = PickPaymentUiEvent.OnPairClicked(
-            TRIP,
+            groupId = TRIP,
             fromMemberId = PIERRE,
             toMemberId = ANA,
             currency = GroupCurrency.BRL,
@@ -482,7 +546,7 @@ class PickPaymentViewModelTest {
         // Given
         prepareScenario()
         val reversedTap = PickPaymentUiEvent.OnPairClicked(
-            TRIP,
+            groupId = TRIP,
             fromMemberId = ANA,
             toMemberId = PIERRE,
             currency = GroupCurrency.BRL,
@@ -501,7 +565,7 @@ class PickPaymentViewModelTest {
         prepareScenario()
         groups.groups.update { emptyList() }
         val staleTap = PickPaymentUiEvent.OnPairClicked(
-            TRIP,
+            groupId = TRIP,
             fromMemberId = PIERRE,
             toMemberId = ANA,
             currency = GroupCurrency.BRL,
@@ -520,7 +584,7 @@ class PickPaymentViewModelTest {
         prepareScenario()
         navigator.navigate(Route.Profile)
         val tap = PickPaymentUiEvent.OnPairClicked(
-            TRIP,
+            groupId = TRIP,
             fromMemberId = PIERRE,
             toMemberId = ANA,
             currency = GroupCurrency.BRL,
@@ -564,7 +628,15 @@ class PickPaymentViewModelTest {
     fun `GIVEN a group with Simplificar dividas on WHEN the picker opens THEN lists the simplified pairs`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(storedGroups = listOf(group(TRIP, "Viagem Floripa", simplifiesDebts = true)))
+            prepareScenario(
+                storedGroups = listOf(
+                    group(
+                        id = TRIP,
+                        name = "Viagem Floripa",
+                        simplifiesDebts = true,
+                    ),
+                ),
+            )
 
             // When
             val pairs = viewModel.uiState.value.groups
@@ -572,7 +644,16 @@ class PickPaymentViewModelTest {
                 .pairs
 
             // Then
-            assertEquals(simplifiedTripPairs, pairs.map { Triple(it.fromMemberId, it.toMemberId, it.amountMinor) })
+            assertEquals(
+                simplifiedTripPairs,
+                pairs.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.amountMinor,
+                    )
+                },
+            )
         }
 
     @Test
@@ -588,16 +669,33 @@ class PickPaymentViewModelTest {
             val pairs = viewModel.uiState.value.groups
                 .single()
                 .pairs
-            assertEquals(simplifiedTripPairs, pairs.map { Triple(it.fromMemberId, it.toMemberId, it.amountMinor) })
+            assertEquals(
+                simplifiedTripPairs,
+                pairs.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.amountMinor,
+                    )
+                },
+            )
         }
 
     @Test
     fun `GIVEN Simplificar dividas on WHEN tapping a pair only the simplification made THEN opens the form for it`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(storedGroups = listOf(group(TRIP, "Viagem Floripa", simplifiesDebts = true)))
+            prepareScenario(
+                storedGroups = listOf(
+                    group(
+                        id = TRIP,
+                        name = "Viagem Floripa",
+                        simplifiesDebts = true,
+                    ),
+                ),
+            )
             val tap = PickPaymentUiEvent.OnPairClicked(
-                TRIP,
+                groupId = TRIP,
                 fromMemberId = DIEGO,
                 toMemberId = ANA,
                 currency = GroupCurrency.BRL,
@@ -611,7 +709,7 @@ class PickPaymentViewModelTest {
                 listOf(
                     Route.Home,
                     Route.RegisterPayment(
-                        TRIP,
+                        groupId = TRIP,
                         fromMemberId = DIEGO,
                         toMemberId = ANA,
                         currency = GroupCurrency.BRL,
@@ -628,7 +726,7 @@ class PickPaymentViewModelTest {
             // Given
             prepareScenario()
             val tap = PickPaymentUiEvent.OnPairClicked(
-                TRIP,
+                groupId = TRIP,
                 fromMemberId = BRUNO,
                 toMemberId = PIERRE,
                 currency = GroupCurrency.BRL,
@@ -668,16 +766,50 @@ class PickPaymentViewModelTest {
             assertEquals(listOf(GroupCurrency.BRL, GroupCurrency.USD), groups.map { it.currency })
             assertEquals(
                 listOf(
-                    Triple(PIERRE, ANA, 5_000L),
-                    Triple(BRUNO, PIERRE, 3_000L),
-                    Triple(DIEGO, BRUNO, 9_000L),
-                    Triple(ANA, DIEGO, 1_000L),
+                    Triple(
+                        first = PIERRE,
+                        second = ANA,
+                        third = 5_000L,
+                    ),
+                    Triple(
+                        first = BRUNO,
+                        second = PIERRE,
+                        third = 3_000L,
+                    ),
+                    Triple(
+                        first = DIEGO,
+                        second = BRUNO,
+                        third = 9_000L,
+                    ),
+                    Triple(
+                        first = ANA,
+                        second = DIEGO,
+                        third = 1_000L,
+                    ),
                 ),
-                groups[0].pairs.map { Triple(it.fromMemberId, it.toMemberId, it.amountMinor) },
+                groups[0].pairs.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.amountMinor,
+                    )
+                },
             )
             assertEquals(
-                listOf(Triple(ANA, BRUNO, 7_000L)),
-                groups[1].pairs.map { Triple(it.fromMemberId, it.toMemberId, it.amountMinor) },
+                listOf(
+                    Triple(
+                        first = ANA,
+                        second = BRUNO,
+                        third = 7_000L,
+                    ),
+                ),
+                groups[1].pairs.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.amountMinor,
+                    )
+                },
             )
         }
 
@@ -687,11 +819,11 @@ class PickPaymentViewModelTest {
             // Given
             prepareScenario(
                 storedExpenses = tripBills + bill(
-                    TRIP,
-                    "dollar-dinner",
+                    groupId = TRIP,
+                    id = "dollar-dinner",
                     payer = ANA,
                     debtor = PIERRE,
-                    800L,
+                    amountMinor = 800L,
                     currency = GroupCurrency.USD,
                 ),
             )
@@ -704,8 +836,20 @@ class PickPaymentViewModelTest {
             val dollars = groups.single { it.currency == GroupCurrency.USD }
             assertEquals(5_000L, reais.pairs.single { it.fromMemberId == PIERRE && it.toMemberId == ANA }.amountMinor)
             assertEquals(
-                listOf(Triple(PIERRE, ANA, 800L)),
-                dollars.pairs.map { Triple(it.fromMemberId, it.toMemberId, it.amountMinor) },
+                listOf(
+                    Triple(
+                        first = PIERRE,
+                        second = ANA,
+                        third = 800L,
+                    ),
+                ),
+                dollars.pairs.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.amountMinor,
+                    )
+                },
             )
         }
 
@@ -717,10 +861,10 @@ class PickPaymentViewModelTest {
                 storedExpenses = tripBills + dollarLunch,
                 storedSettlements = listOf(
                     settlement(
-                        TRIP,
+                        groupId = TRIP,
                         from = ANA,
                         to = BRUNO,
-                        7_000L,
+                        amountMinor = 7_000L,
                         currency = GroupCurrency.USD,
                     ),
                 ),
@@ -754,7 +898,7 @@ class PickPaymentViewModelTest {
             // Given
             prepareScenario(storedExpenses = tripBills + dollarLunch)
             val tap = PickPaymentUiEvent.OnPairClicked(
-                TRIP,
+                groupId = TRIP,
                 fromMemberId = ANA,
                 toMemberId = BRUNO,
                 currency = GroupCurrency.USD,
@@ -768,7 +912,7 @@ class PickPaymentViewModelTest {
                 listOf(
                     Route.Home,
                     Route.RegisterPayment(
-                        TRIP,
+                        groupId = TRIP,
                         fromMemberId = ANA,
                         toMemberId = BRUNO,
                         currency = GroupCurrency.USD,
@@ -784,7 +928,7 @@ class PickPaymentViewModelTest {
         // Given
         prepareScenario(storedExpenses = tripBills + dollarLunch)
         val wrongCurrency = PickPaymentUiEvent.OnPairClicked(
-            TRIP,
+            groupId = TRIP,
             fromMemberId = PIERRE,
             toMemberId = ANA,
             currency = GroupCurrency.USD,
@@ -802,7 +946,7 @@ class PickPaymentViewModelTest {
         // Given
         prepareScenario(storedExpenses = tripBills + dollarLunch)
         val wrongCurrency = PickPaymentUiEvent.OnPairClicked(
-            TRIP,
+            groupId = TRIP,
             fromMemberId = ANA,
             toMemberId = BRUNO,
             currency = GroupCurrency.BRL,
@@ -822,15 +966,15 @@ class PickPaymentViewModelTest {
             prepareScenario(storedExpenses = tripBills + dollarLunch)
             settlements.settlements.update {
                 it + settlement(
-                    TRIP,
+                    groupId = TRIP,
                     from = ANA,
                     to = BRUNO,
-                    7_000L,
+                    amountMinor = 7_000L,
                     currency = GroupCurrency.USD,
                 )
             }
             val staleTap = PickPaymentUiEvent.OnPairClicked(
-                TRIP,
+                groupId = TRIP,
                 fromMemberId = ANA,
                 toMemberId = BRUNO,
                 currency = GroupCurrency.USD,
@@ -845,18 +989,35 @@ class PickPaymentViewModelTest {
 
     // Why: Ana owes Bruno 70,00 in dollars, a pair the bills in reais do not have.
     private val dollarLunch = bill(
-        TRIP,
-        "dollar-lunch",
+        groupId = TRIP,
+        id = "dollar-lunch",
         payer = BRUNO,
         debtor = ANA,
-        7_000L,
+        amountMinor = 7_000L,
         currency = GroupCurrency.USD,
     )
 
-    private val pierre = member(PIERRE, "Pierre Vieira", AvatarColor.BLUE, isMe = true)
-    private val ana = member(ANA, "Ana Paula", AvatarColor.PEACH)
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.LILAC)
-    private val diego = member(DIEGO, "Diego", AvatarColor.SAND)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre Vieira",
+        color = AvatarColor.BLUE,
+        isMe = true,
+    )
+    private val ana = member(
+        id = ANA,
+        name = "Ana Paula",
+        color = AvatarColor.PEACH,
+    )
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.LILAC,
+    )
+    private val diego = member(
+        id = DIEGO,
+        name = "Diego",
+        color = AvatarColor.SAND,
+    )
 
     /*
      * Why: Pierre owes Ana 50,00 and Bruno owes Pierre 30,00 (with you), Diego owes Bruno 90,00 and Ana owes Diego
@@ -864,32 +1025,32 @@ class PickPaymentViewModelTest {
      */
     private val tripBills = listOf(
         bill(
-            TRIP,
-            "hotel",
+            groupId = TRIP,
+            id = "hotel",
             payer = BRUNO,
             debtor = DIEGO,
-            9_000L,
+            amountMinor = 9_000L,
         ),
         bill(
-            TRIP,
-            "dinner",
+            groupId = TRIP,
+            id = "dinner",
             payer = ANA,
             debtor = PIERRE,
-            5_000L,
+            amountMinor = 5_000L,
         ),
         bill(
-            TRIP,
-            "taxi",
+            groupId = TRIP,
+            id = "taxi",
             payer = PIERRE,
             debtor = BRUNO,
-            3_000L,
+            amountMinor = 3_000L,
         ),
         bill(
-            TRIP,
-            "ice cream",
+            groupId = TRIP,
+            id = "ice cream",
             payer = DIEGO,
             debtor = ANA,
-            1_000L,
+            amountMinor = 1_000L,
         ),
     )
 
@@ -898,9 +1059,21 @@ class PickPaymentViewModelTest {
      * and Diego pay Ana 20,00 each (Pierre first, joined before), three payments instead of four; yours first.
      */
     private val simplifiedTripPairs = listOf(
-        Triple(PIERRE, ANA, 2_000L),
-        Triple(DIEGO, BRUNO, 6_000L),
-        Triple(DIEGO, ANA, 2_000L),
+        Triple(
+            first = PIERRE,
+            second = ANA,
+            third = 2_000L,
+        ),
+        Triple(
+            first = DIEGO,
+            second = BRUNO,
+            third = 6_000L,
+        ),
+        Triple(
+            first = DIEGO,
+            second = ANA,
+            third = 2_000L,
+        ),
     )
 
     private fun member(
@@ -964,7 +1137,13 @@ class PickPaymentViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.AMOUNT,
         payers = listOf(ExpensePayer(payer, amountMinor)),
-        shares = listOf(ExpenseShare(debtor, amountMinor, weight = amountMinor)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = debtor,
+                amountMinor = amountMinor,
+                weight = amountMinor,
+            ),
+        ),
         spentAt = 0L,
         isPending = false,
         updatedAt = updatedAt,

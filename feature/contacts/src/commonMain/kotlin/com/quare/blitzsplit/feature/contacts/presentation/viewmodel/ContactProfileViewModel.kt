@@ -299,7 +299,11 @@ class ContactProfileViewModel(
                 // Why: a person a sync took away takes their photo with them.
                 isPhotoOpen = state.isPhotoOpen && contact != null,
                 addToGroup = state.addToGroup?.takeIf { contact != null }?.let { draft ->
-                    draftOf(contact!!, snapshot, draft.selectedGroupId)
+                    draftOf(
+                        contact = contact!!,
+                        snapshot = snapshot,
+                        selectedGroupId = draft.selectedGroupId,
+                    )
                 },
                 merge = state.merge?.takeIf { contact?.isGuest == true },
                 // Why: someone with an account has no merge to wait for; a guest keeps what the server said.
@@ -337,7 +341,15 @@ class ContactProfileViewModel(
         val snapshot = book ?: return
         if (!isShown()) return
         trackEvent("contact_add_to_group_clicked", emptyMap())
-        uiState.update { it.copy(addToGroup = draftOf(contact, snapshot, selectedGroupId = null)) }
+        uiState.update {
+            it.copy(
+                addToGroup = draftOf(
+                    contact = contact,
+                    snapshot = snapshot,
+                    selectedGroupId = null,
+                ),
+            )
+        }
     }
 
     // Why: the user's groups as the home lists them; the first one the person isn't in comes marked.

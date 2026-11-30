@@ -31,7 +31,11 @@ data class ItemEditor(
     val currency: GroupCurrency,
     val showsSats: Boolean,
 ) {
-    val unitPriceMinor: Long? = AmountInput.parse(unitPriceText, currency, showsSats)
+    val unitPriceMinor: Long? = AmountInput.parse(
+        text = unitPriceText,
+        currency = currency,
+        showsSats = showsSats,
+    )
 
     // Why: "Total do item", 0 while the price isn't one.
     val totalMinor: Long = (unitPriceMinor ?: 0L).toSaturatedProduct(quantity)
@@ -41,8 +45,16 @@ data class ItemEditor(
             memberId = row.person.id,
             value = when (mode) {
                 ItemSplitMode.EQUAL -> if (row.isIncluded) 1L else 0L
+
                 ItemSplitMode.UNITS, ItemSplitMode.SHARES -> row.count
-                ItemSplitMode.AMOUNT -> AmountInput.parse(row.valueText, currency, showsSats) ?: 0L
+
+                ItemSplitMode.AMOUNT -> AmountInput.parse(
+                    text = row.valueText,
+                    currency = currency,
+                    showsSats = showsSats,
+                )
+                    ?: 0L
+
                 ItemSplitMode.PERCENT -> AmountInput.parseWhole(row.valueText) ?: 0L
             },
         )
@@ -118,8 +130,18 @@ data class ItemEditor(
                 )
 
                 ItemSplitMode.AMOUNT -> when {
-                    sum < totalMinor -> ItemStatus.AmountLeft(totalMinor - sum, sum, totalMinor)
-                    sum > totalMinor -> ItemStatus.AmountOver(sum - totalMinor, sum, totalMinor)
+                    sum < totalMinor -> ItemStatus.AmountLeft(
+                        amountMinor = totalMinor - sum,
+                        assignedMinor = sum,
+                        totalMinor = totalMinor,
+                    )
+
+                    sum > totalMinor -> ItemStatus.AmountOver(
+                        amountMinor = sum - totalMinor,
+                        assignedMinor = sum,
+                        totalMinor = totalMinor,
+                    )
+
                     else -> ItemStatus.AmountAddsUp(totalMinor)
                 }
 

@@ -177,7 +177,11 @@ data class RegisterPaymentUiState(
         }
 
     val amountMinor: Long?
-        get() = AmountInput.parse(amountText, currency, showsSats)
+        get() = AmountInput.parse(
+            text = amountText,
+            currency = currency,
+            showsSats = showsSats,
+        )
 
     /*
      * Why: across several groups only the whole net settles, since a part of it can't say which group it closes;

@@ -152,8 +152,18 @@ class AppVersionTest {
     @Test
     fun `GIVEN the ninth and the tenth beta of a version WHEN comparing them THEN the ninth is older`() {
         // Given
-        val ninth = AppVersion(3, 0, 0, beta = 9)
-        val tenth = AppVersion(3, 0, 0, beta = 10)
+        val ninth = AppVersion(
+            major = 3,
+            minor = 0,
+            patch = 0,
+            beta = 9,
+        )
+        val tenth = AppVersion(
+            major = 3,
+            minor = 0,
+            patch = 0,
+            beta = 10,
+        )
 
         // When
         val isOlder = ninth < tenth
@@ -165,8 +175,18 @@ class AppVersionTest {
     @Test
     fun `GIVEN a stable version and its highest beta WHEN comparing them THEN the stable one is newer`() {
         // Given
-        val stable = AppVersion(3, 0, 0, beta = null)
-        val beta = AppVersion(3, 0, 0, beta = 999_999_999)
+        val stable = AppVersion(
+            major = 3,
+            minor = 0,
+            patch = 0,
+            beta = null,
+        )
+        val beta = AppVersion(
+            major = 3,
+            minor = 0,
+            patch = 0,
+            beta = 999_999_999,
+        )
 
         // When
         val isNewer = stable > beta
@@ -178,8 +198,18 @@ class AppVersionTest {
     @Test
     fun `GIVEN a stable version and the first beta of the next patch WHEN comparing them THEN the stable is older`() {
         // Given
-        val stable = AppVersion(3, 0, 0, beta = null)
-        val nextBeta = AppVersion(3, 0, 1, beta = 1)
+        val stable = AppVersion(
+            major = 3,
+            minor = 0,
+            patch = 0,
+            beta = null,
+        )
+        val nextBeta = AppVersion(
+            major = 3,
+            minor = 0,
+            patch = 1,
+            beta = 1,
+        )
 
         // When
         val isOlder = stable < nextBeta
@@ -192,7 +222,12 @@ class AppVersionTest {
     fun `GIVEN the same beta read twice WHEN comparing them THEN neither is newer`() {
         // Given
         val first = AppVersion.parseOrNull("3.1.0-beta_2")
-        val second = AppVersion(3, 1, 0, beta = 2)
+        val second = AppVersion(
+            major = 3,
+            minor = 1,
+            patch = 0,
+            beta = 2,
+        )
 
         // When
         val comparison = first?.compareTo(second)
@@ -204,7 +239,12 @@ class AppVersionTest {
     @Test
     fun `GIVEN a stable version WHEN asking its names THEN both are the name as written and it is not a beta`() {
         // Given
-        val version = AppVersion(3, 1, 0, beta = null)
+        val version = AppVersion(
+            major = 3,
+            minor = 1,
+            patch = 0,
+            beta = null,
+        )
 
         // When
         val names = version.name to version.fullName
@@ -217,7 +257,12 @@ class AppVersionTest {
     @Test
     fun `GIVEN a beta WHEN asking its names THEN its name is its version and its full name the one written`() {
         // Given
-        val version = AppVersion(3, 1, 0, beta = 2)
+        val version = AppVersion(
+            major = 3,
+            minor = 1,
+            patch = 0,
+            beta = 2,
+        )
 
         // When
         val names = version.name to version.fullName

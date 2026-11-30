@@ -1659,10 +1659,12 @@ class PaymentKeyViewModelTest {
                 listOf(
                     tracked("payment_key_save_clicked"),
                     tracked(
-                        "payment_key_saved",
-                        "type" to PaymentKeyType.CPF,
-                        "is_new" to true,
-                        "is_default" to true,
+                        name = "payment_key_saved",
+                        params = arrayOf(
+                            "type" to PaymentKeyType.CPF,
+                            "is_new" to true,
+                            "is_default" to true,
+                        ),
                     ),
                 ),
                 trackedEvents,
@@ -1683,10 +1685,12 @@ class PaymentKeyViewModelTest {
             // Then
             assertEquals(
                 tracked(
-                    "payment_key_saved",
-                    "type" to PaymentKeyType.CPF,
-                    "is_new" to true,
-                    "is_default" to false,
+                    name = "payment_key_saved",
+                    params = arrayOf(
+                        "type" to PaymentKeyType.CPF,
+                        "is_new" to true,
+                        "is_default" to false,
+                    ),
                 ),
                 trackedEvents.last(),
             )
@@ -1717,10 +1721,12 @@ class PaymentKeyViewModelTest {
                 listOf(
                     tracked("payment_key_save_clicked"),
                     tracked(
-                        "payment_key_saved",
-                        "type" to PaymentKeyType.CPF,
-                        "is_new" to false,
-                        "is_default" to false,
+                        name = "payment_key_saved",
+                        params = arrayOf(
+                            "type" to PaymentKeyType.CPF,
+                            "is_new" to false,
+                            "is_default" to false,
+                        ),
                     ),
                 ),
                 trackedEvents,
@@ -1744,10 +1750,12 @@ class PaymentKeyViewModelTest {
                 listOf(
                     tracked("payment_key_save_clicked"),
                     tracked(
-                        "payment_key_saved",
-                        "type" to PaymentKeyType.EMAIL,
-                        "is_new" to true,
-                        "is_default" to true,
+                        name = "payment_key_saved",
+                        params = arrayOf(
+                            "type" to PaymentKeyType.EMAIL,
+                            "is_new" to true,
+                            "is_default" to true,
+                        ),
                     ),
                 ),
                 trackedEvents,
@@ -1830,10 +1838,12 @@ class PaymentKeyViewModelTest {
                     tracked("payment_key_save_clicked"),
                     tracked("payment_key_save_clicked"),
                     tracked(
-                        "payment_key_saved",
-                        "type" to PaymentKeyType.CPF,
-                        "is_new" to true,
-                        "is_default" to true,
+                        name = "payment_key_saved",
+                        params = arrayOf(
+                            "type" to PaymentKeyType.CPF,
+                            "is_new" to true,
+                            "is_default" to true,
+                        ),
                     ),
                 ),
                 trackedEvents,
@@ -2483,10 +2493,12 @@ class PaymentKeyViewModelTest {
                 listOf(
                     tracked("payment_key_save_clicked"),
                     tracked(
-                        "payment_key_saved",
-                        "type" to PaymentKeyType.EMAIL,
-                        "is_new" to false,
-                        "is_default" to true,
+                        name = "payment_key_saved",
+                        params = arrayOf(
+                            "type" to PaymentKeyType.EMAIL,
+                            "is_new" to false,
+                            "is_default" to true,
+                        ),
                     ),
                 ),
                 trackedEvents,
@@ -2823,7 +2835,12 @@ class PaymentKeyViewModelTest {
             savePaymentKey = SavePaymentKey { id, type, value, isDefault ->
                 saveCalls++
                 saveGate?.await()
-                save(id, type, value, isDefault)
+                save(
+                    keyId = id,
+                    type = type,
+                    value = value,
+                    isDefault = isDefault,
+                )
             },
             deletePaymentKey = DeletePaymentKeyUseCase(repository),
             observePaymentKeys = if (keysRead) {

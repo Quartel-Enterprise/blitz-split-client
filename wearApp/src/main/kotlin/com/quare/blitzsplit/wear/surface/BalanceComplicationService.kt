@@ -53,7 +53,11 @@ class BalanceComplicationService : SuspendingComplicationDataSourceService() {
             balances = observePeopleBalances().first(),
         )
         val balance = (glance as? WatchGlance.Open)?.let {
-            GlanceBalance.of(this, it.total, showsSats = observeBitcoinInSats().first())
+            GlanceBalance.of(
+                context = this,
+                total = it.total,
+                showsSats = observeBitcoinInSats().first(),
+            )
         }
         // Why: a watch with no account shows the app's icon alone, no number, until it connects.
         val isConnected = glance != WatchGlance.NotConnected
@@ -111,6 +115,7 @@ class BalanceComplicationService : SuspendingComplicationDataSourceService() {
     private fun createIcon(): MonochromaticImage =
         MonochromaticImage.Builder(Icon.createWithResource(this, R.drawable.ic_notification)).build()
 
+    @Suppress("ktlint:quare:named-arguments-required")
     private fun openApp(): PendingIntent = PendingIntent.getActivity(
         this,
         0,

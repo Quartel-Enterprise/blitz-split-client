@@ -48,8 +48,10 @@ internal fun EntryTransitionLayout(
 ) {
     val isInAnimatedContent = !LocalInOverlayScene.current
     CompositionLocalProvider(
-        LocalEntryVisibilityScope provides if (isInAnimatedContent) LocalNavAnimatedContentScope.current else null,
-        LocalSharedOrigin provides origin.takeIf { isInAnimatedContent },
+        values = arrayOf(
+            LocalEntryVisibilityScope provides if (isInAnimatedContent) LocalNavAnimatedContentScope.current else null,
+            LocalSharedOrigin provides origin.takeIf { isInAnimatedContent },
+        ),
         content = content,
     )
 }

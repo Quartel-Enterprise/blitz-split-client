@@ -104,7 +104,7 @@ class ContactsViewModelTest {
             prepareScenario(
                 storedHidden = listOf(
                     HiddenContact(
-                        JULIA_KEY,
+                        personKey = JULIA_KEY,
                         isHidden = true,
                         hiddenAt = 10L,
                     ),
@@ -266,7 +266,7 @@ class ContactsViewModelTest {
         prepareScenario(
             storedHidden = listOf(
                 HiddenContact(
-                    JULIA_KEY,
+                    personKey = JULIA_KEY,
                     isHidden = true,
                     hiddenAt = 10L,
                 ),
@@ -298,7 +298,7 @@ class ContactsViewModelTest {
         prepareScenario(
             storedHidden = listOf(
                 HiddenContact(
-                    JULIA_KEY,
+                    personKey = JULIA_KEY,
                     isHidden = true,
                     hiddenAt = 10L,
                 ),
@@ -332,7 +332,7 @@ class ContactsViewModelTest {
             prepareScenario(
                 storedHidden = listOf(
                     HiddenContact(
-                        JULIA_KEY,
+                        personKey = JULIA_KEY,
                         isHidden = true,
                         hiddenAt = 10L,
                     ),
@@ -354,7 +354,7 @@ class ContactsViewModelTest {
             prepareScenario(
                 storedHidden = listOf(
                     HiddenContact(
-                        JULIA_KEY,
+                        personKey = JULIA_KEY,
                         isHidden = true,
                         hiddenAt = 10L,
                     ),
@@ -442,7 +442,7 @@ class ContactsViewModelTest {
             prepareScenario(
                 storedHidden = listOf(
                     HiddenContact(
-                        JULIA_KEY,
+                        personKey = JULIA_KEY,
                         isHidden = true,
                         hiddenAt = 10L,
                     ),
@@ -605,7 +605,17 @@ class ContactsViewModelTest {
     @Test
     fun `GIVEN you owe nobody WHEN Voce deve is tapped THEN stays on Contatos`() = runTest(testDispatcher) {
         // Given
-        prepareScenario(bills = listOf(owes(FLORIPA, memberId("carla", FLORIPA), meId(FLORIPA), 5_000L, "dinner")))
+        prepareScenario(
+            bills = listOf(
+                owes(
+                    groupId = FLORIPA,
+                    fromMemberId = memberId("carla", FLORIPA),
+                    toMemberId = meId(FLORIPA),
+                    amountMinor = 5_000L,
+                    id = "dinner",
+                ),
+            ),
+        )
 
         // When
         viewModel.onEvent(ContactsUiEvent.OnYouOweClicked)
@@ -632,7 +642,17 @@ class ContactsViewModelTest {
     @Test
     fun `GIVEN nobody owes you WHEN Te devem is tapped THEN stays on Contatos`() = runTest(testDispatcher) {
         // Given
-        prepareScenario(bills = listOf(owes(FLORIPA, meId(FLORIPA), memberId("bruno", FLORIPA), 2_000L, "taxi")))
+        prepareScenario(
+            bills = listOf(
+                owes(
+                    groupId = FLORIPA,
+                    fromMemberId = meId(FLORIPA),
+                    toMemberId = memberId("bruno", FLORIPA),
+                    amountMinor = 2_000L,
+                    id = "taxi",
+                ),
+            ),
+        )
 
         // When
         viewModel.onEvent(ContactsUiEvent.OnOwedToYouClicked)
@@ -918,10 +938,10 @@ class ContactsViewModelTest {
             prepareScenario(
                 bills = defaultBills() +
                     owes(
-                        FUTEBOL,
-                        memberId("julia", FUTEBOL),
-                        meId(FUTEBOL),
-                        3_000L,
+                        groupId = FUTEBOL,
+                        fromMemberId = memberId("julia", FUTEBOL),
+                        toMemberId = meId(FUTEBOL),
+                        amountMinor = 3_000L,
                         id = "ball",
                         updatedAt = 9_000L,
                     ),
@@ -1352,7 +1372,17 @@ class ContactsViewModelTest {
     @Test
     fun `GIVEN you owe nobody WHEN Voce deve is tapped THEN sends nothing`() = runTest(testDispatcher) {
         // Given
-        prepareScenario(bills = listOf(owes(FLORIPA, memberId("carla", FLORIPA), meId(FLORIPA), 5_000L, "dinner")))
+        prepareScenario(
+            bills = listOf(
+                owes(
+                    groupId = FLORIPA,
+                    fromMemberId = memberId("carla", FLORIPA),
+                    toMemberId = meId(FLORIPA),
+                    amountMinor = 5_000L,
+                    id = "dinner",
+                ),
+            ),
+        )
 
         // When
         viewModel.onEvent(ContactsUiEvent.OnYouOweClicked)
@@ -1364,7 +1394,17 @@ class ContactsViewModelTest {
     @Test
     fun `GIVEN nobody owes you WHEN Te devem is tapped THEN sends nothing`() = runTest(testDispatcher) {
         // Given
-        prepareScenario(bills = listOf(owes(FLORIPA, meId(FLORIPA), memberId("bruno", FLORIPA), 2_000L, "taxi")))
+        prepareScenario(
+            bills = listOf(
+                owes(
+                    groupId = FLORIPA,
+                    fromMemberId = meId(FLORIPA),
+                    toMemberId = memberId("bruno", FLORIPA),
+                    amountMinor = 2_000L,
+                    id = "taxi",
+                ),
+            ),
+        )
 
         // When
         viewModel.onEvent(ContactsUiEvent.OnOwedToYouClicked)
@@ -1575,7 +1615,7 @@ class ContactsViewModelTest {
 
     private val juliaHidden = listOf(
         HiddenContact(
-            JULIA_KEY,
+            personKey = JULIA_KEY,
             isHidden = true,
             hiddenAt = 10L,
         ),
@@ -1613,7 +1653,12 @@ class ContactsViewModelTest {
             navigator = navigator,
             setContactHidden = SetContactHiddenUseCase(hidden),
             observeContactBook = if (isBookRead) {
-                observeContactBookOf(groups, expenses, settlements, hidden)
+                observeContactBookOf(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                    hidden = hidden,
+                )
             } else {
                 ObserveContactBook { roomNeverAnswers }
             },
@@ -1622,7 +1667,13 @@ class ContactsViewModelTest {
                 observeGroupsMoney = ObserveGroupsMoneyUseCase(expenses, settlements),
             ),
             observeProfile = ObserveProfileUseCase(
-                FakeProfileRepository(UserProfile("Pierre", AvatarColor.PEACH, null)),
+                FakeProfileRepository(
+                    UserProfile(
+                        displayName = "Pierre",
+                        avatarColor = AvatarColor.PEACH,
+                        photo = null,
+                    ),
+                ),
             ),
             observeAccount = ObserveAccountUseCase(
                 FakeAccountRepository(AccountStatus.Connected("pierre", AccountProvider.GOOGLE)),

@@ -456,7 +456,13 @@ class SplitBillPresenter(
         month: Int,
         day: Int,
     ) {
-        viewModel.onEvent(SplitBillUiEvent.OnSpentDayPicked(year, month, day))
+        viewModel.onEvent(
+            SplitBillUiEvent.OnSpentDayPicked(
+                year = year,
+                month = month,
+                day = day,
+            ),
+        )
     }
 
     fun pickSpentTime(

@@ -82,7 +82,13 @@ class RoomGroupLocalDataSource(
         val stored = dao.findGroup(id)
         val reminderUpdatedAt = stored
             ?.takeIf {
-                reminder != GroupReminder.of(it.reminderEnabled, it.reminderKind, it.reminderDay, it.reminderMinute)
+                reminder !=
+                    GroupReminder.of(
+                        isEnabled = it.reminderEnabled,
+                        kindCode = it.reminderKind,
+                        day = it.reminderDay,
+                        minute = it.reminderMinute,
+                    )
             }?.let { maxOf(updatedAt, it.reminderUpdatedAt + 1) }
         dao.updateGroup(
             id = id,

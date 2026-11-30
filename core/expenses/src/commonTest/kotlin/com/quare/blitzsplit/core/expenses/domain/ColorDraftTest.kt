@@ -62,7 +62,11 @@ class ColorDraftTest {
         val draft = tealDraft
 
         // When
-        val dragged = draft.withHsv(240.0, 1.0, 1.0)
+        val dragged = draft.withHsv(
+            hue = 240.0,
+            saturation = 1.0,
+            value = 1.0,
+        )
 
         // Then
         assertEquals(240.0, dragged.hue)

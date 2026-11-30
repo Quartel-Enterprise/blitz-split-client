@@ -11,7 +11,19 @@ class DebtSimplificationSummaryTest {
     @Test
     fun `GIVEN simplifying off WHEN summing up THEN there is no summary`() {
         // Given
-        val balances = raw(Debt(ANA, BRUNO, 100L), Debt(BRUNO, CARLA, 100L))
+        val balances =
+            raw(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                ),
+                Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = CARLA,
+                    amountMinor = 100L,
+                ),
+            )
 
         // When
         val summary = DebtSimplificationSummary.ofOrNull(balances)
@@ -23,7 +35,18 @@ class DebtSimplificationSummaryTest {
     @Test
     fun `GIVEN simplifying saves payments WHEN summing up THEN counts the payments now and without it`() {
         // Given
-        val balances = raw(Debt(ANA, BRUNO, 100L), Debt(BRUNO, CARLA, 100L)).toSimplified(listOf(ANA, BRUNO, CARLA))
+        val balances = raw(
+            Debt(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+            ),
+            Debt(
+                fromMemberId = BRUNO,
+                toMemberId = CARLA,
+                amountMinor = 100L,
+            ),
+        ).toSimplified(listOf(ANA, BRUNO, CARLA))
 
         // When
         val summary = DebtSimplificationSummary.ofOrNull(balances)
@@ -42,7 +65,13 @@ class DebtSimplificationSummaryTest {
     @Test
     fun `GIVEN pairs already at the fewest payments WHEN summing up THEN says it is already minimal`() {
         // Given
-        val balances = raw(Debt(ANA, BRUNO, 100L)).toSimplified(listOf(ANA, BRUNO))
+        val balances = raw(
+            Debt(
+                fromMemberId = ANA,
+                toMemberId = BRUNO,
+                amountMinor = 100L,
+            ),
+        ).toSimplified(listOf(ANA, BRUNO))
 
         // When
         val summary = DebtSimplificationSummary.ofOrNull(balances)

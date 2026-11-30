@@ -15,7 +15,12 @@ class DismissGroupReminderUseCaseTest {
     fun `GIVEN a reminder banner WHEN dismissing it THEN asks the repository to dismiss that group and occurrence`() =
         runTest {
             // Given
-            val occurrenceAt = millisAt(2026, 11, 16, 10)
+            val occurrenceAt = millisAt(
+                year = 2026,
+                month = 11,
+                day = 16,
+                hour = 10,
+            )
 
             // When
             val result = useCase(

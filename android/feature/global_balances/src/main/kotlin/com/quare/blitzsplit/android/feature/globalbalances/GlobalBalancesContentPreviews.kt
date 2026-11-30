@@ -33,32 +33,69 @@ private val previewTotal = PeopleTotal(
 )
 private val previewPeople = listOf(
     createPreviewRow(
-        "Bruno",
-        -12_600L,
-        listOf(
-            createPreviewPart("Viagem Floripa", previewInitialsOf("Viagem Floripa"), -11_800L),
-            createPreviewPart("Futebol de quinta", "FQ", -2_800L),
-            createPreviewPart("Churrasco de sábado", "CS", 2_000L),
+        name = "Bruno",
+        netMinor = -12_600L,
+        groups = listOf(
+            createPreviewPart(
+                name = "Viagem Floripa",
+                initials = previewInitialsOf("Viagem Floripa"),
+                amountMinor = -11_800L,
+            ),
+            createPreviewPart(
+                name = "Futebol de quinta",
+                initials = "FQ",
+                amountMinor = -2_800L,
+            ),
+            createPreviewPart(
+                name = "Churrasco de sábado",
+                initials = "CS",
+                amountMinor = 2_000L,
+            ),
         ),
     ),
     createPreviewRow(
-        "Ana",
-        16_230L,
-        listOf(createPreviewPart("Viagem Floripa", previewInitialsOf("Viagem Floripa"), 16_230L)),
+        name = "Ana",
+        netMinor = 16_230L,
+        groups = listOf(
+            createPreviewPart(
+                name = "Viagem Floripa",
+                initials = previewInitialsOf("Viagem Floripa"),
+                amountMinor = 16_230L,
+            ),
+        ),
     ),
-    createPreviewRow("Diego", 4_500L, listOf(createPreviewPart("Churrasco de sábado", "CS", 4_500L)), isGuest = true),
     createPreviewRow(
-        "Carla",
-        3_290L,
-        listOf(
+        name = "Diego",
+        netMinor = 4_500L,
+        groups = listOf(
+            createPreviewPart(
+                name = "Churrasco de sábado",
+                initials = "CS",
+                amountMinor = 4_500L,
+            ),
+        ),
+        isGuest = true,
+    ),
+    createPreviewRow(
+        name = "Carla",
+        netMinor = 3_290L,
+        groups = listOf(
             createPreviewPart(
                 name = "Viagem Floripa",
                 initials = previewInitialsOf("Viagem Floripa"),
                 amountMinor = 9_840L,
                 insteadOf = listOf("Elisa"),
             ),
-            createPreviewPart("Apê 302", "A3", -9_800L),
-            createPreviewPart("Churrasco de sábado", "CS", 3_250L),
+            createPreviewPart(
+                name = "Apê 302",
+                initials = "A3",
+                amountMinor = -9_800L,
+            ),
+            createPreviewPart(
+                name = "Churrasco de sábado",
+                initials = "CS",
+                amountMinor = 3_250L,
+            ),
         ),
         isExpanded = true,
     ),

@@ -42,7 +42,18 @@ internal class JsonGroupExport : GroupExportEncoder {
                     },
                 ),
             )
-            put("bills", JsonArray(export.bills.map { billOf(it, words, names) }))
+            put(
+                "bills",
+                JsonArray(
+                    export.bills.map {
+                        billOf(
+                            bill = it,
+                            words = words,
+                            names = names,
+                        )
+                    },
+                ),
+            )
             put("payments", JsonArray(export.payments.map { paymentOf(it, names) }))
             put(
                 "balances",
@@ -50,7 +61,15 @@ internal class JsonGroupExport : GroupExportEncoder {
                     export.balances.map { balances ->
                         buildJsonObject {
                             put("currency", balances.currency.code)
-                            put("members", amountsOf(balances.members, balances.currency, names, "balance"))
+                            put(
+                                "members",
+                                amountsOf(
+                                    amounts = balances.members,
+                                    currency = balances.currency,
+                                    names = names,
+                                    key = "balance",
+                                ),
+                            )
                         }
                     },
                 ),
@@ -78,8 +97,24 @@ internal class JsonGroupExport : GroupExportEncoder {
         put("amount", amountOf(bill.amountMinor, bill.currency))
         put("amountMinor", bill.amountMinor)
         put("currency", bill.currency.code)
-        put("payers", amountsOf(bill.payers, bill.currency, names, "amount"))
-        put("shares", amountsOf(bill.shares, bill.currency, names, "amount"))
+        put(
+            "payers",
+            amountsOf(
+                amounts = bill.payers,
+                currency = bill.currency,
+                names = names,
+                key = "amount",
+            ),
+        )
+        put(
+            "shares",
+            amountsOf(
+                amounts = bill.shares,
+                currency = bill.currency,
+                names = names,
+                key = "amount",
+            ),
+        )
         bill.payingMethod?.let { method ->
             put(
                 "paymentMethod",

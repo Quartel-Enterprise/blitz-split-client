@@ -637,7 +637,7 @@ class EditGroupReminderTest {
         val navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -655,7 +655,11 @@ class EditGroupReminderTest {
                 currentTimeMillis = { now },
                 timeZone = { TimeZone.UTC },
             ),
-            setSimplifiesDebts = SetSimplifiesDebtsUseCase(groups, expenses, settlements) { 1_000L },
+            setSimplifiesDebts = SetSimplifiesDebtsUseCase(
+                groupRepository = groups,
+                expenseRepository = expenses,
+                settlementRepository = settlements,
+            ) { 1_000L },
             consumeSimplifyDebtsConflict = ConsumeSimplifyDebtsConflictUseCase(groups),
             observeGroup = if (isRoomRead) ObserveGroupUseCase(groups) else ObserveGroup { roomNeverAnswers },
             observeExpenses = ObserveExpensesUseCase(expenses),

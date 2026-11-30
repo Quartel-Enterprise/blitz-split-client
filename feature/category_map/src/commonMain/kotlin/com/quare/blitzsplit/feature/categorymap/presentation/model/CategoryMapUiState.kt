@@ -184,8 +184,14 @@ data class CategoryMapUiState(
             creatorName = form.createdByMemberId?.let { group?.memberNames?.get(it) },
             usage = when {
                 form.categoryId == null -> 0
+
                 bills == null -> null
-                else -> CategoryEditor.usageOf(tree, form.categoryId, tree.usageOf(bills.expenses))
+
+                else -> CategoryEditor.usageOf(
+                    categories = tree,
+                    categoryId = form.categoryId,
+                    usageByCategory = tree.usageOf(bills.expenses),
+                )
             },
             deletion = categoryDeletion,
             isOnline = isOnline,

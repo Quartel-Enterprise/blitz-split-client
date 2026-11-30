@@ -88,9 +88,23 @@ class InvitePresenter(
     fun observeActions(onAction: (JsInviteAction) -> Unit): JsWatch {
         val actions = viewModel.uiAction.map { action ->
             when (action) {
-                is InviteUiAction.CopyLink -> JsInviteAction("copy", action.link, null)
-                is InviteUiAction.ShareLink -> JsInviteAction("share", action.link, action.groupName)
-                InviteUiAction.ShowChangeLinkFailed -> JsInviteAction("change-link-failed", null, null)
+                is InviteUiAction.CopyLink -> JsInviteAction(
+                    type = "copy",
+                    link = action.link,
+                    groupName = null,
+                )
+
+                is InviteUiAction.ShareLink -> JsInviteAction(
+                    type = "share",
+                    link = action.link,
+                    groupName = action.groupName,
+                )
+
+                InviteUiAction.ShowChangeLinkFailed -> JsInviteAction(
+                    type = "change-link-failed",
+                    link = null,
+                    groupName = null,
+                )
             }
         }
         val watch = FlowWatcher(actions).observe(onAction)

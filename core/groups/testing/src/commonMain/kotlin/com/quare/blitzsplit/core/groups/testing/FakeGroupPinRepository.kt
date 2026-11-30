@@ -27,7 +27,11 @@ class FakeGroupPinRepository(
         isPinned: Boolean,
         updatedAt: Long,
     ): Result<Unit> {
-        pinUpdates += Triple(groupId, isPinned, updatedAt)
+        pinUpdates += Triple(
+            first = groupId,
+            second = isPinned,
+            third = updatedAt,
+        )
         updatePinnedError?.let { return Result.failure(it) }
         pinnedGroupIds.update { if (isPinned) it + groupId else it - groupId }
         hasPendingChanges.value = true

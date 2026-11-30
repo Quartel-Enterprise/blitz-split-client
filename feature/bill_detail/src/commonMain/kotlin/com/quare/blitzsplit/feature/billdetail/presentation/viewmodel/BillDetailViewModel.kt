@@ -6,7 +6,6 @@ import com.quare.blitzsplit.core.activity.domain.usecase.LoadBillHistory
 import com.quare.blitzsplit.core.activity.domain.usecase.ObserveBillHistory
 import com.quare.blitzsplit.core.expenses.domain.model.BillAttachment
 import com.quare.blitzsplit.core.expenses.domain.model.BillComment
-import com.quare.blitzsplit.core.expenses.domain.model.BillDeletion
 import com.quare.blitzsplit.core.expenses.domain.model.CategoryTree
 import com.quare.blitzsplit.core.expenses.domain.model.CurrentTimeZone
 import com.quare.blitzsplit.core.expenses.domain.model.Expense
@@ -35,11 +34,9 @@ import com.quare.blitzsplit.core.expenses.domain.usecase.ObserveSettlements
 import com.quare.blitzsplit.core.expenses.domain.usecase.RemoveBillAttachment
 import com.quare.blitzsplit.core.expenses.domain.usecase.UpdateExpense
 import com.quare.blitzsplit.core.groups.domain.model.Group
-import com.quare.blitzsplit.core.groups.domain.model.Initials
 import com.quare.blitzsplit.core.groups.domain.usecase.ObserveGroup
 import com.quare.blitzsplit.core.model.AvatarColor
 import com.quare.blitzsplit.core.model.GroupCurrency
-import com.quare.blitzsplit.core.model.toImageUrl
 import com.quare.blitzsplit.core.navigation.Navigator
 import com.quare.blitzsplit.core.navigation.Route
 import com.quare.blitzsplit.core.navigation.openPersonProfile
@@ -53,9 +50,6 @@ import com.quare.blitzsplit.core.sync.domain.usecase.ObserveFirstDownload
 import com.quare.blitzsplit.core.utils.CurrentTimeMillis
 import com.quare.blitzsplit.core.utils.MinuteTicks
 import com.quare.blitzsplit.feature.billdetail.presentation.mapper.historyOf
-import com.quare.blitzsplit.feature.billdetail.presentation.mapper.myPartNoteOf
-import com.quare.blitzsplit.feature.billdetail.presentation.mapper.payersOf
-import com.quare.blitzsplit.feature.billdetail.presentation.mapper.rowsOf
 import com.quare.blitzsplit.feature.billdetail.presentation.mapper.threadsOf
 import com.quare.blitzsplit.feature.billdetail.presentation.mapper.tilesOf
 import com.quare.blitzsplit.feature.billdetail.presentation.mapper.undoOf
@@ -83,7 +77,6 @@ import software.quare.connectivity.NetworkConnectivityObserver
 import software.quare.loadable.Loadable
 import software.quare.loadable.isLoading
 import software.quare.loadable.toLoaded
-import software.quare.loadable.valueOrNull
 
 class BillDetailViewModel(
     private val route: Route.BillDetail,
@@ -215,7 +208,11 @@ class BillDetailViewModel(
 
     // Why: one read of the bill's group, shared by the bill and by what deleting it unsettles.
     private val group: SharedFlow<Group?> = observeGroup(route.groupId)
-        .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
+        .shareIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            replay = 1,
+        )
 
     // Why: the payment deleting the bill would unsettle (7.4b), the one source "Apagar esta conta?" says it from.
     private val deletionSettledPair: StateFlow<SettledPairChange?> = combine(
@@ -223,9 +220,17 @@ class BillDetailViewModel(
         observeExpenses(route.groupId),
         observeSettlements(route.groupId),
         ::findDeletionSettledPairOrNull,
-    ).stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    ).stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = null,
+    )
 
-    private val leaving = BillDetailLeaving(navigator, route, noticeBillGone)
+    private val leaving = BillDetailLeaving(
+        navigator = navigator,
+        route = route,
+        noticeBillGone = noticeBillGone,
+    )
 
     private val photoAdding = BillPhotoAdding(
         route = route,
@@ -276,7 +281,11 @@ class BillDetailViewModel(
                 localImages = localImages.filterKeys { id -> attachments.any { it.id == id } } +
                     loadLocalImages(attachments)
                 showAttachments()
-            }.shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
+            }.shareIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                replay = 1,
+            )
         /*
          * Why: the photos already up load through signed URLs, so they wait for the internet; the ones added here
          * don't. Asked again each minute, which the repository answers from its cache until a URL is about to expire,
@@ -390,7 +399,12 @@ class BillDetailViewModel(
         group: Group?,
         expenses: List<Expense>,
         settlements: List<Settlement>,
-    ): SettledPairChange? = SettledPairChange.findDeletionOrNull(route.expenseId, group, expenses, settlements)
+    ): SettledPairChange? = SettledPairChange.findDeletionOrNull(
+        expenseId = route.expenseId,
+        group = group,
+        expenses = expenses,
+        settlements = settlements,
+    )
 
     private fun showDeletionSettledPair(settledPair: SettledPairChange?) {
         // Why: the delete in flight takes the bill out of Room, which must not reword the question still shown.
@@ -405,28 +419,13 @@ class BillDetailViewModel(
         shownGroup = group
         val me = group.members.firstOrNull { it.isMe }
         myMemberId = me?.id
-        val membersById = group.members.associateBy { it.id }
         uiState.update { state ->
-            state.copy(
-                groupName = group.name,
-                groupInitials = Initials.of(group.name),
-                groupColor = group.color,
-                groupPhotoUrl = group.photo?.toImageUrl(),
-                currency = expense.currency,
-                description = expense.description,
-                totalMinor = expense.amountMinor,
-                spentAt = expense.spentAt,
+            state.withBill(
+                group = group,
+                expense = expense,
+                me = me,
                 spentDay = relativeDayOf(expense.spentAt),
-                payers = payersOf(group, expense, membersById),
-                categoryId = expense.categoryId,
-                isPending = expense.isPending,
-                myBalanceMinor = me?.id?.let(expense::balanceOf),
-                myPartNote = me?.let { myPartNoteOf(expense, it, membersById) },
-                splitMode = expense.splitMode,
-                people = rowsOf(group, expense),
-                // Why: the dialog says what deleting it changes as the bill is now, after a sync changed it.
-                deletion = state.deletion?.let { BillDeletion.of(expense, me?.id, deletionSettledPair.value) },
-                isLoaded = true,
+                deletionSettledPair = deletionSettledPair.value,
             )
         }
         showThreads()
@@ -460,16 +459,13 @@ class BillDetailViewModel(
         return true
     }
 
-    // Why: the viewer goes on to the next attachment, else the one before, and closes after the last.
     private fun removeAttachment(attachmentId: String) {
         val state = uiState.value
-        val tiles = state.attachments.valueOrNull() ?: return
-        val index = tiles.indexOfFirst { it.id == attachmentId }
-        val tile = tiles.getOrNull(index) ?: return
-        if (!tile.canRemove || !state.areActionsEnabled) return
+        if (!state.canRemoveAttachment(attachmentId)) return
         trackEvent("bill_attachment_removed", emptyMap())
-        val next = tiles.getOrNull(index + 1) ?: tiles.getOrNull(index - 1)
-        if (state.viewedAttachmentId == attachmentId) uiState.update { it.copy(viewedAttachmentId = next?.id) }
+        if (state.viewedAttachmentId == attachmentId) {
+            uiState.update { it.copy(viewedAttachmentId = state.findNextAttachmentIdAfterRemoving(attachmentId)) }
+        }
         viewModelScope.launch {
             removeBillAttachment(attachmentId).onFailure {
                 uiAction.emit(BillDetailUiAction.ShowRemovePhotoError)
@@ -479,7 +475,13 @@ class BillDetailViewModel(
 
     private fun showThreads() {
         val group = shownGroup ?: return
-        val threads = threadsOf(commentList, group, currentTimeMillis(), currentTimeZone())
+        val threads =
+            threadsOf(
+                comments = commentList,
+                group = group,
+                nowMillis = currentTimeMillis(),
+                timeZone = currentTimeZone(),
+            )
         val isShown = isCopyWhole && areCommentsRead
         uiState.update { it.copy(threads = if (isShown) threads.toLoaded() else Loadable.Loading) }
         if (isShown) comments.onShown(threads, commentList)
@@ -488,11 +490,19 @@ class BillDetailViewModel(
     private fun showHistory() {
         val group = shownGroup ?: return
         val expense = expense ?: return
-        val history = historyOf(events, expense, group, currentTimeMillis(), currentTimeZone())
+        val history =
+            historyOf(
+                events = events,
+                expense = expense,
+                group = group,
+                nowMillis = currentTimeMillis(),
+                timeZone = currentTimeZone(),
+            )
         uiState.update {
-            it.copy(
-                history = if (historyRead.isLoading) Loadable.Loading else history.toLoaded(),
-                isHistoryFromDeviceOnly = !historyRead.hasServerAnswered,
+            it.withHistoryShown(
+                history = history,
+                isLoading = historyRead.isLoading,
+                hasServerAnswered = historyRead.hasServerAnswered,
             )
         }
     }
@@ -519,23 +529,20 @@ class BillDetailViewModel(
         val event = events.firstOrNull() ?: return
         // Why: the latest line is the server's to say; while its history loads, an older edit could look latest.
         if (state.isUndoing || !state.areActionsEnabled || state.history.isLoading()) return
-        val undo = undoOf(event, expense, group) ?: return
+        val undo = undoOf(
+            event = event,
+            expense = expense,
+            group = group,
+        ) ?: return
         trackEvent("bill_undo_clicked", emptyMap())
         uiState.update { it.copy(isUndoing = true) }
         viewModelScope.launch {
-            updateExpense(
-                expenseId = route.expenseId,
-                groupId = route.groupId,
-                description = undo.description,
-                amountMinor = undo.amountMinor,
-                currency = undo.currency,
-                payers = undo.payers,
-                splitMode = undo.splitMode,
-                shares = undo.shares,
-                items = null,
-                categoryId = undo.categoryId,
-                spentAt = undo.spentAt,
-            ).onFailure { uiAction.emit(BillDetailUiAction.ShowUndoError) }
+            updateExpense
+                .saveUndo(
+                    expenseId = route.expenseId,
+                    groupId = route.groupId,
+                    undo = undo,
+                ).onFailure { uiAction.emit(BillDetailUiAction.ShowUndoError) }
             uiState.update { it.copy(isUndoing = false) }
         }
     }
@@ -559,7 +566,13 @@ class BillDetailViewModel(
         // Why: a second tap before the question draws opens it once.
         if (!uiState.value.areActionsEnabled || uiState.value.deletion != null) return
         trackEvent("bill_delete_clicked", sourceParams)
-        uiState.update { it.copy(deletion = BillDeletion.of(expense, myMemberId, deletionSettledPair.value)) }
+        uiState.update {
+            it.withDeletionAsked(
+                expense = expense,
+                myMemberId = myMemberId,
+                settledPair = deletionSettledPair.value,
+            )
+        }
     }
 
     private fun delete() {
@@ -571,12 +584,7 @@ class BillDetailViewModel(
             deleteExpense(route.expenseId)
                 .onSuccess { leaving.leave() }
                 .onFailure {
-                    uiState.update {
-                        it.copy(
-                            deletion = null,
-                            isDeleting = false,
-                        )
-                    }
+                    uiState.update(BillDetailUiState::withDeleteFailed)
                     uiAction.emit(BillDetailUiAction.ShowDeleteError)
                 }
         }

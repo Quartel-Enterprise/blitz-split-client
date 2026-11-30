@@ -25,8 +25,10 @@ internal fun LatinDigitsComponent(content: @Composable () -> Unit) {
     }
     val latinContext = remember(context, latinConfiguration) { context.createConfigurationContext(latinConfiguration) }
     CompositionLocalProvider(
-        LocalContext provides latinContext,
-        LocalConfiguration provides latinConfiguration,
+        values = arrayOf(
+            LocalContext provides latinContext,
+            LocalConfiguration provides latinConfiguration,
+        ),
         content = content,
     )
 }

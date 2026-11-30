@@ -329,7 +329,7 @@ class ExpenseDaoTest {
                 member(ME, isMe = true),
                 member(ANA),
                 member(
-                    ME_THERE,
+                    id = ME_THERE,
                     groupId = OTHER_GROUP_ID,
                     isMe = true,
                 ),
@@ -421,7 +421,7 @@ class ExpenseDaoTest {
                 members = listOf(
                     member(ANA),
                     member(
-                        ME_THERE,
+                        id = ME_THERE,
                         groupId = OTHER_GROUP_ID,
                         isMe = true,
                     ),
@@ -572,7 +572,7 @@ class ExpenseDaoTest {
                 members = listOf(
                     member(ME, isMe = true),
                     member(
-                        ME_THERE,
+                        id = ME_THERE,
                         groupId = OTHER_GROUP_ID,
                         isMe = true,
                     ),
@@ -612,7 +612,7 @@ class ExpenseDaoTest {
                 members = listOf(
                     member(ME, isMe = true),
                     member(
-                        ME_THERE,
+                        id = ME_THERE,
                         groupId = OTHER_GROUP_ID,
                         isMe = true,
                     ),

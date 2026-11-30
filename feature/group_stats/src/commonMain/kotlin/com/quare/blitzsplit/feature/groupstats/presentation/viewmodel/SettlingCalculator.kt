@@ -83,7 +83,14 @@ internal class SettlingCalculator(
                 val fromCredit = minOf(credit, owed)
                 credit -= fromCredit
                 if (owed > fromCredit) {
-                    debts.addLast(Debt(day, owed - fromCredit, counts = move.isBill && day in span))
+                    debts.addLast(
+                        Debt(
+                            openedOn = day,
+                            amountMinor = owed - fromCredit,
+                            counts =
+                                move.isBill && day in span,
+                        ),
+                    )
                 }
             }
         }
@@ -122,12 +129,40 @@ internal class SettlingCalculator(
         expenses.forEach { expense ->
             (expense.payers.map { it.memberId } + expense.shares.map { it.memberId }).toSet().forEach { memberId ->
                 val balance = expense.balanceOf(memberId) ?: 0L
-                if (balance != 0L) add(memberId, Move(expense.id, expense.spentAt, balance, isBill = true))
+                if (balance !=
+                    0L
+                ) {
+                    add(
+                        memberId,
+                        Move(
+                            id = expense.id,
+                            at = expense.spentAt,
+                            amountMinor = balance,
+                            isBill = true,
+                        ),
+                    )
+                }
             }
         }
         settlements.forEach { payment ->
-            add(payment.fromMemberId, Move(payment.id, payment.paidAt, payment.amountMinor, isBill = false))
-            add(payment.toMemberId, Move(payment.id, payment.paidAt, -payment.amountMinor, isBill = false))
+            add(
+                payment.fromMemberId,
+                Move(
+                    id = payment.id,
+                    at = payment.paidAt,
+                    amountMinor = payment.amountMinor,
+                    isBill = false,
+                ),
+            )
+            add(
+                payment.toMemberId,
+                Move(
+                    id = payment.id,
+                    at = payment.paidAt,
+                    amountMinor = -payment.amountMinor,
+                    isBill = false,
+                ),
+            )
         }
         val order = compareBy<Move> { it.at }.thenBy { !it.isBill }.thenBy { it.id }
         return moves.mapValues { (_, list) -> list.sortedWith(order) }

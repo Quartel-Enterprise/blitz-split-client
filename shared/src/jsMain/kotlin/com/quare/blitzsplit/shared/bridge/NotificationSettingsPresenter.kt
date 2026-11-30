@@ -111,7 +111,13 @@ class NotificationSettingsPresenter {
     ) {
         val type = NotificationType.entries.firstOrNull { it.name == typeName } ?: return
         val channel = NotificationChannel.entries.firstOrNull { it.name == channelName } ?: return
-        viewModel.onEvent(NotificationSettingsUiEvent.OnToggled(type, channel, isEnabled))
+        viewModel.onEvent(
+            NotificationSettingsUiEvent.OnToggled(
+                type = type,
+                channel = channel,
+                isEnabled = isEnabled,
+            ),
+        )
     }
 
     fun togglePush(isEnabled: Boolean) {

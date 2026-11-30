@@ -23,7 +23,11 @@ data class BillAttachment(
 ) {
     // Why: where the image lives in the `bill-attachments` bucket.
     val storagePath: String
-        get() = createStoragePath(groupId, expenseId, id)
+        get() = createStoragePath(
+            groupId = groupId,
+            expenseId = expenseId,
+            id = id,
+        )
 
     companion object {
         fun createStoragePath(

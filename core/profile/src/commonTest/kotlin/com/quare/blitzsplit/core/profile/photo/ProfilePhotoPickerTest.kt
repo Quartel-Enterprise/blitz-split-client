@@ -97,7 +97,17 @@ class ProfilePhotoPickerTest {
         )
 
         // Then
-        assertEquals(editorOf(landscape, centered(landscape).toZoomedBy(2f, 0.1f, 0.1f)), editors.last())
+        assertEquals(
+            editorOf(
+                landscape,
+                centered(landscape).toZoomedBy(
+                    factor = 2f,
+                    focusX = 0.1f,
+                    focusY = 0.1f,
+                ),
+            ),
+            editors.last(),
+        )
     }
 
     @Test

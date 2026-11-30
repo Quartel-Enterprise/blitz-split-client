@@ -39,8 +39,16 @@ interface GroupPinDao {
         isPinned: Boolean,
         remoteUpdatedAt: Long,
     ) {
-        insertRemoteIfAbsent(groupId, isPinned, remoteUpdatedAt)
-        updateFromRemote(groupId, isPinned, remoteUpdatedAt)
+        insertRemoteIfAbsent(
+            groupId = groupId,
+            isPinned = isPinned,
+            remoteUpdatedAt = remoteUpdatedAt,
+        )
+        updateFromRemote(
+            groupId = groupId,
+            isPinned = isPinned,
+            remoteUpdatedAt = remoteUpdatedAt,
+        )
     }
 
     @Query(

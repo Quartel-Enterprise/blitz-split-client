@@ -1064,7 +1064,13 @@ class PayingMethodViewModelTest {
             navigator = navigator,
             savePayingMethod = SavePayingMethod { id, type, name, cardColor, isDefault ->
                 heldSave.await()
-                save(id, type, name, cardColor, isDefault)
+                save(
+                    methodId = id,
+                    type = type,
+                    name = name,
+                    cardColor = cardColor,
+                    isDefault = isDefault,
+                )
             },
             deletePayingMethod = DeletePayingMethodUseCase(repository),
             observePayingMethods = ObservePayingMethodsUseCase(repository),

@@ -122,13 +122,33 @@ class MembersPresenter(
     fun observeActions(onAction: (JsMembersAction) -> Unit): JsWatch {
         val actions = viewModel.uiAction.map { action ->
             when (action) {
-                MembersUiAction.ShowChangeError -> JsMembersAction("change-error", null, null, null)
+                MembersUiAction.ShowChangeError -> JsMembersAction(
+                    type = "change-error",
+                    link = null,
+                    memberName = null,
+                    groupName = null,
+                )
 
-                MembersUiAction.ShowReleaseError -> JsMembersAction("release-error", null, null, null)
+                MembersUiAction.ShowReleaseError -> JsMembersAction(
+                    type = "release-error",
+                    link = null,
+                    memberName = null,
+                    groupName = null,
+                )
 
-                is MembersUiAction.CopyLink -> JsMembersAction("copy", action.link, null, null)
+                is MembersUiAction.CopyLink -> JsMembersAction(
+                    type = "copy",
+                    link = action.link,
+                    memberName = null,
+                    groupName = null,
+                )
 
-                is MembersUiAction.CopyGroupLink -> JsMembersAction("copy-group", action.link, null, null)
+                is MembersUiAction.CopyGroupLink -> JsMembersAction(
+                    type = "copy-group",
+                    link = action.link,
+                    memberName = null,
+                    groupName = null,
+                )
 
                 is MembersUiAction.SharePersonalLink -> JsMembersAction(
                     type = "share-personal",

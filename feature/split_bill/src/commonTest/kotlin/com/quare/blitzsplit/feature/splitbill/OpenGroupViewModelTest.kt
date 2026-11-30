@@ -172,7 +172,7 @@ class OpenGroupViewModelTest {
                     tripExpenses,
                     fromGroup,
                     Route.GroupDetail(
-                        HOME_ID,
+                        groupId = HOME_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = true,
@@ -374,7 +374,7 @@ class OpenGroupViewModelTest {
     private val receiptPhoto = byteArrayOf(1, 2, 3)
 
     private val tripExpenses = Route.GroupDetail(
-        TRIP_ID,
+        groupId = TRIP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -383,7 +383,7 @@ class OpenGroupViewModelTest {
     private val tripOverBill = tripExpenses.copy(isOverBill = true)
 
     private val fromGroup = Route.SplitBill(
-        TRIP_ID,
+        groupId = TRIP_ID,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = false,
@@ -391,7 +391,7 @@ class OpenGroupViewModelTest {
     )
 
     private val fromHome = Route.SplitBill(
-        TRIP_ID,
+        groupId = TRIP_ID,
         expenseId = null,
         picksGroupFirst = true,
         scansReceipt = false,
@@ -399,14 +399,18 @@ class OpenGroupViewModelTest {
     )
 
     private val editRoute = Route.SplitBill(
-        TRIP_ID,
-        EXPENSE_ID,
+        groupId = TRIP_ID,
+        expenseId = EXPENSE_ID,
         picksGroupFirst = false,
         scansReceipt = false,
         duplicatesExpenseId = null,
     )
 
-    private val billDetail = Route.BillDetail(TRIP_ID, EXPENSE_ID, focusCommentId = null)
+    private val billDetail = Route.BillDetail(
+        groupId = TRIP_ID,
+        expenseId = EXPENSE_ID,
+        focusCommentId = null,
+    )
 
     // Why: "Jantar", R$ 100,00 Pierre paid, split equally between Ana and him.
     private val savedBill = Expense(
@@ -418,8 +422,16 @@ class OpenGroupViewModelTest {
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer(PIERRE_TRIP, 10_000L)),
         shares = listOf(
-            ExpenseShare(ANA, 5_000L, weight = 1L),
-            ExpenseShare(PIERRE_TRIP, 5_000L, weight = 1L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 5_000L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE_TRIP,
+                amountMinor = 5_000L,
+                weight = 1L,
+            ),
         ),
         items = null,
         categoryId = null,
@@ -434,7 +446,11 @@ class OpenGroupViewModelTest {
         name = "Viagem Floripa",
         members = listOf(
             member(ANA, "Ana"),
-            member(PIERRE_TRIP, "Pierre", isMe = true),
+            member(
+                id = PIERRE_TRIP,
+                name = "Pierre",
+                isMe = true,
+            ),
         ),
     )
 
@@ -442,7 +458,11 @@ class OpenGroupViewModelTest {
         id = HOME_ID,
         name = "Apê 302",
         members = listOf(
-            member(PIERRE_HOME, "Pierre", isMe = true),
+            member(
+                id = PIERRE_HOME,
+                name = "Pierre",
+                isMe = true,
+            ),
             member(CARLA, "Carla"),
         ),
     )

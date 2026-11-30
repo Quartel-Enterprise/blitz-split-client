@@ -331,7 +331,7 @@ class SplitBillUiStateTest {
         // Given
         val state = state(
             payerId = "",
-            severalPayers = several(ANA to "20,00", PIERRE to "80,00", BRUNO to ""),
+            severalPayers = several(typed = arrayOf(ANA to "20,00", PIERRE to "80,00", BRUNO to "")),
         )
 
         // When
@@ -1385,7 +1385,11 @@ class SplitBillUiStateTest {
     // Why: "Várias pessoas pagaram" of the 100,00 bill, with what each one typed.
     private fun several(vararg typed: Pair<String, String>): PayerAmounts = PayerAmounts(
         rows = typed.map { (memberId, text) ->
-            PayerAmountRow(memberId, person(memberId, isMe = memberId == PIERRE), text)
+            PayerAmountRow(
+                memberId = memberId,
+                person = person(memberId, isMe = memberId == PIERRE),
+                amountText = text,
+            )
         },
         totalMinor = 10_000L,
         currency = GroupCurrency.BRL,
@@ -1449,7 +1453,7 @@ class SplitBillUiStateTest {
             mode = splitMode,
             rows = people.map {
                 SplitRow(
-                    it,
+                    person = it,
                     isIncluded = true,
                     valueText = "",
                     parts = 0L,

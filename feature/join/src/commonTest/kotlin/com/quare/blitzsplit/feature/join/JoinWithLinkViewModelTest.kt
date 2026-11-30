@@ -231,7 +231,7 @@ class JoinWithLinkViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = MEMBER_CODE,
                         inviterCode = null,
                     ),
@@ -877,7 +877,7 @@ class JoinWithLinkViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = OTHER_MEMBER_CODE,
                         inviterCode = null,
                     ),
@@ -915,7 +915,7 @@ class JoinWithLinkViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        OTHER_CODE,
+                        code = OTHER_CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -1552,7 +1552,7 @@ class JoinWithLinkViewModelTest {
     )
 
     private val groupInvite = Route.JoinInvite(
-        CODE,
+        code = CODE,
         memberCode = null,
         inviterCode = null,
     )
@@ -1565,7 +1565,7 @@ class JoinWithLinkViewModelTest {
 
     // Why: Carla's personal link, shared by whoever has INVITER_CODE.
     private val carlaInvite = Route.JoinInvite(
-        CODE,
+        code = CODE,
         memberCode = MEMBER_CODE,
         inviterCode = INVITER_CODE,
     )

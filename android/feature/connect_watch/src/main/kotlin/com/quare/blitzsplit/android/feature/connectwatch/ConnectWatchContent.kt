@@ -453,7 +453,17 @@ private fun CodeBox(
                 width = codeBoxWidth,
                 height = codeBoxHeight,
             ).background(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
-            .border(if (hasError || isCurrent) 2.dp else 1.dp, edge, MaterialTheme.shapes.medium),
+            .border(
+                width = if (hasError ||
+                    isCurrent
+                ) {
+                    2.dp
+                } else {
+                    1.dp
+                },
+                color = edge,
+                shape = MaterialTheme.shapes.medium,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Text(

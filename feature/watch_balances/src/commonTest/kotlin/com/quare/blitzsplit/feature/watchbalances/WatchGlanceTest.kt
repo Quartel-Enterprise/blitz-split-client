@@ -18,7 +18,7 @@ class WatchGlanceTest {
             balances = balances(
                 totals = listOf(
                     total(
-                        GroupCurrency.BRL,
+                        currency = GroupCurrency.BRL,
                         toReceiveMinor = 5_000,
                         toPayMinor = 0,
                     ),
@@ -36,12 +36,12 @@ class WatchGlanceTest {
         val balances = balances(
             totals = listOf(
                 total(
-                    GroupCurrency.BRL,
+                    currency = GroupCurrency.BRL,
                     toReceiveMinor = 0,
                     toPayMinor = 0,
                 ),
                 total(
-                    GroupCurrency.USD,
+                    currency = GroupCurrency.USD,
                     toReceiveMinor = 0,
                     toPayMinor = 1_200,
                 ),
@@ -58,7 +58,7 @@ class WatchGlanceTest {
         assertEquals(
             WatchGlance.Open(
                 WatchTotal(
-                    GroupCurrency.USD,
+                    currency = GroupCurrency.USD,
                     netMinor = -1_200,
                     toReceiveMinor = 0,
                     toPayMinor = 1_200,

@@ -72,7 +72,11 @@ fun AvatarWithPhotoButton(
                     x = 4.dp,
                     y = 4.dp,
                 ).size(44.dp)
-                .border(3.dp, MaterialTheme.colorScheme.surface, RoundedCornerShape(16.dp)),
+                .border(
+                    width = 3.dp,
+                    color = MaterialTheme.colorScheme.surface,
+                    shape = RoundedCornerShape(16.dp),
+                ),
             shape = RoundedCornerShape(16.dp),
             colors = IconButtonDefaults.filledIconButtonColors(
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,

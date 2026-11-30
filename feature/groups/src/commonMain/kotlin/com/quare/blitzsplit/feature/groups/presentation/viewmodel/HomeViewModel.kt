@@ -390,7 +390,11 @@ class HomeViewModel(
             // Why: straight over Início, so back comes back here: the group was never opened on the way (Pierre's call).
             is HomeUiEvent.OnBillClicked -> navigator.openBillFrom(
                 from = Route.Home,
-                bill = Route.BillDetail(event.groupId, event.expenseId, focusCommentId = null),
+                bill = Route.BillDetail(
+                    groupId = event.groupId,
+                    expenseId = event.expenseId,
+                    focusCommentId = null,
+                ),
             )
 
             HomeUiEvent.OnBalancesTabClicked -> openBalancesTab(BalancesFilter.ALL)

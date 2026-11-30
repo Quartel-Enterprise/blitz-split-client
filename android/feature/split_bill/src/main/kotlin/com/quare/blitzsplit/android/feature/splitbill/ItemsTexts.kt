@@ -52,9 +52,19 @@ internal fun itemsStatusDetailOf(
         )
     }
 
-    is ItemsStatus.AmountLeft -> sumTextOf(status.sumMinor, status.totalMinor, status.isFromReceipt, money)
+    is ItemsStatus.AmountLeft -> sumTextOf(
+        sumMinor = status.sumMinor,
+        totalMinor = status.totalMinor,
+        isFromReceipt = status.isFromReceipt,
+        money = money,
+    )
 
-    is ItemsStatus.AmountOver -> sumTextOf(status.sumMinor, status.totalMinor, status.isFromReceipt, money)
+    is ItemsStatus.AmountOver -> sumTextOf(
+        sumMinor = status.sumMinor,
+        totalMinor = status.totalMinor,
+        isFromReceipt = status.isFromReceipt,
+        money = money,
+    )
 
     is ItemsStatus.AddsUp -> if (status.extraMinor == 0L) {
         stringResource(
@@ -206,7 +216,11 @@ internal fun itemStatusDetailOf(
 
     is ItemStatus.UnitsOver -> stringResource(R.string.split_bill_item_units_marked, status.marked, status.quantity)
 
-    is ItemStatus.Each -> amongTextOf(status.totalMinor, status.count, money)
+    is ItemStatus.Each -> amongTextOf(
+        totalMinor = status.totalMinor,
+        count = status.count,
+        money = money,
+    )
 
     is ItemStatus.Parts ->
         status.severalParts
@@ -221,8 +235,15 @@ internal fun itemStatusDetailOf(
                         parts.parts,
                     )
                 }
-            }.ifEmpty { listOf(amongTextOf(status.totalMinor, status.count, money)) }
-            .joinToString(wordGapUi())
+            }.ifEmpty {
+                listOf(
+                    amongTextOf(
+                        totalMinor = status.totalMinor,
+                        count = status.count,
+                        money = money,
+                    ),
+                )
+            }.joinToString(wordGapUi())
 
     is ItemStatus.AmountAddsUp -> stringResource(R.string.split_bill_item_amount_closed)
 
@@ -238,7 +259,11 @@ internal fun itemStatusDetailOf(
         money.toText(status.totalMinor),
     )
 
-    is ItemStatus.PercentAddsUp -> amongTextOf(status.totalMinor, status.count, money)
+    is ItemStatus.PercentAddsUp -> amongTextOf(
+        totalMinor = status.totalMinor,
+        count = status.count,
+        money = money,
+    )
 
     is ItemStatus.PercentLeft -> stringResource(R.string.split_bill_item_percent_progress, status.sum)
 

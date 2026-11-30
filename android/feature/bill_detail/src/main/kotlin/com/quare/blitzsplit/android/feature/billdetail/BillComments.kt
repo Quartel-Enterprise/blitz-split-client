@@ -285,7 +285,11 @@ private fun CommentRow(
             .bringIntoViewRequester(bringIntoView)
             .fillMaxWidth(),
         shape = shape,
-        color = lerp(baseColor, MaterialTheme.colorScheme.primaryContainer, highlight),
+        color = lerp(
+            start = baseColor,
+            stop = MaterialTheme.colorScheme.primaryContainer,
+            fraction = highlight,
+        ),
     ) {
         if (row.isDeleted) {
             DeletedCommentText(isReply)

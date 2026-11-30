@@ -26,7 +26,7 @@ abstract class SimulatorRuntimeValueSource : ValueSource<Boolean, SimulatorRunti
         if (!File(XCRUN).exists()) return false
         val output = File.createTempFile("simctl", ".out")
         return try {
-            val process = ProcessBuilder(XCRUN, "simctl", "list", "runtimes", "available")
+            val process = ProcessBuilder(listOf(XCRUN, "simctl", "list", "runtimes", "available"))
                 .redirectOutput(output)
                 .redirectError(ProcessBuilder.Redirect.DISCARD)
                 .start()

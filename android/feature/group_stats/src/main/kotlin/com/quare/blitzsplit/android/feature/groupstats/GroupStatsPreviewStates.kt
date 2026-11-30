@@ -31,12 +31,36 @@ private const val PREVIEW_START = 1_793_329_200_000L
 private val previewDay = 1.days.inWholeMilliseconds
 private val previewDays = listOf(56_100L, 0L, 0L, 0L, 145_800L, 39_960L)
 private val previewPeople = listOf(
-    Triple("Bruno", AvatarColor.PEACH, 48_110L),
-    Triple("Pierre", AvatarColor.BLUE, 47_110L),
-    Triple("Ana", AvatarColor.GREEN, 46_310L),
-    Triple("Carla", AvatarColor.LILAC, 41_990L),
-    Triple("Elisa", AvatarColor.SAND, 32_990L),
-    Triple("Diego", AvatarColor.GREEN, 25_350L),
+    Triple(
+        first = "Bruno",
+        second = AvatarColor.PEACH,
+        third = 48_110L,
+    ),
+    Triple(
+        first = "Pierre",
+        second = AvatarColor.BLUE,
+        third = 47_110L,
+    ),
+    Triple(
+        first = "Ana",
+        second = AvatarColor.GREEN,
+        third = 46_310L,
+    ),
+    Triple(
+        first = "Carla",
+        second = AvatarColor.LILAC,
+        third = 41_990L,
+    ),
+    Triple(
+        first = "Elisa",
+        second = AvatarColor.SAND,
+        third = 32_990L,
+    ),
+    Triple(
+        first = "Diego",
+        second = AvatarColor.GREEN,
+        third = 25_350L,
+    ),
 )
 private val previewPercents = RoundedPercents.of(previewPeople.map { it.third })
 
@@ -52,8 +76,20 @@ internal fun createPreviewGroupStatsState(hasBills: Boolean = true): GroupStatsU
         periodEndMillis = end,
         periodRangeStyle = StatsRangeStyle.DAYS,
         periodOptions = listOf(
-            StatsPeriodOption(StatsPeriod.ALL, PREVIEW_START, end, StatsRangeStyle.DAYS, 7),
-            StatsPeriodOption(StatsPeriod.CUSTOM, null, null, StatsRangeStyle.DAYS, 0),
+            StatsPeriodOption(
+                period = StatsPeriod.ALL,
+                startMillis = PREVIEW_START,
+                endMillis = end,
+                rangeStyle = StatsRangeStyle.DAYS,
+                expenseCount = 7,
+            ),
+            StatsPeriodOption(
+                period = StatsPeriod.CUSTOM,
+                startMillis = null,
+                endMillis = null,
+                rangeStyle = StatsRangeStyle.DAYS,
+                expenseCount = 0,
+            ),
         ),
         allStartMillis = PREVIEW_START.takeIf { hasBills },
         allEndMillis = end.takeIf { hasBills },
@@ -117,14 +153,14 @@ internal fun createPreviewGroupStatsState(hasBills: Boolean = true): GroupStatsU
         ),
         settling = StatsSettling(
             fastest = createPreviewSettler(
-                "Ana",
-                AvatarColor.GREEN,
+                name = "Ana",
+                color = AvatarColor.GREEN,
                 averageDays = 1,
                 openMinor = 0L,
             ),
             slowest = createPreviewSettler(
-                "Bruno",
-                AvatarColor.PEACH,
+                name = "Bruno",
+                color = AvatarColor.PEACH,
                 averageDays = 12,
                 openMinor = 8_000L,
             ),
@@ -155,9 +191,21 @@ private fun createPreviewSettler(
 private fun createPreviewCategories(): List<StatsCategoryRow> {
     val tree = CategoryTree.appOnly
     return listOf(
-        Triple(AppCategory.TRAVEL, 120_000L, 50),
-        Triple(AppCategory.FOOD, 84_000L, 35),
-        Triple(AppCategory.LEISURE, 36_000L, 15),
+        Triple(
+            first = AppCategory.TRAVEL,
+            second = 120_000L,
+            third = 50,
+        ),
+        Triple(
+            first = AppCategory.FOOD,
+            second = 84_000L,
+            third = 35,
+        ),
+        Triple(
+            first = AppCategory.LEISURE,
+            second = 36_000L,
+            third = 15,
+        ),
     ).map { (category, amount, percent) ->
         StatsCategoryRow(
             category = tree.resolve(category.key),

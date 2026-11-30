@@ -91,7 +91,7 @@ class SupabaseGroupRemoteDataSource(
     // Why: only the id, the photo and the link's code, never the rest of someone else's profile.
     override suspend fun fetchMemberPhotos(): List<MemberPhotoDto> = fetchAll(
         table = PROFILES,
-        columns = Columns.list("id", "avatar_url", "share_code"),
+        columns = Columns.list(listOf("id", "avatar_url", "share_code")),
     )
 
     override suspend fun fetchInvite(code: String): InviteDto? = postgrest

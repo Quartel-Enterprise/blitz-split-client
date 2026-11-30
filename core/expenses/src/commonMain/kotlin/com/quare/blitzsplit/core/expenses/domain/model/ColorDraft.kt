@@ -19,7 +19,12 @@ data class ColorDraft(
      * is half typed. The hex field always holds the whole color the gradient or the RGB fields last set.
      */
     val color: CustomColor
-        get() = CustomColor.fromHexOrNull(hexText) ?: CustomColor.fromHsv(hue, saturation, value)
+        get() = CustomColor.fromHexOrNull(hexText)
+            ?: CustomColor.fromHsv(
+                hue = hue,
+                saturation = saturation,
+                value = value,
+            )
 
     // Why: "Enter a code like #3A7BD5" only once the code can't become one: a character that isn't hex, or too many.
     val isHexInvalid: Boolean
@@ -68,7 +73,11 @@ data class ColorDraft(
             ColorChannel.BLUE -> copy(blueText = digits)
         }
         val (red, green, blue) = typed.channelTexts.map { it.toIntOrNull() ?: return typed }
-        val color = CustomColor.fromRgbOrNull(red, green, blue) ?: return typed
+        val color = CustomColor.fromRgbOrNull(
+            red = red,
+            green = green,
+            blue = blue,
+        ) ?: return typed
         return typed.createFollowing(color).copy(
             redText = typed.redText,
             greenText = typed.greenText,
@@ -107,7 +116,11 @@ data class ColorDraft(
                 is CategoryTint.Custom -> tint.color
             }
             val hsv = color.toHsv()
-            return of(hsv.hue, hsv.saturation, hsv.value)
+            return of(
+                hue = hsv.hue,
+                saturation = hsv.saturation,
+                value = hsv.value,
+            )
         }
 
         private fun of(
@@ -115,7 +128,11 @@ data class ColorDraft(
             saturation: Double,
             value: Double,
         ): ColorDraft {
-            val color = CustomColor.fromHsv(hue, saturation, value)
+            val color = CustomColor.fromHsv(
+                hue = hue,
+                saturation = saturation,
+                value = value,
+            )
             return ColorDraft(
                 hue = hue,
                 saturation = saturation,

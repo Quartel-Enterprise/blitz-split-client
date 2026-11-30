@@ -364,8 +364,8 @@ class EditSeveralPayersViewModelTest {
     private fun PayerAmounts.textByMember(): Map<String, String> = rows.associate { it.memberId to it.amountText }
 
     private val route = Route.SplitBill(
-        GROUP_ID,
-        EXPENSE_ID,
+        groupId = GROUP_ID,
+        expenseId = EXPENSE_ID,
         picksGroupFirst = false,
         scansReceipt = false,
         duplicatesExpenseId = null,
@@ -383,9 +383,21 @@ class EditSeveralPayersViewModelTest {
         splitMode = SplitMode.EQUAL,
         payers = payers,
         shares = listOf(
-            ExpenseShare(ANA, 10_400L, weight = 1L),
-            ExpenseShare(PIERRE, 10_400L, weight = 1L),
-            ExpenseShare(BRUNO, 10_400L, weight = 1L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = BRUNO,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
         ),
         items = null,
         categoryId = null,
@@ -402,17 +414,34 @@ class EditSeveralPayersViewModelTest {
 
     private val billPaidByFormer = expense(listOf(ExpensePayer(FORMER, 31_200L)))
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH, hasJoined = true)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+        hasJoined = true,
+    )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
-    private val diego = member(DIEGO, "Diego", AvatarColor.SAND)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
+    private val diego = member(
+        id = DIEGO,
+        name = "Diego",
+        color = AvatarColor.SAND,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -464,13 +493,19 @@ class EditSeveralPayersViewModelTest {
         val navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
             )
-            it.navigate(Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null))
+            it.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
+            )
             it.navigate(route)
         }
         val deletedBills = InMemoryDeletedBillRepository()

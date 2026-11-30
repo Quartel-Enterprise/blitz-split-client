@@ -1056,9 +1056,9 @@ class GroupDaoTest {
         // Given
         prepareScenario(stored = entity(updatedAt = 5L))
         dao.updateSimplifyDebts(
-            "group-1",
-            true,
-            CHANGE_JSON,
+            id = "group-1",
+            simplifyDebts = true,
+            change = CHANGE_JSON,
             changedAt = 20L,
             by = "user-1",
         )
@@ -1085,9 +1085,9 @@ class GroupDaoTest {
         // Given
         prepareScenario(stored = entity(updatedAt = 5L))
         dao.updateSimplifyDebts(
-            "group-1",
-            true,
-            CHANGE_JSON,
+            id = "group-1",
+            simplifyDebts = true,
+            change = CHANGE_JSON,
             changedAt = 20L,
             by = "user-1",
         )
@@ -1114,9 +1114,9 @@ class GroupDaoTest {
         // Given
         prepareScenario(stored = entity(updatedAt = 5L))
         dao.updateSimplifyDebts(
-            "group-1",
-            true,
-            CHANGE_JSON,
+            id = "group-1",
+            simplifyDebts = true,
+            change = CHANGE_JSON,
             changedAt = 20L,
             by = "user-1",
         )
@@ -1184,16 +1184,16 @@ class GroupDaoTest {
             // Given
             prepareScenario(stored = entity(updatedAt = 5L))
             dao.updateSimplifyDebts(
-                "group-1",
-                true,
-                CHANGE_JSON,
+                id = "group-1",
+                simplifyDebts = true,
+                change = CHANGE_JSON,
                 changedAt = 20L,
                 by = "user-1",
             )
             dao.updateSimplifyDebts(
-                "group-1",
-                false,
-                CHANGE_JSON,
+                id = "group-1",
+                simplifyDebts = false,
+                change = CHANGE_JSON,
                 changedAt = 21L,
                 by = "user-1",
             )

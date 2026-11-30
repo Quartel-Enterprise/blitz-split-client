@@ -79,7 +79,14 @@ object BillSplit {
                 payerIds = payerIds,
             ).associate { it.memberId to it.amountMinor }
         } else {
-            included.associate { it.memberId to proportionOf(newTotalMinor, it.value, oldTotalMinor) }
+            included.associate {
+                it.memberId to
+                    proportionOf(
+                        total = newTotalMinor,
+                        weight = it.value,
+                        of = oldTotalMinor,
+                    )
+            }
         }
         return entries.map { entry -> scaled[entry.memberId]?.let { entry.copy(value = it) } ?: entry }
     }
@@ -91,7 +98,15 @@ object BillSplit {
         payerIds: List<String>,
     ): List<ExpenseShare> {
         val totalWeight = entries.sumOf { it.value }
-        val parts = entries.associate { it.memberId to proportionOf(totalMinor, it.value, totalWeight) }.toMutableMap()
+        val parts = entries
+            .associate {
+                it.memberId to
+                    proportionOf(
+                        total = totalMinor,
+                        weight = it.value,
+                        of = totalWeight,
+                    )
+            }.toMutableMap()
         var leftover = totalMinor - parts.values.sum()
         val payersInSplit = entries.map { it.memberId }.filter { it in payerIds }
         if (payersInSplit.isNotEmpty()) {

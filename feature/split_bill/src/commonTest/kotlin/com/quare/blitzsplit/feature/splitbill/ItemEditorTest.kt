@@ -26,7 +26,11 @@ class ItemEditorTest {
     @Test
     fun `GIVEN an item split equally WHEN reading its status THEN says what each one pays among how many`() {
         // Given
-        val editor = editor(ItemSplitMode.EQUAL, "178,00", included = listOf(PIERRE, ANA))
+        val editor = editor(
+            mode = ItemSplitMode.EQUAL,
+            price = "178,00",
+            included = listOf(PIERRE, ANA),
+        )
 
         // When
         val status = editor.status
@@ -47,7 +51,11 @@ class ItemEditorTest {
     @Test
     fun `GIVEN an item by shares WHEN Bruno has two THEN names him and the value of a share`() {
         // Given
-        val editor = editor(ItemSplitMode.SHARES, "168,00", counts = mapOf(PIERRE to 1L, BRUNO to 2L))
+        val editor = editor(
+            mode = ItemSplitMode.SHARES,
+            price = "168,00",
+            counts = mapOf(PIERRE to 1L, BRUNO to 2L),
+        )
 
         // When
         val status = editor.status
@@ -68,9 +76,25 @@ class ItemEditorTest {
     @Test
     fun `GIVEN an item by value WHEN the parts fall short or go over or close THEN says so with the bar`() {
         // Given
-        val short = editor(ItemSplitMode.AMOUNT, "60,00", values = mapOf(PIERRE to "40,00"))
-        val over = editor(ItemSplitMode.AMOUNT, "60,00", values = mapOf(PIERRE to "40,00", ANA to "30,00"))
-        val closed = editor(ItemSplitMode.AMOUNT, "60,00", values = mapOf(PIERRE to "40,00", ANA to "20,00"))
+        val short = editor(
+            mode = ItemSplitMode.AMOUNT,
+            price = "60,00",
+            values = mapOf(PIERRE to "40,00"),
+        )
+        val over =
+            editor(
+                mode = ItemSplitMode.AMOUNT,
+                price = "60,00",
+                values = mapOf(PIERRE to "40,00", ANA to "30,00"),
+            )
+        val closed = editor(
+            mode = ItemSplitMode.AMOUNT,
+            price = "60,00",
+            values = mapOf(
+                PIERRE to "40,00",
+                ANA to "20,00",
+            ),
+        )
 
         // When
         val statuses = listOf(short, over, closed).map { it.status }
@@ -78,8 +102,16 @@ class ItemEditorTest {
         // Then
         assertEquals(
             listOf(
-                ItemStatus.AmountLeft(2_000L, 4_000L, 6_000L),
-                ItemStatus.AmountOver(1_000L, 7_000L, 6_000L),
+                ItemStatus.AmountLeft(
+                    amountMinor = 2_000L,
+                    assignedMinor = 4_000L,
+                    totalMinor = 6_000L,
+                ),
+                ItemStatus.AmountOver(
+                    amountMinor = 1_000L,
+                    assignedMinor = 7_000L,
+                    totalMinor = 6_000L,
+                ),
                 ItemStatus.AmountAddsUp(6_000L),
             ),
             statuses,
@@ -92,9 +124,21 @@ class ItemEditorTest {
     @Test
     fun `GIVEN an item by percentage WHEN the percentages fall short or go over or close THEN says so`() {
         // Given
-        val short = editor(ItemSplitMode.PERCENT, "60,00", values = mapOf(PIERRE to "67", ANA to "23"))
-        val over = editor(ItemSplitMode.PERCENT, "60,00", values = mapOf(PIERRE to "67", ANA to "43"))
-        val closed = editor(ItemSplitMode.PERCENT, "60,00", values = mapOf(PIERRE to "67", ANA to "33"))
+        val short = editor(
+            mode = ItemSplitMode.PERCENT,
+            price = "60,00",
+            values = mapOf(PIERRE to "67", ANA to "23"),
+        )
+        val over = editor(
+            mode = ItemSplitMode.PERCENT,
+            price = "60,00",
+            values = mapOf(PIERRE to "67", ANA to "43"),
+        )
+        val closed = editor(
+            mode = ItemSplitMode.PERCENT,
+            price = "60,00",
+            values = mapOf(PIERRE to "67", ANA to "33"),
+        )
 
         // When
         val statuses = listOf(short, over, closed).map { it.status }
@@ -114,8 +158,8 @@ class ItemEditorTest {
     fun `GIVEN units over the quantity WHEN reading the status THEN says how many are over`() {
         // Given
         val editor = editor(
-            ItemSplitMode.UNITS,
-            "14,00",
+            mode = ItemSplitMode.UNITS,
+            price = "14,00",
             quantity = 2,
             counts = mapOf(PIERRE to 2L, ANA to 1L),
         )
@@ -137,8 +181,16 @@ class ItemEditorTest {
     @Test
     fun `GIVEN an item without a name or a price WHEN checking it THEN it cannot be saved`() {
         // Given
-        val unnamed = editor(ItemSplitMode.EQUAL, "10,00", included = listOf(PIERRE)).copy(name = " ")
-        val unpriced = editor(ItemSplitMode.EQUAL, "", included = listOf(PIERRE))
+        val unnamed = editor(
+            mode = ItemSplitMode.EQUAL,
+            price = "10,00",
+            included = listOf(PIERRE),
+        ).copy(name = " ")
+        val unpriced = editor(
+            mode = ItemSplitMode.EQUAL,
+            price = "",
+            included = listOf(PIERRE),
+        )
 
         // When
         val canSave = listOf(unnamed, unpriced).map { it.canSave }
@@ -208,9 +260,26 @@ class ItemEditorTest {
     @Test
     fun `GIVEN the service field WHEN typing over 100 or a couvert past the limit THEN it cannot be saved`() {
         // Given
-        val service = FeeEditor(ItemsFee.SERVICE, "101", GroupCurrency.BRL, false)
-        val couvert = FeeEditor(ItemsFee.COUVERT, "100000001", GroupCurrency.BRL, false)
-        val empty = FeeEditor(ItemsFee.SERVICE, "", GroupCurrency.BRL, false)
+        val service =
+            FeeEditor(
+                fee = ItemsFee.SERVICE,
+                valueText = "101",
+                currency = GroupCurrency.BRL,
+                showsSats = false,
+            )
+        val couvert =
+            FeeEditor(
+                fee = ItemsFee.COUVERT,
+                valueText = "100000001",
+                currency = GroupCurrency.BRL,
+                showsSats = false,
+            )
+        val empty = FeeEditor(
+            fee = ItemsFee.SERVICE,
+            valueText = "",
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // When
         val canSave = listOf(service, couvert, empty).map { it.canSave }
@@ -224,8 +293,8 @@ class ItemEditorTest {
     fun `GIVEN an item of a bitcoin bill in sats WHEN reading its price THEN it is whole sats`() {
         // Given
         val editor = editor(
-            ItemSplitMode.EQUAL,
-            "1.000",
+            mode = ItemSplitMode.EQUAL,
+            price = "1.000",
             quantity = 2L,
             currency = GroupCurrency.BTC,
             showsSats = true,
@@ -242,7 +311,11 @@ class ItemEditorTest {
     @Test
     fun `GIVEN an item of a bitcoin bill not in sats WHEN reading its price THEN it has 8 decimals`() {
         // Given
-        val editor = editor(ItemSplitMode.EQUAL, "0,00001", currency = GroupCurrency.BTC)
+        val editor = editor(
+            mode = ItemSplitMode.EQUAL,
+            price = "0,00001",
+            currency = GroupCurrency.BTC,
+        )
 
         // When
         val price = editor.unitPriceMinor
@@ -255,8 +328,8 @@ class ItemEditorTest {
     fun `GIVEN an item by value in sats WHEN the parts close THEN reads each part as whole sats`() {
         // Given
         val editor = editor(
-            ItemSplitMode.AMOUNT,
-            "1.000",
+            mode = ItemSplitMode.AMOUNT,
+            price = "1.000",
             values = mapOf(PIERRE to "600", ANA to "400"),
             currency = GroupCurrency.BTC,
             showsSats = true,
@@ -272,8 +345,20 @@ class ItemEditorTest {
     @Test
     fun `GIVEN a couvert in bitcoin WHEN typing sats or 8 decimals THEN both read the same sats`() {
         // Given
-        val inSats = FeeEditor(ItemsFee.COUVERT, "500", GroupCurrency.BTC, showsSats = true)
-        val inBitcoin = FeeEditor(ItemsFee.COUVERT, "0,000005", GroupCurrency.BTC, showsSats = false)
+        val inSats =
+            FeeEditor(
+                fee = ItemsFee.COUVERT,
+                valueText = "500",
+                currency = GroupCurrency.BTC,
+                showsSats = true,
+            )
+        val inBitcoin =
+            FeeEditor(
+                fee = ItemsFee.COUVERT,
+                valueText = "0,000005",
+                currency = GroupCurrency.BTC,
+                showsSats = false,
+            )
 
         // When
         val values = listOf(inSats.value, inBitcoin.value)
@@ -285,8 +370,20 @@ class ItemEditorTest {
     @Test
     fun `GIVEN a couvert in sats WHEN typing over 21 million bitcoin THEN it cannot be saved`() {
         // Given
-        val limit = FeeEditor(ItemsFee.COUVERT, "2100000000000000", GroupCurrency.BTC, showsSats = true)
-        val over = FeeEditor(ItemsFee.COUVERT, "2100000000000001", GroupCurrency.BTC, showsSats = true)
+        val limit =
+            FeeEditor(
+                fee = ItemsFee.COUVERT,
+                valueText = "2100000000000000",
+                currency = GroupCurrency.BTC,
+                showsSats = true,
+            )
+        val over =
+            FeeEditor(
+                fee = ItemsFee.COUVERT,
+                valueText = "2100000000000001",
+                currency = GroupCurrency.BTC,
+                showsSats = true,
+            )
 
         // When
         val canSave = listOf(limit, over).map { it.canSave }
@@ -298,8 +395,20 @@ class ItemEditorTest {
     @Test
     fun `GIVEN a couvert in ether WHEN typing over 90 million ether THEN it cannot be saved`() {
         // Given
-        val limit = FeeEditor(ItemsFee.COUVERT, "90000000,00000000", GroupCurrency.ETH, showsSats = false)
-        val over = FeeEditor(ItemsFee.COUVERT, "90000000,00000001", GroupCurrency.ETH, showsSats = false)
+        val limit =
+            FeeEditor(
+                fee = ItemsFee.COUVERT,
+                valueText = "90000000,00000000",
+                currency = GroupCurrency.ETH,
+                showsSats = false,
+            )
+        val over =
+            FeeEditor(
+                fee = ItemsFee.COUVERT,
+                valueText = "90000000,00000001",
+                currency = GroupCurrency.ETH,
+                showsSats = false,
+            )
 
         // When
         val canSave = listOf(limit, over).map { it.canSave }
@@ -309,9 +418,21 @@ class ItemEditorTest {
     }
 
     private val people = listOf(
-        person(PIERRE, "Pierre", isMe = true),
-        person(ANA, "Ana", isMe = false),
-        person(BRUNO, "Bruno", isMe = false),
+        person(
+            id = PIERRE,
+            name = "Pierre",
+            isMe = true,
+        ),
+        person(
+            id = ANA,
+            name = "Ana",
+            isMe = false,
+        ),
+        person(
+            id = BRUNO,
+            name = "Bruno",
+            isMe = false,
+        ),
     )
 
     private fun editor(

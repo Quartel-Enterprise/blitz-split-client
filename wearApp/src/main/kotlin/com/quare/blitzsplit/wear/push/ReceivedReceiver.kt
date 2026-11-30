@@ -44,6 +44,7 @@ class ReceivedReceiver :
         private const val EXTRA_TAG = "tag"
         private const val EXTRA_EVENT_ID = "event_id"
 
+        @Suppress("ktlint:quare:named-arguments-required")
         fun intentOf(
             context: Context,
             tag: String,

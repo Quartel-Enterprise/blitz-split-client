@@ -142,7 +142,11 @@ class CreateGroupViewModel(
     }
 
     init {
-        navigator.guardUnsavedInput(viewModelScope, Route.CreateGroup, uiState.map { it.hasUnsavedInput })
+        navigator.guardUnsavedInput(
+            scope = viewModelScope,
+            route = Route.CreateGroup,
+            hasUnsavedInput = uiState.map { it.hasUnsavedInput },
+        )
     }
 
     override fun handleEvent(event: CreateGroupUiEvent) {

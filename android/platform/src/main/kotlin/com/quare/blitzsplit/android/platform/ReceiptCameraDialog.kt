@@ -185,7 +185,12 @@ private fun ReceiptCameraContent(
             if (isLandscape) {
                 Row(modifier = Modifier.fillMaxSize()) {
                     Column(modifier = Modifier.weight(1f)) {
-                        CameraHeader(hasTorch, isTorchOn, toggleTorch, onDismiss)
+                        CameraHeader(
+                            hasTorch = hasTorch,
+                            isTorchOn = isTorchOn,
+                            onTorch = toggleTorch,
+                            onDismiss = onDismiss,
+                        )
                         viewfinder(Modifier.weight(1f).fillMaxWidth())
                         HintText(Modifier.padding(vertical = 12.dp))
                     }
@@ -193,7 +198,12 @@ private fun ReceiptCameraContent(
                 }
             } else {
                 Column(modifier = Modifier.fillMaxSize()) {
-                    CameraHeader(hasTorch, isTorchOn, toggleTorch, onDismiss)
+                    CameraHeader(
+                        hasTorch = hasTorch,
+                        isTorchOn = isTorchOn,
+                        onTorch = toggleTorch,
+                        onDismiss = onDismiss,
+                    )
                     viewfinder(Modifier.weight(1f).fillMaxWidth())
                     HintText(Modifier.padding(top = 16.dp))
                     controls(Modifier.fillMaxWidth().height(controlsSize))
@@ -278,7 +288,11 @@ private fun ViewfinderBox(
                 modifier = Modifier
                     .fillMaxWidth(FRAME_WIDTH_FRACTION)
                     .fillMaxHeight(FRAME_HEIGHT_FRACTION)
-                    .border(3.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(24.dp)),
+                    .border(
+                        width = 3.dp,
+                        color = Color.White.copy(alpha = 0.9f),
+                        shape = RoundedCornerShape(24.dp),
+                    ),
             )
         } else {
             CameraMessage(

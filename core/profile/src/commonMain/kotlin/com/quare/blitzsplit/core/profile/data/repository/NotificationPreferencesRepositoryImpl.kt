@@ -45,7 +45,13 @@ class NotificationPreferencesRepositoryImpl(
         channel: NotificationChannel,
         isEnabled: Boolean,
     ) {
-        writeLock.withLock { updateLocked(type, channel, isEnabled) }
+        writeLock.withLock {
+            updateLocked(
+                type = type,
+                channel = channel,
+                isEnabled = isEnabled,
+            )
+        }
     }
 
     private suspend fun updateLocked(
@@ -55,7 +61,11 @@ class NotificationPreferencesRepositoryImpl(
     ) {
         val stored = local.get()
         val current = mapper.toDomain(stored)
-        val preferences = current.with(type, channel, isEnabled)
+        val preferences = current.with(
+            type = type,
+            channel = channel,
+            isEnabled = isEnabled,
+        )
         if (preferences == current) return
         local.upsert(
             mapper.toEntity(

@@ -38,7 +38,11 @@ internal fun tilesOf(
                 attachment.id !in imageUrls,
             width = attachment.width,
             height = attachment.height,
-            thumbnailPlacement = placementOf(attachment.frame, attachment.width, attachment.height),
+            thumbnailPlacement = placementOf(
+                frame = attachment.frame,
+                width = attachment.width,
+                height = attachment.height,
+            ),
             photoNumber = if (isReceipt) null else ++photoNumber,
             adderName = member?.name,
             isAddedByMe = member?.isMe == true,

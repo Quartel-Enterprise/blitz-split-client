@@ -148,7 +148,7 @@ internal fun SubcategoryChipRow(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    Icons.Outlined.Add,
+                    imageVector = Icons.Outlined.Add,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -200,7 +200,7 @@ internal fun CategoryChip(
         ) {
             if (isSelected) {
                 Icon(
-                    Icons.Outlined.Check,
+                    imageVector = Icons.Outlined.Check,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )

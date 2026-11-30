@@ -20,7 +20,7 @@ class HiddenContactMapperTest {
         // Then
         assertEquals(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 40L,
             ),

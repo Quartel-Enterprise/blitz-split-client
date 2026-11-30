@@ -93,7 +93,15 @@ class ItemsViewModelTest {
             assertTrue(items.items.isEmpty())
             assertEquals(10L, items.split.servicePercent)
             assertEquals(listOf(PIERRE, ANA, BRUNO), items.split.couvertMemberIds)
-            assertEquals(ItemsStatus.AmountLeft(10_000L, 0L, 10_000L, isFromReceipt = false), items.status)
+            assertEquals(
+                ItemsStatus.AmountLeft(
+                    amountMinor = 10_000L,
+                    sumMinor = 0L,
+                    totalMinor = 10_000L,
+                    isFromReceipt = false,
+                ),
+                items.status,
+            )
             assertFalse(items.addsUp)
             assertNotNull(viewModel.uiState.value.splitEditor)
         }
@@ -1191,7 +1199,18 @@ class ItemsViewModelTest {
         amountMinor = 10_000L,
         splitMode = SplitMode.ITEMS,
         payers = listOf(ExpensePayer(PIERRE, 10_000L)),
-        shares = listOf(ExpenseShare(PIERRE, 5_000L, 5_000L), ExpenseShare(ANA, 5_000L, 5_000L)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 5_000L,
+                weight = 5_000L,
+            ),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 5_000L,
+                weight = 5_000L,
+            ),
+        ),
         items = BillItems(
             items = listOf(
                 BillItem(
@@ -1225,9 +1244,21 @@ class ItemsViewModelTest {
         photo = null,
         currency = GroupCurrency.BRL,
         members = listOf(
-            member(PIERRE, "Pierre", isMe = true),
-            member(ANA, "Ana", isMe = false),
-            member(BRUNO, "Bruno", isMe = false),
+            member(
+                id = PIERRE,
+                name = "Pierre",
+                isMe = true,
+            ),
+            member(
+                id = ANA,
+                name = "Ana",
+                isMe = false,
+            ),
+            member(
+                id = BRUNO,
+                name = "Bruno",
+                isMe = false,
+            ),
         ),
         isPending = false,
         inviteCode = null,
@@ -1244,7 +1275,7 @@ class ItemsViewModelTest {
     )
 
     private val newRoute = Route.SplitBill(
-        GROUP_ID,
+        groupId = GROUP_ID,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = false,
@@ -1252,8 +1283,8 @@ class ItemsViewModelTest {
     )
 
     private val editRoute = Route.SplitBill(
-        GROUP_ID,
-        EXPENSE_ID,
+        groupId = GROUP_ID,
+        expenseId = EXPENSE_ID,
         picksGroupFirst = false,
         scansReceipt = false,
         duplicatesExpenseId = null,
@@ -1283,7 +1314,7 @@ class ItemsViewModelTest {
         val navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,

@@ -24,7 +24,7 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            expenses,
+            expenses = expenses,
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -52,7 +52,7 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            expenses,
+            expenses = expenses,
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -60,8 +60,16 @@ class GroupBalancesTest {
         // Then
         assertEquals(
             listOf(
-                Debt(ANA, PIERRE, 333L),
-                Debt(BIA, PIERRE, 333L),
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 333L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 333L,
+                ),
             ),
             balances.debts,
         )
@@ -90,7 +98,7 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            expenses,
+            expenses = expenses,
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -98,9 +106,21 @@ class GroupBalancesTest {
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, PIERRE, 250L),
-                Debt(CARLA, PIERRE, 200L),
-                Debt(CARLA, ANA, 50L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 250L,
+                ),
+                Debt(
+                    fromMemberId = CARLA,
+                    toMemberId = PIERRE,
+                    amountMinor = 200L,
+                ),
+                Debt(
+                    fromMemberId = CARLA,
+                    toMemberId = ANA,
+                    amountMinor = 50L,
+                ),
             ),
             balances.debts,
         )
@@ -126,7 +146,7 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            expenses,
+            expenses = expenses,
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -156,13 +176,22 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            expenses,
+            expenses = expenses,
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
 
         // Then
-        assertEquals(listOf(Debt(ANA, PIERRE, 70L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 70L,
+                ),
+            ),
+            balances.debts,
+        )
     }
 
     @Test
@@ -183,7 +212,7 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            expenses,
+            expenses = expenses,
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -211,7 +240,7 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            expenses,
+            expenses = expenses,
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -219,8 +248,16 @@ class GroupBalancesTest {
         // Then
         assertEquals(
             listOf(
-                Debt(ANA, BIA, 100L),
-                Debt(BIA, CARLA, 100L),
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BIA,
+                    amountMinor = 100L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = CARLA,
+                    amountMinor = 100L,
+                ),
             ),
             balances.debts,
         )
@@ -254,7 +291,7 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            expenses,
+            expenses = expenses,
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -262,10 +299,26 @@ class GroupBalancesTest {
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, PIERRE, 300L),
-                Debt(ANA, PIERRE, 100L),
-                Debt(BIA, CARLA, 100L),
-                Debt(CARLA, PIERRE, 50L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 300L,
+                ),
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = CARLA,
+                    amountMinor = 100L,
+                ),
+                Debt(
+                    fromMemberId = CARLA,
+                    toMemberId = PIERRE,
+                    amountMinor = 50L,
+                ),
             ),
             balances.debts,
         )
@@ -284,10 +337,23 @@ class GroupBalancesTest {
         )
 
         // When
-        val balances = GroupBalances.createUnsimplified(expenses, settlements, currency = GroupCurrency.BRL)
+        val balances = GroupBalances.createUnsimplified(
+            expenses = expenses,
+            settlements = settlements,
+            currency = GroupCurrency.BRL,
+        )
 
         // Then
-        assertEquals(listOf(Debt(ANA, PIERRE, 60L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 60L,
+                ),
+            ),
+            balances.debts,
+        )
     }
 
     @Test
@@ -303,7 +369,11 @@ class GroupBalancesTest {
         )
 
         // When
-        val balances = GroupBalances.createUnsimplified(expenses, settlements, currency = GroupCurrency.BRL)
+        val balances = GroupBalances.createUnsimplified(
+            expenses = expenses,
+            settlements = settlements,
+            currency = GroupCurrency.BRL,
+        )
 
         // Then
         assertTrue(balances.debts.isEmpty())
@@ -323,10 +393,23 @@ class GroupBalancesTest {
         )
 
         // When
-        val balances = GroupBalances.createUnsimplified(expenses, settlements, currency = GroupCurrency.BRL)
+        val balances = GroupBalances.createUnsimplified(
+            expenses = expenses,
+            settlements = settlements,
+            currency = GroupCurrency.BRL,
+        )
 
         // Then
-        assertEquals(listOf(Debt(PIERRE, ANA, 50L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = PIERRE,
+                    toMemberId = ANA,
+                    amountMinor = 50L,
+                ),
+            ),
+            balances.debts,
+        )
     }
 
     @Test
@@ -347,10 +430,23 @@ class GroupBalancesTest {
         )
 
         // When
-        val balances = GroupBalances.createUnsimplified(expenses, settlements, currency = GroupCurrency.BRL)
+        val balances = GroupBalances.createUnsimplified(
+            expenses = expenses,
+            settlements = settlements,
+            currency = GroupCurrency.BRL,
+        )
 
         // Then
-        assertEquals(listOf(Debt(ANA, PIERRE, 50L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 50L,
+                ),
+            ),
+            balances.debts,
+        )
     }
 
     @Test
@@ -380,7 +476,7 @@ class GroupBalancesTest {
     fun `GIVEN a member owed by one and owing another WHEN reading their balance THEN sums both`() {
         // Given
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaOwesBia100, biaOwesCarla30),
+            expenses = listOf(anaOwesBia100, biaOwesCarla30),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -402,7 +498,7 @@ class GroupBalancesTest {
     fun `GIVEN a member in no debt WHEN reading their balance THEN receives and owes nothing`() {
         // Given
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaOwesBia100),
+            expenses = listOf(anaOwesBia100),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -429,7 +525,7 @@ class GroupBalancesTest {
             shares = listOf(share(PIERRE, 30L)),
         )
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaOwesPierre100, pierreOwesAna30),
+            expenses = listOf(anaOwesPierre100, pierreOwesAna30),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -448,7 +544,7 @@ class GroupBalancesTest {
     fun `GIVEN Ana owes Pierre WHEN reading the debt from Pierre to Ana THEN it is zero`() {
         // Given
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaOwesPierre100),
+            expenses = listOf(anaOwesPierre100),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -467,7 +563,7 @@ class GroupBalancesTest {
     fun `GIVEN two members with no debt between them WHEN reading their debt THEN it is zero`() {
         // Given
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaOwesPierre100),
+            expenses = listOf(anaOwesPierre100),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -491,7 +587,7 @@ class GroupBalancesTest {
             shares = listOf(share(ANA, 300L)),
         )
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaOwesPierre100, anaOwesCarla300),
+            expenses = listOf(anaOwesPierre100, anaOwesCarla300),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -507,7 +603,7 @@ class GroupBalancesTest {
     fun `GIVEN a member who is only owed WHEN finding their largest creditor THEN there is none`() {
         // Given
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaOwesPierre100),
+            expenses = listOf(anaOwesPierre100),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -567,7 +663,7 @@ class GroupBalancesTest {
     fun `GIVEN bills WHEN reading the balance or null of no member THEN there is none`() {
         // Given
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaOwesPierre100),
+            expenses = listOf(anaOwesPierre100),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -593,20 +689,29 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaPaidHerPartBiaOwesPierre, taxi),
+            expenses = listOf(anaPaidHerPartBiaOwesPierre, taxi),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
 
         // Then
-        assertEquals(listOf(Debt(BIA, PIERRE, 70L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 70L,
+                ),
+            ),
+            balances.debts,
+        )
     }
 
     @Test
     fun `GIVEN a payer who paid exactly their part WHEN reading their balance THEN they are settled`() {
         // Given
         val balances = GroupBalances.createUnsimplified(
-            listOf(anaPaidHerPartBiaOwesPierre),
+            expenses = listOf(anaPaidHerPartBiaOwesPierre),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -616,7 +721,16 @@ class GroupBalancesTest {
 
         // Then
         assertTrue(balance.isSettled)
-        assertEquals(listOf(Debt(BIA, PIERRE, 100L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100L,
+                ),
+            ),
+            balances.debts,
+        )
     }
 
     @Test
@@ -646,13 +760,22 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            listOf(trip, hotel),
+            expenses = listOf(trip, hotel),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
 
         // Then
-        assertEquals(listOf(Debt(ANA, BIA, 400L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = BIA,
+                    amountMinor = 400L,
+                ),
+            ),
+            balances.debts,
+        )
         assertTrue(balances.balanceOf(PIERRE).isSettled)
     }
 
@@ -660,7 +783,7 @@ class GroupBalancesTest {
     fun `GIVEN a member owing two payers of a bill WHEN finding their largest creditor THEN gets the one owed most`() {
         // Given
         val balances = GroupBalances.createUnsimplified(
-            listOf(biaOwesPierre60AndAna40),
+            expenses = listOf(biaOwesPierre60AndAna40),
             settlements = emptyList(),
             currency = GroupCurrency.BRL,
         )
@@ -685,13 +808,22 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            listOf(biaOwesPierre60AndAna40),
-            settlements,
+            expenses = listOf(biaOwesPierre60AndAna40),
+            settlements = settlements,
             currency = GroupCurrency.BRL,
         )
 
         // Then
-        assertEquals(listOf(Debt(BIA, PIERRE, 60L)), balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 60L,
+                ),
+            ),
+            balances.debts,
+        )
         assertEquals(
             MemberBalance(
                 receivesMinor = 0L,
@@ -719,8 +851,8 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            listOf(biaOwesPierre60AndAna40),
-            settlements,
+            expenses = listOf(biaOwesPierre60AndAna40),
+            settlements = settlements,
             currency = GroupCurrency.BRL,
         )
 
@@ -742,17 +874,29 @@ class GroupBalancesTest {
 
         // When
         val balances = GroupBalances.createUnsimplified(
-            listOf(biaOwesPierre60AndAna40),
-            settlements,
+            expenses = listOf(biaOwesPierre60AndAna40),
+            settlements = settlements,
             currency = GroupCurrency.BRL,
         )
 
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, PIERRE, 60L),
-                Debt(BIA, ANA, 40L),
-                Debt(ANA, PIERRE, 25L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 60L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = ANA,
+                    amountMinor = 40L,
+                ),
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 25L,
+                ),
             ),
             balances.debts,
         )
@@ -780,13 +924,25 @@ class GroupBalancesTest {
         )
 
         // When
-        val balances = GroupBalances.createUnsimplified(expenses, settlements, currency = GroupCurrency.BRL)
+        val balances = GroupBalances.createUnsimplified(
+            expenses = expenses,
+            settlements = settlements,
+            currency = GroupCurrency.BRL,
+        )
 
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, ANA, 5_000_000_000L),
-                Debt(BIA, PIERRE, 1L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = ANA,
+                    amountMinor = 5_000_000_000L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 1L,
+                ),
             ),
             balances.debts,
         )

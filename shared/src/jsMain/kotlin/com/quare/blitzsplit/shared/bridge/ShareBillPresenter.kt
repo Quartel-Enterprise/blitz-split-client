@@ -83,9 +83,19 @@ class ShareBillPresenter(
     fun observeActions(onAction: (JsShareBillAction) -> Unit): JsWatch {
         val actions = viewModel.uiAction.map { action ->
             when (action) {
-                is ShareBillUiAction.CopyLink -> JsShareBillAction("copy", action.link, null, null)
+                is ShareBillUiAction.CopyLink -> JsShareBillAction(
+                    type = "copy",
+                    link = action.link,
+                    description = null,
+                    error = null,
+                )
 
-                is ShareBillUiAction.SendLink -> JsShareBillAction("send", action.link, action.description, null)
+                is ShareBillUiAction.SendLink -> JsShareBillAction(
+                    type = "send",
+                    link = action.link,
+                    description = action.description,
+                    error = null,
+                )
 
                 is ShareBillUiAction.ShowError -> JsShareBillAction(
                     type = "error",

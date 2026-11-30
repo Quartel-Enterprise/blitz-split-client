@@ -50,7 +50,19 @@ internal class XlsxGroupExport : GroupExportEncoder {
         }
         append("</cols><sheetData>")
         append("""<row r="1">""")
-        table.headers.forEachIndexed { column, header -> append(buildTextCell(column, 1, header, STYLE_HEADER)) }
+        table.headers.forEachIndexed {
+            column,
+            header,
+            ->
+            append(
+                buildTextCell(
+                    column = column,
+                    row = 1,
+                    text = header,
+                    style = STYLE_HEADER,
+                ),
+            )
+        }
         append("</row>")
         table.rows.forEachIndexed { index, row ->
             val rowNumber = index + 2
@@ -58,7 +70,14 @@ internal class XlsxGroupExport : GroupExportEncoder {
             row.forEachIndexed { column, cell ->
                 val ref = referenceOf(column, rowNumber)
                 when (cell) {
-                    is ExportCell.Text -> append(buildTextCell(column, rowNumber, cell.value, null))
+                    is ExportCell.Text -> append(
+                        buildTextCell(
+                            column = column,
+                            row = rowNumber,
+                            text = cell.value,
+                            style = null,
+                        ),
+                    )
 
                     is ExportCell.Day -> append(
                         """<c r="$ref" s="$STYLE_DATE"><v>${cell.date.toEpochDays() + EXCEL_EPOCH_OFFSET}</v></c>""",

@@ -246,9 +246,9 @@ class DefaultSplitBillViewModelTest {
         prepareScenario(
             storedGroup = home.copy(
                 defaultSplit = GroupDefaultSplit(
-                    DefaultSplitMode.INCOME,
-                    mapOf(PIERRE to 75L, ANA to 25L),
-                    emptyList(),
+                    mode = DefaultSplitMode.INCOME,
+                    weights = mapOf(PIERRE to 75L, ANA to 25L),
+                    exceptions = emptyList(),
                 ),
             ),
         )
@@ -267,7 +267,15 @@ class DefaultSplitBillViewModelTest {
         runTest(testDispatcher) {
             // Given
             val percent =
-                GroupDefaultSplit(DefaultSplitMode.PERCENT, mapOf(PIERRE to 50L, ANA to 25L, CARLA to 25L), emptyList())
+                GroupDefaultSplit(
+                    mode = DefaultSplitMode.PERCENT,
+                    weights = mapOf(
+                        PIERRE to 50L,
+                        ANA to 25L,
+                        CARLA to 25L,
+                    ),
+                    exceptions = emptyList(),
+                )
             prepareScenario(storedGroup = home.copy(defaultSplit = percent))
 
             // When
@@ -285,9 +293,9 @@ class DefaultSplitBillViewModelTest {
             prepareScenario(
                 storedGroup = home.copy(
                     defaultSplit = GroupDefaultSplit(
-                        DefaultSplitMode.EQUAL,
-                        mapOf(PIERRE to 1L, ANA to 0L),
-                        emptyList(),
+                        mode = DefaultSplitMode.EQUAL,
+                        weights = mapOf(PIERRE to 1L, ANA to 0L),
+                        exceptions = emptyList(),
                     ),
                 ),
             )
@@ -781,7 +789,11 @@ class DefaultSplitBillViewModelTest {
             assertEquals(threeToOne.weights, saved?.weights)
             assertEquals(
                 listOf(
-                    CategorySplit(AppCategory.FOOD_MARKET.key, DefaultSplitMode.SHARES, mapOf(PIERRE to 2L, ANA to 1L)),
+                    CategorySplit(
+                        categoryId = AppCategory.FOOD_MARKET.key,
+                        mode = DefaultSplitMode.SHARES,
+                        weights = mapOf(PIERRE to 2L, ANA to 1L),
+                    ),
                 ),
                 saved?.exceptions,
             )
@@ -853,7 +865,12 @@ class DefaultSplitBillViewModelTest {
             // Then
             assertEquals(1, expenses.createdExpenses.size)
             assertEquals(
-                GROUP_ID to GroupDefaultSplit(DefaultSplitMode.SHARES, mapOf(PIERRE to 2L, ANA to 1L), emptyList()),
+                GROUP_ID to
+                    GroupDefaultSplit(
+                        mode = DefaultSplitMode.SHARES,
+                        weights = mapOf(PIERRE to 2L, ANA to 1L),
+                        exceptions = emptyList(),
+                    ),
                 groups.savedDefaultSplits.single(),
             )
         }
@@ -874,7 +891,12 @@ class DefaultSplitBillViewModelTest {
 
             // Then
             assertEquals(
-                GROUP_ID to GroupDefaultSplit(DefaultSplitMode.EQUAL, mapOf(PIERRE to 1L, ANA to 0L), emptyList()),
+                GROUP_ID to
+                    GroupDefaultSplit(
+                        mode = DefaultSplitMode.EQUAL,
+                        weights = mapOf(PIERRE to 1L, ANA to 0L),
+                        exceptions = emptyList(),
+                    ),
                 groups.savedDefaultSplits.single(),
             )
         }
@@ -897,7 +919,12 @@ class DefaultSplitBillViewModelTest {
 
             // Then
             assertEquals(
-                GROUP_ID to GroupDefaultSplit(DefaultSplitMode.PERCENT, mapOf(PIERRE to 70L, ANA to 30L), emptyList()),
+                GROUP_ID to
+                    GroupDefaultSplit(
+                        mode = DefaultSplitMode.PERCENT,
+                        weights = mapOf(PIERRE to 70L, ANA to 30L),
+                        exceptions = emptyList(),
+                    ),
                 groups.savedDefaultSplits.single(),
             )
             assertTrue(incomes.savedIncomes.isEmpty())
@@ -920,9 +947,9 @@ class DefaultSplitBillViewModelTest {
             // Then
             assertEquals(
                 GROUP_ID to GroupDefaultSplit(
-                    DefaultSplitMode.EQUAL,
-                    mapOf(PIERRE to 1L, ANA to 1L),
-                    listOf(marketEqually, transportByPercent),
+                    mode = DefaultSplitMode.EQUAL,
+                    weights = mapOf(PIERRE to 1L, ANA to 1L),
+                    exceptions = listOf(marketEqually, transportByPercent),
                 ),
                 groups.savedDefaultSplits.single(),
             )
@@ -948,9 +975,9 @@ class DefaultSplitBillViewModelTest {
                 GROUP_ID to threeToOneWithExceptions.copy(
                     exceptions = listOf(
                         CategorySplit(
-                            AppCategory.FOOD_MARKET.key,
-                            DefaultSplitMode.SHARES,
-                            mapOf(
+                            categoryId = AppCategory.FOOD_MARKET.key,
+                            mode = DefaultSplitMode.SHARES,
+                            weights = mapOf(
                                 PIERRE to 2L,
                                 ANA to 1L,
                             ),
@@ -1055,7 +1082,12 @@ class DefaultSplitBillViewModelTest {
             // Then
             assertEquals(1, expenses.createdExpenses.size)
             assertEquals(
-                GROUP_ID to GroupDefaultSplit(DefaultSplitMode.SHARES, mapOf(PIERRE to 2L, ANA to 1L), emptyList()),
+                GROUP_ID to
+                    GroupDefaultSplit(
+                        mode = DefaultSplitMode.SHARES,
+                        weights = mapOf(PIERRE to 2L, ANA to 1L),
+                        exceptions = emptyList(),
+                    ),
                 groups.savedDefaultSplits.single(),
             )
         }
@@ -1386,7 +1418,7 @@ class DefaultSplitBillViewModelTest {
         }
         expenses = FakeExpenseRepository(initialExpenses = listOf(bill))
         val route = Route.SplitBill(
-            GROUP_ID,
+            groupId = GROUP_ID,
             expenseId = expenseId,
             picksGroupFirst = false,
             scansReceipt = false,
@@ -1395,7 +1427,7 @@ class DefaultSplitBillViewModelTest {
         navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,

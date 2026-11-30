@@ -795,7 +795,16 @@ class ActivityRepositoryImplTest {
             repository.downloadActivity(USER_ID)
 
             // Then
-            assertEquals(listOf(Triple(listOf("joined"), 40L, ninetyDaysAgo)), remote.groupCalls)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = listOf("joined"),
+                        second = 40L,
+                        third = ninetyDaysAgo,
+                    ),
+                ),
+                remote.groupCalls,
+            )
             assertTrue(local.events.value.any { it.id == "joined-history" })
             assertEquals(setOf(GROUP_ID, "joined"), local.backfilled)
         }
@@ -1768,7 +1777,17 @@ private class FakeActivityLocalDataSource : ActivityLocalDataSource {
 
     override suspend fun markDownloaded(userId: String) {
         state.update {
-            (it ?: ActivityStateEntity("single", null, 0L, 0L, false, false)).copy(
+            (
+                it
+                    ?: ActivityStateEntity(
+                        id = "single",
+                        ownerUserId = null,
+                        readThroughSeq = 0L,
+                        markUpdatedAt = 0L,
+                        markPendingSync = false,
+                        hasDownloaded = false,
+                    )
+            ).copy(
                 ownerUserId = userId,
                 hasDownloaded = true,
             )
@@ -1819,7 +1838,11 @@ private class FakeActivityRemoteDataSource : ActivityRemoteDataSource {
         since: Long,
     ): List<ActivityEventDto> {
         failIfDown()
-        groupCalls += Triple(groupIds, throughSeq, since)
+        groupCalls += Triple(
+            first = groupIds,
+            second = throughSeq,
+            third = since,
+        )
         return groupEvents
     }
 

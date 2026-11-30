@@ -168,35 +168,60 @@ class ContactProfilePresenter(
     fun observeActions(onAction: (JsContactProfileAction) -> Unit): JsWatch {
         val actions = viewModel.uiAction.map { action ->
             when (action) {
-                ContactProfileUiAction.ShowComingSoon -> JsContactProfileAction("coming-soon", null, null, null)
+                ContactProfileUiAction.ShowComingSoon -> JsContactProfileAction(
+                    type = "coming-soon",
+                    link = null,
+                    name = null,
+                    groupName = null,
+                )
 
-                is ContactProfileUiAction.CopyLink -> JsContactProfileAction("copy", action.link, null, null)
+                is ContactProfileUiAction.CopyLink -> JsContactProfileAction(
+                    type = "copy",
+                    link = action.link,
+                    name = null,
+                    groupName = null,
+                )
 
-                is ContactProfileUiAction.ShareLink -> JsContactProfileAction("share", action.link, action.name, null)
+                is ContactProfileUiAction.ShareLink -> JsContactProfileAction(
+                    type = "share",
+                    link = action.link,
+                    name = action.name,
+                    groupName = null,
+                )
 
                 is ContactProfileUiAction.ShareProfileLink -> JsContactProfileAction(
-                    "share-profile",
-                    action.link,
-                    null,
-                    null,
+                    type = "share-profile",
+                    link = action.link,
+                    name = null,
+                    groupName = null,
                 )
 
                 is ContactProfileUiAction.ShowAddedToGroup -> JsContactProfileAction(
-                    "added",
-                    null,
-                    action.name,
-                    action.groupName,
+                    type = "added",
+                    link = null,
+                    name = action.name,
+                    groupName = action.groupName,
                 )
 
-                ContactProfileUiAction.ShowChangeError -> JsContactProfileAction("change-error", null, null, null)
+                ContactProfileUiAction.ShowChangeError -> JsContactProfileAction(
+                    type = "change-error",
+                    link = null,
+                    name = null,
+                    groupName = null,
+                )
 
-                ContactProfileUiAction.ShowClaimError -> JsContactProfileAction("claim-error", null, null, null)
+                ContactProfileUiAction.ShowClaimError -> JsContactProfileAction(
+                    type = "claim-error",
+                    link = null,
+                    name = null,
+                    groupName = null,
+                )
 
                 ContactProfileUiAction.ShowCancelMergeError -> JsContactProfileAction(
-                    "cancel-merge-error",
-                    null,
-                    null,
-                    null,
+                    type = "cancel-merge-error",
+                    link = null,
+                    name = null,
+                    groupName = null,
                 )
             }
         }

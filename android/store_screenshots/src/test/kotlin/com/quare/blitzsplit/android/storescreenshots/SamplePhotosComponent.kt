@@ -38,8 +38,10 @@ internal fun SamplePhotosComponent(content: @Composable () -> Unit) {
         file?.takeIf(File::isFile)?.let { BitmapFactory.decodeFile(it.path).asImage() } ?: ColorImage()
     }
     CompositionLocalProvider(
-        LocalInspectionMode provides true,
-        LocalAsyncImagePreviewHandler provides handler,
+        values = arrayOf(
+            LocalInspectionMode provides true,
+            LocalAsyncImagePreviewHandler provides handler,
+        ),
         content = content,
     )
 }

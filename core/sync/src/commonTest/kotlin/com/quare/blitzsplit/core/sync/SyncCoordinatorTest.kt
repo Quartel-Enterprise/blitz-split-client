@@ -7495,7 +7495,11 @@ class SyncCoordinatorTest {
     }
 
     private val anonymous = AccountStatus.Anonymous(FakeAccountRepository.ANONYMOUS_USER_ID)
-    private val pierre = UserProfile("Pierre", AvatarColor.BLUE, photo = null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.BLUE,
+        photo = null,
+    )
     private val google = AccountStatus.Connected(FakeAccountRepository.CONNECTED_USER_ID, AccountProvider.GOOGLE)
     private val noConnection = IllegalStateException("no connection")
     private val teal = CustomColor(0x1ABC9C)
@@ -7743,7 +7747,11 @@ class SyncCoordinatorTest {
             groupPinRepository = FakeGroupPinRepository().also { pins = it },
             groupIncomeRepository = FakeGroupIncomeRepository(),
             expenseRepository = RecordingExpenseRepository(expenses, calls),
-            settlementRepository = RecordingSettlementRepository(settlements, calls, paymentVersionsAgain),
+            settlementRepository = RecordingSettlementRepository(
+                delegate = settlements,
+                calls = calls,
+                versionsAgain = paymentVersionsAgain,
+            ),
             categoryRepository = RecordingCategoryRepository(categories, calls),
             personalCategoryData = PersonalCategoryData(categoryTerms, customColors),
             payingMethodRepository = payingMethods,

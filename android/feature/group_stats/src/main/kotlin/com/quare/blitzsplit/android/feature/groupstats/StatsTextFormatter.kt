@@ -46,8 +46,14 @@ internal class StatsTextFormatter(
         endMillis: Long,
     ): String = when (style) {
         StatsRangeStyle.MONTH -> longMonthYear.format(zonedOf(startMillis))
+
         StatsRangeStyle.DAYS -> toDaysText(startMillis, endMillis)
-        StatsRangeStyle.MONTHS -> rangeOf(startMillis, endMillis, MONTHS_SKELETON)
+
+        StatsRangeStyle.MONTHS -> rangeOf(
+            startMillis = startMillis,
+            endMillis = endMillis,
+            skeleton = MONTHS_SKELETON,
+        )
     }
 
     // Why: the month a period of one month names in "Nenhuma despesa em setembro".
@@ -83,7 +89,11 @@ internal class StatsTextFormatter(
         StatsGrain.YEAR -> year.format(zonedOf(bar.startMillis))
     }
 
-    private fun toWeekText(bar: StatsBar): String = rangeOf(bar.startMillis, bar.endMillis, DAYS_SKELETON)
+    private fun toWeekText(bar: StatsBar): String = rangeOf(
+        startMillis = bar.startMillis,
+        endMillis = bar.endMillis,
+        skeleton = DAYS_SKELETON,
+    )
 
     private fun toDaysText(
         startMillis: Long,
@@ -91,7 +101,11 @@ internal class StatsTextFormatter(
     ): String {
         val thisYear = ZonedDateTime.now(zone).year
         val isThisYear = zonedOf(startMillis).year == thisYear && zonedOf(endMillis).year == thisYear
-        return rangeOf(startMillis, endMillis, if (isThisYear) DAYS_SKELETON else DAYS_YEAR_SKELETON)
+        return rangeOf(
+            startMillis = startMillis,
+            endMillis = endMillis,
+            skeleton = if (isThisYear) DAYS_SKELETON else DAYS_YEAR_SKELETON,
+        )
     }
 
     /*

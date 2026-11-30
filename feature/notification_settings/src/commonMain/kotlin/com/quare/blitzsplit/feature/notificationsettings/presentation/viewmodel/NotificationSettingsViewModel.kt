@@ -90,7 +90,11 @@ class NotificationSettingsViewModel(
                 it.copy(systemBlockedTypes = event.types)
             }
 
-            is NotificationSettingsUiEvent.OnToggled -> toggle(event.type, event.channel, event.isEnabled)
+            is NotificationSettingsUiEvent.OnToggled -> toggle(
+                type = event.type,
+                channel = event.channel,
+                isEnabled = event.isEnabled,
+            )
 
             is NotificationSettingsUiEvent.OnPushToggled -> togglePush(event.isEnabled)
 

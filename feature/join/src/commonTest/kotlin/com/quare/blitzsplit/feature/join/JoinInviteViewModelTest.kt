@@ -99,34 +99,34 @@ class JoinInviteViewModelTest {
             assertEquals(
                 listOf(
                     JoinMember(
-                        "member-1",
-                        "Pierre",
-                        "P",
-                        AvatarColor.BLUE,
+                        id = "member-1",
+                        name = "Pierre",
+                        initials = "P",
+                        avatarColor = AvatarColor.BLUE,
                         hasJoined = true,
                         photoUrl = null,
                     ),
                     JoinMember(
-                        "member-2",
-                        "Ana",
-                        "A",
-                        AvatarColor.PEACH,
+                        id = "member-2",
+                        name = "Ana",
+                        initials = "A",
+                        avatarColor = AvatarColor.PEACH,
                         hasJoined = true,
                         photoUrl = null,
                     ),
                     JoinMember(
-                        "member-3",
-                        "Bruno",
-                        "B",
-                        AvatarColor.GREEN,
+                        id = "member-3",
+                        name = "Bruno",
+                        initials = "B",
+                        avatarColor = AvatarColor.GREEN,
                         hasJoined = false,
                         photoUrl = null,
                     ),
                     JoinMember(
-                        "member-4",
-                        "Carla",
-                        "C",
-                        AvatarColor.LILAC,
+                        id = "member-4",
+                        name = "Carla",
+                        initials = "C",
+                        avatarColor = AvatarColor.LILAC,
                         hasJoined = false,
                         photoUrl = null,
                     ),
@@ -138,7 +138,7 @@ class JoinInviteViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -337,7 +337,7 @@ class JoinInviteViewModelTest {
                 listOf(
                     Route.Home,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -353,7 +353,7 @@ class JoinInviteViewModelTest {
         runTest(testDispatcher) {
             // Given
             val openGroup = Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
                 tab = GroupTab.MEMBERS,
                 isOverBill = false,
@@ -376,13 +376,13 @@ class JoinInviteViewModelTest {
         runTest(testDispatcher) {
             // Given
             val openGroup = Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
             )
             val splitBill = Route.SplitBill(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 expenseId = null,
                 picksGroupFirst = false,
                 scansReceipt = false,
@@ -420,7 +420,7 @@ class JoinInviteViewModelTest {
                 listOf(
                     Route.Home,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -451,7 +451,7 @@ class JoinInviteViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -473,7 +473,7 @@ class JoinInviteViewModelTest {
             listOf(
                 Route.Home,
                 Route.JoinInvite(
-                    CODE,
+                    code = CODE,
                     memberCode = null,
                     inviterCode = null,
                 ),
@@ -496,7 +496,7 @@ class JoinInviteViewModelTest {
             listOf(
                 Route.Home,
                 Route.JoinInvite(
-                    CODE,
+                    code = CODE,
                     memberCode = null,
                     inviterCode = null,
                 ),
@@ -566,7 +566,7 @@ class JoinInviteViewModelTest {
                 listOf(
                     Route.Home,
                     Route.JoinInvite(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -606,7 +606,7 @@ class JoinInviteViewModelTest {
             listOf(
                 Route.Home,
                 Route.JoinInvite(
-                    CODE,
+                    code = CODE,
                     memberCode = null,
                     inviterCode = null,
                 ),
@@ -750,7 +750,7 @@ class JoinInviteViewModelTest {
             assertEquals(
                 listOf(
                     InviteTarget(
-                        CODE,
+                        code = CODE,
                         memberCode = null,
                         inviterCode = null,
                     ),
@@ -790,7 +790,16 @@ class JoinInviteViewModelTest {
             val targets = invites.fetchedTargets
 
             // Then
-            assertEquals(listOf(InviteTarget(CODE, MEMBER_CODE, INVITER_CODE)), targets)
+            assertEquals(
+                listOf(
+                    InviteTarget(
+                        code = CODE,
+                        memberCode = MEMBER_CODE,
+                        inviterCode = INVITER_CODE,
+                    ),
+                ),
+                targets,
+            )
         }
 
     @Test
@@ -810,10 +819,10 @@ class JoinInviteViewModelTest {
             assertTrue(state.isPersonal)
             assertEquals(
                 JoinMember(
-                    CARLA_ID,
-                    "Carla",
-                    "C",
-                    AvatarColor.LILAC,
+                    id = CARLA_ID,
+                    name = "Carla",
+                    initials = "C",
+                    avatarColor = AvatarColor.LILAC,
                     hasJoined = false,
                     photoUrl = null,
                 ),
@@ -949,7 +958,7 @@ class JoinInviteViewModelTest {
                 listOf(
                     Route.Home,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1000,7 +1009,14 @@ class JoinInviteViewModelTest {
                 viewModel.uiState.value.personalMember
                     ?.name,
             )
-            assertEquals(InviteTarget(CODE, MEMBER_CODE, INVITER_CODE), invites.fetchedTargets.last())
+            assertEquals(
+                InviteTarget(
+                    code = CODE,
+                    memberCode = MEMBER_CODE,
+                    inviterCode = INVITER_CODE,
+                ),
+                invites.fetchedTargets.last(),
+            )
         }
 
     @Test
@@ -1022,8 +1038,16 @@ class JoinInviteViewModelTest {
             assertEquals(JoinInviteStatus.READY, viewModel.uiState.value.status)
             assertEquals(
                 listOf(
-                    InviteTarget(CODE, MEMBER_CODE, INVITER_CODE),
-                    InviteTarget(CODE, MEMBER_CODE, INVITER_CODE),
+                    InviteTarget(
+                        code = CODE,
+                        memberCode = MEMBER_CODE,
+                        inviterCode = INVITER_CODE,
+                    ),
+                    InviteTarget(
+                        code = CODE,
+                        memberCode = MEMBER_CODE,
+                        inviterCode = INVITER_CODE,
+                    ),
                 ),
                 invites.fetchedTargets,
             )
@@ -1065,7 +1089,7 @@ class JoinInviteViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Carla",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1096,7 +1120,7 @@ class JoinInviteViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Carla",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1125,7 +1149,7 @@ class JoinInviteViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Bruno",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1154,7 +1178,7 @@ class JoinInviteViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1183,7 +1207,7 @@ class JoinInviteViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1464,7 +1488,14 @@ class JoinInviteViewModelTest {
             navigator.navigateBack()
 
             // Then
-            assertEquals(InviteTarget(CODE, MEMBER_CODE, INVITER_CODE), invites.fetchedTargets.last())
+            assertEquals(
+                InviteTarget(
+                    code = CODE,
+                    memberCode = MEMBER_CODE,
+                    inviterCode = INVITER_CODE,
+                ),
+                invites.fetchedTargets.last(),
+            )
             assertEquals(JoinInviteStatus.INVALID, viewModel.uiState.value.status)
         }
 
@@ -1754,30 +1785,30 @@ class JoinInviteViewModelTest {
         }
 
     private val pierre = InviteMember(
-        "member-1",
-        "Pierre",
-        AvatarColor.BLUE,
+        id = "member-1",
+        name = "Pierre",
+        avatarColor = AvatarColor.BLUE,
         hasJoined = true,
         photoUrl = null,
     )
     private val ana = InviteMember(
-        "member-2",
-        "Ana",
-        AvatarColor.PEACH,
+        id = "member-2",
+        name = "Ana",
+        avatarColor = AvatarColor.PEACH,
         hasJoined = true,
         photoUrl = null,
     )
     private val bruno = InviteMember(
-        "member-3",
-        "Bruno",
-        AvatarColor.GREEN,
+        id = "member-3",
+        name = "Bruno",
+        avatarColor = AvatarColor.GREEN,
         hasJoined = false,
         photoUrl = null,
     )
     private val carla = InviteMember(
-        "member-4",
-        "Carla",
-        AvatarColor.LILAC,
+        id = "member-4",
+        name = "Carla",
+        avatarColor = AvatarColor.LILAC,
         hasJoined = false,
         photoUrl = null,
     )
@@ -1807,9 +1838,9 @@ class JoinInviteViewModelTest {
         currency = GroupCurrency.BRL,
         members = listOf(
             GroupMember(
-                "member-1",
-                "Pierre",
-                AvatarColor.BLUE,
+                id = "member-1",
+                name = "Pierre",
+                avatarColor = AvatarColor.BLUE,
                 isMe = true,
                 hasJoined = true,
                 userId = null,
@@ -1838,14 +1869,14 @@ class JoinInviteViewModelTest {
     )
 
     private val groupLink = Route.JoinInvite(
-        CODE,
+        code = CODE,
         memberCode = null,
         inviterCode = null,
     )
 
     // Why: Carla's personal link, shared by Ana.
     private val carlaLink = Route.JoinInvite(
-        CODE,
+        code = CODE,
         memberCode = MEMBER_CODE,
         inviterCode = INVITER_CODE,
     )
@@ -1893,7 +1924,11 @@ class JoinInviteViewModelTest {
             getInvite = GetInviteUseCase(invites),
             joinGroup = JoinGroup { joined, choice ->
                 joinCalls++
-                invites.joinGroup(joined.code, choice, AvatarColor.default)
+                invites.joinGroup(
+                    code = joined.code,
+                    choice = choice,
+                    avatarColor = AvatarColor.default,
+                )
             },
             observeGroup = ObserveGroupUseCase(groups),
             syncNow = SyncNow {

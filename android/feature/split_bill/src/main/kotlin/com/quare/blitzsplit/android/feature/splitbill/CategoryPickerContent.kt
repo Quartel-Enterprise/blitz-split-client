@@ -427,7 +427,7 @@ private fun CategoryResultsList(
         )
     }) {
         Icon(
-            Icons.Outlined.Add,
+            imageVector = Icons.Outlined.Add,
             contentDescription = null,
             modifier = Modifier.size(18.dp),
         )
@@ -509,7 +509,7 @@ private fun NoCategoryFoundContent(
             )
         }) {
             Icon(
-                Icons.Outlined.Add,
+                imageVector = Icons.Outlined.Add,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )

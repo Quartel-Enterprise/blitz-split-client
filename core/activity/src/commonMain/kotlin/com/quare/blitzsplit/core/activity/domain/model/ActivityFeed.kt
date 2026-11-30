@@ -17,5 +17,9 @@ data class ActivityFeed(
     val unreadCount: Int
         get() = events.count(::isUnread)
 
-    fun isUnread(event: ActivityEvent): Boolean = readState.isUnread(event, myUserId, inAppTypes)
+    fun isUnread(event: ActivityEvent): Boolean = readState.isUnread(
+        event = event,
+        myUserId = myUserId,
+        inAppTypes = inAppTypes,
+    )
 }

@@ -20,6 +20,7 @@ object WatchConnectedNotice {
     private const val CHANNEL_ID = "watch"
     private const val NOTIFICATION_ID = 15_15
 
+    @Suppress("ktlint:quare:named-arguments-required")
     @SuppressLint("MissingPermission") // Why: canPostNotifications() checks it, on the versions that have it.
     fun show(
         context: Context,
@@ -49,6 +50,7 @@ object WatchConnectedNotice {
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
     }
 
+    @Suppress("ktlint:quare:named-arguments-required")
     private fun createChannel(context: Context) {
         val channel = NotificationChannel(
             CHANNEL_ID,

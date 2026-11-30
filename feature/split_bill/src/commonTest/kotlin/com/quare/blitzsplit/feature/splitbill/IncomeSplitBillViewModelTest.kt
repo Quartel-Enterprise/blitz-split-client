@@ -215,8 +215,16 @@ class IncomeSplitBillViewModelTest {
             assertEquals(SplitMode.PERCENT, saved.splitMode)
             assertEquals(
                 listOf(
-                    ExpenseShare(PIERRE, 9_000L, weight = 75L),
-                    ExpenseShare(ANA, 3_000L, weight = 25L),
+                    ExpenseShare(
+                        memberId = PIERRE,
+                        amountMinor = 9_000L,
+                        weight = 75L,
+                    ),
+                    ExpenseShare(
+                        memberId = ANA,
+                        amountMinor = 3_000L,
+                        weight = 25L,
+                    ),
                 ),
                 saved.shares,
             )
@@ -341,7 +349,12 @@ class IncomeSplitBillViewModelTest {
 
             // Then
             assertEquals(
-                GROUP_ID to GroupDefaultSplit(DefaultSplitMode.INCOME, mapOf(PIERRE to 75L, ANA to 25L), emptyList()),
+                GROUP_ID to
+                    GroupDefaultSplit(
+                        mode = DefaultSplitMode.INCOME,
+                        weights = mapOf(PIERRE to 75L, ANA to 25L),
+                        exceptions = emptyList(),
+                    ),
                 groups.savedDefaultSplits.single(),
             )
             assertEquals(
@@ -367,7 +380,12 @@ class IncomeSplitBillViewModelTest {
 
             // Then
             assertEquals(
-                GROUP_ID to GroupDefaultSplit(DefaultSplitMode.INCOME, mapOf(PIERRE to 100L, ANA to 0L), emptyList()),
+                GROUP_ID to
+                    GroupDefaultSplit(
+                        mode = DefaultSplitMode.INCOME,
+                        weights = mapOf(PIERRE to 100L, ANA to 0L),
+                        exceptions = emptyList(),
+                    ),
                 groups.savedDefaultSplits.single(),
             )
             assertEquals(mapOf(PIERRE to 900_000L, ANA to 0L), incomes.savedIncomes.single().second)
@@ -394,9 +412,9 @@ class IncomeSplitBillViewModelTest {
                 GROUP_ID to threeToOne.copy(
                     exceptions = listOf(
                         CategorySplit(
-                            AppCategory.FOOD_MARKET.key,
-                            DefaultSplitMode.PERCENT,
-                            mapOf(PIERRE to 75L, ANA to 25L),
+                            categoryId = AppCategory.FOOD_MARKET.key,
+                            mode = DefaultSplitMode.PERCENT,
+                            weights = mapOf(PIERRE to 75L, ANA to 25L),
                         ),
                     ),
                 ),
@@ -495,7 +513,12 @@ class IncomeSplitBillViewModelTest {
 
             // Then
             assertEquals(
-                GROUP_ID to GroupDefaultSplit(DefaultSplitMode.INCOME, mapOf(PIERRE to 60L, ANA to 40L), emptyList()),
+                GROUP_ID to
+                    GroupDefaultSplit(
+                        mode = DefaultSplitMode.INCOME,
+                        weights = mapOf(PIERRE to 60L, ANA to 40L),
+                        exceptions = emptyList(),
+                    ),
                 groups.savedDefaultSplits.single(),
             )
             assertEquals(mapOf(PIERRE to 900_000L, ANA to 600_000L), incomes.savedIncomes.single().second)
@@ -694,7 +717,7 @@ class IncomeSplitBillViewModelTest {
         incomes = FakeGroupIncomeRepository(initialIncomes = mapOf(GROUP_ID to storedIncomes))
         expenses = FakeExpenseRepository(initialExpenses = listOf(bill))
         val route = Route.SplitBill(
-            GROUP_ID,
+            groupId = GROUP_ID,
             expenseId = expenseId,
             picksGroupFirst = false,
             scansReceipt = false,
@@ -703,7 +726,7 @@ class IncomeSplitBillViewModelTest {
         val navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,

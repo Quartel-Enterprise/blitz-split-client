@@ -123,7 +123,15 @@ class MembersViewModel(
             observeExpenses(route.groupId),
             observeSettlements(route.groupId),
         ) { group, expenses, settlements ->
-            this.balances = group?.let { GroupBalances.getByCurrency(it, expenses, settlements) }.orEmpty()
+            this.balances =
+                group
+                    ?.let {
+                        GroupBalances.getByCurrency(
+                            group = it,
+                            expenses = expenses,
+                            settlements = settlements,
+                        )
+                    }.orEmpty()
             this.expenses = expenses
             if (group != null) show(group)
         }.launchIn(viewModelScope)
@@ -226,7 +234,13 @@ class MembersViewModel(
         shownGroup = group
         groupMembers = group.members
         val inviterCode = group.members.firstOrNull { it.isMe }?.inviteCode
-        val members = group.members.map { toMembersMember(it, group, inviterCode) }
+        val members = group.members.map {
+            toMembersMember(
+                member = it,
+                group = group,
+                inviterCode = inviterCode,
+            )
+        }
         uiState.update { state ->
             state.copy(
                 groupName = group.name,

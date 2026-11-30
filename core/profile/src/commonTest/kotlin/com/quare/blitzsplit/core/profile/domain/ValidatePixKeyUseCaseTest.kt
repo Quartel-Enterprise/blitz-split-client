@@ -19,7 +19,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "123.456.789-09"
 
         // When
-        val result = useCase(PaymentKeyType.CPF, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.CPF,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("12345678909", PaymentKeyFormat.CPF), result)
@@ -31,7 +35,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "12345678909"
 
         // When
-        val result = useCase(PaymentKeyType.CPF, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.CPF,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("12345678909", PaymentKeyFormat.CPF), result)
@@ -43,7 +51,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "123.456.789-00"
 
         // When
-        val result = useCase(PaymentKeyType.CPF, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.CPF,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_CPF), result)
@@ -55,7 +67,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "111.111.111-11"
 
         // When
-        val result = useCase(PaymentKeyType.CPF, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.CPF,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_CPF), result)
@@ -67,7 +83,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "123.456.789-0"
 
         // When
-        val result = useCase(PaymentKeyType.CPF, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.CPF,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_CPF), result)
@@ -79,7 +99,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "123.456.789-09a"
 
         // When
-        val result = useCase(PaymentKeyType.CPF, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.CPF,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_CPF), result)
@@ -91,7 +115,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "11912345678"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("+5511912345678", PaymentKeyFormat.PHONE), result)
@@ -103,7 +131,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "+55 11 91234-5678"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("+5511912345678", PaymentKeyFormat.PHONE), result)
@@ -115,7 +147,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "5511912345678"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("+5511912345678", PaymentKeyFormat.PHONE), result)
@@ -127,7 +163,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "55 91234-5678"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("+5555912345678", PaymentKeyFormat.PHONE), result)
@@ -139,7 +179,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "+55 (55) 91234-5678"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("+5555912345678", PaymentKeyFormat.PHONE), result)
@@ -151,7 +195,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "20912345678"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_PHONE), result)
@@ -163,7 +211,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "1131234567"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_PHONE), result)
@@ -175,7 +227,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "11812345678"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_PHONE), result)
@@ -187,7 +243,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "+55 11 91234-567"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_PHONE), result)
@@ -199,7 +259,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "+7 495 123-45-67"
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_PHONE), result)
@@ -211,7 +275,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "Pierre.Vieira@Email.com"
 
         // When
-        val result = useCase(PaymentKeyType.EMAIL, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.EMAIL,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("pierre.vieira@email.com", PaymentKeyFormat.EMAIL), result)
@@ -223,7 +291,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "pierre@email"
 
         // When
-        val result = useCase(PaymentKeyType.EMAIL, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.EMAIL,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_EMAIL), result)
@@ -235,7 +307,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "@email.com"
 
         // When
-        val result = useCase(PaymentKeyType.EMAIL, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.EMAIL,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_EMAIL), result)
@@ -247,7 +323,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "a".repeat(67) + "@email.com"
 
         // When
-        val result = useCase(PaymentKeyType.EMAIL, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.EMAIL,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(input, PaymentKeyFormat.EMAIL), result)
@@ -259,7 +339,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "a".repeat(68) + "@email.com"
 
         // When
-        val result = useCase(PaymentKeyType.EMAIL, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.EMAIL,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_EMAIL), result)
@@ -271,7 +355,11 @@ class ValidatePixKeyUseCaseTest {
         val input = RANDOM_KEY
 
         // When
-        val result = useCase(PaymentKeyType.RANDOM, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.RANDOM,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(RANDOM_KEY, PaymentKeyFormat.RANDOM), result)
@@ -283,7 +371,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "123E4567E89B12D3A456426614174000"
 
         // When
-        val result = useCase(PaymentKeyType.RANDOM, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.RANDOM,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(RANDOM_KEY, PaymentKeyFormat.RANDOM), result)
@@ -295,7 +387,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "123e4567-e89b-12d3"
 
         // When
-        val result = useCase(PaymentKeyType.RANDOM, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.RANDOM,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_RANDOM), result)
@@ -307,7 +403,11 @@ class ValidatePixKeyUseCaseTest {
         val input = "123e4567-e89b-12d3-a456-42661417400g"
 
         // When
-        val result = useCase(PaymentKeyType.RANDOM, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.RANDOM,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_RANDOM), result)
@@ -319,7 +419,11 @@ class ValidatePixKeyUseCaseTest {
         val otherKeys = listOf(key(PaymentKeyType.CPF, "12345678909"))
 
         // When
-        val result = useCase(PaymentKeyType.CPF, "123.456.789-09", otherKeys)
+        val result = useCase(
+            type = PaymentKeyType.CPF,
+            input = "123.456.789-09",
+            otherKeys = otherKeys,
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.ALREADY_SAVED), result)
@@ -331,7 +435,11 @@ class ValidatePixKeyUseCaseTest {
         val otherKeys = listOf(key(PaymentKeyType.EMAIL, "pierre@email.com"))
 
         // When
-        val result = useCase(PaymentKeyType.EMAIL, "PIERRE@email.com", otherKeys)
+        val result = useCase(
+            type = PaymentKeyType.EMAIL,
+            input = "PIERRE@email.com",
+            otherKeys = otherKeys,
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.ALREADY_SAVED), result)
@@ -343,7 +451,11 @@ class ValidatePixKeyUseCaseTest {
         val otherKeys = listOf(key(PaymentKeyType.PHONE, "+5511912345678"))
 
         // When
-        val result = useCase(PaymentKeyType.PHONE, "11912345678", otherKeys)
+        val result = useCase(
+            type = PaymentKeyType.PHONE,
+            input = "11912345678",
+            otherKeys = otherKeys,
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.ALREADY_SAVED), result)
@@ -355,7 +467,11 @@ class ValidatePixKeyUseCaseTest {
         val otherKeys = listOf(key(PaymentKeyType.LIGHTNING, "pierre@email.com"))
 
         // When
-        val result = useCase(PaymentKeyType.EMAIL, "pierre@email.com", otherKeys)
+        val result = useCase(
+            type = PaymentKeyType.EMAIL,
+            input = "pierre@email.com",
+            otherKeys = otherKeys,
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("pierre@email.com", PaymentKeyFormat.EMAIL), result)
@@ -367,7 +483,11 @@ class ValidatePixKeyUseCaseTest {
         val otherKeys = listOf(key(PaymentKeyType.CPF, "52998224725"))
 
         // When
-        val result = useCase(PaymentKeyType.CPF, "123.456.789-09", otherKeys)
+        val result = useCase(
+            type = PaymentKeyType.CPF,
+            input = "123.456.789-09",
+            otherKeys = otherKeys,
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("12345678909", PaymentKeyFormat.CPF), result)
@@ -379,7 +499,11 @@ class ValidatePixKeyUseCaseTest {
         val otherKeys = listOf(key(PaymentKeyType.CPF, "12345678900"))
 
         // When
-        val result = useCase(PaymentKeyType.CPF, "12345678900", otherKeys)
+        val result = useCase(
+            type = PaymentKeyType.CPF,
+            input = "12345678900",
+            otherKeys = otherKeys,
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_CPF), result)

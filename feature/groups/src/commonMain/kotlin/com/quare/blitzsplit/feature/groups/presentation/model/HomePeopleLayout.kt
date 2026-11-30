@@ -76,16 +76,20 @@ data class HomePeopleLayout(
             val isWide = blockWidth >= WIDE_BLOCK_MIN_WIDTH
             val isFew = count <= MAX_LIST_PEOPLE
             return when {
-                isFew && isWide -> buildCardsLayout(count, count, blockWidth)
+                isFew && isWide -> buildCardsLayout(
+                    count = count,
+                    slots = count,
+                    blockWidth = blockWidth,
+                )
 
                 isFew -> buildListLayout(count, count)
 
                 isTouch -> buildCarouselLayout(count, blockWidth)
 
                 isWide -> buildCardsLayout(
-                    count,
-                    MAX_CARD_LINES * columnsOf(blockWidth),
-                    blockWidth,
+                    count = count,
+                    slots = MAX_CARD_LINES * columnsOf(blockWidth),
+                    blockWidth = blockWidth,
                     reservesTile = true,
                 )
 
@@ -97,9 +101,9 @@ data class HomePeopleLayout(
             count: Int,
             limit: Int,
         ): HomePeopleLayout = buildLayout(
-            HomePeopleMode.LIST,
-            count,
-            limit,
+            mode = HomePeopleMode.LIST,
+            count = count,
+            limit = limit,
             columns = 1,
             cardWidth = CARD_WIDTH,
         )

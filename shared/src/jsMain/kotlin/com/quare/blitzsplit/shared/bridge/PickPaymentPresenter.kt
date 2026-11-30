@@ -69,7 +69,14 @@ class PickPaymentPresenter {
         currency: String,
     ) {
         val groupCurrency = GroupCurrency.fromCode(currency)
-        viewModel.onEvent(PickPaymentUiEvent.OnPairClicked(groupId, fromMemberId, toMemberId, groupCurrency))
+        viewModel.onEvent(
+            PickPaymentUiEvent.OnPairClicked(
+                groupId = groupId,
+                fromMemberId = fromMemberId,
+                toMemberId = toMemberId,
+                currency = groupCurrency,
+            ),
+        )
     }
 
     // Why: ✕, Esc, a click outside or a swipe down.

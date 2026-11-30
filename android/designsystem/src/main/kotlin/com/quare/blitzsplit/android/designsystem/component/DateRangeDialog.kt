@@ -107,7 +107,12 @@ private fun RangeHeadlineText(
         startLabel to state.selectedStartDateMillis,
         endLabel to state.selectedEndDateMillis,
     ).joinToString { (label, millis) ->
-        "$label: ${formatter.formatDate(millis, locale, forContentDescription = true) ?: none}"
+        val formatted = formatter.formatDate(
+            dateMillis = millis,
+            locale = locale,
+            forContentDescription = true,
+        ) ?: none
+        "$label: $formatted"
     }
     FlowRow(
         modifier = Modifier

@@ -37,7 +37,11 @@ internal fun pairTargetOf(
             ),
         ),
         groupParts = emptyList(),
-        simplifiedNote = simplifiedPairNoteOrNull(route, group, balances),
+        simplifiedNote = simplifiedPairNoteOrNull(
+            route = route,
+            group = group,
+            balances = balances,
+        ),
         simplifiesDebts = group.simplifiesDebts,
         simplifyChangedByName = group.simplifyDebtsChangedBy?.let { userId ->
             group.members.firstOrNull { it.userId == userId }?.name

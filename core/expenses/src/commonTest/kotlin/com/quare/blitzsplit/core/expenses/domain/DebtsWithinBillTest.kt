@@ -30,8 +30,16 @@ class DebtsWithinBillTest {
         // Then
         assertEquals(
             listOf(
-                Debt(ANA, PIERRE, 333L),
-                Debt(BIA, PIERRE, 333L),
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 333L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 333L,
+                ),
             ),
             debts,
         )
@@ -55,9 +63,21 @@ class DebtsWithinBillTest {
         // Then
         assertEquals(
             listOf(
-                Debt(CARLA, PIERRE, 300L),
-                Debt(ANA, PIERRE, 300L),
-                Debt(BIA, PIERRE, 300L),
+                Debt(
+                    fromMemberId = CARLA,
+                    toMemberId = PIERRE,
+                    amountMinor = 300L,
+                ),
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 300L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 300L,
+                ),
             ),
             debts,
         )
@@ -82,7 +102,16 @@ class DebtsWithinBillTest {
         val debts = GroupBalances.findDebtsWithin(expense)
 
         // Then
-        assertEquals(listOf(Debt(BIA, PIERRE, 300L)), debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 300L,
+                ),
+            ),
+            debts,
+        )
     }
 
     @Test
@@ -106,8 +135,16 @@ class DebtsWithinBillTest {
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, PIERRE, 60L),
-                Debt(BIA, ANA, 40L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 60L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = ANA,
+                    amountMinor = 40L,
+                ),
             ),
             debts,
         )
@@ -130,8 +167,16 @@ class DebtsWithinBillTest {
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, PIERRE, 150L),
-                Debt(BIA, ANA, 150L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 150L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = ANA,
+                    amountMinor = 150L,
+                ),
             ),
             debts,
         )
@@ -159,9 +204,21 @@ class DebtsWithinBillTest {
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, PIERRE, 100L),
-                Debt(CARLA, PIERRE, 50L),
-                Debt(CARLA, ANA, 50L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100L,
+                ),
+                Debt(
+                    fromMemberId = CARLA,
+                    toMemberId = PIERRE,
+                    amountMinor = 50L,
+                ),
+                Debt(
+                    fromMemberId = CARLA,
+                    toMemberId = ANA,
+                    amountMinor = 50L,
+                ),
             ),
             debts,
         )
@@ -188,9 +245,21 @@ class DebtsWithinBillTest {
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, ANA, 50L),
-                Debt(BIA, EDU, 50L),
-                Debt(CARLA, EDU, 100L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = ANA,
+                    amountMinor = 50L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = EDU,
+                    amountMinor = 50L,
+                ),
+                Debt(
+                    fromMemberId = CARLA,
+                    toMemberId = EDU,
+                    amountMinor = 100L,
+                ),
             ),
             debts,
         )
@@ -217,8 +286,16 @@ class DebtsWithinBillTest {
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, PIERRE, 267L),
-                Debt(BIA, ANA, 66L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 267L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = ANA,
+                    amountMinor = 66L,
+                ),
             ),
             debts,
         )
@@ -266,8 +343,16 @@ class DebtsWithinBillTest {
         // Then
         assertEquals(
             listOf(
-                Debt(BIA, PIERRE, 2_666_666_666L),
-                Debt(BIA, ANA, 666_666_667L),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = PIERRE,
+                    amountMinor = 2_666_666_666L,
+                ),
+                Debt(
+                    fromMemberId = BIA,
+                    toMemberId = ANA,
+                    amountMinor = 666_666_667L,
+                ),
             ),
             debts,
         )

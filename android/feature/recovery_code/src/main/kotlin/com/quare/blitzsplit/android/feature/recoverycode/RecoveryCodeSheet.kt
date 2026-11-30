@@ -116,6 +116,7 @@ fun RecoveryCodeSheet(
     }
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 private fun RecoveryCodeActionsEffect(
     viewModel: RecoveryCodeViewModel,

@@ -39,12 +39,44 @@ internal fun createPreviewBillDetailState(
 ): BillDetailUiState {
     val payerId = if (isMePayer) "me" else "bruno"
     val people = listOf(
-        createPreviewRow("me", "Pierre", previewInitialsOf("Pierre"), AvatarColor.PEACH, isMe = true),
-        createPreviewRow("bruno", "Bruno", previewInitialsOf("Bruno"), AvatarColor.GREEN),
-        createPreviewRow("ana", "Ana", previewInitialsOf("Ana"), AvatarColor.BLUE),
-        createPreviewRow("carla", "Carla", previewInitialsOf("Carla"), AvatarColor.LILAC),
-        createPreviewRow("diego", "Diego", previewInitialsOf("Diego"), AvatarColor.SAND, hasJoined = false),
-        createPreviewRow("elisa", "Elisa", previewInitialsOf("Elisa"), AvatarColor.BLUE),
+        createPreviewRow(
+            id = "me",
+            name = "Pierre",
+            initials = previewInitialsOf("Pierre"),
+            color = AvatarColor.PEACH,
+            isMe = true,
+        ),
+        createPreviewRow(
+            id = "bruno",
+            name = "Bruno",
+            initials = previewInitialsOf("Bruno"),
+            color = AvatarColor.GREEN,
+        ),
+        createPreviewRow(
+            id = "ana",
+            name = "Ana",
+            initials = previewInitialsOf("Ana"),
+            color = AvatarColor.BLUE,
+        ),
+        createPreviewRow(
+            id = "carla",
+            name = "Carla",
+            initials = previewInitialsOf("Carla"),
+            color = AvatarColor.LILAC,
+        ),
+        createPreviewRow(
+            id = "diego",
+            name = "Diego",
+            initials = previewInitialsOf("Diego"),
+            color = AvatarColor.SAND,
+            hasJoined = false,
+        ),
+        createPreviewRow(
+            id = "elisa",
+            name = "Elisa",
+            initials = previewInitialsOf("Elisa"),
+            color = AvatarColor.BLUE,
+        ),
     ).map { row ->
         row.copy(
             paidMinor = PREVIEW_TOTAL_MINOR.takeIf { row.memberId == payerId },
@@ -135,17 +167,17 @@ internal fun createPreviewBillDetailState(
 // Why: the receipt the bill was read from, then Ana's two photos; previews load no image, so the placeholders show.
 private fun createPreviewAttachments(): List<BillAttachmentTile> = listOf(
     createPreviewAttachment(
-        "a1",
+        id = "a1",
         photoNumber = null,
         adderName = "Bruno",
     ),
     createPreviewAttachment(
-        "a2",
+        id = "a2",
         photoNumber = 1,
         adderName = "Ana",
     ),
     createPreviewAttachment(
-        "a3",
+        id = "a3",
         photoNumber = 2,
         adderName = "Ana",
     ),
@@ -154,7 +186,7 @@ private fun createPreviewAttachments(): List<BillAttachmentTile> = listOf(
 // Why: a photo taken offline, waiting in the queue with its bill.
 private fun createPendingPreviewAttachments(): List<BillAttachmentTile> = listOf(
     createPreviewAttachment(
-        "a1",
+        id = "a1",
         photoNumber = 1,
         adderName = "Pierre",
         isAddedByMe = true,
@@ -190,11 +222,11 @@ private fun createPreviewAttachment(
 private fun createPreviewThreads(hasQueuedReply: Boolean): List<BillCommentThread> = listOf(
     BillCommentThread(
         comment = createPreviewComment(
-            "c1",
-            "Carla",
-            previewInitialsOf("Carla"),
-            AvatarColor.LILAC,
-            "A cerveja que ficou comigo foi do Bruno, eu só tomei água.",
+            id = "c1",
+            name = "Carla",
+            initials = previewInitialsOf("Carla"),
+            color = AvatarColor.LILAC,
+            body = "A cerveja que ficou comigo foi do Bruno, eu só tomei água.",
             likers = listOf(
                 BillCommentLiker("Bruno", isMe = false),
                 BillCommentLiker("Pierre", isMe = true),
@@ -202,40 +234,40 @@ private fun createPreviewThreads(hasQueuedReply: Boolean): List<BillCommentThrea
         ),
         replies = listOf(
             createPreviewComment(
-                "c2",
-                "Bruno",
-                previewInitialsOf("Bruno"),
-                AvatarColor.GREEN,
-                "Verdade, passei para mim. Sua parte ficou R$ 98,00.",
+                id = "c2",
+                name = "Bruno",
+                initials = previewInitialsOf("Bruno"),
+                color = AvatarColor.GREEN,
+                body = "Verdade, passei para mim. Sua parte ficou R$ 98,00.",
                 isEdited = true,
             ),
             createPreviewComment(
-                "c3",
-                "Carla",
-                previewInitialsOf("Carla"),
-                AvatarColor.LILAC,
-                "Valeu, Bruno!",
+                id = "c3",
+                name = "Carla",
+                initials = previewInitialsOf("Carla"),
+                color = AvatarColor.LILAC,
+                body = "Valeu, Bruno!",
                 replyToName = "Bruno",
             ),
         ),
     ),
     BillCommentThread(
         comment = createPreviewComment(
-            "c4",
-            "Diego",
-            previewInitialsOf("Diego"),
-            AvatarColor.SAND,
-            "Pago a minha parte amanhã, Bruno.",
+            id = "c4",
+            name = "Diego",
+            initials = previewInitialsOf("Diego"),
+            color = AvatarColor.SAND,
+            body = "Pago a minha parte amanhã, Bruno.",
             viaLink = true,
         ),
         replies = if (hasQueuedReply) {
             listOf(
                 createPreviewComment(
-                    "c5",
-                    "Pierre",
-                    previewInitialsOf("Pierre"),
-                    AvatarColor.PEACH,
-                    "Pode ser no Pix.",
+                    id = "c5",
+                    name = "Pierre",
+                    initials = previewInitialsOf("Pierre"),
+                    color = AvatarColor.PEACH,
+                    body = "Pode ser no Pix.",
                     isMe = true,
                     isPending = true,
                 ),
@@ -247,20 +279,20 @@ private fun createPreviewThreads(hasQueuedReply: Boolean): List<BillCommentThrea
     // Why: a comment its author deleted, kept as "Comentário apagado" over the reply it had.
     BillCommentThread(
         comment = createPreviewComment(
-            "c6",
-            "Elisa",
-            previewInitialsOf("Elisa"),
-            AvatarColor.BLUE,
-            "",
+            id = "c6",
+            name = "Elisa",
+            initials = previewInitialsOf("Elisa"),
+            color = AvatarColor.BLUE,
+            body = "",
             isDeleted = true,
         ),
         replies = listOf(
             createPreviewComment(
-                "c7",
-                "Ana",
-                previewInitialsOf("Ana"),
-                AvatarColor.BLUE,
-                "Combinado, fica para a próxima.",
+                id = "c7",
+                name = "Ana",
+                initials = previewInitialsOf("Ana"),
+                color = AvatarColor.BLUE,
+                body = "Combinado, fica para a próxima.",
             ),
         ),
     ),
@@ -323,19 +355,19 @@ private fun createPreviewHistory(): List<BillHistoryDay> = listOf(
                         afterMode = SplitMode.AMOUNT,
                         parts = listOf(
                             BillHistoryPart(
-                                "Carla",
+                                name = "Carla",
                                 isMe = false,
                                 beforeMinor = 11_200L,
                                 afterMinor = 9_800L,
                             ),
                             BillHistoryPart(
-                                "Bruno",
+                                name = "Bruno",
                                 isMe = false,
                                 beforeMinor = 13_200L,
                                 afterMinor = 14_600L,
                             ),
                             BillHistoryPart(
-                                "Elisa",
+                                name = "Elisa",
                                 isMe = false,
                                 beforeMinor = 8_400L,
                                 afterMinor = null,
@@ -351,12 +383,22 @@ private fun createPreviewHistory(): List<BillHistoryDay> = listOf(
         dayStartMillis = PREVIEW_SPENT_AT,
         relativeDay = RelativeDay.YESTERDAY,
         entries = listOf(
-            createPreviewEntry("h3", BillHistoryKind.ATTACHMENTS_ADDED, "Ana", attachmentCount = 2),
-            createPreviewEntry("h4", BillHistoryKind.LINK_CHANGED, "Bruno", linkVisibility = BillLinkVisibility.ANYONE),
             createPreviewEntry(
-                "h5",
-                BillHistoryKind.CREATED,
-                "Bruno",
+                id = "h3",
+                kind = BillHistoryKind.ATTACHMENTS_ADDED,
+                actor = "Ana",
+                attachmentCount = 2,
+            ),
+            createPreviewEntry(
+                id = "h4",
+                kind = BillHistoryKind.LINK_CHANGED,
+                actor = "Bruno",
+                linkVisibility = BillLinkVisibility.ANYONE,
+            ),
+            createPreviewEntry(
+                id = "h5",
+                kind = BillHistoryKind.CREATED,
+                actor = "Bruno",
                 splitMode = SplitMode.AMOUNT,
                 sharesCount = 6,
             ),

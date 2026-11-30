@@ -91,16 +91,21 @@ data class GroupExport(
                     method = it.method,
                 )
             }
-            val balances = GroupBalances.getByCurrency(group, expenses, settlements).map { (currency, pairs) ->
-                ExportCurrencyBalances(
-                    currency = currency,
-                    // Why: every member of the group, settled ones at zero, and whoever left only while not settled.
-                    members = members.mapNotNull { member ->
-                        val net = pairs.balanceOf(member.id).netMinor
-                        if (member.id !in currentIds && net == 0L) null else ExportAmount(member.id, net)
-                    },
-                )
-            }
+            val balances = GroupBalances
+                .getByCurrency(
+                    group = group,
+                    expenses = expenses,
+                    settlements = settlements,
+                ).map { (currency, pairs) ->
+                    ExportCurrencyBalances(
+                        currency = currency,
+                        // Why: every member of the group, settled ones at zero, and whoever left only while not settled.
+                        members = members.mapNotNull { member ->
+                            val net = pairs.balanceOf(member.id).netMinor
+                            if (member.id !in currentIds && net == 0L) null else ExportAmount(member.id, net)
+                        },
+                    )
+                }
             return GroupExport(
                 groupName = group.name,
                 exportedOn = SpentDay.dateOf(nowMillis, timeZone),

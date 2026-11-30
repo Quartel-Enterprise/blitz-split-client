@@ -274,7 +274,7 @@ private fun JoinWithLinkPreviewContent(state: JoinWithLinkUiState) {
 private fun JoinWithLinkContentPreview() {
     JoinWithLinkPreviewContent(
         createPreviewState(
-            CameraAccess.GRANTED,
+            cameraAccess = CameraAccess.GRANTED,
             link = "",
             isLinkInvalid = false,
             isQrInvalid = false,
@@ -287,7 +287,7 @@ private fun JoinWithLinkContentPreview() {
 private fun JoinWithLinkPromptPreview() {
     JoinWithLinkPreviewContent(
         createPreviewState(
-            CameraAccess.NOT_REQUESTED,
+            cameraAccess = CameraAccess.NOT_REQUESTED,
             link = "",
             isLinkInvalid = false,
             isQrInvalid = false,
@@ -300,7 +300,7 @@ private fun JoinWithLinkPromptPreview() {
 private fun JoinWithLinkInvalidQrPreview() {
     JoinWithLinkPreviewContent(
         createPreviewState(
-            CameraAccess.GRANTED,
+            cameraAccess = CameraAccess.GRANTED,
             link = "",
             isLinkInvalid = false,
             isQrInvalid = true,
@@ -313,7 +313,7 @@ private fun JoinWithLinkInvalidQrPreview() {
 private fun JoinWithLinkDeniedPreview() {
     JoinWithLinkPreviewContent(
         createPreviewState(
-            CameraAccess.DENIED,
+            cameraAccess = CameraAccess.DENIED,
             link = "blitzsplit.com/g/7Hk2",
             isLinkInvalid = true,
             isQrInvalid = false,

@@ -35,12 +35,16 @@ internal object LegalInlineParser {
     ): List<LegalSpan> = buildList {
         var rest = 0
         TOKEN.findAll(text).forEach { match ->
-            addPlain(text.substring(rest, match.range.first), isBold, link)
+            addPlain(
+                text = text.substring(rest, match.range.first),
+                isBold = isBold,
+                link = link,
+            )
             val groups = match.groupValues
             when {
                 groups[BOLD_GROUP].isNotEmpty() -> addAll(
                     parseSpans(
-                        groups[BOLD_GROUP],
+                        text = groups[BOLD_GROUP],
                         isBold = true,
                         link = link,
                     ),
@@ -48,7 +52,7 @@ internal object LegalInlineParser {
 
                 groups[LINK_TEXT_GROUP].isNotEmpty() -> addAll(
                     parseSpans(
-                        groups[LINK_TEXT_GROUP],
+                        text = groups[LINK_TEXT_GROUP],
                         isBold = isBold,
                         link =
                             link ?: toLink(groups[LINK_ADDRESS_GROUP]),
@@ -57,7 +61,7 @@ internal object LegalInlineParser {
 
                 else -> addAll(
                     parseSpans(
-                        groups[MARK_GROUP],
+                        text = groups[MARK_GROUP],
                         isBold = isBold,
                         link = link,
                     ),
@@ -65,7 +69,11 @@ internal object LegalInlineParser {
             }
             rest = match.range.last + 1
         }
-        addPlain(text.substring(rest), isBold, link)
+        addPlain(
+            text = text.substring(rest),
+            isBold = isBold,
+            link = link,
+        )
     }
 
     private fun MutableList<LegalSpan>.addPlain(

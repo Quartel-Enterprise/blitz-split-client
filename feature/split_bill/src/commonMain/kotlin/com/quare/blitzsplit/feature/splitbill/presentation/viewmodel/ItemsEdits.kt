@@ -122,7 +122,13 @@ internal fun itemEditorOf(
                 person = person,
                 isIncluded = value > 0,
                 count = if (mode == ItemSplitMode.UNITS || mode == ItemSplitMode.SHARES) value else 0L,
-                valueText = valueTextOf(mode, value, currency, showsSats, decimalSeparator),
+                valueText = valueTextOf(
+                    mode = mode,
+                    value = value,
+                    currency = currency,
+                    showsSats = showsSats,
+                    decimalSeparator = decimalSeparator,
+                ),
             )
         },
         lastEditedMemberId = null,
@@ -153,9 +159,24 @@ internal fun ItemEditor.toMode(
     }
     val values: Map<String, Long> = when (mode) {
         ItemSplitMode.EQUAL, ItemSplitMode.SHARES -> equal.associate { it.memberId to it.value }
-        ItemSplitMode.UNITS -> splitEvenlyAmong(quantity, equal, payerIds)
-        ItemSplitMode.AMOUNT -> splitEvenlyAmong(totalMinor, equal, payerIds)
-        ItemSplitMode.PERCENT -> splitEvenlyAmong(BillSplit.FULL_PERCENT, equal, payerIds)
+
+        ItemSplitMode.UNITS -> splitEvenlyAmong(
+            total = quantity,
+            entries = equal,
+            payerIds = payerIds,
+        )
+
+        ItemSplitMode.AMOUNT -> splitEvenlyAmong(
+            total = totalMinor,
+            entries = equal,
+            payerIds = payerIds,
+        )
+
+        ItemSplitMode.PERCENT -> splitEvenlyAmong(
+            total = BillSplit.FULL_PERCENT,
+            entries = equal,
+            payerIds = payerIds,
+        )
     }
     return copy(
         mode = mode,
@@ -165,7 +186,13 @@ internal fun ItemEditor.toMode(
         row.copy(
             isIncluded = row.person.id in inItem,
             count = if (mode == ItemSplitMode.UNITS || mode == ItemSplitMode.SHARES) value else row.count,
-            valueText = valueTextOf(mode, value, currency, showsSats, decimalSeparator),
+            valueText = valueTextOf(
+                mode = mode,
+                value = value,
+                currency = currency,
+                showsSats = showsSats,
+                decimalSeparator = decimalSeparator,
+            ),
         )
     }
 }
@@ -195,7 +222,15 @@ internal fun ItemEditor.withTotal(
             payerIds = payerIds,
         ).associate { it.memberId to it.value }
     return changed.withRows { row ->
-        row.copy(valueText = valueTextOf(mode, scaled[row.person.id] ?: 0L, currency, showsSats, decimalSeparator))
+        row.copy(
+            valueText = valueTextOf(
+                mode = mode,
+                value = scaled[row.person.id] ?: 0L,
+                currency = currency,
+                showsSats = showsSats,
+                decimalSeparator = decimalSeparator,
+            ),
+        )
     }
 }
 

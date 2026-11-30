@@ -395,9 +395,9 @@ class GroupDetailReminderViewModelTest {
         }
 
     private val route = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
-        GroupTab.EXPENSES,
+        tab = GroupTab.EXPENSES,
         isOverBill = false,
     )
 
@@ -408,13 +408,17 @@ class GroupDetailReminderViewModelTest {
     private val paidAt = Instant.parse("2026-10-30T13:00:00Z").toEpochMilliseconds()
 
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -441,12 +445,12 @@ class GroupDetailReminderViewModelTest {
 
     // Why: Bruno paid 80 split in halves with this device's user, who owes him 40.
     private val iOweBruno = bill(
-        "lodge",
+        id = "lodge",
         paidBy = BRUNO,
         sharedWith = PIERRE,
     )
     private val brunoOwesMe = bill(
-        "dinner",
+        id = "dinner",
         paidBy = PIERRE,
         sharedWith = BRUNO,
     )
@@ -537,8 +541,16 @@ class GroupDetailReminderViewModelTest {
             ),
             billMenuUseCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
-                deleteExpense = DeleteExpenseUseCase(expenses, deletedBills, currentTimeMillis = { deviceNowMillis }),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
+                deleteExpense = DeleteExpenseUseCase(
+                    repository = expenses,
+                    deletedBills = deletedBills,
+                    currentTimeMillis = { deviceNowMillis },
+                ),
             ),
             observeDeletedBillNotice = ObserveDeletedBillNoticeUseCase(deletedBills),
             observeAddPersonRequest = ObserveAddPersonRequest { flowOf(null) },

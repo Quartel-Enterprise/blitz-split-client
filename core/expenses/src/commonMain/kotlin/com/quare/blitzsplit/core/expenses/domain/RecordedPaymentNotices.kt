@@ -38,7 +38,13 @@ class RecordedPaymentNotices(
             backStack = backStack,
             isLoaded = isLoaded,
             isOnTop = isOnTop,
-            noticeOf = { settlement -> PaymentNotice.of(settlement, meId(), nameOf) },
+            noticeOf = { settlement ->
+                PaymentNotice.of(
+                    settlement = settlement,
+                    meId = meId(),
+                    nameOf = nameOf,
+                )
+            },
             show = show,
         )
     }

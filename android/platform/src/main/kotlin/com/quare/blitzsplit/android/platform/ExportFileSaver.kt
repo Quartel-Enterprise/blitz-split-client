@@ -27,6 +27,7 @@ private const val EXPORT_MIME_TYPE = "application/json"
  * Why: "Exportar meus dados" hands the JSON to the system's save sheet (Storage Access Framework), so the
  * person picks where it goes (Downloads, Drive) and the app needs no storage permission.
  */
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 fun rememberExportFileSaver(): (json: String) -> Unit {
     val resources = LocalResources.current

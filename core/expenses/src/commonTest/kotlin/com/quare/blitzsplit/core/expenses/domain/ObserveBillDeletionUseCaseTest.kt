@@ -221,7 +221,11 @@ class ObserveBillDeletionUseCaseTest {
     }
 
     private val ana = member(ANA, "Ana")
-    private val pierre = member(PIERRE, "Pierre", isMe = true)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        isMe = true,
+    )
     private val bruno = member(BRUNO, "Bruno")
 
     private val trip = Group(
@@ -324,7 +328,11 @@ class ObserveBillDeletionUseCaseTest {
         groups = FakeGroupRepository(initialGroups = storedGroups)
         expenses = FakeExpenseRepository(initialExpenses = storedExpenses)
         settlements = FakeSettlementRepository(initialSettlements = storedSettlements)
-        useCase = ObserveBillDeletionUseCase(groups, expenses, settlements)
+        useCase = ObserveBillDeletionUseCase(
+            groups = groups,
+            expenses = expenses,
+            settlements = settlements,
+        )
     }
 
     private companion object {

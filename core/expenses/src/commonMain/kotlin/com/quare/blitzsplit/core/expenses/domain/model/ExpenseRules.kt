@@ -64,7 +64,12 @@ object ExpenseRules {
         payers: List<ExpensePayer>,
         shares: List<ExpenseShare>,
         items: BillItems?,
-    ): Boolean = areItemsValid(splitMode, payers, shares, items) &&
+    ): Boolean = areItemsValid(
+        splitMode = splitMode,
+        payers = payers,
+        shares = shares,
+        items = items,
+    ) &&
         payers.isNotEmpty() &&
         shares.isNotEmpty() &&
         payers.distinctBy { it.memberId }.size == payers.size &&

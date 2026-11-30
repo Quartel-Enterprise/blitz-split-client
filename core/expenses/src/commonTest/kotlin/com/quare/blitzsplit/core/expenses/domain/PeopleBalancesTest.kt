@@ -29,14 +29,49 @@ class PeopleBalancesTest {
     fun `GIVEN someone who owes you in one group and whom you owe in another WHEN netting THEN shows them once`() {
         // Given
         val groups = listOf(
-            group("floripa", "Viagem Floripa", me, carla),
-            group("ape", "Apê 302", me, carla),
-            group("churrasco", "Churrasco de sábado", me, carla),
+            group(
+                id = "floripa",
+                name = "Viagem Floripa",
+                members = arrayOf(me, carla),
+            ),
+            group(
+                id = "ape",
+                name = "Apê 302",
+                members = arrayOf(me, carla),
+            ),
+            group(
+                id = "churrasco",
+                name = "Churrasco de sábado",
+                members = arrayOf(me, carla),
+            ),
         )
         val money = mapOf(
-            "floripa" to moneyOf(owes("floripa", carla.id, me.id, 9_840L)),
-            "ape" to moneyOf(owes("ape", me.id, carla.id, 9_800L)),
-            "churrasco" to moneyOf(owes("churrasco", carla.id, me.id, 3_250L)),
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 9_840L,
+                    ),
+                ),
+            "ape" to moneyOf(
+                owes(
+                    groupId = "ape",
+                    fromMemberId = me.id,
+                    toMemberId = carla.id,
+                    amountMinor = 9_800L,
+                ),
+            ),
+            "churrasco" to
+                moneyOf(
+                    owes(
+                        groupId = "churrasco",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 3_250L,
+                    ),
+                ),
         )
 
         // When
@@ -58,19 +93,53 @@ class PeopleBalancesTest {
         val picked = ProfilePhoto.Pending(byteArrayOf(1, 2, 3))
         val groups = listOf(
             group(
-                "floripa",
-                "Viagem Floripa",
-                me,
-                carla,
+                id = "floripa",
+                name = "Viagem Floripa",
+                members = arrayOf(
+                    me,
+                    carla,
+                ),
                 photo = ProfilePhoto.Remote("https://example.com/floripa.jpg"),
             ),
-            group("ape", "Apê 302", me, carla),
-            group("churrasco", "Churrasco de sábado", me, carla, photo = picked),
+            group(
+                id = "ape",
+                name = "Apê 302",
+                members = arrayOf(me, carla),
+            ),
+            group(
+                id = "churrasco",
+                name = "Churrasco de sábado",
+                members = arrayOf(me, carla),
+                photo = picked,
+            ),
         )
         val money = mapOf(
-            "floripa" to moneyOf(owes("floripa", carla.id, me.id, 9_840L)),
-            "ape" to moneyOf(owes("ape", me.id, carla.id, 9_800L)),
-            "churrasco" to moneyOf(owes("churrasco", carla.id, me.id, 3_250L)),
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 9_840L,
+                    ),
+                ),
+            "ape" to moneyOf(
+                owes(
+                    groupId = "ape",
+                    fromMemberId = me.id,
+                    toMemberId = carla.id,
+                    amountMinor = 9_800L,
+                ),
+            ),
+            "churrasco" to
+                moneyOf(
+                    owes(
+                        groupId = "churrasco",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 3_250L,
+                    ),
+                ),
         )
 
         // When
@@ -86,10 +155,37 @@ class PeopleBalancesTest {
     @Test
     fun `GIVEN someone across groups WHEN settling up THEN each group pays the way its pair owes`() {
         // Given
-        val groups = listOf(group("floripa", "Viagem Floripa", me, carla), group("ape", "Apê 302", me, carla))
+        val groups =
+            listOf(
+                group(
+                    id = "floripa",
+                    name = "Viagem Floripa",
+                    members = arrayOf(me, carla),
+                ),
+                group(
+                    id = "ape",
+                    name = "Apê 302",
+                    members = arrayOf(me, carla),
+                ),
+            )
         val money = mapOf(
-            "floripa" to moneyOf(owes("floripa", carla.id, me.id, 9_840L)),
-            "ape" to moneyOf(owes("ape", me.id, carla.id, 9_800L)),
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 9_840L,
+                    ),
+                ),
+            "ape" to moneyOf(
+                owes(
+                    groupId = "ape",
+                    fromMemberId = me.id,
+                    toMemberId = carla.id,
+                    amountMinor = 9_800L,
+                ),
+            ),
         )
 
         // When
@@ -103,14 +199,14 @@ class PeopleBalancesTest {
         assertEquals(
             listOf(
                 SettlementLeg(
-                    "floripa",
+                    groupId = "floripa",
                     fromMemberId = carla.id,
                     toMemberId = me.id,
                     currency = GroupCurrency.BRL,
                     amountMinor = 9_840L,
                 ),
                 SettlementLeg(
-                    "ape",
+                    groupId = "ape",
                     fromMemberId = me.id,
                     toMemberId = carla.id,
                     currency = GroupCurrency.BRL,
@@ -124,11 +220,31 @@ class PeopleBalancesTest {
     @Test
     fun `GIVEN a payment recorded WHEN netting THEN counts what is still open`() {
         // Given
-        val groups = listOf(group("floripa", "Viagem Floripa", me, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                name = "Viagem Floripa",
+                members = arrayOf(me, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to GroupMoney(
-                expenses = listOf(owes("floripa", carla.id, me.id, 9_840L)),
-                settlements = listOf(paid("floripa", carla.id, me.id, 4_000L)),
+                expenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 9_840L,
+                    ),
+                ),
+                settlements = listOf(
+                    paid(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 4_000L,
+                    ),
+                ),
                 pendingDeletionCount = 0,
             ),
         )
@@ -145,10 +261,38 @@ class PeopleBalancesTest {
         // Given
         val diegoHere = member("d1", "Diego")
         val diegoThere = member("d2", " diego ")
-        val groups = listOf(group("churrasco", "Churrasco", me, diegoHere), group("futebol", "Futebol", me, diegoThere))
+        val groups =
+            listOf(
+                group(
+                    id = "churrasco",
+                    name = "Churrasco",
+                    members = arrayOf(me, diegoHere),
+                ),
+                group(
+                    id = "futebol",
+                    name = "Futebol",
+                    members = arrayOf(me, diegoThere),
+                ),
+            )
         val money = mapOf(
-            "churrasco" to moneyOf(owes("churrasco", diegoHere.id, me.id, 4_500L)),
-            "futebol" to moneyOf(owes("futebol", diegoThere.id, me.id, 1_000L)),
+            "churrasco" to
+                moneyOf(
+                    owes(
+                        groupId = "churrasco",
+                        fromMemberId = diegoHere.id,
+                        toMemberId = me.id,
+                        amountMinor = 4_500L,
+                    ),
+                ),
+            "futebol" to
+                moneyOf(
+                    owes(
+                        groupId = "futebol",
+                        fromMemberId = diegoThere.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
         )
 
         // When
@@ -166,10 +310,38 @@ class PeopleBalancesTest {
     fun `GIVEN someone who joined and a name nobody joined as WHEN they share a name THEN they stay apart`() {
         // Given
         val anaGuest = member("a2", "Ana")
-        val groups = listOf(group("floripa", "Floripa", me, ana), group("ape", "Apê", me, anaGuest))
+        val groups =
+            listOf(
+                group(
+                    id = "floripa",
+                    name = "Floripa",
+                    members = arrayOf(me, ana),
+                ),
+                group(
+                    id = "ape",
+                    name = "Apê",
+                    members = arrayOf(me, anaGuest),
+                ),
+            )
         val money = mapOf(
-            "floripa" to moneyOf(owes("floripa", ana.id, me.id, 2_000L)),
-            "ape" to moneyOf(owes("ape", anaGuest.id, me.id, 1_000L)),
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 2_000L,
+                    ),
+                ),
+            "ape" to
+                moneyOf(
+                    owes(
+                        groupId = "ape",
+                        fromMemberId = anaGuest.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
         )
 
         // When
@@ -182,8 +354,24 @@ class PeopleBalancesTest {
     @Test
     fun `GIVEN a debt with someone no longer in the group WHEN netting THEN shows them nameless on their own`() {
         // Given
-        val groups = listOf(group("floripa", "Floripa", me))
-        val money = mapOf("floripa" to moneyOf(owes("floripa", "gone-member", me.id, 1_500L)))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                name = "Floripa",
+                members = arrayOf(me),
+            ),
+        )
+        val money = mapOf(
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = "gone-member",
+                        toMemberId = me.id,
+                        amountMinor = 1_500L,
+                    ),
+                ),
+        )
 
         // When
         val person = PeopleBalances.of(groups, money).people.single()
@@ -198,10 +386,37 @@ class PeopleBalancesTest {
     @Test
     fun `GIVEN groups that offset each other to zero WHEN netting THEN the person is not listed`() {
         // Given
-        val groups = listOf(group("floripa", "Floripa", me, carla), group("ape", "Apê", me, carla))
+        val groups =
+            listOf(
+                group(
+                    id = "floripa",
+                    name = "Floripa",
+                    members = arrayOf(me, carla),
+                ),
+                group(
+                    id = "ape",
+                    name = "Apê",
+                    members = arrayOf(me, carla),
+                ),
+            )
         val money = mapOf(
-            "floripa" to moneyOf(owes("floripa", carla.id, me.id, 2_000L)),
-            "ape" to moneyOf(owes("ape", me.id, carla.id, 2_000L)),
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 2_000L,
+                    ),
+                ),
+            "ape" to moneyOf(
+                owes(
+                    groupId = "ape",
+                    fromMemberId = me.id,
+                    toMemberId = carla.id,
+                    amountMinor = 2_000L,
+                ),
+            ),
         )
 
         // When
@@ -214,8 +429,24 @@ class PeopleBalancesTest {
     @Test
     fun `GIVEN debts between other members WHEN netting THEN only your pairs count`() {
         // Given
-        val groups = listOf(group("floripa", "Floripa", me, ana, carla))
-        val money = mapOf("floripa" to moneyOf(owes("floripa", ana.id, carla.id, 2_000L)))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                name = "Floripa",
+                members = arrayOf(me, ana, carla),
+            ),
+        )
+        val money = mapOf(
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = ana.id,
+                        toMemberId = carla.id,
+                        amountMinor = 2_000L,
+                    ),
+                ),
+        )
 
         // When
         val people = PeopleBalances.of(groups, money).people
@@ -227,13 +458,37 @@ class PeopleBalancesTest {
     @Test
     fun `GIVEN several people WHEN listing THEN the largest net comes first whichever its direction`() {
         // Given
-        val groups = listOf(group("floripa", "Floripa", me, ana, carla, bruno))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                name = "Floripa",
+                members = arrayOf(me, ana, carla, bruno),
+            ),
+        )
         val money = mapOf(
             "floripa" to GroupMoney(
                 expenses = listOf(
-                    owes("floripa", ana.id, me.id, 1_000L, id = "e1"),
-                    owes("floripa", me.id, bruno.id, 5_000L, id = "e2"),
-                    owes("floripa", carla.id, me.id, 3_000L, id = "e3"),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                        id = "e1",
+                    ),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = me.id,
+                        toMemberId = bruno.id,
+                        amountMinor = 5_000L,
+                        id = "e2",
+                    ),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 3_000L,
+                        id = "e3",
+                    ),
                 ),
                 settlements = emptyList(),
                 pendingDeletionCount = 0,
@@ -251,14 +506,51 @@ class PeopleBalancesTest {
     fun `GIVEN groups in two currencies WHEN netting THEN each currency has its own row and total`() {
         // Given
         val groups = listOf(
-            group("floripa", "Floripa", me, carla),
-            group("ape", "Apê", me, carla),
-            group("lisboa", "Lisboa", me, carla, currency = GroupCurrency.EUR),
+            group(
+                id = "floripa",
+                name = "Floripa",
+                members = arrayOf(me, carla),
+            ),
+            group(
+                id = "ape",
+                name = "Apê",
+                members = arrayOf(me, carla),
+            ),
+            group(
+                id = "lisboa",
+                name = "Lisboa",
+                members = arrayOf(me, carla),
+                currency = GroupCurrency.EUR,
+            ),
         )
         val money = mapOf(
-            "floripa" to moneyOf(owes("floripa", carla.id, me.id, 1_000L)),
-            "ape" to moneyOf(owes("ape", me.id, ana.id, 0L)),
-            "lisboa" to moneyOf(owes("lisboa", me.id, carla.id, 700L, currency = GroupCurrency.EUR)),
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
+            "ape" to moneyOf(
+                owes(
+                    groupId = "ape",
+                    fromMemberId = me.id,
+                    toMemberId = ana.id,
+                    amountMinor = 0L,
+                ),
+            ),
+            "lisboa" to
+                moneyOf(
+                    owes(
+                        groupId = "lisboa",
+                        fromMemberId = me.id,
+                        toMemberId = carla.id,
+                        amountMinor = 700L,
+                        currency = GroupCurrency.EUR,
+                    ),
+                ),
         )
 
         // When
@@ -270,7 +562,7 @@ class PeopleBalancesTest {
         assertEquals(
             listOf(
                 PeopleTotal(
-                    GroupCurrency.BRL,
+                    currency = GroupCurrency.BRL,
                     netMinor = 1_000L,
                     toReceiveMinor = 1_000L,
                     toPayMinor = 0L,
@@ -278,7 +570,7 @@ class PeopleBalancesTest {
                     toPayCount = 0,
                 ),
                 PeopleTotal(
-                    GroupCurrency.EUR,
+                    currency = GroupCurrency.EUR,
                     netMinor = -700L,
                     toReceiveMinor = 0L,
                     toPayMinor = 700L,
@@ -294,13 +586,37 @@ class PeopleBalancesTest {
     @Test
     fun `GIVEN people you owe and people who owe you WHEN totalling THEN the net is what the groups add up to`() {
         // Given
-        val groups = listOf(group("floripa", "Floripa", me, ana, bruno, carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                name = "Floripa",
+                members = arrayOf(me, ana, bruno, carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to GroupMoney(
                 expenses = listOf(
-                    owes("floripa", me.id, bruno.id, 12_600L, id = "e1"),
-                    owes("floripa", ana.id, me.id, 16_230L, id = "e2"),
-                    owes("floripa", carla.id, me.id, 3_290L, id = "e3"),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = me.id,
+                        toMemberId = bruno.id,
+                        amountMinor = 12_600L,
+                        id = "e1",
+                    ),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 16_230L,
+                        id = "e2",
+                    ),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = me.id,
+                        amountMinor = 3_290L,
+                        id = "e3",
+                    ),
                 ),
                 settlements = emptyList(),
                 pendingDeletionCount = 0,
@@ -328,20 +644,26 @@ class PeopleBalancesTest {
     fun `GIVEN a guest who paid part of the bills WHEN netting THEN names their bills and what they paid`() {
         // Given
         val diego = member("d1", "Diego")
-        val groups = listOf(group("churrasco", "Churrasco", me, diego))
+        val groups = listOf(
+            group(
+                id = "churrasco",
+                name = "Churrasco",
+                members = arrayOf(me, diego),
+            ),
+        )
         val money = mapOf(
             "churrasco" to GroupMoney(
                 expenses = listOf(
                     bill(
-                        "bebidas",
-                        "churrasco",
+                        id = "bebidas",
+                        groupId = "churrasco",
                         description = "Bebidas",
                         payers = listOf(ExpensePayer(diego.id, 18_250L)),
                         shares = listOf(share(me.id, 5_500L), share(diego.id, 12_750L)),
                     ),
                     bill(
-                        "carne",
-                        "churrasco",
+                        id = "carne",
+                        groupId = "churrasco",
                         description = "Carne",
                         payers = listOf(ExpensePayer(me.id, 20_000L)),
                         shares = listOf(share(me.id, 10_000L), share(diego.id, 10_000L)),
@@ -365,19 +687,25 @@ class PeopleBalancesTest {
     fun `GIVEN a guest whose bills also involve others WHEN netting THEN leaves out what they paid`() {
         // Given
         val diego = member("d1", "Diego")
-        val groups = listOf(group("churrasco", "Churrasco", me, diego, ana))
+        val groups = listOf(
+            group(
+                id = "churrasco",
+                name = "Churrasco",
+                members = arrayOf(me, diego, ana),
+            ),
+        )
         val money = mapOf(
             "churrasco" to moneyOf(
                 bill(
-                    "carne",
-                    "churrasco",
+                    id = "carne",
+                    groupId = "churrasco",
                     description = "Carne",
                     payers = listOf(ExpensePayer(me.id, 10_000L)),
                     shares = listOf(share(me.id, 5_000L), share(diego.id, 5_000L)),
                 ),
                 bill(
-                    "gelo",
-                    "churrasco",
+                    id = "gelo",
+                    groupId = "churrasco",
                     description = "Gelo",
                     payers = listOf(ExpensePayer(ana.id, 5_000L), ExpensePayer(diego.id, 1_000L)),
                     shares = listOf(share(ana.id, 3_000L), share(diego.id, 3_000L)),
@@ -399,13 +727,46 @@ class PeopleBalancesTest {
         // Given
         val diegoHere = member("d1", "Diego")
         val diegoThere = member("d2", "Diego")
-        val groups = listOf(group("churrasco", "Churrasco", me, diegoHere), group("futebol", "Futebol", me, diegoThere))
+        val groups =
+            listOf(
+                group(
+                    id = "churrasco",
+                    name = "Churrasco",
+                    members = arrayOf(me, diegoHere),
+                ),
+                group(
+                    id = "futebol",
+                    name = "Futebol",
+                    members = arrayOf(me, diegoThere),
+                ),
+            )
         val money = mapOf(
             "churrasco" to moneyOf(
-                guestBill("carne", "churrasco", "Carne", diegoHere.id, spentAt = 1_000L),
-                guestBill("bebidas", "churrasco", "Bebidas", diegoHere.id, spentAt = 2_000L),
+                guestBill(
+                    id = "carne",
+                    groupId = "churrasco",
+                    description = "Carne",
+                    guestId = diegoHere.id,
+                    spentAt = 1_000L,
+                ),
+                guestBill(
+                    id = "bebidas",
+                    groupId = "churrasco",
+                    description = "Bebidas",
+                    guestId = diegoHere.id,
+                    spentAt = 2_000L,
+                ),
             ),
-            "futebol" to moneyOf(guestBill("pizza", "futebol", "Pizza", diegoThere.id, spentAt = 3_000L)),
+            "futebol" to
+                moneyOf(
+                    guestBill(
+                        id = "pizza",
+                        groupId = "futebol",
+                        description = "Pizza",
+                        guestId = diegoThere.id,
+                        spentAt = 3_000L,
+                    ),
+                ),
         )
 
         // When
@@ -418,8 +779,24 @@ class PeopleBalancesTest {
     @Test
     fun `GIVEN someone who joined WHEN netting THEN has no guest details`() {
         // Given
-        val groups = listOf(group("floripa", "Floripa", me, ana))
-        val money = mapOf("floripa" to moneyOf(owes("floripa", ana.id, me.id, 1_000L)))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                name = "Floripa",
+                members = arrayOf(me, ana),
+            ),
+        )
+        val money = mapOf(
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
+        )
 
         // When
         val person = PeopleBalances.of(groups, money).people.single()
@@ -436,7 +813,19 @@ class PeopleBalancesTest {
             id = "me-2",
             name = "Pierre V.",
         )
-        val groups = listOf(group("ape", "Apê", renamedMe), group("floripa", "Floripa", me))
+        val groups =
+            listOf(
+                group(
+                    id = "ape",
+                    name = "Apê",
+                    members = arrayOf(renamedMe),
+                ),
+                group(
+                    id = "floripa",
+                    name = "Floripa",
+                    members = arrayOf(me),
+                ),
+            )
 
         // When
         val balances = PeopleBalances.of(groups, emptyMap())
@@ -451,15 +840,43 @@ class PeopleBalancesTest {
     fun `GIVEN a group with simplifying on WHEN netting THEN its line is simplified and names whom the payer owed`() {
         // Given
         val groups = listOf(
-            group("floripa", "Viagem Floripa", me, bruno, diego, simplifiesDebts = true),
-            group("ape", "Apê 302", me, diego),
+            group(
+                id = "floripa",
+                name = "Viagem Floripa",
+                members = arrayOf(me, bruno, diego),
+                simplifiesDebts = true,
+            ),
+            group(
+                id = "ape",
+                name = "Apê 302",
+                members = arrayOf(me, diego),
+            ),
         )
         val money = mapOf(
             "floripa" to moneyOf(
-                owes("floripa", diego.id, bruno.id, 10_000L, id = "uber"),
-                owes("floripa", bruno.id, me.id, 10_000L, id = "pousada"),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = diego.id,
+                    toMemberId = bruno.id,
+                    amountMinor = 10_000L,
+                    id = "uber",
+                ),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = bruno.id,
+                    toMemberId = me.id,
+                    amountMinor = 10_000L,
+                    id = "pousada",
+                ),
             ),
-            "ape" to moneyOf(owes("ape", diego.id, me.id, 5_000L)),
+            "ape" to moneyOf(
+                owes(
+                    groupId = "ape",
+                    fromMemberId = diego.id,
+                    toMemberId = me.id,
+                    amountMinor = 5_000L,
+                ),
+            ),
         )
 
         // When
@@ -477,11 +894,31 @@ class PeopleBalancesTest {
     @Test
     fun `GIVEN a pair simplified past someone no longer in the group WHEN netting THEN names nobody instead`() {
         // Given
-        val groups = listOf(group("floripa", "Viagem Floripa", me, diego, simplifiesDebts = true))
+        val groups =
+            listOf(
+                group(
+                    id = "floripa",
+                    name = "Viagem Floripa",
+                    members = arrayOf(me, diego),
+                    simplifiesDebts = true,
+                ),
+            )
         val money = mapOf(
             "floripa" to moneyOf(
-                owes("floripa", diego.id, "ex-member", 10_000L, id = "uber"),
-                owes("floripa", "ex-member", me.id, 10_000L, id = "pousada"),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = diego.id,
+                    toMemberId = "ex-member",
+                    amountMinor = 10_000L,
+                    id = "uber",
+                ),
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = "ex-member",
+                    toMemberId = me.id,
+                    amountMinor = 10_000L,
+                    id = "pousada",
+                ),
             ),
         )
 
@@ -496,11 +933,31 @@ class PeopleBalancesTest {
         assertEquals(emptyList(), line.insteadOfNames)
     }
 
-    private val me = member("me", "Pierre", isMe = true)
-    private val ana = member("ana", "Ana", userId = "ana")
-    private val bruno = member("bruno", "Bruno", userId = "bruno")
-    private val carla = member("carla", "Carla", userId = "carla")
-    private val diego = member("diego", "Diego", userId = "diego")
+    private val me = member(
+        id = "me",
+        name = "Pierre",
+        isMe = true,
+    )
+    private val ana = member(
+        id = "ana",
+        name = "Ana",
+        userId = "ana",
+    )
+    private val bruno = member(
+        id = "bruno",
+        name = "Bruno",
+        userId = "bruno",
+    )
+    private val carla = member(
+        id = "carla",
+        name = "Carla",
+        userId = "carla",
+    )
+    private val diego = member(
+        id = "diego",
+        name = "Diego",
+        userId = "diego",
+    )
 
     private fun member(
         id: String,

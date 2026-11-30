@@ -25,7 +25,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 300, 1), share(BRUNO, 300, 1), share(PIERRE, 300, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 300,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 300,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 300,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -42,7 +61,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 333, 1), share(BRUNO, 333, 1), share(PIERRE, 334, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -59,7 +97,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 334, 1), share(BRUNO, 334, 1), share(CARLA, 333, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+                share(
+                    memberId = CARLA,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -76,7 +133,21 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 500, 1), share(PIERRE, 500, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 500,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 500,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -93,7 +164,21 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 500, 1), share(PIERRE, 500, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 500,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 500,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -110,7 +195,21 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 650, 650), share(PIERRE, 350, 350)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 650,
+                    weight = 650,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 350,
+                    weight = 350,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -161,7 +260,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 500, 50), share(BRUNO, 300, 30), share(PIERRE, 200, 20)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 500,
+                    weight = 50,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 300,
+                    weight = 30,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 200,
+                    weight = 20,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -178,7 +296,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 330, 33), share(BRUNO, 331, 33), share(PIERRE, 340, 34)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 330,
+                    weight = 33,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 331,
+                    weight = 33,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 340,
+                    weight = 34,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -229,7 +366,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 500, 2), share(BRUNO, 250, 1), share(PIERRE, 250, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 500,
+                    weight = 2,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 250,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 250,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -246,7 +402,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(PIERRE, 333, 1), share(ANA, 334, 1), share(BRUNO, 333, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -545,7 +720,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 333, 1), share(BRUNO, 334, 1), share(PIERRE, 333, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -562,7 +756,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 334, 1), share(BRUNO, 333, 1), share(PIERRE, 334, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -580,7 +793,28 @@ class BillSplitTest {
 
         // Then
         assertEquals(
-            listOf(share(ANA, 252, 1), share(BRUNO, 250, 1), share(CARLA, 251, 1), share(PIERRE, 250, 1)),
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 252,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 250,
+                    weight = 1,
+                ),
+                share(
+                    memberId = CARLA,
+                    amountMinor = 251,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 250,
+                    weight = 1,
+                ),
+            ),
             shares,
         )
     }
@@ -600,7 +834,28 @@ class BillSplitTest {
 
         // Then
         assertEquals(
-            listOf(share(ANA, 250, 1), share(BRUNO, 251, 1), share(CARLA, 251, 1), share(PIERRE, 250, 1)),
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 250,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 251,
+                    weight = 1,
+                ),
+                share(
+                    memberId = CARLA,
+                    amountMinor = 251,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 250,
+                    weight = 1,
+                ),
+            ),
             shares,
         )
     }
@@ -619,7 +874,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 333, 1), share(BRUNO, 333, 1), share(CARLA, 335, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+                share(
+                    memberId = CARLA,
+                    amountMinor = 335,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -636,7 +910,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 334, 1), share(BRUNO, 334, 1), share(DANI, 333, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+                share(
+                    memberId = DANI,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -653,7 +946,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 334, 1), share(BRUNO, 333, 1), share(PIERRE, 333, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 334,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 333,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -670,7 +982,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 331, 33), share(BRUNO, 330, 33), share(PIERRE, 340, 34)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 331,
+                    weight = 33,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 330,
+                    weight = 33,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 340,
+                    weight = 34,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -687,7 +1018,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 331, 33), share(BRUNO, 330, 33), share(PIERRE, 341, 34)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 331,
+                    weight = 33,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 330,
+                    weight = 33,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 341,
+                    weight = 34,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -704,7 +1054,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(PIERRE, 67, 1), share(ANA, 66, 1), share(BRUNO, 67, 1)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 67,
+                    weight = 1,
+                ),
+                share(
+                    memberId = ANA,
+                    amountMinor = 66,
+                    weight = 1,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 67,
+                    weight = 1,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test
@@ -721,7 +1090,26 @@ class BillSplitTest {
         )
 
         // Then
-        assertEquals(listOf(share(ANA, 333, 333), share(BRUNO, 333, 333), share(PIERRE, 334, 334)), shares)
+        assertEquals(
+            listOf(
+                share(
+                    memberId = ANA,
+                    amountMinor = 333,
+                    weight = 333,
+                ),
+                share(
+                    memberId = BRUNO,
+                    amountMinor = 333,
+                    weight = 333,
+                ),
+                share(
+                    memberId = PIERRE,
+                    amountMinor = 334,
+                    weight = 334,
+                ),
+            ),
+            shares,
+        )
     }
 
     @Test

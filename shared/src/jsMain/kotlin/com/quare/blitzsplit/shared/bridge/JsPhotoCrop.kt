@@ -57,7 +57,13 @@ class PhotoCropPresenter internal constructor(
         focusX: Float,
         focusY: Float,
     ) {
-        send(PhotoCropEvent.OnPinched(factor, focusX, focusY))
+        send(
+            PhotoCropEvent.OnPinched(
+                zoomChange = factor,
+                focusX = focusX,
+                focusY = focusY,
+            ),
+        )
     }
 
     fun changeZoom(zoom: Float) {

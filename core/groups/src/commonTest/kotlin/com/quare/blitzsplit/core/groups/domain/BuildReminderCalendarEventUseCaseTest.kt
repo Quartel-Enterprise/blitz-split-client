@@ -14,7 +14,14 @@ class BuildReminderCalendarEventUseCaseTest {
     @Test
     fun `GIVEN the weekly default WHEN building the event THEN starts at the next occurrence from now`() {
         // Given
-        prepareScenario(now = millisAt(2026, 11, 18, 12))
+        prepareScenario(
+            now = millisAt(
+                year = 2026,
+                month = 11,
+                day = 18,
+                hour = 12,
+            ),
+        )
 
         // When
         val event = useCase(
@@ -25,7 +32,15 @@ class BuildReminderCalendarEventUseCaseTest {
         // Then
         assertNotNull(event)
         assertEquals("Viagem Floripa", event.groupName)
-        assertEquals(millisAt(2026, 11, 23, 10), event.startMillis)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 23,
+                hour = 10,
+            ),
+            event.startMillis,
+        )
     }
 
     @Test
@@ -33,7 +48,12 @@ class BuildReminderCalendarEventUseCaseTest {
         // Given
         val tokyo = TimeZone.of("UTC+09:00")
         prepareScenario(
-            now = millisAt(2026, 11, 15, 20),
+            now = millisAt(
+                year = 2026,
+                month = 11,
+                day = 15,
+                hour = 20,
+            ),
             zone = tokyo,
         )
 
@@ -50,7 +70,14 @@ class BuildReminderCalendarEventUseCaseTest {
     @Test
     fun `GIVEN a reminder turned off WHEN building the event THEN there is none`() {
         // Given
-        prepareScenario(now = millisAt(2026, 11, 18, 12))
+        prepareScenario(
+            now = millisAt(
+                year = 2026,
+                month = 11,
+                day = 18,
+                hour = 12,
+            ),
+        )
         val reminder = GroupReminder.Default.copy(isEnabled = false)
 
         // When
