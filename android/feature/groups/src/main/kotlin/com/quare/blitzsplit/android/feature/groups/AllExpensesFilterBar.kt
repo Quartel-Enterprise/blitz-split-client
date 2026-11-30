@@ -203,6 +203,7 @@ private fun PayerChip(
  * Why: the statistics' periods. "Pick dates…" opens the range picker, from the days picked before or today; a custom
  * period names its days ("Oct 24 – 26, 2026").
  */
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 private fun PeriodChip(
     filters: AllExpensesFilters,

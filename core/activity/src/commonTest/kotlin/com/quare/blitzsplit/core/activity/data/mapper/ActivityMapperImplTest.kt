@@ -141,10 +141,33 @@ class ActivityMapperImplTest {
         assertEquals(ActivityEvent.SIMPLIFY_ON, event?.code)
         assertEquals("Viagem Floripa", event?.subject)
         assertEquals(
-            listOf(ActivityDebt("diego", "bruno", 6_400L, null), ActivityDebt("bruno", "pierre", 6_400L, null)),
+            listOf(
+                ActivityDebt(
+                    fromMemberId = "diego",
+                    toMemberId = "bruno",
+                    amountMinor = 6_400L,
+                    currency = null,
+                ),
+                ActivityDebt(
+                    fromMemberId = "bruno",
+                    toMemberId = "pierre",
+                    amountMinor = 6_400L,
+                    currency = null,
+                ),
+            ),
             event?.debtsBefore,
         )
-        assertEquals(listOf(ActivityDebt("diego", "pierre", 6_400L, null)), event?.debtsAfter)
+        assertEquals(
+            listOf(
+                ActivityDebt(
+                    fromMemberId = "diego",
+                    toMemberId = "pierre",
+                    amountMinor = 6_400L,
+                    currency = null,
+                ),
+            ),
+            event?.debtsAfter,
+        )
         assertEquals(mapOf("diego" to "Diego", "bruno" to "Bruno", "pierre" to "Pierre"), event?.memberNames)
     }
 
@@ -1285,10 +1308,33 @@ class ActivityMapperImplTest {
 
         // Then
         assertEquals(
-            listOf(ActivityDebt("a", "b", 100L, "USD"), ActivityDebt("b", "c", 200L, "EUR")),
+            listOf(
+                ActivityDebt(
+                    fromMemberId = "a",
+                    toMemberId = "b",
+                    amountMinor = 100L,
+                    currency = "USD",
+                ),
+                ActivityDebt(
+                    fromMemberId = "b",
+                    toMemberId = "c",
+                    amountMinor = 200L,
+                    currency = "EUR",
+                ),
+            ),
             event?.debtsBefore,
         )
-        assertEquals(listOf(ActivityDebt("a", "c", 100L, "USD")), event?.debtsAfter)
+        assertEquals(
+            listOf(
+                ActivityDebt(
+                    fromMemberId = "a",
+                    toMemberId = "c",
+                    amountMinor = 100L,
+                    currency = "USD",
+                ),
+            ),
+            event?.debtsAfter,
+        )
     }
 
     @Test
@@ -1308,7 +1354,20 @@ class ActivityMapperImplTest {
 
         // Then
         assertEquals(
-            listOf(ActivityDebt("a", "b", 100L, null), ActivityDebt("b", "c", 200L, "EUR")),
+            listOf(
+                ActivityDebt(
+                    fromMemberId = "a",
+                    toMemberId = "b",
+                    amountMinor = 100L,
+                    currency = null,
+                ),
+                ActivityDebt(
+                    fromMemberId = "b",
+                    toMemberId = "c",
+                    amountMinor = 200L,
+                    currency = "EUR",
+                ),
+            ),
             event?.debtsBefore,
         )
     }
@@ -1325,7 +1384,17 @@ class ActivityMapperImplTest {
         val event = mapper.toDomain(entity)
 
         // Then
-        assertEquals(listOf(ActivityDebt("a", "b", 100L, null)), event?.debtsBefore)
+        assertEquals(
+            listOf(
+                ActivityDebt(
+                    fromMemberId = "a",
+                    toMemberId = "b",
+                    amountMinor = 100L,
+                    currency = null,
+                ),
+            ),
+            event?.debtsBefore,
+        )
     }
 
     @Test

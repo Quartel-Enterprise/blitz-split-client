@@ -20,7 +20,12 @@ object ContactHistory {
         .flatMap { part ->
             val group = groups.firstOrNull { it.id == part.groupId } ?: return@flatMap emptyList()
             val ofGroup = money[part.groupId] ?: GroupMoney.NONE
-            billsOf(group, ofGroup, part, categories) + paymentsOf(ofGroup, part)
+            billsOf(
+                group = group,
+                money = ofGroup,
+                part = part,
+                categories = categories,
+            ) + paymentsOf(ofGroup, part)
         }.sortedWith(compareByDescending<ContactHistoryItem> { it.at }.thenBy { it.id })
 
     // Why: a group has one part per currency, so each bill and payment is listed once, under its own currency's part.

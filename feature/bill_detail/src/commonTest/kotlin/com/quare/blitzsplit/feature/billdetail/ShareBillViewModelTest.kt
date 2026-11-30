@@ -887,7 +887,7 @@ class ShareBillViewModelTest {
         focusCommentId = null,
     )
     private val groupRoute = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -902,15 +902,23 @@ class ShareBillViewModelTest {
         photo = null,
         currency = GroupCurrency.BRL,
         members = listOf(
-            member(ANA, "Ana", hasJoined = true),
             member(
-                PIERRE,
-                "Pierre",
+                id = ANA,
+                name = "Ana",
+                hasJoined = true,
+            ),
+            member(
+                id = PIERRE,
+                name = "Pierre",
                 isMe = true,
                 hasJoined = true,
             ),
             member(BRUNO, "Bruno"),
-            member(CARLA, "Carla", hasJoined = true),
+            member(
+                id = CARLA,
+                name = "Carla",
+                hasJoined = true,
+            ),
         ),
         isPending = false,
         inviteCode = null,

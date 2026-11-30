@@ -288,12 +288,16 @@ private fun DefaultSplitSharesPreview() {
                 mode = DefaultSplitMode.SHARES,
                 people = listOf(
                     createPreviewPerson(
-                        "1",
-                        "Pierre",
+                        id = "1",
+                        name = "Pierre",
                         isMe = true,
                         parts = 3,
                     ),
-                    createPreviewPerson("2", "Ana", parts = 1),
+                    createPreviewPerson(
+                        id = "2",
+                        name = "Ana",
+                        parts = 1,
+                    ),
                 ),
             ),
             isDialog = rememberUsesDefaultSplitDialog(),
@@ -311,12 +315,16 @@ private fun DefaultSplitPercentErrorPreview() {
                 mode = DefaultSplitMode.PERCENT,
                 people = listOf(
                     createPreviewPerson(
-                        "1",
-                        "Pierre",
+                        id = "1",
+                        name = "Pierre",
                         isMe = true,
                         percent = "75",
                     ),
-                    createPreviewPerson("2", "Ana", percent = "15"),
+                    createPreviewPerson(
+                        id = "2",
+                        name = "Ana",
+                        percent = "15",
+                    ),
                 ),
             ),
             isDialog = rememberUsesDefaultSplitDialog(),
@@ -334,13 +342,21 @@ private fun DefaultSplitNewMemberPreview() {
                 mode = DefaultSplitMode.SHARES,
                 people = listOf(
                     createPreviewPerson(
-                        "1",
-                        "Pierre",
+                        id = "1",
+                        name = "Pierre",
                         isMe = true,
                         parts = 3,
                     ),
-                    createPreviewPerson("2", "Ana", parts = 1),
-                    createPreviewPerson("3", "Carla", parts = 1).copy(isNew = true),
+                    createPreviewPerson(
+                        id = "2",
+                        name = "Ana",
+                        parts = 1,
+                    ),
+                    createPreviewPerson(
+                        id = "3",
+                        name = "Carla",
+                        parts = 1,
+                    ).copy(isNew = true),
                 ),
             ),
             isDialog = rememberUsesDefaultSplitDialog(),

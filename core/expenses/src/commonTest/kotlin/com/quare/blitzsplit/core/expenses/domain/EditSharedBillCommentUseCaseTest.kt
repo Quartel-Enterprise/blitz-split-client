@@ -27,7 +27,16 @@ class EditSharedBillCommentUseCaseTest {
 
         // Then
         assertEquals(SharedBillComment.POSTED, result.getOrThrow())
-        assertEquals(listOf(Triple(CODE, COMMENT_ID, "Já paguei, Ana")), repository.editedComments)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = CODE,
+                    second = COMMENT_ID,
+                    third = "Já paguei, Ana",
+                ),
+            ),
+            repository.editedComments,
+        )
     }
 
     @Test

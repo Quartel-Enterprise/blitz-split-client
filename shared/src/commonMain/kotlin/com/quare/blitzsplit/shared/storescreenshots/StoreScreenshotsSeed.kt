@@ -82,8 +82,20 @@ internal class StoreScreenshotsSeed(
         get<UpdateAppLanguage>().invoke(language)
         get<UpdateThemePreference>().invoke(theme)
         get<UpdateLastNotificationPromptAt>().invoke(now.toEpochMilliseconds())
-        get<SaveProfile>().invoke(UserProfile(trip.people.first(), SampleTrips.avatarColorOf(0), photo = null))
-        val tripMembers = createGroup(trip.groupName, GroupType.TRIP, AvatarColor.PEACH, trip.people.indices.toList())
+        get<SaveProfile>().invoke(
+            UserProfile(
+                displayName = trip.people.first(),
+                avatarColor = SampleTrips.avatarColorOf(0),
+                photo = null,
+            ),
+        )
+        val tripMembers =
+            createGroup(
+                name = trip.groupName,
+                type = GroupType.TRIP,
+                color = AvatarColor.PEACH,
+                people = trip.people.indices.toList(),
+            )
         val tripId = tripMembers.groupId
         val billIds = trip.bills.map { bill -> createBill(tripMembers, bill) }
         val paymentId = get<RecordSettlement>()
@@ -101,10 +113,10 @@ internal class StoreScreenshotsSeed(
         val sideGroups = trip.sideGroups.mapIndexed { index, group ->
             val members =
                 createGroup(
-                    group.name,
-                    group.type,
-                    SampleTrips.sideGroupColors[index % SampleTrips.sideGroupColors.size],
-                    group.people,
+                    name = group.name,
+                    type = group.type,
+                    color = SampleTrips.sideGroupColors[index % SampleTrips.sideGroupColors.size],
+                    people = group.people,
                 )
             createBill(
                 members,
@@ -123,7 +135,11 @@ internal class StoreScreenshotsSeed(
         }
         val setGroupPinned = get<SetGroupPinned>()
         (listOf(tripMembers) + sideGroups).forEach { setGroupPinned(it.groupId, isPinned = true).getOrThrow() }
-        markSynced(tripId, tripMembers, sideGroups)
+        markSynced(
+            tripId = tripId,
+            tripMembers = tripMembers,
+            sideGroups = sideGroups,
+        )
         writeFeed(tripMembers)
         database.useWriterConnection { connection -> statements.forEach { connection.executeSQL(it) } }
         assets?.read("receipt.jpg")?.let { receipt -> get<HoldPickedReceipt>().invoke(receipt) }
@@ -153,8 +169,8 @@ internal class StoreScreenshotsSeed(
                 currency = trip.currency,
                 members = people.map {
                     NewGroupMember(
-                        trip.people[it],
-                        SampleTrips.avatarColorOf(it),
+                        name = trip.people[it],
+                        avatarColor = SampleTrips.avatarColorOf(it),
                         isMe = it == 0,
                         userId = null,
                     )

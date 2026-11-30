@@ -143,9 +143,17 @@ class GroupDetailSimplifyDebtsViewModelTest {
                         fromMemberId = DIEGO,
                         toMemberId = PIERRE,
                         fromName = "Diego",
-                        fromFace = GroupFace("D", AvatarColor.SAND, photoUrl = null),
+                        fromFace = GroupFace(
+                            initials = "D",
+                            color = AvatarColor.SAND,
+                            photoUrl = null,
+                        ),
                         toName = "Pierre",
-                        toFace = GroupFace("P", AvatarColor.BLUE, photoUrl = null),
+                        toFace = GroupFace(
+                            initials = "P",
+                            color = AvatarColor.BLUE,
+                            photoUrl = null,
+                        ),
                         amountMinor = 4_000,
                         currency = GroupCurrency.USD,
                         kind = DebtKind.OWES_YOU,
@@ -187,7 +195,7 @@ class GroupDetailSimplifyDebtsViewModelTest {
             prepareScenario(
                 storedGroup = trip.copy(simplifiesDebts = true),
                 storedExpenses = diegoOwesBrunoWhoOwesMe + bill(
-                    "snacks",
+                    id = "snacks",
                     paidBy = ANA,
                     amountMinor = 4_000,
                     sharedWith = CARLA,
@@ -199,12 +207,36 @@ class GroupDetailSimplifyDebtsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(DIEGO, PIERRE, true)),
-                state.myDebts.map { Triple(it.fromMemberId, it.toMemberId, it.isSimplified) },
+                listOf(
+                    Triple(
+                        first = DIEGO,
+                        second = PIERRE,
+                        third = true,
+                    ),
+                ),
+                state.myDebts.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.isSimplified,
+                    )
+                },
             )
             assertEquals(
-                listOf(Triple(CARLA, ANA, false)),
-                state.otherDebts.map { Triple(it.fromMemberId, it.toMemberId, it.isSimplified) },
+                listOf(
+                    Triple(
+                        first = CARLA,
+                        second = ANA,
+                        third = false,
+                    ),
+                ),
+                state.otherDebts.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.isSimplified,
+                    )
+                },
             )
             assertEquals(
                 DebtSimplificationSummary(
@@ -229,9 +261,19 @@ class GroupDetailSimplifyDebtsViewModelTest {
 
             // Then
             assertEquals(
-                listOf(Triple(DIEGO, BRUNO, false)),
+                listOf(
+                    Triple(
+                        first = DIEGO,
+                        second = BRUNO,
+                        third = false,
+                    ),
+                ),
                 state.otherDebts.map {
-                    Triple(it.fromMemberId, it.toMemberId, it.isSimplified)
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.isSimplified,
+                    )
                 },
             )
             assertEquals(
@@ -252,13 +294,13 @@ class GroupDetailSimplifyDebtsViewModelTest {
                 storedGroup = trip.copy(simplifiesDebts = true),
                 storedExpenses = listOf(
                     bill(
-                        "taxi",
+                        id = "taxi",
                         paidBy = ANA,
                         amountMinor = 8_000,
                         sharedWith = PIERRE,
                     ),
                     bill(
-                        "dinner",
+                        id = "dinner",
                         paidBy = PIERRE,
                         amountMinor = 8_000,
                         sharedWith = BRUNO,
@@ -289,13 +331,13 @@ class GroupDetailSimplifyDebtsViewModelTest {
                 storedGroup = trip.copy(simplifiesDebts = true),
                 storedExpenses = listOf(
                     bill(
-                        "lodge",
+                        id = "lodge",
                         paidBy = BRUNO,
                         amountMinor = 10_000,
                         sharedWith = PIERRE,
                     ),
                     bill(
-                        "boat",
+                        id = "boat",
                         paidBy = ANA,
                         amountMinor = 10_000,
                         sharedWith = BRUNO,
@@ -314,9 +356,9 @@ class GroupDetailSimplifyDebtsViewModelTest {
                     Route.Groups,
                     route,
                     Route.RegisterPayment(
-                        GROUP_ID,
-                        PIERRE,
-                        ANA,
+                        groupId = GROUP_ID,
+                        fromMemberId = PIERRE,
+                        toMemberId = ANA,
                         currency = GroupCurrency.USD,
                         offersReceiverKeys = true,
                     ),
@@ -350,9 +392,9 @@ class GroupDetailSimplifyDebtsViewModelTest {
                     Route.Groups,
                     route,
                     Route.RegisterPayment(
-                        GROUP_ID,
-                        DIEGO,
-                        PIERRE,
+                        groupId = GROUP_ID,
+                        fromMemberId = DIEGO,
+                        toMemberId = PIERRE,
                         currency = GroupCurrency.USD,
                         offersReceiverKeys = true,
                     ),
@@ -419,8 +461,20 @@ class GroupDetailSimplifyDebtsViewModelTest {
             // Then
             val state = viewModel.uiState.value
             assertEquals(
-                listOf(Triple(DIEGO, PIERRE, true)),
-                state.myDebts.map { Triple(it.fromMemberId, it.toMemberId, it.isSimplified) },
+                listOf(
+                    Triple(
+                        first = DIEGO,
+                        second = PIERRE,
+                        third = true,
+                    ),
+                ),
+                state.myDebts.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.isSimplified,
+                    )
+                },
             )
             assertTrue(state.otherDebts.isEmpty())
             assertEquals(
@@ -667,9 +721,9 @@ class GroupDetailSimplifyDebtsViewModelTest {
         }
 
     private val route = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
-        GroupTab.BALANCES,
+        tab = GroupTab.BALANCES,
         isOverBill = false,
     )
 
@@ -677,25 +731,41 @@ class GroupDetailSimplifyDebtsViewModelTest {
     private val paidAt = Instant.parse("2026-10-30T13:00:00Z").toEpochMilliseconds()
 
     private val ana = member(
-        ANA,
-        "Ana",
-        AvatarColor.PEACH,
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
         hasJoined = true,
         userId = ANA_USER_ID,
     )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
 
     // Why: a guest, a name nobody joined as.
-    private val diego = member(DIEGO, "Diego", AvatarColor.SAND)
-    private val elisa = member(ELISA, "Elisa", AvatarColor.PEACH)
+    private val diego = member(
+        id = DIEGO,
+        name = "Diego",
+        color = AvatarColor.SAND,
+    )
+    private val elisa = member(
+        id = ELISA,
+        name = "Elisa",
+        color = AvatarColor.PEACH,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -722,13 +792,13 @@ class GroupDetailSimplifyDebtsViewModelTest {
 
     // Why: Diego owes Bruno 40 and Bruno owes this device's user 40, which simplified is Diego owing them 40.
     private val lodgeDiegoOwesBruno = bill(
-        "lodge",
+        id = "lodge",
         paidBy = BRUNO,
         amountMinor = 8_000,
         sharedWith = DIEGO,
     )
     private val dinnerBrunoOwesMe = bill(
-        "dinner",
+        id = "dinner",
         paidBy = PIERRE,
         amountMinor = 8_000,
         sharedWith = BRUNO,
@@ -819,8 +889,16 @@ class GroupDetailSimplifyDebtsViewModelTest {
             buildReminderCalendarEvent = BuildReminderCalendarEventUseCase(currentTimeMillis = { 1_000L }),
             billMenuUseCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
-                deleteExpense = DeleteExpenseUseCase(expenses, deletedBills, currentTimeMillis = { nowMillis }),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
+                deleteExpense = DeleteExpenseUseCase(
+                    repository = expenses,
+                    deletedBills = deletedBills,
+                    currentTimeMillis = { nowMillis },
+                ),
             ),
             observeDeletedBillNotice = ObserveDeletedBillNoticeUseCase(deletedBills),
             observeAddPersonRequest = ObserveAddPersonRequest { flowOf(null) },

@@ -75,29 +75,49 @@ internal fun SimplifyExampleImage(
                     line = listOf(Offset(40f, 46f), Offset(66f, 90f)),
                     head = listOf(Offset(57f, 87f), Offset(66f, 91f), Offset(67f, 81f)),
                 )
-                draw.label(amount, Offset(32f, 72f), labelStyle)
+                draw.label(
+                    text = amount,
+                    center = Offset(32f, 72f),
+                    style = labelStyle,
+                )
             } else {
                 draw.arrow(
                     color = arrowColor,
                     line = listOf(Offset(52f, 28f), Offset(110f, 28f)),
                     head = listOf(Offset(104f, 22f), Offset(111f, 28f), Offset(104f, 34f)),
                 )
-                draw.label(amount, Offset(82f, 14f), labelStyle)
+                draw.label(
+                    text = amount,
+                    center = Offset(82f, 14f),
+                    style = labelStyle,
+                )
                 draw.arrow(
                     color = arrowColor,
                     line = listOf(Offset(124f, 46f), Offset(98f, 90f)),
                     head = listOf(Offset(97f, 81f), Offset(98f, 91f), Offset(107f, 87f)),
                 )
-                draw.label(amount, Offset(132f, 72f), labelStyle)
+                draw.label(
+                    text = amount,
+                    center = Offset(132f, 72f),
+                    style = labelStyle,
+                )
             }
         }
-        ExampleFaceImage(R.drawable.simplify_example_carla, Offset(30f, 28f), alpha = 1f)
         ExampleFaceImage(
-            R.drawable.simplify_example_elisa,
-            Offset(134f, 28f),
+            drawable = R.drawable.simplify_example_carla,
+            center = Offset(30f, 28f),
+            alpha = 1f,
+        )
+        ExampleFaceImage(
+            drawable = R.drawable.simplify_example_elisa,
+            center = Offset(134f, 28f),
             alpha = if (isSimplified) FADED_ALPHA else 1f,
         )
-        ExampleFaceImage(R.drawable.simplify_example_bruno, Offset(82f, 108f), alpha = 1f)
+        ExampleFaceImage(
+            drawable = R.drawable.simplify_example_bruno,
+            center = Offset(82f, 108f),
+            alpha = 1f,
+        )
     }
 }
 
@@ -140,8 +160,16 @@ private class ExampleDrawing(
             cap = StrokeCap.Round,
             join = StrokeJoin.Round,
         )
-        scope.drawPath(pathOf(line), color, style = stroke)
-        scope.drawPath(pathOf(head), color, style = stroke)
+        scope.drawPath(
+            path = pathOf(line),
+            color = color,
+            style = stroke,
+        )
+        scope.drawPath(
+            path = pathOf(head),
+            color = color,
+            style = stroke,
+        )
     }
 
     fun label(

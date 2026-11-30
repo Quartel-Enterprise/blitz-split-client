@@ -16,7 +16,7 @@ fun Navigator.openGroup(
     if (stack.lastOrNull() != from) return
     val below = stack.getOrNull(stack.lastIndex - 1)
     val group = Route.GroupDetail(
-        groupId,
+        groupId = groupId,
         joinedAs = null,
         tab = tab,
         // Why: the group opened over Rachar conta stays its own entry on another tab, never equal to the one under it.

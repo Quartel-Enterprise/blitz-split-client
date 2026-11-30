@@ -144,7 +144,17 @@ class ReleaseNotesRepositoryImplTest {
 
             // Then
             assertTrue(result.isSuccess)
-            assertEquals(mapOf("pt" to SavedRow(newFeed, "\"new\"", NOW, null)), local.rows.value)
+            assertEquals(
+                mapOf(
+                    "pt" to SavedRow(
+                        json = newFeed,
+                        etag = "\"new\"",
+                        checkedAt = NOW,
+                        installedVersion = null,
+                    ),
+                ),
+                local.rows.value,
+            )
             assertEquals(listOf("pt"), remote.requests)
             assertEquals(listOf<String?>(null), remote.sentEtags)
         }
@@ -160,7 +170,17 @@ class ReleaseNotesRepositoryImplTest {
 
             // Then
             assertTrue(result.isSuccess)
-            assertEquals(mapOf("pt" to SavedRow(newFeed, null, NOW, null)), local.rows.value)
+            assertEquals(
+                mapOf(
+                    "pt" to SavedRow(
+                        json = newFeed,
+                        etag = null,
+                        checkedAt = NOW,
+                        installedVersion = null,
+                    ),
+                ),
+                local.rows.value,
+            )
         }
 
     @Test
@@ -232,7 +252,15 @@ class ReleaseNotesRepositoryImplTest {
             assertTrue(result.isSuccess)
             assertEquals(listOf<String?>("\"old\""), remote.sentEtags)
             assertEquals(
-                mapOf("pt" to SavedRow(newFeed, "\"new\"", NOW, SeenInstalledVersion("3.1.0", NOW))),
+                mapOf(
+                    "pt" to
+                        SavedRow(
+                            json = newFeed,
+                            etag = "\"new\"",
+                            checkedAt = NOW,
+                            installedVersion = SeenInstalledVersion("3.1.0", NOW),
+                        ),
+                ),
                 local.rows.value,
             )
         }
@@ -260,7 +288,15 @@ class ReleaseNotesRepositoryImplTest {
             // Then
             assertTrue(result.isSuccess)
             assertEquals(
-                mapOf("pt" to SavedRow(oldFeed, "\"old\"", NOW, SeenInstalledVersion("3.1.0", NOW))),
+                mapOf(
+                    "pt" to
+                        SavedRow(
+                            json = oldFeed,
+                            etag = "\"old\"",
+                            checkedAt = NOW,
+                            installedVersion = SeenInstalledVersion("3.1.0", NOW),
+                        ),
+                ),
                 local.rows.value,
             )
         }
@@ -358,7 +394,17 @@ class ReleaseNotesRepositoryImplTest {
             // Then
             assertTrue(result.isSuccess)
             assertEquals(listOf("pt"), remote.requests)
-            assertEquals(mapOf("pt" to SavedRow(oldFeed, null, NOW, seen)), local.rows.value)
+            assertEquals(
+                mapOf(
+                    "pt" to SavedRow(
+                        json = oldFeed,
+                        etag = null,
+                        checkedAt = NOW,
+                        installedVersion = seen,
+                    ),
+                ),
+                local.rows.value,
+            )
         }
 
     @Test
@@ -383,7 +429,15 @@ class ReleaseNotesRepositoryImplTest {
             // Then
             assertTrue(result.isSuccess)
             assertEquals(
-                mapOf("pt" to SavedRow(newFeed, null, NOW, SeenInstalledVersion("3.1.0", NOW))),
+                mapOf(
+                    "pt" to
+                        SavedRow(
+                            json = newFeed,
+                            etag = null,
+                            checkedAt = NOW,
+                            installedVersion = SeenInstalledVersion("3.1.0", NOW),
+                        ),
+                ),
                 local.rows.value,
             )
         }
@@ -455,7 +509,17 @@ class ReleaseNotesRepositoryImplTest {
             assertTrue(result.isSuccess)
             assertEquals(listOf("pt"), remote.requests)
             assertEquals(listOf<String?>("\"old\""), remote.sentEtags)
-            assertEquals(mapOf("pt" to SavedRow(newFeed, "\"new\"", NOW, null)), local.rows.value)
+            assertEquals(
+                mapOf(
+                    "pt" to SavedRow(
+                        json = newFeed,
+                        etag = "\"new\"",
+                        checkedAt = NOW,
+                        installedVersion = null,
+                    ),
+                ),
+                local.rows.value,
+            )
         }
 
     @Test
@@ -499,7 +563,17 @@ class ReleaseNotesRepositoryImplTest {
         // Then
         assertTrue(result.isSuccess)
         assertEquals(listOf("pt"), remote.requests)
-        assertEquals(mapOf("pt" to SavedRow(newFeed, null, NOW, null)), local.rows.value)
+        assertEquals(
+            mapOf(
+                "pt" to SavedRow(
+                    json = newFeed,
+                    etag = null,
+                    checkedAt = NOW,
+                    installedVersion = null,
+                ),
+            ),
+            local.rows.value,
+        )
     }
 
     @Test
@@ -520,7 +594,18 @@ class ReleaseNotesRepositoryImplTest {
         // Then
         assertTrue(result.isSuccess)
         assertEquals(listOf("es"), remote.requests)
-        assertEquals(mapOf("pt" to portuguese, "es" to SavedRow(newFeed, null, NOW, null)), local.rows.value)
+        assertEquals(
+            mapOf(
+                "pt" to portuguese,
+                "es" to SavedRow(
+                    json = newFeed,
+                    etag = null,
+                    checkedAt = NOW,
+                    installedVersion = null,
+                ),
+            ),
+            local.rows.value,
+        )
     }
 
     @Test
@@ -545,7 +630,17 @@ class ReleaseNotesRepositoryImplTest {
             // Then
             assertTrue(result.isSuccess)
             assertEquals(listOf<String?>("\"old\""), remote.sentEtags)
-            assertEquals(mapOf("pt" to SavedRow(oldFeed, "\"old\"", NOW, null)), local.rows.value)
+            assertEquals(
+                mapOf(
+                    "pt" to SavedRow(
+                        json = oldFeed,
+                        etag = "\"old\"",
+                        checkedAt = NOW,
+                        installedVersion = null,
+                    ),
+                ),
+                local.rows.value,
+            )
             assertEquals(0, local.saveCount)
         }
 
@@ -589,7 +684,17 @@ class ReleaseNotesRepositoryImplTest {
             // Then
             assertTrue(result.isSuccess)
             assertEquals(listOf("tr", "en"), remote.requests)
-            assertEquals(mapOf("tr" to SavedRow(englishFeed, "\"en\"", NOW, null)), local.rows.value)
+            assertEquals(
+                mapOf(
+                    "tr" to SavedRow(
+                        json = englishFeed,
+                        etag = "\"en\"",
+                        checkedAt = NOW,
+                        installedVersion = null,
+                    ),
+                ),
+                local.rows.value,
+            )
         }
 
     @Test
@@ -615,7 +720,17 @@ class ReleaseNotesRepositoryImplTest {
             assertTrue(result.isSuccess)
             assertEquals(listOf("tr", "en"), remote.requests)
             assertEquals(listOf<String?>("\"en\"", "\"en\""), remote.sentEtags)
-            assertEquals(mapOf("tr" to SavedRow(englishFeed, "\"en\"", NOW, null)), local.rows.value)
+            assertEquals(
+                mapOf(
+                    "tr" to SavedRow(
+                        json = englishFeed,
+                        etag = "\"en\"",
+                        checkedAt = NOW,
+                        installedVersion = null,
+                    ),
+                ),
+                local.rows.value,
+            )
             assertEquals(0, local.saveCount)
         }
 
@@ -663,7 +778,17 @@ class ReleaseNotesRepositoryImplTest {
             // Then
             assertTrue(result.isSuccess)
             assertEquals(listOf("pt", "en"), remote.requests)
-            assertEquals(mapOf("pt" to SavedRow(englishFeed, "\"en\"", NOW, null)), local.rows.value)
+            assertEquals(
+                mapOf(
+                    "pt" to SavedRow(
+                        json = englishFeed,
+                        etag = "\"en\"",
+                        checkedAt = NOW,
+                        installedVersion = null,
+                    ),
+                ),
+                local.rows.value,
+            )
         }
 
     @Test
@@ -916,7 +1041,17 @@ private class FakeReleaseNotesLocalDataSource(
         installedVersion: SeenInstalledVersion?,
     ) {
         saveCount++
-        rows.update { it + (language to SavedRow(json, etag, checkedAt, installedVersion)) }
+        rows.update {
+            it +
+                (
+                    language to SavedRow(
+                        json = json,
+                        etag = etag,
+                        checkedAt = checkedAt,
+                        installedVersion = installedVersion,
+                    )
+                )
+        }
     }
 
     override suspend fun markChecked(

@@ -62,7 +62,13 @@ fun rememberNotificationPermissionAccess(onResult: (NotificationPermission) -> U
         }
         onResult(activity.readNotificationPermission())
     }
-    return remember(activity, launcher) { NotificationPermissionAccess(activity, launcher, askMemory) }
+    return remember(activity, launcher) {
+        NotificationPermissionAccess(
+            activity = activity,
+            launcher = launcher,
+            askMemory = askMemory,
+        )
+    }
 }
 
 // Why: the rationale flag right before the system dialog, to tell a dismissed dialog from a refusal.

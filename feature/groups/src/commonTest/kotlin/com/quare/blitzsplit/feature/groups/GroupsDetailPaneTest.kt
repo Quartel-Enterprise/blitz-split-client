@@ -103,7 +103,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "ape",
+                        groupId = "ape",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -129,7 +129,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "churrasco",
+                        groupId = "churrasco",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -148,9 +148,9 @@ class GroupsDetailPaneTest {
             // When
             navigator.navigate(
                 Route.GroupDetail(
-                    "ape",
+                    groupId = "ape",
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             )
@@ -180,7 +180,13 @@ class GroupsDetailPaneTest {
             prepareScenario()
             viewModel.onEvent(GroupsUiEvent.OnDetailPaneChanged(isShown = true))
             viewModel.onEvent(GroupsUiEvent.OnGroupClicked("churrasco"))
-            navigator.navigate(Route.BillDetail("churrasco", "carne", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = "churrasco",
+                    expenseId = "carne",
+                    focusCommentId = null,
+                ),
+            )
 
             // When
             viewModel.onEvent(GroupsUiEvent.OnGroupClicked("ape"))
@@ -190,12 +196,16 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "churrasco",
+                        groupId = "churrasco",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
-                    Route.BillDetail("churrasco", "carne", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "churrasco",
+                        expenseId = "carne",
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -241,7 +251,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "ape",
+                        groupId = "ape",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -285,7 +295,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "ape",
+                        groupId = "ape",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -341,7 +351,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "churrasco",
+                        groupId = "churrasco",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -368,9 +378,9 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "aniversario",
+                        groupId = "aniversario",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                 ),
@@ -394,7 +404,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "ape",
+                        groupId = "ape",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -422,7 +432,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "aniversario",
+                        groupId = "aniversario",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -451,7 +461,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "aniversario",
+                        groupId = "aniversario",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -470,7 +480,7 @@ class GroupsDetailPaneTest {
             viewModel.onEvent(GroupsUiEvent.OnGroupClicked("churrasco"))
             navigator.navigate(
                 Route.GroupDetail(
-                    "ape",
+                    groupId = "ape",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -487,7 +497,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "aniversario",
+                        groupId = "aniversario",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -526,7 +536,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "churrasco",
+                        groupId = "churrasco",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -553,7 +563,7 @@ class GroupsDetailPaneTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "ape",
+                        groupId = "ape",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -663,7 +673,13 @@ class GroupsDetailPaneTest {
         amountMinor = 600L,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer("$groupId-$paidBy", 600L)),
-        shares = splitOver.map { ExpenseShare("$groupId-$it", 600L / splitOver.size, 1L) },
+        shares = splitOver.map {
+            ExpenseShare(
+                memberId = "$groupId-$it",
+                amountMinor = 600L / splitOver.size,
+                weight = 1L,
+            )
+        },
         items = null,
         categoryId = null,
         spentAt = updatedAt,
@@ -683,7 +699,13 @@ class GroupsDetailPaneTest {
         viewModel = GroupsViewModel(
             trackEvent = { name, params -> trackedEvents += name to params },
             observeProfile = ObserveProfileUseCase(
-                FakeProfileRepository(UserProfile("Pierre", AvatarColor.GREEN, null)),
+                FakeProfileRepository(
+                    UserProfile(
+                        displayName = "Pierre",
+                        avatarColor = AvatarColor.GREEN,
+                        photo = null,
+                    ),
+                ),
             ),
             observeAccount = ObserveAccountUseCase(FakeAccountRepository()),
             observeSyncState = ObserveSyncState { MutableStateFlow(SyncState.SYNCED) },

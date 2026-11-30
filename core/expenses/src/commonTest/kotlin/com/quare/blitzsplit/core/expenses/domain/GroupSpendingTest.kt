@@ -20,13 +20,30 @@ class GroupSpendingTest {
     fun `GIVEN bills in and out of the period WHEN summing THEN counts only the period`() {
         // Given
         val bills = listOf(
-            bill("before", 1_000, "2026-09-30T12:00:00Z"),
-            bill("in", 2_000, "2026-10-10T12:00:00Z", isPending = true),
-            bill("last", 3_000, "2026-10-31T12:00:00Z"),
+            bill(
+                id = "before",
+                amountMinor = 1_000,
+                spentAt = "2026-09-30T12:00:00Z",
+            ),
+            bill(
+                id = "in",
+                amountMinor = 2_000,
+                spentAt = "2026-10-10T12:00:00Z",
+                isPending = true,
+            ),
+            bill(
+                id = "last",
+                amountMinor = 3_000,
+                spentAt = "2026-10-31T12:00:00Z",
+            ),
         )
 
         // When
-        val spending = GroupSpending.of(bills, october, TimeZone.UTC)
+        val spending = GroupSpending.of(
+            expenses = bills,
+            span = october,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf("last", "in"), spending.expenses.map { it.id })
@@ -37,10 +54,20 @@ class GroupSpendingTest {
     @Test
     fun `GIVEN a bill late at night WHEN summing in Sao Paulo THEN it counts on its local day`() {
         // Given
-        val bills = listOf(bill("late", 1_000, "2026-11-01T02:00:00Z"))
+        val bills = listOf(
+            bill(
+                id = "late",
+                amountMinor = 1_000,
+                spentAt = "2026-11-01T02:00:00Z",
+            ),
+        )
 
         // When
-        val spending = GroupSpending.of(bills, october, UtcOffset(hours = -3).asTimeZone())
+        val spending = GroupSpending.of(
+            expenses = bills,
+            span = october,
+            timeZone = UtcOffset(hours = -3).asTimeZone(),
+        )
 
         // Then
         assertEquals(1_000L, spending.totalMinor)
@@ -51,17 +78,36 @@ class GroupSpendingTest {
         // Given
         val bills = listOf(
             bill(
-                "boat",
-                6_000,
-                "2026-10-28T12:00:00Z",
+                id = "boat",
+                amountMinor = 6_000,
+                spentAt = "2026-10-28T12:00:00Z",
                 payers = listOf(ExpensePayer("ana", 4_000), ExpensePayer("bruno", 2_000)),
-                shares = listOf(ExpenseShare("ana", 3_000, 1), ExpenseShare("bruno", 3_000, 1)),
+                shares = listOf(
+                    ExpenseShare(
+                        memberId = "ana",
+                        amountMinor = 3_000,
+                        weight = 1,
+                    ),
+                    ExpenseShare(
+                        memberId = "bruno",
+                        amountMinor = 3_000,
+                        weight = 1,
+                    ),
+                ),
             ),
-            bill("dinner", 2_000, "2026-10-29T12:00:00Z"),
+            bill(
+                id = "dinner",
+                amountMinor = 2_000,
+                spentAt = "2026-10-29T12:00:00Z",
+            ),
         )
 
         // When
-        val spending = GroupSpending.of(bills, october, TimeZone.UTC)
+        val spending = GroupSpending.of(
+            expenses = bills,
+            span = october,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(mapOf("ana" to 5_000L, "bruno" to 3_000L), spending.consumedByMember)
@@ -74,18 +120,42 @@ class GroupSpendingTest {
     fun `GIVEN two bills of the same total WHEN finding the biggest THEN is the most recent`() {
         // Given
         val bills = listOf(
-            bill("first", 5_000, "2026-10-02T12:00:00Z"),
-            bill("second", 5_000, "2026-10-20T12:00:00Z"),
+            bill(
+                id = "first",
+                amountMinor = 5_000,
+                spentAt = "2026-10-02T12:00:00Z",
+            ),
+            bill(
+                id = "second",
+                amountMinor = 5_000,
+                spentAt = "2026-10-20T12:00:00Z",
+            ),
         )
 
         // When
-        val spending = GroupSpending.of(bills, october, TimeZone.UTC)
+        val spending = GroupSpending.of(
+            expenses = bills,
+            span = october,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals("second", spending.biggest?.id)
     }
 
-    private val october = DateSpan(LocalDate(2026, 10, 1), LocalDate(2026, 10, 31))
+    private val october =
+        DateSpan(
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 1,
+            ),
+            LocalDate(
+                year = 2026,
+                month = 10,
+                day = 31,
+            ),
+        )
 
     private fun bill(
         id: String,
@@ -93,7 +163,13 @@ class GroupSpendingTest {
         spentAt: String,
         isPending: Boolean = false,
         payers: List<ExpensePayer> = listOf(ExpensePayer("ana", amountMinor)),
-        shares: List<ExpenseShare> = listOf(ExpenseShare("ana", amountMinor, 1)),
+        shares: List<ExpenseShare> = listOf(
+            ExpenseShare(
+                memberId = "ana",
+                amountMinor = amountMinor,
+                weight = 1,
+            ),
+        ),
     ): Expense = Expense(
         id = id,
         groupId = "group-1",

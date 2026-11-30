@@ -806,10 +806,25 @@ class SharedBillMapperImplTest {
 
     private fun billDto(
         splitMode: String = "equal",
-        payers: List<SharedBillPartDto>? = listOf(SharedBillPartDto("member-ana", "Ana", 31_200L)),
+        payers: List<SharedBillPartDto>? =
+            listOf(
+                SharedBillPartDto(
+                    memberId = "member-ana",
+                    name = "Ana",
+                    amountMinor = 31_200L,
+                ),
+            ),
         shares: List<SharedBillPartDto>? = listOf(
-            SharedBillPartDto("member-ana", "Ana", 15_600L),
-            SharedBillPartDto("member-carla", null, 15_600L),
+            SharedBillPartDto(
+                memberId = "member-ana",
+                name = "Ana",
+                amountMinor = 15_600L,
+            ),
+            SharedBillPartDto(
+                memberId = "member-carla",
+                name = null,
+                amountMinor = 15_600L,
+            ),
         ),
     ): SharedBillExpenseDto = SharedBillExpenseDto(
         id = BILL_ID,

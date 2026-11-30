@@ -58,7 +58,11 @@ class CancelSignOutWhenSyncedUseCaseTest {
             SyncCoordinator(
                 accountRepository = account,
                 profileRepository = FakeProfileRepository(
-                    initialProfile = UserProfile("Pierre", AvatarColor.BLUE, photo = null),
+                    initialProfile = UserProfile(
+                        displayName = "Pierre",
+                        avatarColor = AvatarColor.BLUE,
+                        photo = null,
+                    ),
                 ),
                 paymentKeyRepository = paymentKeys,
                 appInviteRepository = FakeAppInviteRepository(),

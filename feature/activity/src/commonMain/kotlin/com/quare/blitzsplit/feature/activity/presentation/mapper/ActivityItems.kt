@@ -49,7 +49,15 @@ internal fun entriesOf(
     val deletions = DeletionIndex(feed, groupsById)
     val queued = feed.queued
         .sortedByDescending { it.savedAt }
-        .mapNotNull { change -> groupsById[change.groupId]?.let { queuedEntryOf(change, it, deletions) } }
+        .mapNotNull { change ->
+            groupsById[change.groupId]?.let {
+                queuedEntryOf(
+                    change = change,
+                    group = it,
+                    deletions = deletions,
+                )
+            }
+        }
     val events = feed.events.map { event ->
         eventEntryOf(
             event = event,
@@ -75,7 +83,11 @@ internal fun daysOf(
         .map { (date, dayItems) ->
             ActivityDay(
                 dayStartMillis = SpentDay.startOf(date, timeZone),
-                relativeDay = SpentDay.relativeDayOf(date, nowMillis, timeZone),
+                relativeDay = SpentDay.relativeDayOf(
+                    date = date,
+                    nowMillis = nowMillis,
+                    timeZone = timeZone,
+                ),
                 items = dayItems,
             )
         }.sortedByDescending { it.dayStartMillis }
@@ -133,7 +145,7 @@ private fun queuedEntryOf(
         targetId = targetId,
         simplification = null,
     )
-    return FeedEntry(item, keysOf(me, from, to))
+    return FeedEntry(item, keysOf(members = arrayOf(me, from, to)))
 }
 
 private fun eventEntryOf(
@@ -178,7 +190,15 @@ private fun eventEntryOf(
         fromIsMe = from?.isMe == true,
         toName = to?.name,
         toIsMe = to?.isMe == true,
-        changes = event.changes.map { rowOf(it, group, previousCurrency, currency, categories) },
+        changes = event.changes.map {
+            rowOf(
+                change = it,
+                group = group,
+                beforeCurrency = previousCurrency,
+                afterCurrency = currency,
+                categories = categories,
+            )
+        },
         body = event.body,
         commentId = event.commentId,
         isCommentDeleted = event.isCommentDeleted,
@@ -190,7 +210,7 @@ private fun eventEntryOf(
         simplification = simplificationOrNull(event, group),
     )
     val actorKey = actorMember?.let(PeopleBalances::keyOf) ?: event.actorUserId?.let { "user:$it" }
-    return FeedEntry(item, keysOf(from, to, subjectMember) + setOfNotNull(actorKey))
+    return FeedEntry(item, keysOf(members = arrayOf(from, to, subjectMember)) + setOfNotNull(actorKey))
 }
 
 private fun actorOf(
@@ -321,8 +341,18 @@ private fun rowOf(
     }
     return ActivityChangeRow(
         field = change.field,
-        before = valueOf(change.before, group, beforeCurrency, categoryOf(change.before)),
-        after = valueOf(change.after, group, afterCurrency, categoryOf(change.after)),
+        before = valueOf(
+            value = change.before,
+            group = group,
+            currency = beforeCurrency,
+            category = categoryOf(change.before),
+        ),
+        after = valueOf(
+            value = change.after,
+            group = group,
+            currency = afterCurrency,
+            category = categoryOf(change.after),
+        ),
     )
 }
 

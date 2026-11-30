@@ -78,7 +78,11 @@ internal class GroupScreen(
         deleteGroup = useCases.deleteGroup,
         scope = scope,
         openRegisterPayment = { _, fromMemberId, toMemberId, currency ->
-            openRegisterPayment(fromMemberId, toMemberId, currency)
+            openRegisterPayment(
+                fromMemberId = fromMemberId,
+                toMemberId = toMemberId,
+                currency = currency,
+            )
         },
         openBalances = { showBalances() },
         onExited = ::backToGroups,
@@ -118,7 +122,11 @@ internal class GroupScreen(
                 .distinctUntilChanged(),
         ) { group, expenses, settlements, isGroupPinned ->
             isPinned = isGroupPinned
-            Triple(group, expenses, settlements)
+            Triple(
+                first = group,
+                second = expenses,
+                third = settlements,
+            )
         }.onEach { (group, expenses, settlements) ->
             this.group = group
             isGroupGone = group == null
@@ -127,7 +135,11 @@ internal class GroupScreen(
                 onGroupGone()
                 closeGone()
             } else {
-                balances = GroupBalances.getByCurrency(group, expenses, settlements)
+                balances = GroupBalances.getByCurrency(
+                    group = group,
+                    expenses = expenses,
+                    settlements = settlements,
+                )
                 exit.update(
                     GroupExitTarget(
                         group = group,
@@ -269,7 +281,11 @@ internal class GroupScreen(
     suspend fun createExport(
         format: GroupExportFormat,
         words: GroupExportWords,
-    ): Result<GroupExportFile> = useCases.exportGroup(groupId, format, words)
+    ): Result<GroupExportFile> = useCases.exportGroup(
+        groupId = groupId,
+        format = format,
+        words = words,
+    )
 
     // Why: "Voltar para Grupos" on "Grupo apagado".
     fun closeDeletedNotice() {

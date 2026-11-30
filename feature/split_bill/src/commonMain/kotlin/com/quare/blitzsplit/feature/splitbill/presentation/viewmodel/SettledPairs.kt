@@ -34,13 +34,26 @@ internal class SettledPairs(
     private val inputs = MutableStateFlow<BillInputs?>(null)
 
     private val ledger = combine(group, observeExpenses(groupId), observeSettlements(groupId), ::GroupLedger)
-        .shareIn(scope, SharingStarted.WhileSubscribed(), replay = 1)
+        .shareIn(
+            scope = scope,
+            started = SharingStarted.WhileSubscribed(),
+            replay = 1,
+        )
 
     // Why: what deleting the bill would unsettle, from Room alone, the one source "Apagar esta conta?" says it from.
     val deletionPair: StateFlow<SettledPairChange?> = ledger
         .map { (group, expenses, settlements) ->
-            SettledPairChange.findDeletionOrNull(expenseId, group, expenses, settlements)
-        }.stateIn(scope, SharingStarted.Eagerly, null)
+            SettledPairChange.findDeletionOrNull(
+                expenseId = expenseId,
+                group = group,
+                expenses = expenses,
+                settlements = settlements,
+            )
+        }.stateIn(
+            scope = scope,
+            started = SharingStarted.Eagerly,
+            initialValue = null,
+        )
 
     // Why: what saving the form would unsettle, null while it can't be saved or the bill isn't read yet.
     private val editPair: Flow<SettledPairChange?> = combine(inputs, ledger) { input, (group, expenses, settlements) ->
@@ -52,7 +65,13 @@ internal class SettledPairs(
             shares = input.shares,
             spentAt = input.spentAt,
         )
-        SettledPairChange.findOrNull(saved, changed, group, expenses, settlements)
+        SettledPairChange.findOrNull(
+            saved = saved,
+            changed = changed,
+            group = group,
+            expenses = expenses,
+            settlements = settlements,
+        )
     }
 
     // Why: after each change to the form, the only way what it would save comes in.

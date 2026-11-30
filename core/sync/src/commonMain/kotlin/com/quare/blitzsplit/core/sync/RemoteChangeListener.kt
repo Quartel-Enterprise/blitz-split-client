@@ -42,7 +42,17 @@ class RemoteChangeListener(
         ) { isForeground, isOnline, userId, hasProfile ->
             userId?.takeIf { isForeground && isOnline && hasProfile }
         }.distinctUntilChanged()
-            .collectLatest { userId -> if (userId != null) listen(userId, onJoined, onChanges) }
+            .collectLatest { userId ->
+                if (userId !=
+                    null
+                ) {
+                    listen(
+                        userId = userId,
+                        onJoined = onJoined,
+                        onChanges = onChanges,
+                    )
+                }
+            }
     }
 
     /*

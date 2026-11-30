@@ -15,6 +15,7 @@ data class DeviceContact(
  * Why: "Convidar da agenda" lists everyone with a name, A to Z as the agenda sorts them, each with their first number.
  * It reads the provider, so it runs off the main thread, and only once the permission is granted.
  */
+@Suppress("ktlint:quare:named-arguments-required")
 fun Context.readDeviceContacts(): List<DeviceContact> {
     val phones = readFirstPhones()
     val contacts = mutableListOf<DeviceContact>()
@@ -42,6 +43,7 @@ fun Context.readDeviceContacts(): List<DeviceContact> {
     return contacts
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 private fun Context.readFirstPhones(): Map<Long, String> {
     val phones = mutableMapOf<Long, String>()
     contentResolver

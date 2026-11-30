@@ -44,6 +44,7 @@ class WearMessagingService : FirebaseMessagingService() {
         PushTokens.handOver(setPushDevice, token)
     }
 
+    @Suppress("ktlint:quare:named-arguments-required")
     @SuppressLint("MissingPermission") // Why: canNotify() checks it.
     override fun onMessageReceived(message: RemoteMessage) {
         val data = message.data
@@ -64,8 +65,15 @@ class WearMessagingService : FirebaseMessagingService() {
             .setContentIntent(openAppIntent(tag))
         if (kind in markedPaidToYou) {
             builder
-                .addAction(0, getString(R.string.push_received), ReceivedReceiver.intentOf(this, tag, eventId))
-                .addAction(0, getString(R.string.push_view_group), openAppIntent(tag))
+                .addAction(
+                    0,
+                    getString(R.string.push_received),
+                    ReceivedReceiver.intentOf(
+                        context = this,
+                        tag = tag,
+                        eventId = eventId,
+                    ),
+                ).addAction(0, getString(R.string.push_view_group), openAppIntent(tag))
         }
         NotificationManagerCompat.from(this).notify(tag, 0, builder.build())
     }
@@ -77,6 +85,7 @@ class WearMessagingService : FirebaseMessagingService() {
             PackageManager.PERMISSION_GRANTED ||
             android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU
 
+    @Suppress("ktlint:quare:named-arguments-required")
     private fun openAppIntent(tag: String): PendingIntent = PendingIntent.getActivity(
         this,
         tag.hashCode(),

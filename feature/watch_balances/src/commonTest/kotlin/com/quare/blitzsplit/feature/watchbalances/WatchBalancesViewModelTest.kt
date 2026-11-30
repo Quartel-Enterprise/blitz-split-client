@@ -61,20 +61,27 @@ class WatchBalancesViewModelTest {
             // Given
             prepareScenario(
                 balances = balances(
-                    person("Carla", pair(FLORIPA, "carla", 5_000L)),
+                    person(
+                        "Carla",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = 5_000L,
+                        ),
+                    ),
                     totals = listOf(
                         total(
-                            GroupCurrency.BRL,
+                            currency = GroupCurrency.BRL,
                             toReceiveMinor = 5_000L,
                             toPayMinor = 2_000L,
                         ),
                         total(
-                            GroupCurrency.EUR,
+                            currency = GroupCurrency.EUR,
                             toReceiveMinor = 0L,
                             toPayMinor = 0L,
                         ),
                         total(
-                            GroupCurrency.USD,
+                            currency = GroupCurrency.USD,
                             toReceiveMinor = 0L,
                             toPayMinor = 700L,
                         ),
@@ -89,13 +96,13 @@ class WatchBalancesViewModelTest {
             assertEquals(
                 listOf(
                     WatchTotal(
-                        GroupCurrency.BRL,
+                        currency = GroupCurrency.BRL,
                         netMinor = 3_000L,
                         toReceiveMinor = 5_000L,
                         toPayMinor = 2_000L,
                     ),
                     WatchTotal(
-                        GroupCurrency.USD,
+                        currency = GroupCurrency.USD,
                         netMinor = -700L,
                         toReceiveMinor = 0L,
                         toPayMinor = 700L,
@@ -111,8 +118,22 @@ class WatchBalancesViewModelTest {
             // Given
             prepareScenario(
                 balances = balances(
-                    person("Carla", pair(FLORIPA, "carla", 5_000L)),
-                    person("Ana", pair(FLORIPA, "ana", -2_000L)),
+                    person(
+                        "Carla",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = 5_000L,
+                        ),
+                    ),
+                    person(
+                        "Ana",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "ana",
+                            amountMinor = -2_000L,
+                        ),
+                    ),
                 ),
             )
 
@@ -143,8 +164,25 @@ class WatchBalancesViewModelTest {
             // Given
             prepareScenario(
                 balances = balances(
-                    person("Carla", pair(FLORIPA, "carla", 5_000L)),
-                    person("Carla", pair(FLORIPA, "carla", -800L), currency = GroupCurrency.USD),
+                    person(
+                        "Carla",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = 5_000L,
+                        ),
+                    ),
+                    person(
+                        name = "Carla",
+                        groups = arrayOf(
+                            pair(
+                                groupId = FLORIPA,
+                                memberId = "carla",
+                                amountMinor = -800L,
+                            ),
+                        ),
+                        currency = GroupCurrency.USD,
+                    ),
                 ),
             )
 
@@ -165,8 +203,29 @@ class WatchBalancesViewModelTest {
             // Given
             prepareScenario(
                 balances = balances(
-                    person("Carla", pair(FLORIPA, "carla", 2_000L), pair(APE, "carla-ape", 1_000L)),
-                    person("Ana", pair(FLORIPA, "ana", -2_000L)),
+                    person(
+                        name = "Carla",
+                        groups = arrayOf(
+                            pair(
+                                groupId = FLORIPA,
+                                memberId = "carla",
+                                amountMinor = 2_000L,
+                            ),
+                            pair(
+                                groupId = APE,
+                                memberId = "carla-ape",
+                                amountMinor = 1_000L,
+                            ),
+                        ),
+                    ),
+                    person(
+                        "Ana",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "ana",
+                            amountMinor = -2_000L,
+                        ),
+                    ),
                 ),
             )
 
@@ -184,7 +243,21 @@ class WatchBalancesViewModelTest {
             prepareScenario(
                 balances = balances(
                     evenPeople = listOf(
-                        person("Carla", pair(FLORIPA, "carla", 5_000L), pair(APE, "carla-ape", -5_000L)),
+                        person(
+                            name = "Carla",
+                            groups = arrayOf(
+                                pair(
+                                    groupId = FLORIPA,
+                                    memberId = "carla",
+                                    amountMinor = 5_000L,
+                                ),
+                                pair(
+                                    groupId = APE,
+                                    memberId = "carla-ape",
+                                    amountMinor = -5_000L,
+                                ),
+                            ),
+                        ),
                     ),
                 ),
             )
@@ -202,9 +275,32 @@ class WatchBalancesViewModelTest {
             // Given
             prepareScenario(
                 balances = balances(
-                    person("Carla", pair(FLORIPA, "carla", 1_000L)),
-                    person("Ana", pair(APE, "ana", -9_000L)),
-                    person("Bia", pair(CHURRASCO, "bia", 4_000L)),
+                    people = arrayOf(
+                        person(
+                            "Carla",
+                            pair(
+                                groupId = FLORIPA,
+                                memberId = "carla",
+                                amountMinor = 1_000L,
+                            ),
+                        ),
+                        person(
+                            "Ana",
+                            pair(
+                                groupId = APE,
+                                memberId = "ana",
+                                amountMinor = -9_000L,
+                            ),
+                        ),
+                        person(
+                            "Bia",
+                            pair(
+                                groupId = CHURRASCO,
+                                memberId = "bia",
+                                amountMinor = 4_000L,
+                            ),
+                        ),
+                    ),
                 ),
             )
 
@@ -221,8 +317,22 @@ class WatchBalancesViewModelTest {
             // Given
             prepareScenario(
                 balances = balances(
-                    person("Carla", pair(FLORIPA, "carla", -5_000L)),
-                    person("Ana", pair(APE, "ana", 3_000L)),
+                    person(
+                        "Carla",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = -5_000L,
+                        ),
+                    ),
+                    person(
+                        "Ana",
+                        pair(
+                            groupId = APE,
+                            memberId = "ana",
+                            amountMinor = 3_000L,
+                        ),
+                    ),
                 ),
                 money = mapOf(
                     FLORIPA to moneyWith(settlement(FLORIPA, isPending = true)),
@@ -242,11 +352,20 @@ class WatchBalancesViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(
-                balances = balances(person("Carla", pair(FLORIPA, "carla", -5_000L))),
+                balances = balances(
+                    person(
+                        "Carla",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = -5_000L,
+                        ),
+                    ),
+                ),
                 money = mapOf(
                     FLORIPA to moneyWith(
                         settlement(
-                            FLORIPA,
+                            groupId = FLORIPA,
                             isPending = true,
                             currency = GroupCurrency.USD,
                         ),
@@ -267,12 +386,21 @@ class WatchBalancesViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(
-                balances = balances(person("Carla", pair(FLORIPA, "carla", -5_000L))),
+                balances = balances(
+                    person(
+                        "Carla",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = -5_000L,
+                        ),
+                    ),
+                ),
                 money = mapOf(
                     FLORIPA to moneyWith(settlement(FLORIPA, isPending = true), settlement(FLORIPA, isPending = false)),
                     APE to moneyWith(
                         settlement(
-                            APE,
+                            groupId = APE,
                             isPending = true,
                             currency = GroupCurrency.USD,
                         ),
@@ -368,7 +496,16 @@ class WatchBalancesViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(
-                balances = balances(person("Carla", pair(FLORIPA, "carla", 5_000L))),
+                balances = balances(
+                    person(
+                        "Carla",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = 5_000L,
+                        ),
+                    ),
+                ),
                 download = FirstDownloadProgress(
                     arrivedGroupCount = 1,
                     groupCount = 3,
@@ -402,7 +539,18 @@ class WatchBalancesViewModelTest {
     @Test
     fun `GIVEN an open group WHEN a sync settles it THEN the balances show nothing open`() = runTest(testDispatcher) {
         // Given
-        prepareScenario(balances = balances(person("Carla", pair(FLORIPA, "carla", 5_000L))))
+        prepareScenario(
+            balances = balances(
+                person(
+                    "Carla",
+                    pair(
+                        groupId = FLORIPA,
+                        memberId = "carla",
+                        amountMinor = 5_000L,
+                    ),
+                ),
+            ),
+        )
 
         // When
         peopleBalances.value = balances()
@@ -415,7 +563,19 @@ class WatchBalancesViewModelTest {
     fun `GIVEN an open group WHEN tapping its row THEN opens the group in that currency`() = runTest(testDispatcher) {
         // Given
         prepareScenario(
-            balances = balances(person("Carla", pair(FLORIPA, "carla", -800L), currency = GroupCurrency.USD)),
+            balances = balances(
+                person(
+                    name = "Carla",
+                    groups = arrayOf(
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = -800L,
+                        ),
+                    ),
+                    currency = GroupCurrency.USD,
+                ),
+            ),
         )
         val event = WatchBalancesUiEvent.OnGroupClicked(
             groupId = FLORIPA,

@@ -84,7 +84,13 @@ interface BillCommentDao {
     // Why: only the version that went up; one edited again meanwhile still waits.
     @Transaction
     suspend fun markSynced(entities: List<BillCommentEntity>) {
-        entities.forEach { markSynced(it.id, it.body, it.isDeleted) }
+        entities.forEach {
+            markSynced(
+                id = it.id,
+                body = it.body,
+                isDeleted = it.isDeleted,
+            )
+        }
     }
 
     @Query("UPDATE bill_comment SET pendingSync = 0 WHERE id = :id AND body = :body AND isDeleted = :isDeleted")

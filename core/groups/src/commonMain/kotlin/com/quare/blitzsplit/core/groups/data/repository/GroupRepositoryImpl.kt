@@ -459,42 +459,13 @@ class GroupRepositoryImpl(
         return copy(inviteCode = newCode)
     }
 
-    // Why: null for a group with no photo waiting; once it is up, the device keeps the URL its row goes up with.
-    private suspend fun uploadPhotoOf(group: GroupEntity): Result<PhotoUpload>? {
-        val jpeg = group.pendingPhoto ?: return null
-        return suspendRunCatching {
-            val isUploaded = photoRemote.upload(
-                groupId = group.id,
-                jpeg = jpeg,
-            )
-            if (isUploaded) {
-                local.markGroupPhotoUploaded(
-                    id = group.id,
-                    jpeg = jpeg,
-                    photoUrl = pendingPhotoUrlOf(group),
-                )
-                PhotoUpload.UPLOADED
-            } else {
-                local.dropRefusedGroupPhoto(
-                    id = group.id,
-                    jpeg = jpeg,
-                )
-                PhotoUpload.REFUSED
-            }
-        }
-    }
-
-    // Why: a photo still to upload goes up under this change's version, which keeps the caches from the old one.
-    private fun photoUrlOf(group: GroupEntity): String? = if (group.pendingPhoto != null) {
-        pendingPhotoUrlOf(group)
-    } else {
-        group.photoUrl
-    }
-
-    private fun pendingPhotoUrlOf(group: GroupEntity): String = photoRemote.urlOf(
-        groupId = group.id,
-        version = group.updatedAt,
+    private suspend fun uploadPhotoOf(group: GroupEntity): Result<PhotoUpload>? = uploadPendingGroupPhoto(
+        group = group,
+        photoRemote = photoRemote,
+        local = local,
     )
+
+    private fun photoUrlOf(group: GroupEntity): String? = groupPhotoUrlOf(group, photoRemote)
 
     /*
      * Why: like the payment keys, another user's groups never go up as this account's, even ones not pushed yet:
@@ -506,7 +477,11 @@ class GroupRepositoryImpl(
             val members = async { remote.fetchMembers() }
             // Why: only a nicety, so a failed read keeps the photos the device had and lets the sync go on.
             val photos = async { suspendRunCatching { remote.fetchMemberPhotos() }.getOrNull() }
-            Triple(groups.await(), members.await(), photos.await())
+            Triple(
+                first = groups.await(),
+                second = members.await(),
+                third = photos.await(),
+            )
         }
         local.deleteOtherUsersGroups(userId)
         local.claimUnowned(userId)

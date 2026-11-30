@@ -77,6 +77,7 @@ internal class PlayArtCaptures(
     @get:Rule
     val rules: TestRule = RuleChain.outerRule(qualifiers).around(compose)
 
+    @Suppress("ktlint:quare:named-arguments-required")
     @Test
     fun capture() {
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"))

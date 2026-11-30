@@ -37,7 +37,11 @@ class ReadReceiptUseCaseTest {
         prepareScenario()
 
         // When
-        useCase(source, GroupCurrency.BRL, noReceiptCategoryHints)
+        useCase(
+            source = source,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         assertTrue(source.contentEquals(encodedSources.single()))
@@ -49,7 +53,11 @@ class ReadReceiptUseCaseTest {
         prepareScenario()
 
         // When
-        useCase(source, GroupCurrency.BRL, noReceiptCategoryHints)
+        useCase(
+            source = source,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         val (sentJpeg, sentCurrency) = repository.readPhotos.single()
@@ -67,7 +75,11 @@ class ReadReceiptUseCaseTest {
         )
 
         // When
-        useCase(source, GroupCurrency.BRL, hints)
+        useCase(
+            source = source,
+            currency = GroupCurrency.BRL,
+            hints = hints,
+        )
 
         // Then
         assertEquals(listOf(hints), repository.readHints)
@@ -79,7 +91,11 @@ class ReadReceiptUseCaseTest {
         prepareScenario(reading = restaurantReading)
 
         // When
-        val scan = useCase(source, GroupCurrency.BRL, noReceiptCategoryHints)
+        val scan = useCase(
+            source = source,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         val read = assertIs<ReceiptScan.Read>(scan)
@@ -93,7 +109,11 @@ class ReadReceiptUseCaseTest {
         prepareScenario(reading = null)
 
         // When
-        val scan = useCase(source, GroupCurrency.BRL, noReceiptCategoryHints)
+        val scan = useCase(
+            source = source,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         assertEquals(ReceiptReadFailure.UNREADABLE, assertIs<ReceiptScan.Failed>(scan).failure)
@@ -109,7 +129,11 @@ class ReadReceiptUseCaseTest {
             )
 
             // When
-            val scan = useCase(source, GroupCurrency.BRL, noReceiptCategoryHints)
+            val scan = useCase(
+                source = source,
+                currency = GroupCurrency.BRL,
+                hints = noReceiptCategoryHints,
+            )
 
             // Then
             assertEquals(ReceiptReadFailure.READER_UNAVAILABLE, assertIs<ReceiptScan.Failed>(scan).failure)
@@ -125,7 +149,11 @@ class ReadReceiptUseCaseTest {
             )
 
             // When
-            val scan = useCase(source, GroupCurrency.BRL, noReceiptCategoryHints)
+            val scan = useCase(
+                source = source,
+                currency = GroupCurrency.BRL,
+                hints = noReceiptCategoryHints,
+            )
 
             // Then
             assertEquals(ReceiptReadFailure.LIMIT_REACHED, assertIs<ReceiptScan.Failed>(scan).failure)
@@ -140,7 +168,11 @@ class ReadReceiptUseCaseTest {
         )
 
         // When
-        val scan = useCase(source, GroupCurrency.BRL, noReceiptCategoryHints)
+        val scan = useCase(
+            source = source,
+            currency = GroupCurrency.BRL,
+            hints = noReceiptCategoryHints,
+        )
 
         // Then
         assertEquals(ReceiptReadFailure.UNREADABLE, assertIs<ReceiptScan.Failed>(scan).failure)
@@ -157,7 +189,11 @@ class ReadReceiptUseCaseTest {
             )
 
             // When
-            val scan = useCase(source, GroupCurrency.BRL, noReceiptCategoryHints)
+            val scan = useCase(
+                source = source,
+                currency = GroupCurrency.BRL,
+                hints = noReceiptCategoryHints,
+            )
 
             // Then
             assertEquals(ReceiptReadFailure.UNREADABLE, assertIs<ReceiptScan.Failed>(scan).failure)
@@ -183,7 +219,11 @@ class ReadReceiptUseCaseTest {
         totalMinor = 64_200L,
         description = "Ostradamus",
         categoryId = "food.restaurant",
-        date = LocalDate(2026, 10, 31),
+        date = LocalDate(
+            year = 2026,
+            month = 10,
+            day = 31,
+        ),
         time = LocalTime(22, 15),
         items = listOf(
             ReceiptItem(

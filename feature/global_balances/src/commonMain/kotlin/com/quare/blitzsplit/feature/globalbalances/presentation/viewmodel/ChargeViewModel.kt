@@ -139,7 +139,7 @@ class ChargeViewModel(
         uiState.update {
             it.copy(
                 charge = chargeOf(
-                    owing,
+                    person = owing,
                     previous = it.charge,
                     pixKey = it.pixKey,
                 ),

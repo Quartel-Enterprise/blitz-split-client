@@ -94,7 +94,13 @@ internal fun PayerAmounts.withPeople(
 ): PayerAmounts {
     val rows = rows.map { row ->
         row.copy(
-            amountText = TypedText.toCurrency(row.amountText, this.currency, currency, showsSats, decimalSeparator),
+            amountText = TypedText.toCurrency(
+                text = row.amountText,
+                from = this.currency,
+                to = currency,
+                showsSats = showsSats,
+                decimalSeparator = decimalSeparator,
+            ),
         )
     }
     val byId = rows.associateBy { it.memberId }
@@ -186,7 +192,13 @@ internal fun SplitBillUiState.withPayerAmount(
         .firstOrNull { it.memberId == memberId }
         ?.amountText
         .orEmpty()
-    val amountText = TypedText.toAmountText(previous, text, amounts.currency, amounts.showsSats, decimalSeparator)
+    val amountText = TypedText.toAmountText(
+        previous = previous,
+        typed = text,
+        currency = amounts.currency,
+        showsSats = amounts.showsSats,
+        decimalSeparator = decimalSeparator,
+    )
     return copy(payerAmounts = amounts.withAmountText(memberId, amountText))
 }
 

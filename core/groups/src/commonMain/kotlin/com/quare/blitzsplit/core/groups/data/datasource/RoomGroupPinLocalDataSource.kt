@@ -31,6 +31,10 @@ class RoomGroupPinLocalDataSource(
         isPinned: Boolean,
         remoteUpdatedAt: Long,
     ) {
-        dao.applyRemote(groupId, isPinned, remoteUpdatedAt)
+        dao.applyRemote(
+            groupId = groupId,
+            isPinned = isPinned,
+            remoteUpdatedAt = remoteUpdatedAt,
+        )
     }
 }

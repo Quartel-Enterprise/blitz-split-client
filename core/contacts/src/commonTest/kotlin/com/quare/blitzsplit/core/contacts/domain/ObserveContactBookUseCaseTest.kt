@@ -43,7 +43,15 @@ class ObserveContactBookUseCaseTest {
         // Given
         prepareScenario(
             storedGroups = listOf(floripa(updatedAt = 1_000L), ape(updatedAt = 2_000L)),
-            storedExpenses = listOf(owes("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 3_000L)),
+            storedExpenses = listOf(
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = "carla-floripa",
+                    toMemberId = meId("floripa"),
+                    amountMinor = 5_000L,
+                    updatedAt = 3_000L,
+                ),
+            ),
         )
 
         // When
@@ -60,7 +68,15 @@ class ObserveContactBookUseCaseTest {
             // Given
             prepareScenario(
                 storedGroups = listOf(floripa(updatedAt = 1_000L), ape(updatedAt = 2_000L)),
-                storedExpenses = listOf(owes("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 3_000L)),
+                storedExpenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 5_000L,
+                        updatedAt = 3_000L,
+                    ),
+                ),
             )
 
             // When
@@ -80,7 +96,7 @@ class ObserveContactBookUseCaseTest {
             storedGroups = listOf(floripa()),
             storedHidden = listOf(
                 HiddenContact(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 200L,
                 ),
@@ -128,7 +144,7 @@ class ObserveContactBookUseCaseTest {
             storedGroups = listOf(floripa()),
             storedHidden = listOf(
                 HiddenContact(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 200L,
                 ),
@@ -138,7 +154,14 @@ class ObserveContactBookUseCaseTest {
 
         // When
         expenses.expenses.update {
-            it + owes("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 300L)
+            it +
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = "carla-floripa",
+                    toMemberId = meId("floripa"),
+                    amountMinor = 5_000L,
+                    updatedAt = 300L,
+                )
         }
         runCurrent()
 
@@ -153,12 +176,27 @@ class ObserveContactBookUseCaseTest {
         // Given
         prepareScenario(
             storedGroups = listOf(floripa()),
-            storedExpenses = listOf(owes("floripa", "carla-floripa", meId("floripa"), 5_000L)),
+            storedExpenses = listOf(
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = "carla-floripa",
+                    toMemberId = meId("floripa"),
+                    amountMinor = 5_000L,
+                ),
+            ),
         )
         collectSnapshots()
 
         // When
-        settlements.settlements.update { it + payment("floripa", "carla-floripa", meId("floripa"), 5_000L) }
+        settlements.settlements.update {
+            it +
+                payment(
+                    groupId = "floripa",
+                    fromMemberId = "carla-floripa",
+                    toMemberId = meId("floripa"),
+                    amountMinor = 5_000L,
+                )
+        }
         runCurrent()
 
         // Then
@@ -198,7 +236,15 @@ class ObserveContactBookUseCaseTest {
         // Given
         prepareScenario(
             storedGroups = listOf(floripa()),
-            storedExpenses = listOf(owes("floripa", "carla-floripa", meId("floripa"), 5_000L, id = "dinner")),
+            storedExpenses = listOf(
+                owes(
+                    groupId = "floripa",
+                    fromMemberId = "carla-floripa",
+                    toMemberId = meId("floripa"),
+                    amountMinor = 5_000L,
+                    id = "dinner",
+                ),
+            ),
         )
         val snapshot = useCase().first()
         val carla = snapshot.contacts.single()
@@ -216,16 +262,28 @@ class ObserveContactBookUseCaseTest {
     }
 
     private fun floripa(updatedAt: Long = 0L): Group = group(
-        "floripa",
-        me("floripa"),
-        member("carla-floripa", "Carla", userId = "carla"),
+        id = "floripa",
+        members = arrayOf(
+            me("floripa"),
+            member(
+                id = "carla-floripa",
+                name = "Carla",
+                userId = "carla",
+            ),
+        ),
         updatedAt = updatedAt,
     )
 
     private fun ape(updatedAt: Long = 0L): Group = group(
-        "ape",
-        me("ape"),
-        member("carla-ape", "Carlinha", userId = "carla"),
+        id = "ape",
+        members = arrayOf(
+            me("ape"),
+            member(
+                id = "carla-ape",
+                name = "Carlinha",
+                userId = "carla",
+            ),
+        ),
         updatedAt = updatedAt,
     )
 

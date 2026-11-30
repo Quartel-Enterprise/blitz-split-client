@@ -29,7 +29,12 @@ internal class AndroidAvatarImageEncoder : AvatarImageEncoder {
         source: ByteArray,
         transform: CropTransform,
     ): ByteArray = withContext(Dispatchers.Default) {
-        val output = createCrop(source, transform, AVATAR_SIZE_PX, AVATAR_SIZE_PX)
+        val output = createCrop(
+            source = source,
+            transform = transform,
+            width = AVATAR_SIZE_PX,
+            height = AVATAR_SIZE_PX,
+        )
         output.toJpeg(AVATAR_JPEG_QUALITY).also { output.recycle() }
     }
 }
@@ -41,7 +46,12 @@ internal class AndroidBillCropEncoder : BillCropEncoder {
         width: Int,
         height: Int,
     ): BillImage = withContext(Dispatchers.Default) {
-        val output = createCrop(source, transform, width, height)
+        val output = createCrop(
+            source = source,
+            transform = transform,
+            width = width,
+            height = height,
+        )
         // Why: recycled also when no quality fits the limit, which throws.
         try {
             BillImage(
@@ -56,6 +66,7 @@ internal class AndroidBillCropEncoder : BillCropEncoder {
 }
 
 // Why: the `width` by `height` pixels the editor framed (a square, or a bill's whole photo turned), on white.
+@Suppress("ktlint:quare:named-arguments-required")
 private fun createCrop(
     source: ByteArray,
     transform: CropTransform,
@@ -106,12 +117,17 @@ private fun CropTransform.toMatrix(): Matrix = Matrix().apply {
 }
 
 internal class AndroidBillImageEncoder : BillImageEncoder {
+    @Suppress("ktlint:quare:named-arguments-required")
     override suspend fun invoke(source: ByteArray): BillImage = withContext(Dispatchers.Default) {
         val decoded = decode(source) { width, height ->
             sampleSizeFor(maxOf(width, height), BILL_IMAGE_MAX_SIDE_PX)
         }
         val size = findBillImageSize(decoded.width, decoded.height)
-        val output = decoded.createOnWhite(Rect(0, 0, decoded.width, decoded.height), size.width, size.height)
+        val output = decoded.createOnWhite(
+            from = Rect(0, 0, decoded.width, decoded.height),
+            width = size.width,
+            height = size.height,
+        )
         // Why: recycled also when no quality fits the limit, which throws.
         try {
             BillImage(
@@ -129,6 +145,7 @@ internal class AndroidBillImageEncoder : BillImageEncoder {
  * Why: ImageDecoder applies the EXIF rotation and decodes HEIC; BitmapFactory is the fallback
  * of Android 8, where a camera photo may come out sideways.
  */
+@Suppress("ktlint:quare:named-arguments-required")
 private fun decode(
     source: ByteArray,
     sampleSizeOf: (width: Int, height: Int) -> Int,
@@ -161,6 +178,7 @@ private fun sampleSizeFor(
 }
 
 // Why: JPEG has no alpha, so transparent pixels land on white instead of black. Recycles the decoded bitmap.
+@Suppress("ktlint:quare:named-arguments-required")
 private fun Bitmap.createOnWhite(
     from: Rect,
     width: Int,
@@ -174,6 +192,7 @@ private fun Bitmap.createOnWhite(
     return output
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 private fun Bitmap.toJpeg(quality: Int): ByteArray = ByteArrayOutputStream().use { stream ->
     compress(Bitmap.CompressFormat.JPEG, quality, stream)
     stream.toByteArray()

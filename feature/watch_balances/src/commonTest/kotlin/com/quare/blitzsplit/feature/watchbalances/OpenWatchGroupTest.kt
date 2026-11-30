@@ -21,8 +21,25 @@ class OpenWatchGroupTest {
         val open = openWatchGroupWith(
             navigator,
             balances(
-                person("Carla", pair(APE, "carla", -1_000L)),
-                person("Ana", pair(APE, "ana", 5_000L), currency = GroupCurrency.USD),
+                person(
+                    "Carla",
+                    pair(
+                        groupId = APE,
+                        memberId = "carla",
+                        amountMinor = -1_000L,
+                    ),
+                ),
+                person(
+                    name = "Ana",
+                    groups = arrayOf(
+                        pair(
+                            groupId = APE,
+                            memberId = "ana",
+                            amountMinor = 5_000L,
+                        ),
+                    ),
+                    currency = GroupCurrency.USD,
+                ),
             ),
         )
 
@@ -41,7 +58,20 @@ class OpenWatchGroupTest {
         // Given
         val navigator = BackStackNavigator(Route.WatchBalances)
         navigator.navigate(Route.WatchGroup(FLORIPA, GroupCurrency.BRL))
-        val open = openWatchGroupWith(navigator, balances(person("Carla", pair(FLORIPA, "carla", 1_000L))))
+        val open =
+            openWatchGroupWith(
+                navigator,
+                balances(
+                    person(
+                        "Carla",
+                        pair(
+                            groupId = FLORIPA,
+                            memberId = "carla",
+                            amountMinor = 1_000L,
+                        ),
+                    ),
+                ),
+            )
 
         // When
         open(CHURRASCO)
@@ -54,7 +84,20 @@ class OpenWatchGroupTest {
     fun `GIVEN a watch not connected yet WHEN a push is opened THEN stays on the connect screens`() = runTest {
         // Given
         val navigator = BackStackNavigator(Route.WatchConnect)
-        val open = openWatchGroupWith(navigator, balances(person("Carla", pair(APE, "carla", -1_000L))))
+        val open =
+            openWatchGroupWith(
+                navigator,
+                balances(
+                    person(
+                        "Carla",
+                        pair(
+                            groupId = APE,
+                            memberId = "carla",
+                            amountMinor = -1_000L,
+                        ),
+                    ),
+                ),
+            )
 
         // When
         open(APE)
@@ -68,7 +111,20 @@ class OpenWatchGroupTest {
         runTest(UnconfinedTestDispatcher()) {
             // Given
             val navigator = BackStackNavigator(Route.Welcome)
-            val open = openWatchGroupWith(navigator, balances(person("Carla", pair(APE, "carla", -1_000L))))
+            val open =
+                openWatchGroupWith(
+                    navigator,
+                    balances(
+                        person(
+                            "Carla",
+                            pair(
+                                groupId = APE,
+                                memberId = "carla",
+                                amountMinor = -1_000L,
+                            ),
+                        ),
+                    ),
+                )
             launch { open(APE) }
 
             // When

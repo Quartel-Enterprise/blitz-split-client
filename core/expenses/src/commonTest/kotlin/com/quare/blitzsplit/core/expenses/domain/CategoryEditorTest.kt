@@ -19,7 +19,12 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN a new subcategory of Alimentacao WHEN reading its parent THEN it is Alimentacao`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "Feira",
+        )
 
         // When
         val parent = editor(form).parent
@@ -43,7 +48,11 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN a main category with subcategories being edited WHEN reading the editor THEN its parent is locked`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "praia")!!
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "praia",
+        )!!
 
         // When
         val subject = editor(form)
@@ -57,7 +66,12 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN a name the group already has there WHEN reading the editor THEN the name is taken and it cannot save`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "churrasco")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "churrasco",
+        )
 
         // When
         val subject = editor(form)
@@ -70,7 +84,12 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN a free name WHEN reading the editor THEN it can save`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "Feira",
+        )
 
         // When
         val subject = editor(form)
@@ -89,7 +108,12 @@ class CategoryEditorTest {
         )
         val merged = CategoryTree.ofGroups(listOf(praia, otherGroupChurrasco))
         val categories = merged.ofGroup(GROUP_ID)
-        val form = CategoryForm.create(categories, GROUP_ID, AppCategory.FOOD.key, "Churrasco")
+        val form = CategoryForm.create(
+            categories = categories,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "Churrasco",
+        )
 
         // When
         val subject = editor(form, categories = categories)
@@ -102,7 +126,12 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN a new subcategory WHEN reading its color THEN it is the parent color`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, "praia", "Quiosque")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = "praia",
+            name = "Quiosque",
+        )
 
         // When
         val color = editor(form).color
@@ -114,7 +143,12 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN Alimentacao as the parent WHEN reading the color THEN it is orange`() {
         // Given
-        val form = CategoryForm.create(tree, GROUP_ID, AppCategory.FOOD.key, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = GROUP_ID,
+            parentId = AppCategory.FOOD.key,
+            name = "Feira",
+        )
 
         // When
         val color = editor(form).color
@@ -131,7 +165,11 @@ class CategoryEditorTest {
             name = "Bar",
         )
         val categories = CategoryTree.of(listOf(praia, second))
-        val form = CategoryForm.editingOrNull(categories, GROUP_ID, "bar")!!
+        val form = CategoryForm.editingOrNull(
+            categories = categories,
+            groupId = GROUP_ID,
+            categoryId = "bar",
+        )!!
 
         // When
         val color = editor(form, categories = categories).color
@@ -144,7 +182,13 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN a subcategory moved out of its parent WHEN reading the color THEN it is its color as a main category`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "quiosque")!!.withParent(tree, null)
+        val form = CategoryForm
+            .editingOrNull(
+                categories = tree,
+                groupId = GROUP_ID,
+                categoryId = "quiosque",
+            )!!
+            .withParent(tree, null)
         val saved = CategoryTree.of(
             listOf(
                 churrasco,
@@ -204,7 +248,11 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN a subcategory used in 3 bills WHEN asking to delete it THEN its bills move to its parent`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "churrasco")!!
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "churrasco",
+        )!!
         val subject = editor(form, usage = 3)
 
         // When
@@ -221,7 +269,11 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN a subcategory of a group main category WHEN asking to delete it THEN its bills move to that main`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "quiosque")!!
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "quiosque",
+        )!!
         val subject = editor(form, usage = 1)
 
         // When
@@ -234,7 +286,11 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN a main group category WHEN asking to delete it THEN its bills move to Outros`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "praia")!!
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "praia",
+        )!!
         val subject = editor(form, usage = 5)
 
         // When
@@ -260,7 +316,11 @@ class CategoryEditorTest {
     @Test
     fun `GIVEN an edited category whose bills are not read yet WHEN asking to delete it THEN it waits`() {
         // Given
-        val form = CategoryForm.editingOrNull(tree, GROUP_ID, "praia")!!
+        val form = CategoryForm.editingOrNull(
+            categories = tree,
+            groupId = GROUP_ID,
+            categoryId = "praia",
+        )!!
         val subject = editor(form, usage = null)
 
         // When
@@ -277,7 +337,11 @@ class CategoryEditorTest {
         val usageByCategory = mapOf("praia" to 2, "quiosque" to 3, AppCategory.OTHER.key to 7)
 
         // When
-        val usage = CategoryEditor.usageOf(tree, "praia", usageByCategory)
+        val usage = CategoryEditor.usageOf(
+            categories = tree,
+            categoryId = "praia",
+            usageByCategory = usageByCategory,
+        )
 
         // Then
         assertEquals(5, usage)
@@ -289,7 +353,11 @@ class CategoryEditorTest {
         val usageByCategory = mapOf(AppCategory.FOOD.key to 4, "churrasco" to 2)
 
         // When
-        val usage = CategoryEditor.usageOf(tree, "churrasco", usageByCategory)
+        val usage = CategoryEditor.usageOf(
+            categories = tree,
+            categoryId = "churrasco",
+            usageByCategory = usageByCategory,
+        )
 
         // Then
         assertEquals(2, usage)
@@ -301,7 +369,11 @@ class CategoryEditorTest {
         val usageByCategory = mapOf(AppCategory.FOOD.key to 4)
 
         // When
-        val usage = CategoryEditor.usageOf(tree, "praia", usageByCategory)
+        val usage = CategoryEditor.usageOf(
+            categories = tree,
+            categoryId = "praia",
+            usageByCategory = usageByCategory,
+        )
 
         // Then
         assertEquals(0, usage)
@@ -313,13 +385,22 @@ class CategoryEditorTest {
         val usageByCategory = mapOf(AppCategory.FOOD.key to 4)
 
         // When
-        val usage = CategoryEditor.usageOf(tree, null, usageByCategory)
+        val usage = CategoryEditor.usageOf(
+            categories = tree,
+            categoryId = null,
+            usageByCategory = usageByCategory,
+        )
 
         // Then
         assertEquals(0, usage)
     }
 
-    private fun newMain(): CategoryForm = CategoryForm.create(tree, GROUP_ID, null, "")
+    private fun newMain(): CategoryForm = CategoryForm.create(
+        categories = tree,
+        groupId = GROUP_ID,
+        parentId = null,
+        name = "",
+    )
 
     private fun editor(
         form: CategoryForm,

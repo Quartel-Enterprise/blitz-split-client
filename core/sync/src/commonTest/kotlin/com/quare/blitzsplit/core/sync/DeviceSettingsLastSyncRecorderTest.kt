@@ -14,7 +14,13 @@ class DeviceSettingsLastSyncRecorderTest {
     @Test
     fun `GIVEN the account profile on the watch WHEN a sync goes through THEN keeps its time`() = runTest {
         // Given
-        prepareScenario(profile = UserProfile("Pierre", AvatarColor.BLUE, null))
+        prepareScenario(
+            profile = UserProfile(
+                displayName = "Pierre",
+                avatarColor = AvatarColor.BLUE,
+                photo = null,
+            ),
+        )
 
         // When
         recorder.record()

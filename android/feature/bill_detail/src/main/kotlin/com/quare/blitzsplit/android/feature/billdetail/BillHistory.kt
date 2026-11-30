@@ -341,7 +341,11 @@ private fun ActorAvatarIcon(
                     y = 4.dp,
                 ).size(18.dp)
                 .background(MaterialTheme.colorScheme.primary, CircleShape)
-                .border(2.dp, rowColor, CircleShape),
+                .border(
+                    width = 2.dp,
+                    color = rowColor,
+                    shape = CircleShape,
+                ),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

@@ -279,9 +279,9 @@ class GroupsRowActionsTest {
                 listOf(
                     Route.Groups,
                     Route.RegisterPayment(
-                        "trio",
-                        "member-Pierre",
-                        "member-Ana",
+                        groupId = "trio",
+                        fromMemberId = "member-Pierre",
+                        toMemberId = "member-Ana",
                         currency = GroupCurrency.BRL,
                         offersReceiverKeys = true,
                     ),
@@ -305,9 +305,9 @@ class GroupsRowActionsTest {
                 listOf(
                     Route.Groups,
                     Route.RegisterPayment(
-                        "trio",
-                        "member-Pierre",
-                        "member-Bruno",
+                        groupId = "trio",
+                        fromMemberId = "member-Pierre",
+                        toMemberId = "member-Bruno",
                         currency = GroupCurrency.USD,
                         offersReceiverKeys = true,
                     ),
@@ -331,9 +331,9 @@ class GroupsRowActionsTest {
                 listOf(
                     Route.Groups,
                     Route.RegisterPayment(
-                        "trio",
-                        "member-Pierre",
-                        "member-Ana",
+                        groupId = "trio",
+                        fromMemberId = "member-Pierre",
+                        toMemberId = "member-Ana",
                         currency = GroupCurrency.BRL,
                         offersReceiverKeys = true,
                     ),
@@ -390,9 +390,9 @@ class GroupsRowActionsTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "trio",
+                        groupId = "trio",
                         joinedAs = null,
-                        GroupTab.BALANCES,
+                        tab = GroupTab.BALANCES,
                         isOverBill = false,
                     ),
                 ),
@@ -814,7 +814,13 @@ class GroupsRowActionsTest {
         amountMinor = 30000L,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer("member-Ana", 30000L)),
-        shares = listOf("Pierre", "Ana", "Bruno").map { ExpenseShare("member-$it", 10000L, 1L) },
+        shares = listOf("Pierre", "Ana", "Bruno").map {
+            ExpenseShare(
+                memberId = "member-$it",
+                amountMinor = 10000L,
+                weight = 1L,
+            )
+        },
         items = null,
         categoryId = null,
         spentAt = 0L,
@@ -828,7 +834,13 @@ class GroupsRowActionsTest {
         id = "gas",
         amountMinor = 20000L,
         payers = listOf(ExpensePayer("member-Ana", 20000L)),
-        shares = listOf("Ana", "Bruno").map { ExpenseShare("member-$it", 10000L, 1L) },
+        shares = listOf("Ana", "Bruno").map {
+            ExpenseShare(
+                memberId = "member-$it",
+                amountMinor = 10000L,
+                weight = 1L,
+            )
+        },
     )
 
     // Why: in dollars, Pierre and Ana each owe Bruno US$ 100,00.
@@ -883,7 +895,13 @@ class GroupsRowActionsTest {
         viewModel = GroupsViewModel(
             trackEvent = { name, params -> trackedEvents += name to params },
             observeProfile = ObserveProfileUseCase(
-                FakeProfileRepository(UserProfile("Pierre", AvatarColor.GREEN, null)),
+                FakeProfileRepository(
+                    UserProfile(
+                        displayName = "Pierre",
+                        avatarColor = AvatarColor.GREEN,
+                        photo = null,
+                    ),
+                ),
             ),
             observeAccount = ObserveAccountUseCase(FakeAccountRepository()),
             observeSyncState = ObserveSyncState { MutableStateFlow(SyncState.SYNCED) },

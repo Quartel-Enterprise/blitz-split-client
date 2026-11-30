@@ -112,7 +112,11 @@ class RestoreViewModel(
                 tokens = tokens,
             )
 
-            else -> typeWord(index, text, tokens.firstOrNull().orEmpty())
+            else -> typeWord(
+                index = index,
+                text = text,
+                token = tokens.firstOrNull().orEmpty(),
+            )
         }
     }
 

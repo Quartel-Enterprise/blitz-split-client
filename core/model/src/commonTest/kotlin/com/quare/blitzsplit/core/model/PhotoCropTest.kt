@@ -21,9 +21,21 @@ class PhotoCropTest {
         assertEquals(0, crop.quarterTurns)
         assertEquals(0, crop.rotationDegrees)
         assertFalse(crop.isMirrored)
-        assertEquals(1f, crop.zoom, TOLERANCE)
-        assertEquals(0f, crop.offsetX, TOLERANCE)
-        assertEquals(0f, crop.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 1f,
+            actual = crop.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0f,
+            actual = crop.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0f,
+            actual = crop.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -35,8 +47,16 @@ class PhotoCropTest {
         val size = crop.photoWidthInFrame to crop.photoHeightInFrame
 
         // Then
-        assertEquals(2f, size.first, TOLERANCE)
-        assertEquals(1f, size.second, TOLERANCE)
+        assertEquals(
+            expected = 2f,
+            actual = size.first,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 1f,
+            actual = size.second,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -48,8 +68,16 @@ class PhotoCropTest {
         val size = crop.photoWidthInFrame to crop.photoHeightInFrame
 
         // Then
-        assertEquals(1f, size.first, TOLERANCE)
-        assertEquals(2f, size.second, TOLERANCE)
+        assertEquals(
+            expected = 1f,
+            actual = size.first,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 2f,
+            actual = size.second,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -73,59 +101,112 @@ class PhotoCropTest {
         val limits = crop.minZoom to crop.maxZoom
 
         // Then
-        assertEquals(1f, limits.first, TOLERANCE)
-        assertEquals(3f, limits.second, TOLERANCE)
+        assertEquals(
+            expected = 1f,
+            actual = limits.first,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 3f,
+            actual = limits.second,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
     fun `GIVEN a tall photo that can fit WHEN reading the zoom limits THEN it zooms out until its height fits`() {
         // Given
-        val crop = PhotoCrop.of(1000, 2500, canFit = true)
+        val crop = PhotoCrop.of(
+            photoWidth = 1000,
+            photoHeight = 2500,
+            canFit = true,
+        )
 
         // When
         val limits = crop.minZoom to crop.maxZoom
 
         // Then
-        assertEquals(0.4f, limits.first, TOLERANCE)
-        assertEquals(3f, limits.second, TOLERANCE)
+        assertEquals(
+            expected = 0.4f,
+            actual = limits.first,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 3f,
+            actual = limits.second,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
     fun `GIVEN a tall photo that can fit WHEN zooming out past the fit THEN it stops where it fits whole`() {
         // Given
-        val crop = PhotoCrop.of(1000, 2500, canFit = true)
+        val crop = PhotoCrop.of(
+            photoWidth = 1000,
+            photoHeight = 2500,
+            canFit = true,
+        )
 
         // When
         val zoomed = crop.toZoomed(0.1f)
 
         // Then
-        assertEquals(0.4f, zoomed.zoom, TOLERANCE)
-        assertEquals(1f, zoomed.photoHeightInFrame * zoomed.zoom, TOLERANCE)
+        assertEquals(
+            expected = 0.4f,
+            actual = zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 1f,
+            actual = zoomed.photoHeightInFrame * zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
     fun `GIVEN a tall photo that can fit WHEN pinching out past the fit THEN it stops where it fits whole`() {
         // Given
-        val crop = PhotoCrop.of(1000, 2500, canFit = true)
+        val crop = PhotoCrop.of(
+            photoWidth = 1000,
+            photoHeight = 2500,
+            canFit = true,
+        )
 
         // When
         val pinched = crop.toZoomedBy(0.1f)
 
         // Then
-        assertEquals(0.4f, pinched.zoom, TOLERANCE)
+        assertEquals(
+            expected = 0.4f,
+            actual = pinched.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
     fun `GIVEN a tall photo fitting whole WHEN dragging it THEN it stays centered`() {
         // Given
-        val crop = PhotoCrop.of(1000, 2500, canFit = true).toZoomed(0.4f)
+        val crop = PhotoCrop
+            .of(
+                photoWidth = 1000,
+                photoHeight = 2500,
+                canFit = true,
+            ).toZoomed(0.4f)
 
         // When
         val dragged = crop.toDragged(0.3f, -0.2f)
 
         // Then
-        assertEquals(0f, dragged.offsetX, TOLERANCE)
-        assertEquals(0f, dragged.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0f,
+            actual = dragged.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0f,
+            actual = dragged.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -137,8 +218,16 @@ class PhotoCropTest {
         val zoomed = crop.toZoomed(0.4f)
 
         // Then
-        assertEquals(1f, crop.minZoom, TOLERANCE)
-        assertEquals(1f, zoomed.zoom, TOLERANCE)
+        assertEquals(
+            expected = 1f,
+            actual = crop.minZoom,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 1f,
+            actual = zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -150,8 +239,16 @@ class PhotoCropTest {
         val dragged = crop.toDragged(0.3f, -0.2f)
 
         // Then
-        assertEquals(0f, dragged.offsetX, TOLERANCE)
-        assertEquals(0f, dragged.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0f,
+            actual = dragged.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0f,
+            actual = dragged.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -163,8 +260,16 @@ class PhotoCropTest {
         val dragged = crop.toDragged(0.1f, 0f)
 
         // Then
-        assertEquals(0.3f, dragged.offsetX, TOLERANCE)
-        assertEquals(0f, dragged.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0.3f,
+            actual = dragged.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0f,
+            actual = dragged.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -176,7 +281,11 @@ class PhotoCropTest {
         val dragged = crop.toDragged(5f, 0f)
 
         // Then
-        assertEquals(0.5f, dragged.offsetX, TOLERANCE)
+        assertEquals(
+            expected = 0.5f,
+            actual = dragged.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -188,7 +297,11 @@ class PhotoCropTest {
         val dragged = crop.toDragged(-5f, 0f)
 
         // Then
-        assertEquals(-0.5f, dragged.offsetX, TOLERANCE)
+        assertEquals(
+            expected = -0.5f,
+            actual = dragged.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -200,7 +313,11 @@ class PhotoCropTest {
         val dragged = crop.toDragged(0f, 0.4f)
 
         // Then
-        assertEquals(0f, dragged.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0f,
+            actual = dragged.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -212,8 +329,16 @@ class PhotoCropTest {
         val dragged = crop.toDragged(0.3f, 5f)
 
         // Then
-        assertEquals(0f, dragged.offsetX, TOLERANCE)
-        assertEquals(0.5f, dragged.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0f,
+            actual = dragged.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0.5f,
+            actual = dragged.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -225,7 +350,11 @@ class PhotoCropTest {
         val dragged = crop.toDragged(0f, -5f)
 
         // Then
-        assertEquals(-0.5f, dragged.offsetY, TOLERANCE)
+        assertEquals(
+            expected = -0.5f,
+            actual = dragged.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -237,8 +366,16 @@ class PhotoCropTest {
         val dragged = crop.toDragged(5f, -5f)
 
         // Then
-        assertEquals(0.5f, dragged.offsetX, TOLERANCE)
-        assertEquals(-0.5f, dragged.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0.5f,
+            actual = dragged.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = -0.5f,
+            actual = dragged.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -250,8 +387,16 @@ class PhotoCropTest {
         val dragged = crop.toDragged(5f, 5f)
 
         // Then
-        assertEquals(0f, dragged.offsetX, TOLERANCE)
-        assertEquals(0.5f, dragged.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0f,
+            actual = dragged.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0.5f,
+            actual = dragged.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -267,8 +412,16 @@ class PhotoCropTest {
         val dragged = crop.toDragged(-5f, -5f)
 
         // Then
-        assertEquals(-0.5f, dragged.offsetX, TOLERANCE)
-        assertEquals(0f, dragged.offsetY, TOLERANCE)
+        assertEquals(
+            expected = -0.5f,
+            actual = dragged.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0f,
+            actual = dragged.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -280,7 +433,11 @@ class PhotoCropTest {
         val zoomed = crop.toZoomed(2.5f)
 
         // Then
-        assertEquals(2.5f, zoomed.zoom, TOLERANCE)
+        assertEquals(
+            expected = 2.5f,
+            actual = zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -292,7 +449,11 @@ class PhotoCropTest {
         val zoomed = crop.toZoomed(7f)
 
         // Then
-        assertEquals(3f, zoomed.zoom, TOLERANCE)
+        assertEquals(
+            expected = 3f,
+            actual = zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -304,7 +465,11 @@ class PhotoCropTest {
         val zoomed = crop.toZoomed(0.4f)
 
         // Then
-        assertEquals(1f, zoomed.zoom, TOLERANCE)
+        assertEquals(
+            expected = 1f,
+            actual = zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -316,8 +481,16 @@ class PhotoCropTest {
         val zoomed = crop.toZoomed(2f)
 
         // Then
-        assertEquals(0.5f, zoomed.offsetX, TOLERANCE)
-        assertEquals(-0.5f, zoomed.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0.5f,
+            actual = zoomed.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = -0.5f,
+            actual = zoomed.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -329,8 +502,16 @@ class PhotoCropTest {
         val zoomed = crop.toZoomed(1f)
 
         // Then
-        assertEquals(0f, zoomed.offsetX, TOLERANCE)
-        assertEquals(0f, zoomed.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0f,
+            actual = zoomed.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0f,
+            actual = zoomed.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -342,7 +523,11 @@ class PhotoCropTest {
         val zoomed = crop.toZoomed(2f)
 
         // Then
-        assertEquals(1.5f, zoomed.offsetX, TOLERANCE)
+        assertEquals(
+            expected = 1.5f,
+            actual = zoomed.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -354,7 +539,11 @@ class PhotoCropTest {
         val zoomed = crop.toZoomedBy(1.25f)
 
         // Then
-        assertEquals(2.5f, zoomed.zoom, TOLERANCE)
+        assertEquals(
+            expected = 2.5f,
+            actual = zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -366,7 +555,11 @@ class PhotoCropTest {
         val zoomed = crop.toZoomedBy(2f)
 
         // Then
-        assertEquals(3f, zoomed.zoom, TOLERANCE)
+        assertEquals(
+            expected = 3f,
+            actual = zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -378,9 +571,21 @@ class PhotoCropTest {
         val zoomed = crop.toZoomedBy(0.5f)
 
         // Then
-        assertEquals(1.5f, zoomed.zoom, TOLERANCE)
-        assertEquals(0.25f, zoomed.offsetX, TOLERANCE)
-        assertEquals(0.25f, zoomed.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 1.5f,
+            actual = zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0.25f,
+            actual = zoomed.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0.25f,
+            actual = zoomed.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -396,9 +601,21 @@ class PhotoCropTest {
         )
 
         // Then
-        assertEquals(2f, zoomed.zoom, TOLERANCE)
-        assertEquals(-0.25f, zoomed.offsetX, TOLERANCE)
-        assertEquals(-0.25f, zoomed.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 2f,
+            actual = zoomed.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = -0.25f,
+            actual = zoomed.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = -0.25f,
+            actual = zoomed.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -435,8 +652,16 @@ class PhotoCropTest {
         val turned = crop.toTurned()
 
         // Then
-        assertEquals(-0.2f, turned.offsetX, TOLERANCE)
-        assertEquals(0.4f, turned.offsetY, TOLERANCE)
+        assertEquals(
+            expected = -0.2f,
+            actual = turned.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0.4f,
+            actual = turned.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -448,8 +673,16 @@ class PhotoCropTest {
         val turned = crop.toTurned()
 
         // Then
-        assertEquals(0f, turned.offsetX, TOLERANCE)
-        assertEquals(0.5f, turned.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0f,
+            actual = turned.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0.5f,
+            actual = turned.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -464,8 +697,16 @@ class PhotoCropTest {
         val turned = crop.toTurned()
 
         // Then
-        assertEquals(0f, turned.offsetX, TOLERANCE)
-        assertEquals(0.5f, turned.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0f,
+            actual = turned.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0.5f,
+            actual = turned.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -495,8 +736,16 @@ class PhotoCropTest {
         // Then
         assertTrue(mirrored.isMirrored)
         assertEquals(0, mirrored.quarterTurns)
-        assertEquals(-0.6f, mirrored.offsetX, TOLERANCE)
-        assertEquals(0.3f, mirrored.offsetY, TOLERANCE)
+        assertEquals(
+            expected = -0.6f,
+            actual = mirrored.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0.3f,
+            actual = mirrored.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -563,8 +812,16 @@ class PhotoCropTest {
         // Then
         assertTrue(mirrored.isMirrored)
         assertEquals(2, mirrored.quarterTurns)
-        assertEquals(0.6f, mirrored.offsetX, TOLERANCE)
-        assertEquals(-0.3f, mirrored.offsetY, TOLERANCE)
+        assertEquals(
+            expected = 0.6f,
+            actual = mirrored.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = -0.3f,
+            actual = mirrored.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -631,8 +888,16 @@ class PhotoCropTest {
         // Then
         assertFalse(mirrored.isMirrored)
         assertEquals(2, mirrored.quarterTurns)
-        assertEquals(-0.7f, mirrored.offsetX, TOLERANCE)
-        assertEquals(0.3f, mirrored.offsetY, TOLERANCE)
+        assertEquals(
+            expected = -0.7f,
+            actual = mirrored.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = 0.3f,
+            actual = mirrored.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -816,7 +1081,11 @@ class PhotoCropTest {
         val frame = crop.toFrameInTurnedPhoto()
 
         // Then
-        assertEquals(1f, frame.left + frame.width, TOLERANCE)
+        assertEquals(
+            expected = 1f,
+            actual = frame.left + frame.width,
+            absoluteTolerance = TOLERANCE,
+        )
         assertSameFrame(
             PhotoFrame(
                 left = 0.5f,
@@ -952,10 +1221,26 @@ class PhotoCropTest {
         expected: PhotoFrame,
         actual: PhotoFrame,
     ) {
-        assertEquals(expected.left, actual.left, TOLERANCE)
-        assertEquals(expected.top, actual.top, TOLERANCE)
-        assertEquals(expected.width, actual.width, TOLERANCE)
-        assertEquals(expected.height, actual.height, TOLERANCE)
+        assertEquals(
+            expected = expected.left,
+            actual = actual.left,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = expected.top,
+            actual = actual.top,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = expected.width,
+            actual = actual.width,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = expected.height,
+            actual = actual.height,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     private fun assertSameCrop(
@@ -966,9 +1251,21 @@ class PhotoCropTest {
         assertEquals(expected.photoHeight, actual.photoHeight)
         assertEquals(expected.quarterTurns, actual.quarterTurns)
         assertEquals(expected.isMirrored, actual.isMirrored)
-        assertEquals(expected.zoom, actual.zoom, TOLERANCE)
-        assertEquals(expected.offsetX, actual.offsetX, TOLERANCE)
-        assertEquals(expected.offsetY, actual.offsetY, TOLERANCE)
+        assertEquals(
+            expected = expected.zoom,
+            actual = actual.zoom,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = expected.offsetX,
+            actual = actual.offsetX,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = expected.offsetY,
+            actual = actual.offsetY,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     private companion object {

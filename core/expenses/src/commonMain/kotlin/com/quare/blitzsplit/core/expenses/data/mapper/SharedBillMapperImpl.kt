@@ -73,7 +73,13 @@ class SharedBillMapperImpl : SharedBillMapper {
                         ),
                     )
                 },
-                comments = dto.comments.orEmpty().map { comment -> commentOf(comment, bill.id, groupId) },
+                comments = dto.comments.orEmpty().map { comment ->
+                    commentOf(
+                        dto = comment,
+                        expenseId = bill.id,
+                        groupId = groupId,
+                    )
+                },
             )
         }
 

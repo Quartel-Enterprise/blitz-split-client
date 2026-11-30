@@ -21,8 +21,11 @@ data class FeeEditor(
 
             ItemsFee.COUVERT ->
                 AmountInput
-                    .parse(valueText, currency, showsSats)
-                    ?.takeIf { it <= ExpenseRules.maxAmountMinorFor(currency) }
+                    .parse(
+                        text = valueText,
+                        currency = currency,
+                        showsSats = showsSats,
+                    )?.takeIf { it <= ExpenseRules.maxAmountMinorFor(currency) }
         }
     }
 

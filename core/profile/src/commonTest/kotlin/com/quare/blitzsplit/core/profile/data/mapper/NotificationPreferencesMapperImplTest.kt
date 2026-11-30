@@ -352,7 +352,13 @@ class NotificationPreferencesMapperImplTest {
         }
 
         // When
-        val rows = choices.mapValues { (_, preferences) -> mapper.toEntity(preferences, 1L, "user-1") }
+        val rows = choices.mapValues { (_, preferences) ->
+            mapper.toEntity(
+                preferences = preferences,
+                updatedAt = 1L,
+                ownerUserId = "user-1",
+            )
+        }
 
         // Then
         assertEquals(
@@ -372,7 +378,13 @@ class NotificationPreferencesMapperImplTest {
         }
 
         // When
-        val rows = choices.mapValues { (_, preferences) -> mapper.toEntity(preferences, 1L, "user-1") }
+        val rows = choices.mapValues { (_, preferences) ->
+            mapper.toEntity(
+                preferences = preferences,
+                updatedAt = 1L,
+                ownerUserId = "user-1",
+            )
+        }
 
         // Then
         assertEquals(
@@ -472,8 +484,8 @@ class NotificationPreferencesMapperImplTest {
     fun `GIVEN the in-app of comments off WHEN mapping to the entity THEN its column is off and its push stays on`() {
         // Given
         val preferences = NotificationPreferences.DEFAULT.with(
-            NotificationType.COMMENTS,
-            NotificationChannel.IN_APP,
+            type = NotificationType.COMMENTS,
+            channel = NotificationChannel.IN_APP,
             isEnabled = false,
         )
 

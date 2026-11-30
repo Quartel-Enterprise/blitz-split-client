@@ -56,7 +56,12 @@ class ProfileMapperImplTest {
     @Test
     fun `GIVEN a pending photo WHEN mapping to a row THEN keeps the bytes and no url`() {
         // Given
-        val profile = UserProfile("Pierre", AvatarColor.LILAC, photo = ProfilePhoto.Pending(jpeg))
+        val profile =
+            UserProfile(
+                displayName = "Pierre",
+                avatarColor = AvatarColor.LILAC,
+                photo = ProfilePhoto.Pending(jpeg),
+            )
 
         // When
         val row = mapper.toEntity(
@@ -74,7 +79,12 @@ class ProfileMapperImplTest {
     @Test
     fun `GIVEN a remote photo WHEN mapping to a row THEN keeps the url and no bytes`() {
         // Given
-        val profile = UserProfile("Pierre", AvatarColor.LILAC, photo = ProfilePhoto.Remote(OLD_URL))
+        val profile =
+            UserProfile(
+                displayName = "Pierre",
+                avatarColor = AvatarColor.LILAC,
+                photo = ProfilePhoto.Remote(OLD_URL),
+            )
 
         // When
         val row = mapper.toEntity(
@@ -92,7 +102,11 @@ class ProfileMapperImplTest {
     @Test
     fun `GIVEN no photo WHEN mapping to a row THEN keeps neither url nor bytes`() {
         // Given
-        val profile = UserProfile("Pierre", AvatarColor.LILAC, photo = null)
+        val profile = UserProfile(
+            displayName = "Pierre",
+            avatarColor = AvatarColor.LILAC,
+            photo = null,
+        )
 
         // When
         val row = mapper.toEntity(
@@ -110,7 +124,15 @@ class ProfileMapperImplTest {
     @Test
     fun `GIVEN a profile from the server WHEN mapping to a row THEN keeps its url as synced with no pending photo`() {
         // Given
-        val dto = ProfileDto("user-1", "Larissa", "peach", OLD_URL, 99L, null)
+        val dto =
+            ProfileDto(
+                id = "user-1",
+                displayName = "Larissa",
+                avatarColor = "peach",
+                avatarUrl = OLD_URL,
+                updatedAt = 99L,
+                shareCode = null,
+            )
 
         // When
         val row = mapper.toEntity(
@@ -138,7 +160,17 @@ class ProfileMapperImplTest {
         )
 
         // Then
-        assertEquals(ProfileDto("user-1", "Pierre", "lilac", OLD_URL, 1L, null), dto)
+        assertEquals(
+            ProfileDto(
+                id = "user-1",
+                displayName = "Pierre",
+                avatarColor = "lilac",
+                avatarUrl = OLD_URL,
+                updatedAt = 1L,
+                shareCode = null,
+            ),
+            dto,
+        )
     }
 
     @Test
@@ -159,7 +191,15 @@ class ProfileMapperImplTest {
     @Test
     fun `GIVEN a profile from the server with a share code WHEN mapping to a row THEN keeps the code`() {
         // Given
-        val dto = ProfileDto("user-1", "Larissa", "peach", null, 99L, SHARE_CODE)
+        val dto =
+            ProfileDto(
+                id = "user-1",
+                displayName = "Larissa",
+                avatarColor = "peach",
+                avatarUrl = null,
+                updatedAt = 99L,
+                shareCode = SHARE_CODE,
+            )
 
         // When
         val row = mapper.toEntity(
@@ -174,7 +214,11 @@ class ProfileMapperImplTest {
     @Test
     fun `GIVEN an edited profile WHEN mapping to a row THEN the row has no share code of its own`() {
         // Given
-        val profile = UserProfile("Pierre", AvatarColor.LILAC, photo = null)
+        val profile = UserProfile(
+            displayName = "Pierre",
+            avatarColor = AvatarColor.LILAC,
+            photo = null,
+        )
 
         // When
         val row = mapper.toEntity(

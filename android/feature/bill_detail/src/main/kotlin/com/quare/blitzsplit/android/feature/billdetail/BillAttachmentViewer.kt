@@ -393,25 +393,43 @@ private fun viewerAddedTextOf(
     val isReceipt = attachment.isReceipt
     return when (attachment.addedDay) {
         RelativeDay.TODAY -> actorTextOf(
-            if (isReceipt) R.string.bill_detail_viewer_read_today else R.string.bill_detail_viewer_added_today,
-            isMe,
-            name,
-            time,
+            template = if (isReceipt) {
+                R.string.bill_detail_viewer_read_today
+            } else {
+                R.string.bill_detail_viewer_added_today
+            },
+            isMe = isMe,
+            args = arrayOf(
+                name,
+                time,
+            ),
         )
 
         RelativeDay.YESTERDAY -> actorTextOf(
-            if (isReceipt) R.string.bill_detail_viewer_read_yesterday else R.string.bill_detail_viewer_added_yesterday,
-            isMe,
-            name,
-            time,
+            template = if (isReceipt) {
+                R.string.bill_detail_viewer_read_yesterday
+            } else {
+                R.string.bill_detail_viewer_added_yesterday
+            },
+            isMe = isMe,
+            args = arrayOf(
+                name,
+                time,
+            ),
         )
 
         RelativeDay.OTHER -> actorTextOf(
-            if (isReceipt) R.string.bill_detail_viewer_read_other else R.string.bill_detail_viewer_added_other,
-            isMe,
-            name,
-            dates.toDateText(attachment.addedAt),
-            time,
+            template = if (isReceipt) {
+                R.string.bill_detail_viewer_read_other
+            } else {
+                R.string.bill_detail_viewer_added_other
+            },
+            isMe = isMe,
+            args = arrayOf(
+                name,
+                dates.toDateText(attachment.addedAt),
+                time,
+            ),
         )
     }
 }

@@ -105,7 +105,7 @@ class AccountRepositoryImplTest {
 
         // When
         val result = repository.signInWithIdToken(
-            AccountProvider.GOOGLE,
+            provider = AccountProvider.GOOGLE,
             idToken = "token",
             rawNonce = "nonce",
             fullName = null,
@@ -126,7 +126,7 @@ class AccountRepositoryImplTest {
 
         // When
         val result = repository.signInWithIdToken(
-            AccountProvider.GOOGLE,
+            provider = AccountProvider.GOOGLE,
             idToken = "token",
             rawNonce = "nonce",
             fullName = null,
@@ -181,7 +181,7 @@ class AccountRepositoryImplTest {
 
         // When
         val result = repository.signInWithIdToken(
-            AccountProvider.APPLE,
+            provider = AccountProvider.APPLE,
             idToken = "token",
             rawNonce = null,
             fullName = null,
@@ -200,7 +200,7 @@ class AccountRepositoryImplTest {
 
         // When
         val result = repository.signInWithIdToken(
-            AccountProvider.GOOGLE,
+            provider = AccountProvider.GOOGLE,
             idToken = "token",
             rawNonce = null,
             fullName = null,
@@ -218,7 +218,14 @@ class AccountRepositoryImplTest {
             // Given
             prepareScenario(currentUser = null)
             remote.sessionUsers.value =
-                SessionUser("user-1", AccountProvider.GOOGLE, "Pierre", null, null, listOf(AccountProvider.GOOGLE))
+                SessionUser(
+                    userId = "user-1",
+                    socialProvider = AccountProvider.GOOGLE,
+                    displayName = "Pierre",
+                    photoUrl = null,
+                    email = null,
+                    linkedProviders = listOf(AccountProvider.GOOGLE),
+                )
 
             // When
             repository.ensureRegistered()
@@ -709,7 +716,7 @@ class AccountRepositoryImplTest {
 
             // When
             val result = repository.signInWithIdToken(
-                AccountProvider.GOOGLE,
+                provider = AccountProvider.GOOGLE,
                 idToken = "token",
                 rawNonce = null,
                 fullName = appleName,
@@ -745,7 +752,7 @@ class AccountRepositoryImplTest {
 
         // When
         val result = repository.signInWithIdToken(
-            AccountProvider.GOOGLE,
+            provider = AccountProvider.GOOGLE,
             idToken = "token",
             rawNonce = "nonce",
             fullName = null,
@@ -1914,7 +1921,7 @@ class AccountRepositoryImplTest {
 
         // When
         val result = repository.signInWithIdToken(
-            AccountProvider.GOOGLE,
+            provider = AccountProvider.GOOGLE,
             idToken = "token",
             rawNonce = null,
             fullName = null,
@@ -2296,7 +2303,7 @@ class AccountRepositoryImplTest {
 
         // When
         val result = repository.signInWithIdToken(
-            AccountProvider.GOOGLE,
+            provider = AccountProvider.GOOGLE,
             idToken = "token",
             rawNonce = null,
             fullName = null,
@@ -2406,7 +2413,7 @@ class AccountRepositoryImplTest {
 
             // When
             repository.signInWithIdToken(
-                AccountProvider.APPLE,
+                provider = AccountProvider.APPLE,
                 idToken = "token",
                 rawNonce = "nonce",
                 fullName = null,
@@ -2426,7 +2433,7 @@ class AccountRepositoryImplTest {
             idTokenUser = googleAndAppleUser,
         )
         repository.signInWithIdToken(
-            AccountProvider.APPLE,
+            provider = AccountProvider.APPLE,
             idToken = "token",
             rawNonce = "nonce",
             fullName = null,
@@ -2474,7 +2481,7 @@ class AccountRepositoryImplTest {
                 idTokenUser = googleAndAppleUser,
             )
             repository.signInWithIdToken(
-                AccountProvider.APPLE,
+                provider = AccountProvider.APPLE,
                 idToken = "token",
                 rawNonce = "nonce",
                 fullName = null,
@@ -2499,7 +2506,7 @@ class AccountRepositoryImplTest {
             idTokenUser = googleAndAppleUser,
         )
         repository.signInWithIdToken(
-            AccountProvider.APPLE,
+            provider = AccountProvider.APPLE,
             idToken = "token",
             rawNonce = "nonce",
             fullName = null,
@@ -3209,7 +3216,7 @@ class AccountRepositoryImplTest {
 
         // When
         val result = repository.signInWithIdToken(
-            AccountProvider.GOOGLE,
+            provider = AccountProvider.GOOGLE,
             idToken = "token",
             rawNonce = null,
             fullName = null,
@@ -3540,7 +3547,7 @@ class AccountRepositoryImplTest {
 
             // When
             val result = repository.signInWithIdToken(
-                AccountProvider.GOOGLE,
+                provider = AccountProvider.GOOGLE,
                 idToken = "token",
                 rawNonce = null,
                 fullName = null,
@@ -3614,7 +3621,7 @@ class AccountRepositoryImplTest {
 
     private val anonymousUser =
         SessionUser(
-            "anonymous",
+            userId = "anonymous",
             socialProvider = null,
             displayName = null,
             photoUrl = null,
@@ -3627,7 +3634,7 @@ class AccountRepositoryImplTest {
 
     private val googleUser =
         SessionUser(
-            "user-1",
+            userId = "user-1",
             socialProvider = AccountProvider.GOOGLE,
             displayName = "Pierre",
             photoUrl = null,
@@ -3651,7 +3658,7 @@ class AccountRepositoryImplTest {
 
     private val appleUserWithEmail =
         SessionUser(
-            "apple-user",
+            userId = "apple-user",
             socialProvider = AccountProvider.APPLE,
             displayName = "Pierre",
             photoUrl = null,
@@ -3662,7 +3669,7 @@ class AccountRepositoryImplTest {
     // Why: a user restored with its code signs in with the hidden recovery address, which is not worth showing.
     private val restoredUserWithRecoveryEmail =
         SessionUser(
-            "restored",
+            userId = "restored",
             socialProvider = null,
             displayName = null,
             photoUrl = null,
@@ -3672,7 +3679,7 @@ class AccountRepositoryImplTest {
 
     private val appleUserWithoutName =
         SessionUser(
-            "apple-user",
+            userId = "apple-user",
             socialProvider = AccountProvider.APPLE,
             displayName = null,
             photoUrl = null,
@@ -3682,7 +3689,7 @@ class AccountRepositoryImplTest {
 
     private val appleUserWithName =
         SessionUser(
-            "apple-user",
+            userId = "apple-user",
             socialProvider = AccountProvider.APPLE,
             displayName = "Pierre",
             photoUrl = null,
@@ -3729,7 +3736,7 @@ class AccountRepositoryImplTest {
         fullName: String? = null,
         authorizationCode: String? = null,
     ): Result<ConnectResult> = repository.signInWithIdToken(
-        AccountProvider.APPLE,
+        provider = AccountProvider.APPLE,
         idToken = "token",
         rawNonce = "nonce",
         fullName = fullName,
@@ -3900,7 +3907,17 @@ private class FakeAccountRemoteDataSource(
 
     override suspend fun signInAnonymously(): SessionUser {
         anonymousSignIns++
-        return SessionUser("anonymous", null, null, null, null, emptyList()).also { currentUser = it }
+        return SessionUser(
+            userId = "anonymous",
+            socialProvider = null,
+            displayName = null,
+            photoUrl = null,
+            email = null,
+            linkedProviders = emptyList(),
+        ).also {
+            currentUser =
+                it
+        }
     }
 
     override suspend fun linkIdToken(
@@ -3944,12 +3961,28 @@ private class FakeAccountRemoteDataSource(
     }
 
     override suspend fun signInWithPassword(credentials: RecoveryCredentials) {
-        currentUser = SessionUser("restored", null, null, null, null, emptyList())
+        currentUser =
+            SessionUser(
+                userId = "restored",
+                socialProvider = null,
+                displayName = null,
+                photoUrl = null,
+                email = null,
+                linkedProviders = emptyList(),
+            )
     }
 
     override suspend fun signInWithMagicLink(tokenHash: String) {
         magicLinkTokens += tokenHash
-        currentUser = SessionUser("paired", null, null, null, null, emptyList())
+        currentUser =
+            SessionUser(
+                userId = "paired",
+                socialProvider = null,
+                displayName = null,
+                photoUrl = null,
+                email = null,
+                linkedProviders = emptyList(),
+            )
     }
 
     override suspend fun fetchRecoveryCredentials(code: String): RecoveryCredentials {

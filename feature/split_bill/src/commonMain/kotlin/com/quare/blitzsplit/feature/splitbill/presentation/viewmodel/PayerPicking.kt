@@ -39,7 +39,11 @@ internal class PayerPicking(
             SplitBillUiEvent.OnSeveralPayersClicked -> uiState.update { it.withSeveralPayersOpened(separator()) }
 
             is SplitBillUiEvent.OnPayerAmountChanged -> uiState.update {
-                it.withPayerAmount(event.memberId, event.text, separator())
+                it.withPayerAmount(
+                    memberId = event.memberId,
+                    text = event.text,
+                    decimalSeparator = separator(),
+                )
             }
 
             // Why: only once the amounts add up, with how many paid.

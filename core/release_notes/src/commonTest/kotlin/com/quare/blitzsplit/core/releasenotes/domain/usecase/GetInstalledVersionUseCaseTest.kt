@@ -18,7 +18,15 @@ class GetInstalledVersionUseCaseTest {
         val installed = getInstalledVersion()
 
         // Then
-        assertEquals(AppVersion(3, 1, 0, beta = null), installed)
+        assertEquals(
+            AppVersion(
+                major = 3,
+                minor = 1,
+                patch = 0,
+                beta = null,
+            ),
+            installed,
+        )
     }
 
     @Test
@@ -30,7 +38,15 @@ class GetInstalledVersionUseCaseTest {
         val installed = getInstalledVersion()
 
         // Then
-        assertEquals(AppVersion(3, 1, 0, beta = 2), installed)
+        assertEquals(
+            AppVersion(
+                major = 3,
+                minor = 1,
+                patch = 0,
+                beta = 2,
+            ),
+            installed,
+        )
     }
 
     @Test

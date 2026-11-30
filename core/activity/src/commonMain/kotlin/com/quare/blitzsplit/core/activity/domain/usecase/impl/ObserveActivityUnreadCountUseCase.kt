@@ -23,6 +23,12 @@ class ObserveActivityUnreadCountUseCase(
         observeNotificationPreferences().map { it.inApp }.distinctUntilChanged(),
     ) { events, readState, status, inAppTypes ->
         val myUserId = status.userIdOrNull()
-        events.count { readState.isUnread(it, myUserId, inAppTypes) }
+        events.count {
+            readState.isUnread(
+                event = it,
+                myUserId = myUserId,
+                inAppTypes = inAppTypes,
+            )
+        }
     }.distinctUntilChanged()
 }

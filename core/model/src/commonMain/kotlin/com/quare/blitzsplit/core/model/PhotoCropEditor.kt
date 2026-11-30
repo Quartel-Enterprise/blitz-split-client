@@ -14,7 +14,11 @@ data class PhotoCropEditor(
         crop = when (event) {
             is PhotoCropEvent.OnDragged -> crop.toDragged(event.dx, event.dy)
 
-            is PhotoCropEvent.OnPinched -> crop.toZoomedBy(event.zoomChange, event.focusX, event.focusY)
+            is PhotoCropEvent.OnPinched -> crop.toZoomedBy(
+                factor = event.zoomChange,
+                focusX = event.focusX,
+                focusY = event.focusY,
+            )
 
             is PhotoCropEvent.OnZoomChanged -> crop.toZoomed(event.zoom)
 

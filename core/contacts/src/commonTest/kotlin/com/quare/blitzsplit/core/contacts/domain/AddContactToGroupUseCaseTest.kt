@@ -71,11 +71,25 @@ class AddContactToGroupUseCaseTest {
             prepareScenario(
                 storedGroups = listOf(
                     group(
-                        "ape",
-                        me("ape"),
-                        member("m1", "Bruno", color = AvatarColor.PEACH),
-                        member("m2", "Elisa", color = AvatarColor.BLUE),
-                        member("m3", "Felipe", color = AvatarColor.GREEN),
+                        id = "ape",
+                        members = arrayOf(
+                            me("ape"),
+                            member(
+                                id = "m1",
+                                name = "Bruno",
+                                color = AvatarColor.PEACH,
+                            ),
+                            member(
+                                id = "m2",
+                                name = "Elisa",
+                                color = AvatarColor.BLUE,
+                            ),
+                            member(
+                                id = "m3",
+                                name = "Felipe",
+                                color = AvatarColor.GREEN,
+                            ),
+                        ),
                     ),
                 ),
             )
@@ -95,7 +109,14 @@ class AddContactToGroupUseCaseTest {
     @Test
     fun `GIVEN another member called Carla WHEN adding the account Carla THEN adds her with the same name`() = runTest {
         // Given
-        prepareScenario(storedGroups = listOf(group("ape", me("ape"), member("carla-ape", "Carla"))))
+        prepareScenario(
+            storedGroups = listOf(
+                group(
+                    id = "ape",
+                    members = arrayOf(me("ape"), member("carla-ape", "Carla")),
+                ),
+            ),
+        )
 
         // When
         val result = useCase(carla, groupId = "ape")
@@ -111,7 +132,19 @@ class AddContactToGroupUseCaseTest {
     fun `GIVEN an account called Diego in the group WHEN adding the guest Diego THEN adds the guest too`() = runTest {
         // Given
         prepareScenario(
-            storedGroups = listOf(group("ape", me("ape"), member("diego-ape", "Diego", userId = "diego"))),
+            storedGroups = listOf(
+                group(
+                    id = "ape",
+                    members = arrayOf(
+                        me("ape"),
+                        member(
+                            id = "diego-ape",
+                            name = "Diego",
+                            userId = "diego",
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -128,7 +161,19 @@ class AddContactToGroupUseCaseTest {
     fun `GIVEN someone with an account already in the group WHEN adding them THEN adds nobody`() = runTest {
         // Given
         prepareScenario(
-            storedGroups = listOf(group("ape", me("ape"), member("carla-ape", "Carla", userId = "carla"))),
+            storedGroups = listOf(
+                group(
+                    id = "ape",
+                    members = arrayOf(
+                        me("ape"),
+                        member(
+                            id = "carla-ape",
+                            name = "Carla",
+                            userId = "carla",
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When
@@ -142,7 +187,14 @@ class AddContactToGroupUseCaseTest {
     @Test
     fun `GIVEN a guest already in the group by that name WHEN adding them THEN adds nobody`() = runTest {
         // Given
-        prepareScenario(storedGroups = listOf(group("ape", me("ape"), member("diego-ape", "diego"))))
+        prepareScenario(
+            storedGroups = listOf(
+                group(
+                    id = "ape",
+                    members = arrayOf(me("ape"), member("diego-ape", "diego")),
+                ),
+            ),
+        )
 
         // When
         val result = useCase(diego, groupId = "ape")
@@ -220,7 +272,20 @@ class AddContactToGroupUseCaseTest {
     )
 
     private fun prepareScenario(
-        storedGroups: List<Group> = listOf(group("ape", me("ape"), member("bruno-ape", "Bruno", userId = "bruno"))),
+        storedGroups: List<Group> =
+            listOf(
+                group(
+                    id = "ape",
+                    members = arrayOf(
+                        me("ape"),
+                        member(
+                            id = "bruno-ape",
+                            name = "Bruno",
+                            userId = "bruno",
+                        ),
+                    ),
+                ),
+            ),
         now: Long = 0L,
         memberChangeError: Throwable? = null,
     ) {

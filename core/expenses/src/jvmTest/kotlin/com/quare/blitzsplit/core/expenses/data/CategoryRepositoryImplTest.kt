@@ -115,7 +115,14 @@ class CategoryRepositoryImplTest {
                 ),
                 createdAt = 5L,
             )
-            repository.updateGroupCategory("cat-1", "Bichos", null, "paw", null, updatedAt = 7L)
+            repository.updateGroupCategory(
+                id = "cat-1",
+                name = "Bichos",
+                parentId = null,
+                icon = "paw",
+                color = null,
+                updatedAt = 7L,
+            )
 
             // When
             remote.rows = listOf(
@@ -249,7 +256,14 @@ class CategoryRepositoryImplTest {
                 ),
                 createdAt = 5L,
             )
-            repository.updateGroupCategory("cat-1", "Bichos", null, "paw", null, updatedAt = 7L)
+            repository.updateGroupCategory(
+                id = "cat-1",
+                name = "Bichos",
+                parentId = null,
+                icon = "paw",
+                color = null,
+                updatedAt = 7L,
+            )
             remote.rows = listOf(
                 dto(
                     id = "cat-1",
@@ -277,7 +291,14 @@ class CategoryRepositoryImplTest {
             ),
             createdAt = 5L,
         )
-        repository.updateGroupCategory("cat-1", "Bichos", null, "paw", null, updatedAt = 7L)
+        repository.updateGroupCategory(
+            id = "cat-1",
+            name = "Bichos",
+            parentId = null,
+            icon = "paw",
+            color = null,
+            updatedAt = 7L,
+        )
         remote.rows = listOf(
             dto(
                 id = "cat-1",

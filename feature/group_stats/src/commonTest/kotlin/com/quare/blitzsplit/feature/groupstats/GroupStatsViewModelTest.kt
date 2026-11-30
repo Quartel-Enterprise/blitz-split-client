@@ -133,8 +133,8 @@ class GroupStatsViewModelTest {
         // Given
         prepareScenario(
             stored = tripBills + expense(
-                "taxi",
-                1_000,
+                id = "taxi",
+                amountMinor = 1_000,
                 spentAt = today,
                 isPending = true,
             ),
@@ -369,7 +369,15 @@ class GroupStatsViewModelTest {
     fun `GIVEN one person with everything WHEN the statistics open THEN they have 100 and are the top person`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(stored = listOf(expense("boat", 60_000, today)))
+            prepareScenario(
+                stored = listOf(
+                    expense(
+                        id = "boat",
+                        amountMinor = 60_000,
+                        spentAt = today,
+                    ),
+                ),
+            )
 
             // When
             val state = viewModel.uiState.value
@@ -396,7 +404,15 @@ class GroupStatsViewModelTest {
     fun `GIVEN only a bill of zero WHEN the statistics open THEN everyone has 0 and there is no top person`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(stored = listOf(expense("free", 0, today)))
+            prepareScenario(
+                stored = listOf(
+                    expense(
+                        id = "free",
+                        amountMinor = 0,
+                        spentAt = today,
+                    ),
+                ),
+            )
 
             // When
             val state = viewModel.uiState.value
@@ -469,7 +485,13 @@ class GroupStatsViewModelTest {
     @Test
     fun `GIVEN a bill today WHEN the statistics open THEN the last day is today`() = runTest(testDispatcher) {
         // Given
-        prepareScenario(stored = tripBills + expense("taxi", 1_000, spentAt = today))
+        prepareScenario(
+            stored = tripBills + expense(
+                id = "taxi",
+                amountMinor = 1_000,
+                spentAt = today,
+            ),
+        )
 
         // When
         val bars = viewModel.uiState.value.bars
@@ -737,8 +759,18 @@ class GroupStatsViewModelTest {
             val at = millisOf("2026-10-28T12:00:00Z")
             prepareScenario(
                 stored = listOf(
-                    expense("rent", 7_000, at, categoryId = AppCategory.HOME_RENT.key),
-                    expense("market", 1_500, at, categoryId = AppCategory.FOOD_MARKET.key),
+                    expense(
+                        id = "rent",
+                        amountMinor = 7_000,
+                        spentAt = at,
+                        categoryId = AppCategory.HOME_RENT.key,
+                    ),
+                    expense(
+                        id = "market",
+                        amountMinor = 1_500,
+                        spentAt = at,
+                        categoryId = AppCategory.FOOD_MARKET.key,
+                    ),
                 ),
             )
 
@@ -775,13 +807,17 @@ class GroupStatsViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
                 route,
-                Route.BillDetail(GROUP_ID, "boat", focusCommentId = null),
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "boat",
+                    focusCommentId = null,
+                ),
             ),
             navigator.backStack.value,
         )
@@ -898,7 +934,7 @@ class GroupStatsViewModelTest {
         // Then
         assertEquals(
             Route.SplitBill(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 expenseId = null,
                 picksGroupFirst = false,
                 scansReceipt = false,
@@ -921,7 +957,7 @@ class GroupStatsViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -961,7 +997,13 @@ class GroupStatsViewModelTest {
     fun `GIVEN a bill over the statistics WHEN a late Buscar arrives THEN nothing changes`() = runTest(testDispatcher) {
         // Given
         prepareScenario(isOverHome = true)
-        navigator.navigate(Route.BillDetail("trip", "dinner", focusCommentId = null))
+        navigator.navigate(
+            Route.BillDetail(
+                groupId = "trip",
+                expenseId = "dinner",
+                focusCommentId = null,
+            ),
+        )
         val stack = navigator.backStack.value
 
         // When
@@ -1046,7 +1088,11 @@ class GroupStatsViewModelTest {
             )
 
             // When
-            expenses.expenses.value = tripBills + expense("taxi", 1_000, spentAt = today)
+            expenses.expenses.value = tripBills + expense(
+                id = "taxi",
+                amountMinor = 1_000,
+                spentAt = today,
+            )
 
             // Then
             assertEquals(3, viewModel.uiState.value.expenseCount)
@@ -1086,7 +1132,7 @@ class GroupStatsViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1112,7 +1158,7 @@ class GroupStatsViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1378,7 +1424,12 @@ class GroupStatsViewModelTest {
 
             // Then
             assertEquals(
-                statsStack + Route.BillDetail(GROUP_ID, "boat", focusCommentId = null) + Route.Profile,
+                statsStack + Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "boat",
+                    focusCommentId = null,
+                ) +
+                    Route.Profile,
                 navigator.backStack.value,
             )
         }
@@ -1841,8 +1892,16 @@ class GroupStatsViewModelTest {
             // Given
             prepareScenario(
                 stored = listOf(
-                    expense("boat", 60_000, millisOf("2026-10-28T15:00:00Z")),
-                    expense("lunch", 10_000, millisOf("2026-10-28T12:00:00Z")),
+                    expense(
+                        id = "boat",
+                        amountMinor = 60_000,
+                        spentAt = millisOf("2026-10-28T15:00:00Z"),
+                    ),
+                    expense(
+                        id = "lunch",
+                        amountMinor = 10_000,
+                        spentAt = millisOf("2026-10-28T12:00:00Z"),
+                    ),
                 ),
             )
 
@@ -1862,8 +1921,16 @@ class GroupStatsViewModelTest {
             // Given
             prepareScenario(
                 stored = listOf(
-                    expense("car", 123_456_789, millisOf("2026-10-24T12:00:00Z")),
-                    expense("fuel", 1_000_000, millisOf("2026-10-28T12:00:00Z")),
+                    expense(
+                        id = "car",
+                        amountMinor = 123_456_789,
+                        spentAt = millisOf("2026-10-24T12:00:00Z"),
+                    ),
+                    expense(
+                        id = "fuel",
+                        amountMinor = 1_000_000,
+                        spentAt = millisOf("2026-10-28T12:00:00Z"),
+                    ),
                 ),
             )
 
@@ -1899,7 +1966,12 @@ class GroupStatsViewModelTest {
             // Given
             prepareScenario(
                 group = home,
-                stored = homeBills + expense("market", 5_000, millisOf("2026-03-20T12:00:00Z")),
+                stored =
+                    homeBills + expense(
+                        id = "market",
+                        amountMinor = 5_000,
+                        spentAt = millisOf("2026-03-20T12:00:00Z"),
+                    ),
             )
 
             // When
@@ -1936,7 +2008,12 @@ class GroupStatsViewModelTest {
             prepareScenario()
 
             // When
-            expenses.expenses.value = tripBills + expense("lunch", 10_000, millisOf("2026-10-28T12:00:00Z"))
+            expenses.expenses.value =
+                tripBills + expense(
+                    id = "lunch",
+                    amountMinor = 10_000,
+                    spentAt = millisOf("2026-10-28T12:00:00Z"),
+                )
 
             // Then
             val state = viewModel.uiState.value
@@ -1948,8 +2025,17 @@ class GroupStatsViewModelTest {
     // Why: the trip's dinner and boat, a R$ 100 lunch on the boat day and a R$ 50 taxi still in the queue on the 26th.
     private val busyTripBills: List<Expense>
         get() = tripBills + listOf(
-            expense("lunch", 10_000, millisOf("2026-10-28T12:00:00Z")),
-            expense("taxi", 5_000, millisOf("2026-10-26T10:00:00Z"), isPending = true),
+            expense(
+                id = "lunch",
+                amountMinor = 10_000,
+                spentAt = millisOf("2026-10-28T12:00:00Z"),
+            ),
+            expense(
+                id = "taxi",
+                amountMinor = 5_000,
+                spentAt = millisOf("2026-10-26T10:00:00Z"),
+                isPending = true,
+            ),
         )
 
     private val route = Route.GroupStats(GROUP_ID)
@@ -1959,7 +2045,7 @@ class GroupStatsViewModelTest {
         get() = listOf(
             Route.Groups,
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -1970,7 +2056,11 @@ class GroupStatsViewModelTest {
     // Why: Thursday, 29 October 2026, in the afternoon.
     private val today = millisOf("2026-10-29T15:00:00Z")
 
-    private val pierre = member(PIERRE, "Pierre", isMe = true)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        isMe = true,
+    )
     private val ana = member(ANA, "Ana")
     private val bruno = member(BRUNO, "Bruno")
 
@@ -2066,21 +2156,45 @@ class GroupStatsViewModelTest {
             val at = millisOf("2026-10-28T12:00:00Z")
             prepareScenario(
                 stored = listOf(
-                    expense("rent", 7_000, at, categoryId = AppCategory.HOME_RENT.key),
-                    expense("condo", 1_000, at, categoryId = AppCategory.HOME_CONDO.key),
-                    expense("market", 1_500, at, categoryId = AppCategory.FOOD_MARKET.key),
-                    expense("bbq", 300, at, categoryId = "bbq"),
-                    expense("raffle", 200, at),
+                    expense(
+                        id = "rent",
+                        amountMinor = 7_000,
+                        spentAt = at,
+                        categoryId = AppCategory.HOME_RENT.key,
+                    ),
+                    expense(
+                        id = "condo",
+                        amountMinor = 1_000,
+                        spentAt = at,
+                        categoryId = AppCategory.HOME_CONDO.key,
+                    ),
+                    expense(
+                        id = "market",
+                        amountMinor = 1_500,
+                        spentAt = at,
+                        categoryId = AppCategory.FOOD_MARKET.key,
+                    ),
+                    expense(
+                        id = "bbq",
+                        amountMinor = 300,
+                        spentAt = at,
+                        categoryId = "bbq",
+                    ),
+                    expense(
+                        id = "raffle",
+                        amountMinor = 200,
+                        spentAt = at,
+                    ),
                 ),
                 groupCategories = listOf(
                     GroupCategory(
-                        "bbq",
-                        GROUP_ID,
-                        AppCategory.FOOD.key,
-                        "Churrasco",
-                        null,
-                        null,
-                        ANA,
+                        id = "bbq",
+                        groupId = GROUP_ID,
+                        parentId = AppCategory.FOOD.key,
+                        name = "Churrasco",
+                        icon = null,
+                        color = null,
+                        createdByMemberId = ANA,
                         isDeleted = true,
                         isPending = false,
                     ),
@@ -2112,9 +2226,24 @@ class GroupStatsViewModelTest {
             val at = millisOf("2026-10-28T12:00:00Z")
             prepareScenario(
                 stored = listOf(
-                    expense("a", 100, at, categoryId = AppCategory.HOME.key),
-                    expense("b", 100, at, categoryId = AppCategory.FOOD.key),
-                    expense("c", 100, at, categoryId = AppCategory.LEISURE.key),
+                    expense(
+                        id = "a",
+                        amountMinor = 100,
+                        spentAt = at,
+                        categoryId = AppCategory.HOME.key,
+                    ),
+                    expense(
+                        id = "b",
+                        amountMinor = 100,
+                        spentAt = at,
+                        categoryId = AppCategory.FOOD.key,
+                    ),
+                    expense(
+                        id = "c",
+                        amountMinor = 100,
+                        spentAt = at,
+                        categoryId = AppCategory.LEISURE.key,
+                    ),
                 ),
             )
 
@@ -2349,12 +2478,32 @@ class GroupStatsViewModelTest {
         runTest(testDispatcher) {
             // Given
             val eurBills = listOf(
-                expense("eur-1", 1_000, today, currency = GroupCurrency.EUR),
-                expense("eur-2", 1_000, today, currency = GroupCurrency.EUR),
+                expense(
+                    id = "eur-1",
+                    amountMinor = 1_000,
+                    spentAt = today,
+                    currency = GroupCurrency.EUR,
+                ),
+                expense(
+                    id = "eur-2",
+                    amountMinor = 1_000,
+                    spentAt = today,
+                    currency = GroupCurrency.EUR,
+                ),
             )
             val gbpBills = listOf(
-                expense("gbp-1", 1_000, today, currency = GroupCurrency.GBP),
-                expense("gbp-2", 1_000, today, currency = GroupCurrency.GBP),
+                expense(
+                    id = "gbp-1",
+                    amountMinor = 1_000,
+                    spentAt = today,
+                    currency = GroupCurrency.GBP,
+                ),
+                expense(
+                    id = "gbp-2",
+                    amountMinor = 1_000,
+                    spentAt = today,
+                    currency = GroupCurrency.GBP,
+                ),
             )
             prepareScenario(stored = tripBills + usdHotel + gbpBills + eurBills)
 
@@ -2657,7 +2806,13 @@ class GroupStatsViewModelTest {
             viewModel.onEvent(GroupStatsUiEvent.OnCurrencySelected(GroupCurrency.EUR))
 
             // When
-            expenses.expenses.value = tripBills + expense("eur-1", 1_000, today, currency = GroupCurrency.EUR)
+            expenses.expenses.value =
+                tripBills + expense(
+                    id = "eur-1",
+                    amountMinor = 1_000,
+                    spentAt = today,
+                    currency = GroupCurrency.EUR,
+                )
 
             // Then
             assertEquals(GroupCurrency.BRL, viewModel.uiState.value.currency)
@@ -2688,7 +2843,11 @@ class GroupStatsViewModelTest {
             viewModel.onEvent(GroupStatsUiEvent.OnCurrencySelected(GroupCurrency.USD))
 
             // When
-            expenses.expenses.value = tripBills + usdHotel + expense("taxi", 5_000, today)
+            expenses.expenses.value = tripBills + usdHotel + expense(
+                id = "taxi",
+                amountMinor = 5_000,
+                spentAt = today,
+            )
 
             // Then
             assertEquals(GroupCurrency.USD, viewModel.uiState.value.currency)
@@ -2864,7 +3023,7 @@ class GroupStatsViewModelTest {
             if (isOverHome) it.navigate(Route.Groups)
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,

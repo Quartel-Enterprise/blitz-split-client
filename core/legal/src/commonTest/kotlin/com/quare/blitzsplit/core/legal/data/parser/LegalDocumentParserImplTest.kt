@@ -50,7 +50,11 @@ class LegalDocumentParserImplTest {
         assertEquals(
             LegalDocument(
                 title = "Terms of Service",
-                updated = LegalDate(2026, 1, 31),
+                updated = LegalDate(
+                    year = 2026,
+                    month = 1,
+                    day = 31,
+                ),
                 blocks = emptyList(),
             ),
             document,
@@ -95,7 +99,14 @@ class LegalDocumentParserImplTest {
 
         // Then
         assertEquals("Privacy: ours", document?.title)
-        assertEquals(LegalDate(2026, 11, 5), document?.updated)
+        assertEquals(
+            LegalDate(
+                year = 2026,
+                month = 11,
+                day = 5,
+            ),
+            document?.updated,
+        )
     }
 
     @Test

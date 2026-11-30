@@ -141,7 +141,17 @@ private fun groupHitsOf(
         )
     }
     // Why: a settled group also comes by a bill, when one holds the text typed closer than its name; the name on a tie.
-    val byBill = if (row.isSettled && byName?.isExact != true) closestBillHitOf(row, item, typed) else null
+    val byBill = if (row.isSettled &&
+        byName?.isExact != true
+    ) {
+        closestBillHitOf(
+            row = row,
+            item = item,
+            typed = typed,
+        )
+    } else {
+        null
+    }
     listOfNotNull(byName, byBill).minByOrNull { it.typos }
 }
 
@@ -243,7 +253,12 @@ private fun billHitsOf(
         item.expenses.mapNotNull { expense ->
             typed.findIn(expense.description)?.let { found ->
                 searchedOf(
-                    hit = billHitOf(item.group, expense, found.toTextMatch(), payersOf),
+                    hit = billHitOf(
+                        group = item.group,
+                        expense = expense,
+                        match = found.toTextMatch(),
+                        payersOf = payersOf,
+                    ),
                     text = expense.description,
                     found = found,
                 )

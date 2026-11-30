@@ -753,7 +753,7 @@ class GroupPhotoViewModelTest {
         }
 
     private val groupDetail = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,

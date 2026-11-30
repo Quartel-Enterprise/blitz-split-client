@@ -31,7 +31,12 @@ fun ContactSupportScreen(
 
                 is ContactSupportUiAction.OpenEmail -> {
                     val message = action.message
-                    if (!context.openEmail(message.mailtoLink, message.subject, message.body)) {
+                    if (!context.openEmail(
+                            mailtoLink = message.mailtoLink,
+                            subject = message.subject,
+                            body = message.body,
+                        )
+                    ) {
                         viewModel.onEvent(ContactSupportUiEvent.OnOpenEmailFailed)
                     }
                 }

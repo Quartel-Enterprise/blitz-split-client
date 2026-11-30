@@ -34,7 +34,7 @@ fun InfoNoteBanner(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Icon(
-                Icons.Outlined.Info,
+                imageVector = Icons.Outlined.Info,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
             )

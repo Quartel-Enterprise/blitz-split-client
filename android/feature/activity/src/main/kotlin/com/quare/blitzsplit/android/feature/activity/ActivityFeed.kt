@@ -135,7 +135,7 @@ private fun StatusChip(
             label = { Text(text) },
             leadingIcon = {
                 Icon(
-                    icon,
+                    imageVector = icon,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -218,7 +218,7 @@ private fun OpenFilterChip(
         label = { Text(label) },
         leadingIcon = {
             Icon(
-                Icons.Outlined.FilterAlt,
+                imageVector = Icons.Outlined.FilterAlt,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -245,7 +245,7 @@ private fun RemovableChip(
         },
         trailingIcon = {
             Icon(
-                Icons.Outlined.Close,
+                imageVector = Icons.Outlined.Close,
                 contentDescription = remove,
                 modifier = Modifier
                     .size(18.dp)
@@ -316,7 +316,11 @@ internal fun LazyListScope.feedItems(
             contentType = "day",
         ) {
             Text(
-                text = dayTitleOf(day.dayStartMillis, day.relativeDay, dates),
+                text = dayTitleOf(
+                    dayStartMillis = day.dayStartMillis,
+                    relativeDay = day.relativeDay,
+                    dates = dates,
+                ),
                 modifier = Modifier
                     .padding(
                         start = 20.dp,
@@ -388,7 +392,7 @@ internal fun LazyListScope.feedItems(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Icon(
-                    Icons.Outlined.History,
+                    imageVector = Icons.Outlined.History,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,

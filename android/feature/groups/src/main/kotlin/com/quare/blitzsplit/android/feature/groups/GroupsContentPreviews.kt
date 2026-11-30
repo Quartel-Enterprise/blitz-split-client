@@ -229,9 +229,21 @@ internal fun buildPreviewRow(
     color = color,
     photoUrl = null,
     faces = listOf(
-        MemberFace("P", AvatarColor.BLUE, photoUrl = null),
-        MemberFace("A", AvatarColor.GREEN, photoUrl = null),
-        MemberFace("B", AvatarColor.PEACH, photoUrl = null),
+        MemberFace(
+            initial = "P",
+            color = AvatarColor.BLUE,
+            photoUrl = null,
+        ),
+        MemberFace(
+            initial = "A",
+            color = AvatarColor.GREEN,
+            photoUrl = null,
+        ),
+        MemberFace(
+            initial = "B",
+            color = AvatarColor.PEACH,
+            photoUrl = null,
+        ),
     ),
     extraMemberCount = 3,
     memberCount = 6,

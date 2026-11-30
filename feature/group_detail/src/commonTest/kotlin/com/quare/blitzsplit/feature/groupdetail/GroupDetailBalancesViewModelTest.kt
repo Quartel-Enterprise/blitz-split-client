@@ -221,10 +221,10 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = BRUNO,
                         amountMinor = 6_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                 ),
                 storedSettlements = listOf(
@@ -253,10 +253,10 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = BRUNO,
                         amountMinor = 6_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                 ),
                 storedSettlements = listOf(
@@ -284,10 +284,10 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = BRUNO,
                         amountMinor = 6_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                 ),
                 storedSettlements = listOf(
@@ -346,10 +346,10 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = BRUNO,
                         amountMinor = 6_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                 ),
             )
@@ -364,9 +364,17 @@ class GroupDetailBalancesViewModelTest {
                         fromMemberId = PIERRE,
                         toMemberId = BRUNO,
                         fromName = "Pierre",
-                        fromFace = GroupFace("P", AvatarColor.BLUE, photoUrl = null),
+                        fromFace = GroupFace(
+                            initials = "P",
+                            color = AvatarColor.BLUE,
+                            photoUrl = null,
+                        ),
                         toName = "Bruno",
-                        toFace = GroupFace("B", AvatarColor.GREEN, photoUrl = null),
+                        toFace = GroupFace(
+                            initials = "B",
+                            color = AvatarColor.GREEN,
+                            photoUrl = null,
+                        ),
                         amountMinor = 3_000,
                         currency = GroupCurrency.USD,
                         kind = DebtKind.YOU_OWE,
@@ -387,10 +395,10 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "market",
+                        id = "market",
                         paidBy = PIERRE,
                         amountMinor = 10_000,
-                        ANA,
+                        sharedWith = ANA,
                     ),
                 ),
             )
@@ -415,22 +423,22 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = BRUNO,
                         amountMinor = 6_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                     bill(
-                        "flight",
+                        id = "flight",
                         paidBy = CARLA,
                         amountMinor = 18_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                     bill(
-                        "market",
+                        id = "market",
                         paidBy = PIERRE,
                         amountMinor = 10_000,
-                        ANA,
+                        sharedWith = ANA,
                     ),
                 ),
             )
@@ -441,11 +449,29 @@ class GroupDetailBalancesViewModelTest {
             // Then
             assertEquals(
                 listOf(
-                    Triple(PIERRE, CARLA, DebtKind.YOU_OWE),
-                    Triple(PIERRE, BRUNO, DebtKind.YOU_OWE),
-                    Triple(ANA, PIERRE, DebtKind.OWES_YOU),
+                    Triple(
+                        first = PIERRE,
+                        second = CARLA,
+                        third = DebtKind.YOU_OWE,
+                    ),
+                    Triple(
+                        first = PIERRE,
+                        second = BRUNO,
+                        third = DebtKind.YOU_OWE,
+                    ),
+                    Triple(
+                        first = ANA,
+                        second = PIERRE,
+                        third = DebtKind.OWES_YOU,
+                    ),
                 ),
-                myDebts.map { Triple(it.fromMemberId, it.toMemberId, it.kind) },
+                myDebts.map {
+                    Triple(
+                        first = it.fromMemberId,
+                        second = it.toMemberId,
+                        third = it.kind,
+                    )
+                },
             )
             assertEquals(listOf(9_000L, 3_000L, 5_000L), myDebts.map { it.amountMinor })
         }
@@ -457,16 +483,16 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "market",
+                        id = "market",
                         paidBy = PIERRE,
                         amountMinor = 4_000,
-                        ANA,
+                        sharedWith = ANA,
                     ),
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = PIERRE,
                         amountMinor = 20_000,
-                        BRUNO,
+                        sharedWith = BRUNO,
                     ),
                 ),
             )
@@ -486,16 +512,16 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "taxi",
+                        id = "taxi",
                         paidBy = ANA,
                         amountMinor = 8_000,
-                        BRUNO,
+                        sharedWith = BRUNO,
                     ),
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = CARLA,
                         amountMinor = 20_000,
-                        ANA,
+                        sharedWith = ANA,
                     ),
                 ),
             )
@@ -511,9 +537,17 @@ class GroupDetailBalancesViewModelTest {
                         fromMemberId = ANA,
                         toMemberId = CARLA,
                         fromName = "Ana",
-                        fromFace = GroupFace("A", AvatarColor.PEACH, photoUrl = null),
+                        fromFace = GroupFace(
+                            initials = "A",
+                            color = AvatarColor.PEACH,
+                            photoUrl = null,
+                        ),
                         toName = "Carla",
-                        toFace = GroupFace("C", AvatarColor.LILAC, photoUrl = null),
+                        toFace = GroupFace(
+                            initials = "C",
+                            color = AvatarColor.LILAC,
+                            photoUrl = null,
+                        ),
                         amountMinor = 10_000,
                         currency = GroupCurrency.USD,
                         kind = DebtKind.BETWEEN_OTHERS,
@@ -523,9 +557,17 @@ class GroupDetailBalancesViewModelTest {
                         fromMemberId = BRUNO,
                         toMemberId = ANA,
                         fromName = "Bruno",
-                        fromFace = GroupFace("B", AvatarColor.GREEN, photoUrl = null),
+                        fromFace = GroupFace(
+                            initials = "B",
+                            color = AvatarColor.GREEN,
+                            photoUrl = null,
+                        ),
                         toName = "Ana",
-                        toFace = GroupFace("A", AvatarColor.PEACH, photoUrl = null),
+                        toFace = GroupFace(
+                            initials = "A",
+                            color = AvatarColor.PEACH,
+                            photoUrl = null,
+                        ),
                         amountMinor = 4_000,
                         currency = GroupCurrency.USD,
                         kind = DebtKind.BETWEEN_OTHERS,
@@ -544,16 +586,16 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = BRUNO,
                         amountMinor = 6_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                     bill(
-                        "taxi",
+                        id = "taxi",
                         paidBy = ANA,
                         amountMinor = 8_000,
-                        CARLA,
+                        sharedWith = CARLA,
                     ),
                 ),
             )
@@ -573,10 +615,10 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "drinks",
+                        id = "drinks",
                         paidBy = "member-gone",
                         amountMinor = 6_000,
-                        ANA,
+                        sharedWith = ANA,
                     ),
                 ),
             )
@@ -589,7 +631,14 @@ class GroupDetailBalancesViewModelTest {
             assertEquals(ANA, row.fromMemberId)
             assertEquals("member-gone", row.toMemberId)
             assertEquals("Ana", row.fromName)
-            assertEquals(GroupFace("A", AvatarColor.PEACH, photoUrl = null), row.fromFace)
+            assertEquals(
+                GroupFace(
+                    initials = "A",
+                    color = AvatarColor.PEACH,
+                    photoUrl = null,
+                ),
+                row.fromFace,
+            )
             assertNull(row.toName)
             assertNull(row.toFace)
         }
@@ -601,10 +650,10 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "drinks",
+                        id = "drinks",
                         paidBy = PIERRE,
                         amountMinor = 6_000,
-                        "member-gone",
+                        sharedWith = "member-gone",
                     ),
                 ),
             )
@@ -627,16 +676,16 @@ class GroupDetailBalancesViewModelTest {
                 storedGroup = trip.copy(members = listOf(ana, bruno, carla)),
                 storedExpenses = listOf(
                     bill(
-                        "taxi",
+                        id = "taxi",
                         paidBy = ANA,
                         amountMinor = 8_000,
-                        BRUNO,
+                        sharedWith = BRUNO,
                     ),
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = CARLA,
                         amountMinor = 4_000,
-                        ANA,
+                        sharedWith = ANA,
                     ),
                 ),
             )
@@ -658,10 +707,10 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = BRUNO,
                         amountMinor = 6_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                 ),
                 storedSettlements = listOf(
@@ -731,18 +780,18 @@ class GroupDetailBalancesViewModelTest {
         prepareScenario(
             storedExpenses = listOf(
                 bill(
-                    "hotel",
+                    id = "hotel",
                     paidBy = BRUNO,
                     amountMinor = 6_000,
-                    PIERRE,
+                    sharedWith = PIERRE,
                 ),
             ),
         )
         val taxi = bill(
-            "taxi",
+            id = "taxi",
             paidBy = ANA,
             amountMinor = 8_000,
-            CARLA,
+            sharedWith = CARLA,
         )
 
         // When
@@ -759,16 +808,16 @@ class GroupDetailBalancesViewModelTest {
         prepareScenario(
             storedExpenses = listOf(
                 bill(
-                    "hotel",
+                    id = "hotel",
                     paidBy = BRUNO,
                     amountMinor = 6_000,
-                    PIERRE,
+                    sharedWith = PIERRE,
                 ),
                 bill(
-                    "flight",
+                    id = "flight",
                     paidBy = CARLA,
                     amountMinor = 18_000,
-                    PIERRE,
+                    sharedWith = PIERRE,
                 ),
             ),
         )
@@ -800,10 +849,10 @@ class GroupDetailBalancesViewModelTest {
         prepareScenario(
             storedExpenses = listOf(
                 bill(
-                    "taxi",
+                    id = "taxi",
                     paidBy = ANA,
                     amountMinor = 8_000,
-                    CARLA,
+                    sharedWith = CARLA,
                 ),
             ),
         )
@@ -822,9 +871,9 @@ class GroupDetailBalancesViewModelTest {
                 Route.Groups,
                 route,
                 Route.RegisterPayment(
-                    GROUP_ID,
-                    CARLA,
-                    ANA,
+                    groupId = GROUP_ID,
+                    fromMemberId = CARLA,
+                    toMemberId = ANA,
                     currency = GroupCurrency.USD,
                     offersReceiverKeys = true,
                 ),
@@ -839,10 +888,10 @@ class GroupDetailBalancesViewModelTest {
         prepareScenario(
             storedExpenses = listOf(
                 bill(
-                    "taxi",
+                    id = "taxi",
                     paidBy = ANA,
                     amountMinor = 8_000,
-                    CARLA,
+                    sharedWith = CARLA,
                 ),
             ),
         )
@@ -870,16 +919,16 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "hotel",
+                        id = "hotel",
                         paidBy = BRUNO,
                         amountMinor = 6_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                     bill(
-                        "flight",
+                        id = "flight",
                         paidBy = CARLA,
                         amountMinor = 18_000,
-                        PIERRE,
+                        sharedWith = PIERRE,
                     ),
                 ),
             )
@@ -895,9 +944,9 @@ class GroupDetailBalancesViewModelTest {
                     Route.Groups,
                     route,
                     Route.RegisterPayment(
-                        GROUP_ID,
-                        PIERRE,
-                        CARLA,
+                        groupId = GROUP_ID,
+                        fromMemberId = PIERRE,
+                        toMemberId = CARLA,
                         currency = GroupCurrency.USD,
                         offersReceiverKeys = true,
                     ),
@@ -913,10 +962,10 @@ class GroupDetailBalancesViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     bill(
-                        "market",
+                        id = "market",
                         paidBy = PIERRE,
                         amountMinor = 10_000,
-                        ANA,
+                        sharedWith = ANA,
                     ),
                 ),
             )
@@ -937,10 +986,10 @@ class GroupDetailBalancesViewModelTest {
                 storedGroup = trip.copy(members = listOf(ana, bruno)),
                 storedExpenses = listOf(
                     bill(
-                        "taxi",
+                        id = "taxi",
                         paidBy = ANA,
                         amountMinor = 8_000,
-                        BRUNO,
+                        sharedWith = BRUNO,
                     ),
                 ),
             )
@@ -994,26 +1043,43 @@ class GroupDetailBalancesViewModelTest {
     ).getOrThrow()
 
     private val route = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
-        GroupTab.BALANCES,
+        tab = GroupTab.BALANCES,
         isOverBill = false,
     )
 
     private val nowMillis = Instant.parse("2026-10-30T15:00:00Z").toEpochMilliseconds()
     private val paidAt = Instant.parse("2026-10-30T13:00:00Z").toEpochMilliseconds()
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH, hasJoined = true)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+        hasJoined = true,
+    )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
-    private val diego = member(DIEGO, "Diego", AvatarColor.SAND)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
+    private val diego = member(
+        id = DIEGO,
+        name = "Diego",
+        color = AvatarColor.SAND,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -1147,8 +1213,16 @@ class GroupDetailBalancesViewModelTest {
             buildReminderCalendarEvent = BuildReminderCalendarEventUseCase(currentTimeMillis = { 1_000L }),
             billMenuUseCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
-                deleteExpense = DeleteExpenseUseCase(expenses, deletedBills, currentTimeMillis = { nowMillis }),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
+                deleteExpense = DeleteExpenseUseCase(
+                    repository = expenses,
+                    deletedBills = deletedBills,
+                    currentTimeMillis = { nowMillis },
+                ),
             ),
             observeDeletedBillNotice = ObserveDeletedBillNoticeUseCase(deletedBills),
             observeAddPersonRequest = ObserveAddPersonRequest { flowOf(null) },

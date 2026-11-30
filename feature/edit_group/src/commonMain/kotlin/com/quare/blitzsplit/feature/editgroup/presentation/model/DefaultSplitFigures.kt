@@ -38,10 +38,25 @@ data class DefaultSplitFigures(
         ): DefaultSplitFigures {
             val incomes = people
                 .mapNotNull { person ->
-                    AmountInput.parse(person.incomeText, currency, showsSats)?.let { person.id to it }
+                    AmountInput
+                        .parse(
+                            text = person.incomeText,
+                            currency = currency,
+                            showsSats = showsSats,
+                        )?.let {
+                            person.id to
+                                it
+                        }
                 }.toMap()
             val usesTypedIncomes = mode == DefaultSplitMode.INCOME && incomes.values.any { it > 0 }
-            val weights = weightsOf(mode, people, incomes, incomeFallback, usesTypedIncomes)
+            val weights =
+                weightsOf(
+                    mode = mode,
+                    people = people,
+                    incomes = incomes,
+                    incomeFallback = incomeFallback,
+                    usesTypedIncomes = usesTypedIncomes,
+                )
             val exampleTotalMinor = exampleTotalOf(
                 mode = mode,
                 count = weights.values.count { it > 0 },
@@ -53,7 +68,12 @@ data class DefaultSplitFigures(
                 incomes = incomes,
                 usesTypedIncomes = usesTypedIncomes,
                 exampleTotalMinor = exampleTotalMinor,
-                rows = rowsOf(mode, people, weights, exampleTotalMinor),
+                rows = rowsOf(
+                    mode = mode,
+                    people = people,
+                    weights = weights,
+                    exampleTotalMinor = exampleTotalMinor,
+                ),
             )
         }
 
@@ -118,14 +138,22 @@ data class DefaultSplitFigures(
             }
             val payerIds = people.filter { it.isMe }.map { it.id }
             val example = BillSplit
-                .split(exampleTotalMinor, splitMode, entries, payerIds)
-                ?.associate { it.memberId to it.amountMinor }
+                .split(
+                    totalMinor = exampleTotalMinor,
+                    mode = splitMode,
+                    entries = entries,
+                    payerIds = payerIds,
+                )?.associate { it.memberId to it.amountMinor }
             val points = if (usesPercent) {
                 entries.associate { it.memberId to it.value * (BASIS_POINTS / GroupDefaultSplit.FULL_PERCENT) }
             } else {
                 BillSplit
-                    .split(BASIS_POINTS, splitMode, entries, payerIds)
-                    ?.associate { it.memberId to it.amountMinor }
+                    .split(
+                        totalMinor = BASIS_POINTS,
+                        mode = splitMode,
+                        entries = entries,
+                        payerIds = payerIds,
+                    )?.associate { it.memberId to it.amountMinor }
                     .orEmpty()
             }
             return people.zip(entries).mapIndexed { index, (person, entry) ->

@@ -38,7 +38,11 @@ internal fun SplitBillUiState.withSpentDayPicked(
     timeZone: TimeZone,
 ): SplitBillUiState {
     val time = Instant.fromEpochMilliseconds(spentAt).toLocalDateTime(timeZone).time
-    return withSpentAt(LocalDateTime(date, time).toInstant(timeZone).toEpochMilliseconds(), now, timeZone)
+    return withSpentAt(
+        epochMillis = LocalDateTime(date, time).toInstant(timeZone).toEpochMilliseconds(),
+        now = now,
+        timeZone = timeZone,
+    )
 }
 
 // Why: the time of day picked for the bill, on the day it has.
@@ -48,7 +52,11 @@ internal fun SplitBillUiState.withSpentTimePicked(
     timeZone: TimeZone,
 ): SplitBillUiState {
     val date = SpentDay.dateOf(spentAt, timeZone)
-    return withSpentAt(LocalDateTime(date, time).toInstant(timeZone).toEpochMilliseconds(), now, timeZone)
+    return withSpentAt(
+        epochMillis = LocalDateTime(date, time).toInstant(timeZone).toEpochMilliseconds(),
+        now = now,
+        timeZone = timeZone,
+    )
 }
 
 /*

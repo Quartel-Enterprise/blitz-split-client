@@ -21,12 +21,24 @@ import software.quare.loadable.Loadable
 import software.quare.loadable.toLoaded
 
 private val previewContacts = listOf(
-    createPreviewRow("Ana", 16_230L, groupCount = 2),
-    createPreviewRow("Bruno", -12_600L, groupCount = 3),
-    createPreviewRow("Carla", 0L, groupCount = 1),
     createPreviewRow(
-        "Diego",
-        4_500L,
+        name = "Ana",
+        netMinor = 16_230L,
+        groupCount = 2,
+    ),
+    createPreviewRow(
+        name = "Bruno",
+        netMinor = -12_600L,
+        groupCount = 3,
+    ),
+    createPreviewRow(
+        name = "Carla",
+        netMinor = 0L,
+        groupCount = 1,
+    ),
+    createPreviewRow(
+        name = "Diego",
+        netMinor = 4_500L,
         groupCount = 1,
         isGuest = true,
     ),
@@ -165,8 +177,18 @@ private fun ContactInvitePreview() {
                 name = "Helena",
                 isPersonal = false,
                 groups = listOf(
-                    InviteGroupOption("trip", "Viagem Floripa", previewInitialsOf("Viagem Floripa"), AvatarColor.PEACH),
-                    InviteGroupOption("home", "Apê 302", "A3", AvatarColor.GREEN),
+                    InviteGroupOption(
+                        groupId = "trip",
+                        name = "Viagem Floripa",
+                        initials = previewInitialsOf("Viagem Floripa"),
+                        color = AvatarColor.PEACH,
+                    ),
+                    InviteGroupOption(
+                        groupId = "home",
+                        name = "Apê 302",
+                        initials = "A3",
+                        color = AvatarColor.GREEN,
+                    ),
                 ),
                 selectedGroupId = "trip",
                 link = "https://blitzsplit.com/g/7Hk2pQxa",

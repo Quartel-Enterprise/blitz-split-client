@@ -19,7 +19,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = SEGWIT_P2WPKH
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(SEGWIT_P2WPKH, PaymentKeyFormat.SEGWIT), result)
@@ -31,7 +35,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = SEGWIT_P2WSH
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(SEGWIT_P2WSH, PaymentKeyFormat.SEGWIT), result)
@@ -43,7 +51,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = TAPROOT
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(TAPROOT, PaymentKeyFormat.TAPROOT), result)
@@ -55,7 +67,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = SEGWIT_P2WPKH.uppercase()
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(SEGWIT_P2WPKH, PaymentKeyFormat.SEGWIT), result)
@@ -67,7 +83,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = TAPROOT.uppercase()
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(TAPROOT, PaymentKeyFormat.TAPROOT), result)
@@ -79,7 +99,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "bc1qW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_ONCHAIN), result)
@@ -91,7 +115,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_ONCHAIN), result)
@@ -103,7 +131,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqh2y7hd"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_ONCHAIN), result)
@@ -115,7 +147,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kemeawh"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_ONCHAIN), result)
@@ -127,7 +163,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "BC1QR508D6QEJXTDG4Y5R3ZARVARYV98GJ9P"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_ONCHAIN), result)
@@ -139,7 +179,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "bc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kt5nd6y"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_ONCHAIN), result)
@@ -151,7 +195,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "bc1zw508d6qejxtdg4y5r3zarvaryvaxxpcs"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_ONCHAIN), result)
@@ -163,7 +211,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.TESTNET_ADDRESS), result)
@@ -175,7 +227,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "bcrt1qw508d6qejxtdg4y5r3zarvary0c5xw7kygt080"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.TESTNET_ADDRESS), result)
@@ -187,7 +243,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_ONCHAIN), result)
@@ -199,7 +259,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_ONCHAIN), result)
@@ -211,7 +275,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "bitcoin:$SEGWIT_P2WPKH?amount=0.001"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(SEGWIT_P2WPKH, PaymentKeyFormat.SEGWIT), result)
@@ -223,7 +291,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "BITCOIN:${TAPROOT.uppercase()}"
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(TAPROOT, PaymentKeyFormat.TAPROOT), result)
@@ -235,7 +307,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "Pierre@WalletOfSatoshi.com"
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(
@@ -250,7 +326,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "lightning:pierre@getalby.com"
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("pierre@getalby.com", PaymentKeyFormat.LIGHTNING_ADDRESS), result)
@@ -262,7 +342,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = LNURL.uppercase()
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(LNURL, PaymentKeyFormat.LNURL), result)
@@ -274,7 +358,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "lightning:${LNURL.uppercase()}"
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid(LNURL, PaymentKeyFormat.LNURL), result)
@@ -286,7 +374,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = LNURL.dropLast(1) + "q"
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_LIGHTNING), result)
@@ -298,7 +390,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = LNURL_BECH32M
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_LIGHTNING), result)
@@ -310,7 +406,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "lnbc2500u1pvjluezpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypq"
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.LIGHTNING_INVOICE), result)
@@ -322,7 +422,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "lightning:LNTB20M1PVJLUEZPP5QQQSYQCYQ5RQWZQFQQQSYQCYQ5RQWZQFQQQSYQCYQ5RQWZQFQYPQ"
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.LIGHTNING_INVOICE), result)
@@ -334,7 +438,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "pierre"
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_LIGHTNING), result)
@@ -346,7 +454,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "pierre@getalby"
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_LIGHTNING), result)
@@ -358,7 +470,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "LnUrL" + LNURL.drop(5)
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_LIGHTNING), result)
@@ -370,7 +486,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = "a".repeat(2_040) + "@wallet.com"
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_LIGHTNING), result)
@@ -382,7 +502,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val input = SEGWIT_P2WPKH
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, input, otherKeys = emptyList())
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = input,
+            otherKeys = emptyList(),
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.INVALID_LIGHTNING), result)
@@ -394,7 +518,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val otherKeys = listOf(key(PaymentKeyType.ONCHAIN, SEGWIT_P2WPKH))
 
         // When
-        val result = useCase(PaymentKeyType.ONCHAIN, SEGWIT_P2WPKH.uppercase(), otherKeys)
+        val result = useCase(
+            type = PaymentKeyType.ONCHAIN,
+            input = SEGWIT_P2WPKH.uppercase(),
+            otherKeys = otherKeys,
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.ALREADY_SAVED), result)
@@ -406,7 +534,12 @@ class ValidateBitcoinKeyUseCaseTest {
         val otherKeys = listOf(key(PaymentKeyType.LIGHTNING, "pierre@getalby.com"))
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, "lightning:Pierre@GetAlby.com", otherKeys)
+        val result =
+            useCase(
+                type = PaymentKeyType.LIGHTNING,
+                input = "lightning:Pierre@GetAlby.com",
+                otherKeys = otherKeys,
+            )
 
         // Then
         assertEquals(PaymentKeyValidation.Invalid(PaymentKeyError.ALREADY_SAVED), result)
@@ -418,7 +551,11 @@ class ValidateBitcoinKeyUseCaseTest {
         val otherKeys = listOf(key(PaymentKeyType.EMAIL, "pierre@getalby.com"))
 
         // When
-        val result = useCase(PaymentKeyType.LIGHTNING, "pierre@getalby.com", otherKeys)
+        val result = useCase(
+            type = PaymentKeyType.LIGHTNING,
+            input = "pierre@getalby.com",
+            otherKeys = otherKeys,
+        )
 
         // Then
         assertEquals(PaymentKeyValidation.Valid("pierre@getalby.com", PaymentKeyFormat.LIGHTNING_ADDRESS), result)

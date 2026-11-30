@@ -27,7 +27,13 @@ internal fun billMenuControllerOf(
     scope = scope,
     navigator = navigator,
     isOnTop = isOnTop,
-    track = { step -> trackBillMenuStep(trackEvent, step, mapOf("source" to source)) },
+    track = { step ->
+        trackBillMenuStep(
+            trackEvent = trackEvent,
+            step = step,
+            params = mapOf("source" to source),
+        )
+    },
     showDeleteError = showDeleteError,
     show = show,
 )
@@ -50,11 +56,28 @@ private fun trackBillMenuStep(
 // Why: Início's and "Todas as despesas"' ⋮ name the bill's group, since their bills come from every group.
 internal fun BillMenuController.onEvent(event: BillMenuEvent) {
     when (event) {
-        is BillMenuEvent.OnEditClicked -> open(BillMenuOption.EDIT, event.groupId, event.expenseId)
-        is BillMenuEvent.OnDuplicateClicked -> open(BillMenuOption.DUPLICATE, event.groupId, event.expenseId)
-        is BillMenuEvent.OnShareClicked -> open(BillMenuOption.SHARE, event.groupId, event.expenseId)
+        is BillMenuEvent.OnEditClicked -> open(
+            option = BillMenuOption.EDIT,
+            groupId = event.groupId,
+            expenseId = event.expenseId,
+        )
+
+        is BillMenuEvent.OnDuplicateClicked -> open(
+            option = BillMenuOption.DUPLICATE,
+            groupId = event.groupId,
+            expenseId = event.expenseId,
+        )
+
+        is BillMenuEvent.OnShareClicked -> open(
+            option = BillMenuOption.SHARE,
+            groupId = event.groupId,
+            expenseId = event.expenseId,
+        )
+
         is BillMenuEvent.OnDeleteClicked -> askToDelete(event.groupId, event.expenseId)
+
         BillMenuEvent.OnDeleteConfirmed -> confirmDelete()
+
         BillMenuEvent.OnDeleteDismissed -> dismissDelete()
     }
 }

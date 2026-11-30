@@ -351,7 +351,11 @@ private fun GroupIconWithPhotoButton(
                 onClick = { isPhotoMenuOpen = true },
                 modifier = Modifier
                     .size(32.dp)
-                    .border(2.dp, MaterialTheme.colorScheme.surface, CircleShape),
+                    .border(
+                        width = 2.dp,
+                        color = MaterialTheme.colorScheme.surface,
+                        shape = CircleShape,
+                    ),
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -530,37 +534,37 @@ private fun buildPreviewState(draft: String): CreateGroupUiState = CreateGroupUi
     currency = GroupCurrency.BRL,
     members = listOf(
         CreateGroupMember(
-            "1",
-            "Pierre",
-            previewInitialsOf("Pierre"),
-            AvatarColor.BLUE,
+            id = "1",
+            name = "Pierre",
+            initials = previewInitialsOf("Pierre"),
+            avatarColor = AvatarColor.BLUE,
             photoUrl = null,
             isMe = true,
             userId = null,
         ),
         CreateGroupMember(
-            "2",
-            "Ana",
-            previewInitialsOf("Ana"),
-            AvatarColor.GREEN,
+            id = "2",
+            name = "Ana",
+            initials = previewInitialsOf("Ana"),
+            avatarColor = AvatarColor.GREEN,
             photoUrl = null,
             isMe = false,
             userId = null,
         ),
         CreateGroupMember(
-            "3",
-            "Bruno",
-            previewInitialsOf("Bruno"),
-            AvatarColor.PEACH,
+            id = "3",
+            name = "Bruno",
+            initials = previewInitialsOf("Bruno"),
+            avatarColor = AvatarColor.PEACH,
             photoUrl = null,
             isMe = false,
             userId = null,
         ),
         CreateGroupMember(
-            "4",
-            "Carla",
-            previewInitialsOf("Carla"),
-            AvatarColor.LILAC,
+            id = "4",
+            name = "Carla",
+            initials = previewInitialsOf("Carla"),
+            avatarColor = AvatarColor.LILAC,
             photoUrl = null,
             isMe = false,
             userId = null,
@@ -572,11 +576,11 @@ private fun buildPreviewState(draft: String): CreateGroupUiState = CreateGroupUi
     } else {
         listOf(
             CreateGroupSuggestion(
-                "user:diego",
-                "Diego Souza",
-                previewInitialsOf("Diego Souza"),
-                AvatarColor.SAND,
-                null,
+                key = "user:diego",
+                name = "Diego Souza",
+                initials = previewInitialsOf("Diego Souza"),
+                avatarColor = AvatarColor.SAND,
+                photoUrl = null,
             ),
         )
     },

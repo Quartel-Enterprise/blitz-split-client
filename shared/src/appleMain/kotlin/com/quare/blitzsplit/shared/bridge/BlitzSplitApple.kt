@@ -450,6 +450,7 @@ object BlitzSplitApple : KoinComponent {
      * Why: a picked photo is megabytes, and filling a KotlinByteArray from Swift goes one byte per call. NSUInteger and
      * size_t are 32 bits on the Apple Watch's arm64_32, the same width as each other on every target.
      */
+    @Suppress("ktlint:quare:named-arguments-required")
     @OptIn(ExperimentalForeignApi::class, UnsafeNumber::class)
     fun toByteArray(data: NSData): ByteArray = ByteArray(data.length.toInt()).apply {
         if (isNotEmpty()) usePinned { pinned -> memcpy(pinned.addressOf(0), data.bytes, data.length) }

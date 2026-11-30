@@ -119,10 +119,10 @@ class MembersViewModelTest {
             assertEquals(
                 listOf(
                     MembersMember(
-                        "member-1",
-                        "Pierre",
-                        "P",
-                        AvatarColor.BLUE,
+                        id = "member-1",
+                        name = "Pierre",
+                        initials = "P",
+                        avatarColor = AvatarColor.BLUE,
                         photoUrl = null,
                         isMe = true,
                         hasJoined = true,
@@ -132,10 +132,10 @@ class MembersViewModelTest {
                         canBeReleased = false,
                     ),
                     MembersMember(
-                        "member-2",
-                        "Ana",
-                        "A",
-                        AvatarColor.PEACH,
+                        id = "member-2",
+                        name = "Ana",
+                        initials = "A",
+                        avatarColor = AvatarColor.PEACH,
                         photoUrl = null,
                         isMe = false,
                         hasJoined = false,
@@ -145,10 +145,10 @@ class MembersViewModelTest {
                         canBeReleased = false,
                     ),
                     MembersMember(
-                        "member-3",
-                        "Bruno",
-                        "B",
-                        AvatarColor.GREEN,
+                        id = "member-3",
+                        name = "Bruno",
+                        initials = "B",
+                        avatarColor = AvatarColor.GREEN,
                         photoUrl = null,
                         isMe = false,
                         hasJoined = true,
@@ -158,10 +158,10 @@ class MembersViewModelTest {
                         canBeReleased = true,
                     ),
                     MembersMember(
-                        "member-4",
-                        "Carla",
-                        "C",
-                        AvatarColor.LILAC,
+                        id = "member-4",
+                        name = "Carla",
+                        initials = "C",
+                        avatarColor = AvatarColor.LILAC,
                         photoUrl = null,
                         isMe = false,
                         hasJoined = false,
@@ -239,9 +239,9 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                     Route.Invite("group-1", isNewGroup = false),
@@ -264,9 +264,9 @@ class MembersViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    "group-1",
+                    groupId = "group-1",
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
                 Route.Profile,
@@ -280,7 +280,13 @@ class MembersViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario()
-            navigator.navigate(Route.BillDetail("group-1", "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = "group-1",
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
 
             // When
             viewModel.onEvent(MembersUiEvent.OnShareClicked)
@@ -290,9 +296,9 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                     Route.Invite("group-1", isNewGroup = false),
@@ -318,9 +324,9 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                     Route.ContactProfile("name:carla dias"),
@@ -346,9 +352,9 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                     Route.ContactProfile("user:user-bruno"),
@@ -374,9 +380,9 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                     Route.Profile,
@@ -400,9 +406,9 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                 ),
@@ -424,9 +430,9 @@ class MembersViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    "group-1",
+                    groupId = "group-1",
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -439,7 +445,13 @@ class MembersViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario()
-            navigator.navigate(Route.BillDetail("group-1", "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = "group-1",
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
             val event = MembersUiEvent.OnMemberClicked("member-4")
 
             // When
@@ -450,9 +462,9 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                     Route.ContactProfile("name:carla"),
@@ -466,7 +478,13 @@ class MembersViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario()
-            navigator.navigate(Route.BillDetail("group-1", "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = "group-1",
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
             val event = MembersUiEvent.OnMemberClicked("member-1")
 
             // When
@@ -477,12 +495,16 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
-                    Route.BillDetail("group-1", "dinner", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "group-1",
+                        expenseId = "dinner",
+                        focusCommentId = null,
+                    ),
                     Route.Profile,
                 ),
                 navigator.backStack.value,
@@ -505,9 +527,9 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                     Route.Invite("group-1", isNewGroup = false),
@@ -531,9 +553,9 @@ class MembersViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    "group-1",
+                    groupId = "group-1",
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
                 Route.Invite("group-1", isNewGroup = false),
@@ -574,9 +596,9 @@ class MembersViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                 ),
@@ -677,26 +699,35 @@ class MembersViewModelTest {
                 storedGroup = tripWithCodes,
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
                     expense(
-                        "bill-2",
+                        id = "bill-2",
                         paidBy = "member-4",
                         splitWith = listOf("member-2", "member-4"),
                         amountMinor = 3_000,
                     ),
                     expense(
-                        "bill-3",
+                        id = "bill-3",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-2"),
                     ),
                     expense(
-                        "bill-4",
+                        id = "bill-4",
                         paidBy = "member-1",
                         splitWith = listOf("member-1"),
-                    ).let { it.copy(shares = it.shares + ExpenseShare("member-4", 0, weight = 0)) },
+                    ).let {
+                        it.copy(
+                            shares =
+                                it.shares + ExpenseShare(
+                                    memberId = "member-4",
+                                    amountMinor = 0,
+                                    weight = 0,
+                                ),
+                        )
+                    },
                 ),
             )
 
@@ -720,7 +751,7 @@ class MembersViewModelTest {
             expenses.expenses.value =
                 listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
@@ -1032,7 +1063,13 @@ class MembersViewModelTest {
 
             // Then
             assertEquals(
-                listOf<MembersUiAction>(MembersUiAction.SharePersonalLink(carlaLink, "Carla", "Viagem Floripa")),
+                listOf<MembersUiAction>(
+                    MembersUiAction.SharePersonalLink(
+                        link = carlaLink,
+                        memberName = "Carla",
+                        groupName = "Viagem Floripa",
+                    ),
+                ),
                 actions,
             )
         }
@@ -1097,7 +1134,13 @@ class MembersViewModelTest {
 
             // Then
             assertEquals(
-                listOf<MembersUiAction>(MembersUiAction.SharePersonalLink(carlaLink, "Carla M.", "Viagem Floripa")),
+                listOf<MembersUiAction>(
+                    MembersUiAction.SharePersonalLink(
+                        link = carlaLink,
+                        memberName = "Carla M.",
+                        groupName = "Viagem Floripa",
+                    ),
+                ),
                 actions,
             )
         }
@@ -1837,7 +1880,7 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
@@ -1878,12 +1921,12 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-2",
                         splitWith = listOf("member-2", "member-1"),
                     ),
                     expense(
-                        "bill-2",
+                        id = "bill-2",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                         amountMinor = 6_000,
@@ -1911,14 +1954,14 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
                 ),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-1",
+                        id = "pay-1",
                         from = "member-4",
                         to = "member-1",
                         amountMinor = 5_000,
@@ -1954,7 +1997,7 @@ class MembersViewModelTest {
                 storedGroup = trip.copy(members = listOf(pierre.copy(isMe = false), ana, bruno, carla)),
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
@@ -1980,7 +2023,7 @@ class MembersViewModelTest {
             // Given
             prepareScenario()
             val bill = expense(
-                "bill-1",
+                id = "bill-1",
                 paidBy = "member-1",
                 splitWith = listOf("member-1", "member-4"),
             )
@@ -2007,14 +2050,14 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
                 ),
             )
             val payment = settlement(
-                "pay-1",
+                id = "pay-1",
                 from = "member-4",
                 to = "member-1",
                 amountMinor = 5_000,
@@ -2040,7 +2083,7 @@ class MembersViewModelTest {
         prepareScenario(
             storedExpenses = listOf(
                 expense(
-                    "bill-1",
+                    id = "bill-1",
                     paidBy = "member-1",
                     splitWith = listOf("member-1", "member-4"),
                 ),
@@ -2070,7 +2113,7 @@ class MembersViewModelTest {
         prepareScenario(
             storedExpenses = listOf(
                 expense(
-                    "bill-1",
+                    id = "bill-1",
                     paidBy = "member-4",
                     splitWith = listOf("member-4", "member-1"),
                 ),
@@ -2093,12 +2136,12 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-4",
                         splitWith = listOf("member-4", "member-1"),
                     ),
                     expense(
-                        "bill-2",
+                        id = "bill-2",
                         paidBy = "member-2",
                         splitWith = listOf("member-2", "member-4"),
                     ),
@@ -2128,7 +2171,7 @@ class MembersViewModelTest {
         prepareScenario(
             storedExpenses = listOf(
                 expense(
-                    "bill-1",
+                    id = "bill-1",
                     paidBy = "member-1",
                     splitWith = listOf("member-1", "member-2"),
                 ),
@@ -2158,14 +2201,14 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
                 ),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-1",
+                        id = "pay-1",
                         from = "member-4",
                         to = "member-1",
                         amountMinor = 5_000,
@@ -2188,7 +2231,7 @@ class MembersViewModelTest {
             prepareScenario()
             viewModel.onEvent(MembersUiEvent.OnRemoveClicked("member-4"))
             val bill = expense(
-                "bill-1",
+                id = "bill-1",
                 paidBy = "member-1",
                 splitWith = listOf("member-1", "member-4"),
             )
@@ -2209,7 +2252,7 @@ class MembersViewModelTest {
             expenses.expenses.value =
                 listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
@@ -2230,7 +2273,7 @@ class MembersViewModelTest {
             prepareScenario()
             viewModel.onEvent(MembersUiEvent.OnRemoveClicked("member-4"))
             val bill = expense(
-                "bill-1",
+                id = "bill-1",
                 paidBy = "member-1",
                 splitWith = listOf("member-1", "member-2"),
             )
@@ -2270,7 +2313,7 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-3"),
                     ),
@@ -3206,9 +3249,9 @@ class MembersViewModelTest {
             prepareScenario()
             navigator.navigate(
                 Route.GroupDetail(
-                    "group-1",
+                    groupId = "group-1",
                     joinedAs = null,
-                    GroupTab.EXPENSES,
+                    tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
             )
@@ -3497,7 +3540,13 @@ class MembersViewModelTest {
             // Given
             prepareScenario()
             viewModel.onEvent(MembersUiEvent.OnAddClicked)
-            navigator.navigate(Route.BillDetail("group-1", "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = "group-1",
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
 
             // When
             viewModel.onEvent(MembersUiEvent.OnInviteInsteadClicked)
@@ -3565,17 +3614,17 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
                     expense(
-                        "bill-2",
+                        id = "bill-2",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ).copy(currency = GroupCurrency.USD),
                     expense(
-                        "bill-3",
+                        id = "bill-3",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ).copy(currency = GroupCurrency.USD),
@@ -3596,17 +3645,17 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ).copy(currency = GroupCurrency.USD),
                     expense(
-                        "bill-2",
+                        id = "bill-2",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ).copy(currency = GroupCurrency.EUR),
                     expense(
-                        "bill-3",
+                        id = "bill-3",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ).copy(currency = GroupCurrency.USD),
@@ -3627,12 +3676,12 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ).copy(currency = GroupCurrency.USD),
                     expense(
-                        "bill-2",
+                        id = "bill-2",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ).copy(currency = GroupCurrency.EUR),
@@ -3653,14 +3702,14 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
                 ),
                 storedSettlements = listOf(
                     settlement(
-                        "pay-1",
+                        id = "pay-1",
                         from = "member-4",
                         to = "member-1",
                         amountMinor = 1_000,
@@ -3803,7 +3852,7 @@ class MembersViewModelTest {
         // When
         expenses.expenses.value = expenses.expenses.value +
             expense(
-                "bill-9",
+                id = "bill-9",
                 paidBy = "member-1",
                 splitWith = listOf("member-1", "member-2"),
             )
@@ -3885,12 +3934,12 @@ class MembersViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ),
                     expense(
-                        "bill-2",
+                        id = "bill-2",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-2"),
                     ).copy(currency = GroupCurrency.USD),
@@ -3917,7 +3966,7 @@ class MembersViewModelTest {
             storedExpenses = reaisAndDollarBills,
             storedSettlements = listOf(
                 settlement(
-                    "pay-1",
+                    id = "pay-1",
                     from = "member-1",
                     to = "member-4",
                     amountMinor = 1_500,
@@ -3952,7 +4001,7 @@ class MembersViewModelTest {
             // When
             expenses.expenses.value = listOf(
                 expense(
-                    "bill-1",
+                    id = "bill-1",
                     paidBy = "member-1",
                     splitWith = listOf("member-1", "member-4"),
                 ).copy(currency = GroupCurrency.USD),
@@ -4027,7 +4076,7 @@ class MembersViewModelTest {
                 storedGroup = tripWithCodes,
                 storedExpenses = listOf(
                     expense(
-                        "bill-1",
+                        id = "bill-1",
                         paidBy = "member-1",
                         splitWith = listOf("member-1", "member-4"),
                     ).copy(currency = GroupCurrency.USD),
@@ -4059,12 +4108,12 @@ class MembersViewModelTest {
     // Why: Ana owes Pierre in Reais, and Pierre owes Carla in Dollars: nobody is in both.
     private val reaisAndDollarBills = listOf(
         expense(
-            "bill-1",
+            id = "bill-1",
             paidBy = "member-1",
             splitWith = listOf("member-1", "member-2"),
         ),
         expense(
-            "bill-2",
+            id = "bill-2",
             paidBy = "member-4",
             splitWith = listOf("member-4", "member-1"),
             amountMinor = 3_000,
@@ -4074,18 +4123,18 @@ class MembersViewModelTest {
     // Why: Carla has one part in Reais and two in Dollars.
     private val carlaInTwoCurrencies = listOf(
         expense(
-            "bill-1",
+            id = "bill-1",
             paidBy = "member-1",
             splitWith = listOf("member-1", "member-4"),
         ),
         expense(
-            "bill-2",
+            id = "bill-2",
             paidBy = "member-1",
             splitWith = listOf("member-1", "member-4"),
             amountMinor = 2_000,
         ).copy(currency = GroupCurrency.USD),
         expense(
-            "bill-3",
+            id = "bill-3",
             paidBy = "member-2",
             splitWith = listOf("member-2", "member-4"),
             amountMinor = 4_000,
@@ -4098,9 +4147,9 @@ class MembersViewModelTest {
     private val fromMembers = mapOf<String, Any>("source" to "members")
 
     private val pierre = GroupMember(
-        "member-1",
-        "Pierre",
-        AvatarColor.BLUE,
+        id = "member-1",
+        name = "Pierre",
+        avatarColor = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
         userId = null,
@@ -4108,9 +4157,9 @@ class MembersViewModelTest {
         photoUrl = null,
     )
     private val ana = GroupMember(
-        "member-2",
-        "Ana",
-        AvatarColor.PEACH,
+        id = "member-2",
+        name = "Ana",
+        avatarColor = AvatarColor.PEACH,
         isMe = false,
         hasJoined = false,
         userId = null,
@@ -4118,9 +4167,9 @@ class MembersViewModelTest {
         photoUrl = null,
     )
     private val bruno = GroupMember(
-        "member-3",
-        "Bruno",
-        AvatarColor.GREEN,
+        id = "member-3",
+        name = "Bruno",
+        avatarColor = AvatarColor.GREEN,
         isMe = false,
         hasJoined = true,
         userId = null,
@@ -4128,9 +4177,9 @@ class MembersViewModelTest {
         photoUrl = null,
     )
     private val carla = GroupMember(
-        "member-4",
-        "Carla",
-        AvatarColor.LILAC,
+        id = "member-4",
+        name = "Carla",
+        avatarColor = AvatarColor.LILAC,
         isMe = false,
         hasJoined = false,
         userId = null,
@@ -4138,9 +4187,9 @@ class MembersViewModelTest {
         photoUrl = null,
     )
     private val diego = GroupMember(
-        "member-5",
-        "Diego",
-        AvatarColor.SAND,
+        id = "member-5",
+        name = "Diego",
+        avatarColor = AvatarColor.SAND,
         isMe = false,
         hasJoined = false,
         userId = null,
@@ -4148,9 +4197,9 @@ class MembersViewModelTest {
         photoUrl = null,
     )
     private val anaP = GroupMember(
-        "member-6",
-        "Ana P.",
-        AvatarColor.SAND,
+        id = "member-6",
+        name = "Ana P.",
+        avatarColor = AvatarColor.SAND,
         isMe = false,
         hasJoined = false,
         userId = null,
@@ -4159,10 +4208,10 @@ class MembersViewModelTest {
     )
 
     private val carlaOnScreen = MembersMember(
-        "member-4",
-        "Carla",
-        "C",
-        AvatarColor.LILAC,
+        id = "member-4",
+        name = "Carla",
+        initials = "C",
+        avatarColor = AvatarColor.LILAC,
         photoUrl = null,
         isMe = false,
         hasJoined = false,
@@ -4173,10 +4222,10 @@ class MembersViewModelTest {
     )
 
     private val brunoOnScreen = MembersMember(
-        "member-3",
-        "Bruno",
-        "B",
-        AvatarColor.GREEN,
+        id = "member-3",
+        name = "Bruno",
+        initials = "B",
+        avatarColor = AvatarColor.GREEN,
         photoUrl = null,
         isMe = false,
         hasJoined = true,
@@ -4235,7 +4284,13 @@ class MembersViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer(paidBy, amountMinor)),
-        shares = splitWith.map { ExpenseShare(it, amountMinor / splitWith.size, weight = 1) },
+        shares = splitWith.map {
+            ExpenseShare(
+                memberId = it,
+                amountMinor = amountMinor / splitWith.size,
+                weight = 1,
+            )
+        },
         items = null,
         categoryId = null,
         spentAt = 1_000L,
@@ -4264,9 +4319,9 @@ class MembersViewModelTest {
 
     // Why: the group's screen on its Members tab, whose ViewModel this is.
     private val membersRoute = Route.GroupDetail(
-        "group-1",
+        groupId = "group-1",
         joinedAs = null,
-        GroupTab.MEMBERS,
+        tab = GroupTab.MEMBERS,
         isOverBill = false,
     )
 

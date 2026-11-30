@@ -195,8 +195,16 @@ class ActivityMapperImpl : ActivityMapper {
         val field = change.findText("field")?.let(ActivityField::fromCodeOrNull) ?: return null
         return ActivityChange(
             field = field,
-            before = valueOf(field, change["before"], photoCode = ActivityField.PHOTO_PREVIOUS),
-            after = valueOf(field, change["after"], photoCode = ActivityField.PHOTO_NEW),
+            before = valueOf(
+                field = field,
+                element = change["before"],
+                photoCode = ActivityField.PHOTO_PREVIOUS,
+            ),
+            after = valueOf(
+                field = field,
+                element = change["after"],
+                photoCode = ActivityField.PHOTO_NEW,
+            ),
         )
     }
 

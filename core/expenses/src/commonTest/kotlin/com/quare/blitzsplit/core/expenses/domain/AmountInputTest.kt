@@ -13,7 +13,11 @@ class AmountInputTest {
         val text = "1.234,56"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(123_456L, amount)
@@ -25,7 +29,11 @@ class AmountInputTest {
         val text = "1,234.56"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.USD, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.USD,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(123_456L, amount)
@@ -37,7 +45,11 @@ class AmountInputTest {
         val text = "12,5"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(1_250L, amount)
@@ -49,7 +61,11 @@ class AmountInputTest {
         val text = "12"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(1_200L, amount)
@@ -61,7 +77,11 @@ class AmountInputTest {
         val text = "0,5"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(50L, amount)
@@ -73,7 +93,11 @@ class AmountInputTest {
         val text = ",50"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(50L, amount)
@@ -85,7 +109,11 @@ class AmountInputTest {
         val text = "12,"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(1_200L, amount)
@@ -97,7 +125,11 @@ class AmountInputTest {
         val text = "12,345"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(1_234_500L, amount)
@@ -109,7 +141,11 @@ class AmountInputTest {
         val text = "1.234"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(123_400L, amount)
@@ -121,7 +157,11 @@ class AmountInputTest {
         val text = "1.234.567"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(123_456_700L, amount)
@@ -133,7 +173,11 @@ class AmountInputTest {
         val text = "1,50,25"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(1_502_500L, amount)
@@ -145,7 +189,11 @@ class AmountInputTest {
         val text = " 1 234,56 "
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(123_456L, amount)
@@ -157,7 +205,11 @@ class AmountInputTest {
         val text = "12a"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertNull(amount)
@@ -169,7 +221,11 @@ class AmountInputTest {
         val text = "R$ 12,00"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertNull(amount)
@@ -181,7 +237,11 @@ class AmountInputTest {
         val text = "-5"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertNull(amount)
@@ -193,7 +253,11 @@ class AmountInputTest {
         val text = ""
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertNull(amount)
@@ -205,7 +269,11 @@ class AmountInputTest {
         val text = "   "
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertNull(amount)
@@ -217,7 +285,11 @@ class AmountInputTest {
         val text = ","
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertNull(amount)
@@ -229,7 +301,11 @@ class AmountInputTest {
         val text = "12345678901234567"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertNull(amount)
@@ -241,7 +317,11 @@ class AmountInputTest {
         val text = "123456789012"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(12_345_678_901_200L, amount)
@@ -253,7 +333,11 @@ class AmountInputTest {
         val text = "1.500"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.JPY, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.JPY,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(1_500L, amount)
@@ -265,7 +349,11 @@ class AmountInputTest {
         val text = "2500"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.CLP, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.CLP,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(2_500L, amount)
@@ -277,7 +365,11 @@ class AmountInputTest {
         val text = "12,5"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.PYG, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.PYG,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(125L, amount)
@@ -325,7 +417,11 @@ class AmountInputTest {
         val text = AmountInput.format(624_000L, GroupCurrency.BRL, false, ',')
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(624_000L, amount)
@@ -495,7 +591,13 @@ class AmountInputTest {
         val texts = centAmounts.map { AmountInput.format(it, GroupCurrency.BRL, false, ',') }
 
         // When
-        val amounts = texts.map { AmountInput.parse(it, GroupCurrency.BRL, false) }
+        val amounts = texts.map {
+            AmountInput.parse(
+                text = it,
+                currency = GroupCurrency.BRL,
+                showsSats = false,
+            )
+        }
 
         // Then
         assertEquals(centAmounts, amounts)
@@ -507,7 +609,13 @@ class AmountInputTest {
         val texts = centAmounts.map { AmountInput.format(it, GroupCurrency.USD, false, '.') }
 
         // When
-        val amounts = texts.map { AmountInput.parse(it, GroupCurrency.USD, false) }
+        val amounts = texts.map {
+            AmountInput.parse(
+                text = it,
+                currency = GroupCurrency.USD,
+                showsSats = false,
+            )
+        }
 
         // Then
         assertEquals(centAmounts, amounts)
@@ -519,7 +627,13 @@ class AmountInputTest {
         val texts = yenAmounts.map { AmountInput.format(it, GroupCurrency.JPY, false, ',') }
 
         // When
-        val amounts = texts.map { AmountInput.parse(it, GroupCurrency.JPY, false) }
+        val amounts = texts.map {
+            AmountInput.parse(
+                text = it,
+                currency = GroupCurrency.JPY,
+                showsSats = false,
+            )
+        }
 
         // Then
         assertEquals(yenAmounts, amounts)
@@ -531,7 +645,13 @@ class AmountInputTest {
         val texts = yenAmounts.map { AmountInput.format(it, GroupCurrency.JPY, false, '.') }
 
         // When
-        val amounts = texts.map { AmountInput.parse(it, GroupCurrency.JPY, false) }
+        val amounts = texts.map {
+            AmountInput.parse(
+                text = it,
+                currency = GroupCurrency.JPY,
+                showsSats = false,
+            )
+        }
 
         // Then
         assertEquals(yenAmounts, amounts)
@@ -543,7 +663,11 @@ class AmountInputTest {
         val text = "0,00125"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(125_000L, amount)
@@ -555,7 +679,11 @@ class AmountInputTest {
         val text = "0.00000001"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(1L, amount)
@@ -567,7 +695,11 @@ class AmountInputTest {
         val text = "1"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(100_000_000L, amount)
@@ -579,7 +711,11 @@ class AmountInputTest {
         val text = "0,123456789"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(12_345_678_900_000_000L, amount)
@@ -591,7 +727,11 @@ class AmountInputTest {
         val text = "12.345"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, true)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = true,
+        )
 
         // Then
         assertEquals(12_345L, amount)
@@ -603,7 +743,11 @@ class AmountInputTest {
         val text = "12,345"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, true)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = true,
+        )
 
         // Then
         assertEquals(12_345L, amount)
@@ -615,7 +759,11 @@ class AmountInputTest {
         val text = "12,50"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, true)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = true,
+        )
 
         // Then
         assertEquals(1_250L, amount)
@@ -627,7 +775,11 @@ class AmountInputTest {
         val text = "0,5"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.ETH, true)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.ETH,
+            showsSats = true,
+        )
 
         // Then
         assertEquals(50_000_000L, amount)
@@ -639,7 +791,11 @@ class AmountInputTest {
         val text = "12,5"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BRL, true)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BRL,
+            showsSats = true,
+        )
 
         // Then
         assertEquals(1_250L, amount)
@@ -651,7 +807,11 @@ class AmountInputTest {
         val text = "21.000.000,00000000"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(2_100_000_000_000_000L, amount)
@@ -663,7 +823,11 @@ class AmountInputTest {
         val text = "90,000,000.00000000"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.ETH, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.ETH,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(9_000_000_000_000_000L, amount)
@@ -675,7 +839,11 @@ class AmountInputTest {
         val text = "2.100.000.000.000.000"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, true)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = true,
+        )
 
         // Then
         assertEquals(2_100_000_000_000_000L, amount)
@@ -687,7 +855,11 @@ class AmountInputTest {
         val text = "9999999999,99999999"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(999_999_999_999_999_999L, amount)
@@ -699,7 +871,11 @@ class AmountInputTest {
         val text = "99999999999"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = false,
+        )
 
         // Then
         assertNull(amount)
@@ -711,7 +887,11 @@ class AmountInputTest {
         val text = "99999999999,5"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.ETH, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.ETH,
+            showsSats = false,
+        )
 
         // Then
         assertNull(amount)
@@ -723,7 +903,11 @@ class AmountInputTest {
         val text = "999999999999999999"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, true)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = true,
+        )
 
         // Then
         assertEquals(999_999_999_999_999_999L, amount)
@@ -735,7 +919,11 @@ class AmountInputTest {
         val text = "9999999999999999999"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, true)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = true,
+        )
 
         // Then
         assertNull(amount)
@@ -747,7 +935,11 @@ class AmountInputTest {
         val text = "000000000001,5"
 
         // When
-        val amount = AmountInput.parse(text, GroupCurrency.BTC, false)
+        val amount = AmountInput.parse(
+            text = text,
+            currency = GroupCurrency.BTC,
+            showsSats = false,
+        )
 
         // Then
         assertEquals(150_000_000L, amount)
@@ -831,7 +1023,13 @@ class AmountInputTest {
         val texts = satoshiAmounts.map { AmountInput.format(it, GroupCurrency.BTC, false, ',') }
 
         // When
-        val amounts = texts.map { AmountInput.parse(it, GroupCurrency.BTC, false) }
+        val amounts = texts.map {
+            AmountInput.parse(
+                text = it,
+                currency = GroupCurrency.BTC,
+                showsSats = false,
+            )
+        }
 
         // Then
         assertEquals(satoshiAmounts, amounts)
@@ -843,7 +1041,13 @@ class AmountInputTest {
         val texts = satoshiAmounts.map { AmountInput.format(it, GroupCurrency.ETH, false, '.') }
 
         // When
-        val amounts = texts.map { AmountInput.parse(it, GroupCurrency.ETH, false) }
+        val amounts = texts.map {
+            AmountInput.parse(
+                text = it,
+                currency = GroupCurrency.ETH,
+                showsSats = false,
+            )
+        }
 
         // Then
         assertEquals(satoshiAmounts, amounts)
@@ -855,7 +1059,13 @@ class AmountInputTest {
         val texts = satoshiAmounts.map { AmountInput.format(it, GroupCurrency.BTC, true, ',') }
 
         // When
-        val amounts = texts.map { AmountInput.parse(it, GroupCurrency.BTC, true) }
+        val amounts = texts.map {
+            AmountInput.parse(
+                text = it,
+                currency = GroupCurrency.BTC,
+                showsSats = true,
+            )
+        }
 
         // Then
         assertEquals(satoshiAmounts, amounts)
@@ -867,7 +1077,13 @@ class AmountInputTest {
         val texts = satoshiAmounts.map { AmountInput.format(it, GroupCurrency.BTC, true, '.') }
 
         // When
-        val amounts = texts.map { AmountInput.parse(it, GroupCurrency.BTC, true) }
+        val amounts = texts.map {
+            AmountInput.parse(
+                text = it,
+                currency = GroupCurrency.BTC,
+                showsSats = true,
+            )
+        }
 
         // Then
         assertEquals(satoshiAmounts, amounts)

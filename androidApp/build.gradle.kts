@@ -58,9 +58,17 @@ android {
             .toInt()
         versionCode = project.property("versionCode").toString().toInt()
         versionName = project.property("versionName").toString()
-        buildConfigField("boolean", "HAS_FIREBASE", "$hasFirebaseConfig")
+        buildConfigField(
+            type = "boolean",
+            name = "HAS_FIREBASE",
+            value = "$hasFirebaseConfig",
+        )
         // Why: checked before attaching Analytics, whose runtime setting would override the manifest's.
-        buildConfigField("boolean", "COLLECTS_ANALYTICS", "$collectsAnalytics")
+        buildConfigField(
+            type = "boolean",
+            name = "COLLECTS_ANALYTICS",
+            value = "$collectsAnalytics",
+        )
     }
     buildFeatures {
         buildConfig = true

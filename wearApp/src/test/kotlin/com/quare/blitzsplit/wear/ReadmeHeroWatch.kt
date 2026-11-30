@@ -40,6 +40,7 @@ internal class ReadmeHeroWatch {
     @get:Rule
     val compose = createComposeRule()
 
+    @Suppress("ktlint:quare:named-arguments-required")
     @Test
     fun `GIVEN the sample trip totals WHEN Balances is drawn THEN it is written as the README watch`() {
         // Given

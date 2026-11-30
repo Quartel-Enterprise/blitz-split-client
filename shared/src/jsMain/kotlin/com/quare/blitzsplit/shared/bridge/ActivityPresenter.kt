@@ -219,7 +219,13 @@ class ActivityPresenter(
     fun observeState(onChange: (JsActivityState) -> Unit): JsWatch {
         val states = viewModel.uiState.map { state ->
             val dayOf = state.days.flatMap { day -> day.items.map { it.id to day } }.toMap()
-            val toItem = { item: ActivityItem -> toJsActivityItem(item, dayOf[item.id], state.expandedItemId) }
+            val toItem = { item: ActivityItem ->
+                toJsActivityItem(
+                    item = item,
+                    day = dayOf[item.id],
+                    expandedItemId = state.expandedItemId,
+                )
+            }
             JsActivityState(
                 days = state.days
                     .map { day ->

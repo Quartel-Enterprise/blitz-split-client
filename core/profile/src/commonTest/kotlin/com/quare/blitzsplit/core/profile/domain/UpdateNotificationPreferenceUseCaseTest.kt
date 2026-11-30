@@ -24,7 +24,16 @@ class UpdateNotificationPreferenceUseCaseTest {
             )
 
             // Then
-            assertEquals(listOf(Triple(NotificationType.PAYMENTS, NotificationChannel.PUSH, false)), repository.updates)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = NotificationType.PAYMENTS,
+                        second = NotificationChannel.PUSH,
+                        third = false,
+                    ),
+                ),
+                repository.updates,
+            )
         }
 
     @Test
@@ -42,7 +51,13 @@ class UpdateNotificationPreferenceUseCaseTest {
 
         // Then
         assertEquals(
-            listOf(Triple(NotificationType.PEOPLE_AND_GROUPS, NotificationChannel.PUSH, true)),
+            listOf(
+                Triple(
+                    first = NotificationType.PEOPLE_AND_GROUPS,
+                    second = NotificationChannel.PUSH,
+                    third = true,
+                ),
+            ),
             repository.updates,
         )
     }

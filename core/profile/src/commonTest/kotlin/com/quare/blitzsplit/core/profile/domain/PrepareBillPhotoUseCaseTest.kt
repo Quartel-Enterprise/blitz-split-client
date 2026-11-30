@@ -40,8 +40,8 @@ class PrepareBillPhotoUseCaseTest {
 
             // When
             val result = useCase(
-                photo,
-                PhotoCrop.of(
+                photo = photo,
+                crop = PhotoCrop.of(
                     photoWidth = 1200,
                     photoHeight = 600,
                 ),
@@ -55,9 +55,21 @@ class PrepareBillPhotoUseCaseTest {
             assertEquals(600, encoding.width)
             assertEquals(600, encoding.height)
             // The centered square: 600 px kept as they are, the 300 px on each side left out
-            assertEquals(1.0, encoding.transform.scaleX, TOLERANCE)
-            assertEquals(-300.0, encoding.transform.translateX, TOLERANCE)
-            assertEquals(0.0, encoding.transform.translateY, TOLERANCE)
+            assertEquals(
+                expected = 1.0,
+                actual = encoding.transform.scaleX,
+                absoluteTolerance = TOLERANCE,
+            )
+            assertEquals(
+                expected = -300.0,
+                actual = encoding.transform.translateX,
+                absoluteTolerance = TOLERANCE,
+            )
+            assertEquals(
+                expected = 0.0,
+                actual = encoding.transform.translateY,
+                absoluteTolerance = TOLERANCE,
+            )
         }
 
     @Test
@@ -67,8 +79,8 @@ class PrepareBillPhotoUseCaseTest {
 
         // When
         val result = useCase(
-            photo,
-            PhotoCrop.of(
+            photo = photo,
+            crop = PhotoCrop.of(
                 photoWidth = 1200,
                 photoHeight = 600,
             ),
@@ -86,8 +98,8 @@ class PrepareBillPhotoUseCaseTest {
 
         // When
         useCase(
-            photo,
-            PhotoCrop
+            photo = photo,
+            crop = PhotoCrop
                 .of(
                     photoWidth = 1200,
                     photoHeight = 600,
@@ -99,7 +111,11 @@ class PrepareBillPhotoUseCaseTest {
         val encoding = encoded.single()
         assertEquals(300, encoding.width)
         assertEquals(300, encoding.height)
-        assertEquals(1.0, encoding.transform.scaleX, TOLERANCE)
+        assertEquals(
+            expected = 1.0,
+            actual = encoding.transform.scaleX,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     @Test
@@ -110,8 +126,8 @@ class PrepareBillPhotoUseCaseTest {
 
             // When
             useCase(
-                photo,
-                PhotoCrop
+                photo = photo,
+                crop = PhotoCrop
                     .of(
                         photoWidth = 1200,
                         photoHeight = 600,
@@ -125,9 +141,21 @@ class PrepareBillPhotoUseCaseTest {
             assertEquals(1200, encoding.width)
             assertEquals(1200, encoding.height)
             // The whole photo at its own pixels, centered with 300 white px above and below
-            assertEquals(1.0, encoding.transform.scaleX, TOLERANCE)
-            assertEquals(0.0, encoding.transform.translateX, TOLERANCE)
-            assertEquals(300.0, encoding.transform.translateY, TOLERANCE)
+            assertEquals(
+                expected = 1.0,
+                actual = encoding.transform.scaleX,
+                absoluteTolerance = TOLERANCE,
+            )
+            assertEquals(
+                expected = 0.0,
+                actual = encoding.transform.translateX,
+                absoluteTolerance = TOLERANCE,
+            )
+            assertEquals(
+                expected = 300.0,
+                actual = encoding.transform.translateY,
+                absoluteTolerance = TOLERANCE,
+            )
         }
 
     @Test
@@ -137,12 +165,12 @@ class PrepareBillPhotoUseCaseTest {
 
         // When
         useCase(
-            CropPhoto(
+            photo = CropPhoto(
                 jpeg = byteArrayOf(1),
                 width = 4000,
                 height = 3000,
             ),
-            PhotoCrop.of(
+            crop = PhotoCrop.of(
                 photoWidth = 4000,
                 photoHeight = 3000,
             ),
@@ -162,8 +190,8 @@ class PrepareBillPhotoUseCaseTest {
 
         // When
         val result = useCase(
-            photo,
-            PhotoCrop.of(
+            photo = photo,
+            crop = PhotoCrop.of(
                 photoWidth = 1200,
                 photoHeight = 600,
             ),
@@ -177,14 +205,14 @@ class PrepareBillPhotoUseCaseTest {
         assertEquals(1200, encoding.width)
         assertEquals(600, encoding.height)
         assertMaps(
-            encoding.transform,
+            transform = encoding.transform,
             x = 0.0,
             y = 0.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            encoding.transform,
+            transform = encoding.transform,
             x = 1200.0,
             y = 600.0,
             toX = 1200.0,
@@ -208,8 +236,8 @@ class PrepareBillPhotoUseCaseTest {
 
         // When
         useCase(
-            photo,
-            crop,
+            photo = photo,
+            crop = crop,
             keepsWholePhoto = true,
         )
 
@@ -218,14 +246,14 @@ class PrepareBillPhotoUseCaseTest {
         assertEquals(1200, encoding.width)
         assertEquals(600, encoding.height)
         assertMaps(
-            encoding.transform,
+            transform = encoding.transform,
             x = 0.0,
             y = 0.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            encoding.transform,
+            transform = encoding.transform,
             x = 1200.0,
             y = 600.0,
             toX = 1200.0,
@@ -245,8 +273,8 @@ class PrepareBillPhotoUseCaseTest {
 
         // When
         useCase(
-            photo,
-            crop,
+            photo = photo,
+            crop = crop,
             keepsWholePhoto = true,
         )
 
@@ -256,14 +284,14 @@ class PrepareBillPhotoUseCaseTest {
         assertEquals(1200, encoding.height)
         // Turned clockwise, the photo's top left corner goes to the top right
         assertMaps(
-            encoding.transform,
+            transform = encoding.transform,
             x = 0.0,
             y = 0.0,
             toX = 600.0,
             toY = 0.0,
         )
         assertMaps(
-            encoding.transform,
+            transform = encoding.transform,
             x = 1200.0,
             y = 600.0,
             toX = 0.0,
@@ -283,8 +311,8 @@ class PrepareBillPhotoUseCaseTest {
 
         // When
         useCase(
-            photo,
-            crop,
+            photo = photo,
+            crop = crop,
             keepsWholePhoto = true,
         )
 
@@ -293,7 +321,7 @@ class PrepareBillPhotoUseCaseTest {
         assertEquals(1200, encoding.width)
         assertEquals(600, encoding.height)
         assertMaps(
-            encoding.transform,
+            transform = encoding.transform,
             x = 0.0,
             y = 0.0,
             toX = 1200.0,
@@ -309,8 +337,8 @@ class PrepareBillPhotoUseCaseTest {
 
             // When
             val result = useCase(
-                photo,
-                PhotoCrop.of(
+                photo = photo,
+                crop = PhotoCrop.of(
                     photoWidth = 1200,
                     photoHeight = 600,
                 ),
@@ -343,8 +371,8 @@ class PrepareBillPhotoUseCaseTest {
 
             // When
             val result = useCase(
-                photo,
-                crop,
+                photo = photo,
+                crop = crop,
                 keepsWholePhoto = true,
             )
 
@@ -368,8 +396,8 @@ class PrepareBillPhotoUseCaseTest {
 
         // When
         val result = useCase(
-            photo,
-            PhotoCrop.of(
+            photo = photo,
+            crop = PhotoCrop.of(
                 photoWidth = 1200,
                 photoHeight = 600,
             ),
@@ -387,8 +415,8 @@ class PrepareBillPhotoUseCaseTest {
 
         // When
         val result = useCase(
-            photo,
-            PhotoCrop.of(
+            photo = photo,
+            crop = PhotoCrop.of(
                 photoWidth = 1200,
                 photoHeight = 600,
             ),
@@ -408,25 +436,60 @@ class PrepareBillPhotoUseCaseTest {
     ) {
         val mappedX = transform.scaleX * x + transform.skewX * y + transform.translateX
         val mappedY = transform.skewY * x + transform.scaleY * y + transform.translateY
-        assertEquals(toX, mappedX, TOLERANCE, "x of ($x, $y)")
-        assertEquals(toY, mappedY, TOLERANCE, "y of ($x, $y)")
+        assertEquals(
+            expected = toX,
+            actual = mappedX,
+            absoluteTolerance = TOLERANCE,
+            message = "x of ($x, $y)",
+        )
+        assertEquals(
+            expected = toY,
+            actual = mappedY,
+            absoluteTolerance = TOLERANCE,
+            message = "y of ($x, $y)",
+        )
     }
 
     private fun assertFrame(
         expected: PhotoFrame,
         actual: PhotoFrame,
     ) {
-        assertEquals(expected.left, actual.left, FRAME_TOLERANCE, "left")
-        assertEquals(expected.top, actual.top, FRAME_TOLERANCE, "top")
-        assertEquals(expected.width, actual.width, FRAME_TOLERANCE, "width")
-        assertEquals(expected.height, actual.height, FRAME_TOLERANCE, "height")
+        assertEquals(
+            expected = expected.left,
+            actual = actual.left,
+            absoluteTolerance = FRAME_TOLERANCE,
+            message = "left",
+        )
+        assertEquals(
+            expected = expected.top,
+            actual = actual.top,
+            absoluteTolerance = FRAME_TOLERANCE,
+            message = "top",
+        )
+        assertEquals(
+            expected = expected.width,
+            actual = actual.width,
+            absoluteTolerance = FRAME_TOLERANCE,
+            message = "width",
+        )
+        assertEquals(
+            expected = expected.height,
+            actual = actual.height,
+            absoluteTolerance = FRAME_TOLERANCE,
+            message = "height",
+        )
     }
 
     private fun prepareScenario(encoderError: Exception? = null) {
         encoded = mutableListOf()
         useCase = PrepareBillPhotoUseCase(
             encodeCrop = { source, transform, width, height ->
-                encoded += Encoding(source, transform, width, height)
+                encoded += Encoding(
+                    source = source,
+                    transform = transform,
+                    width = width,
+                    height = height,
+                )
                 encoderError?.let { throw it }
                 encodedImage
             },

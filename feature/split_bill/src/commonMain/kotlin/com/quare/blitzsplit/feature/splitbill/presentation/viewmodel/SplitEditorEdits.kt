@@ -92,7 +92,13 @@ internal fun SplitEditor.withPeople(
         .map { row ->
             if (mode != SplitMode.AMOUNT && mode != SplitMode.INCOME) return@map row
             row.copy(
-                valueText = TypedText.toCurrency(row.valueText, this.currency, currency, showsSats, decimalSeparator),
+                valueText = TypedText.toCurrency(
+                    text = row.valueText,
+                    from = this.currency,
+                    to = currency,
+                    showsSats = showsSats,
+                    decimalSeparator = decimalSeparator,
+                ),
             )
         }.associateBy { it.person.id }
     val rows = people.map { person ->
@@ -186,8 +192,15 @@ internal fun SplitEditor.toMode(
             isIncluded = row.person.id in inSplit,
             valueText = when {
                 value <= 0 -> ""
+
                 mode == SplitMode.AMOUNT -> formatAmount(value, decimalSeparator)
-                mode == SplitMode.INCOME -> incomeTextOf(value, incomes, decimalSeparator)
+
+                mode == SplitMode.INCOME -> incomeTextOf(
+                    incomeMinor = value,
+                    incomes = incomes,
+                    decimalSeparator = decimalSeparator,
+                )
+
                 else -> value.toString()
             },
             parts = if (mode == SplitMode.SHARES) value else row.parts,
@@ -215,8 +228,20 @@ internal fun SplitEditor.incomeTextOf(
  * left blank, which removes that one's.
  */
 internal fun SplitEditor.toGroupIncomes(groupCurrency: GroupCurrency): Map<String, Long> = rows.associate { row ->
-    val text = TypedText.toCurrency(row.valueText, currency, groupCurrency, showsSats, INCOME_SEPARATOR)
-    row.person.id to (AmountInput.parse(text, groupCurrency, showsSats) ?: 0L)
+    val text = TypedText.toCurrency(
+        text = row.valueText,
+        from = currency,
+        to = groupCurrency,
+        showsSats = showsSats,
+        decimalSeparator = INCOME_SEPARATOR,
+    )
+    row.person.id to (
+        AmountInput.parse(
+            text = text,
+            currency = groupCurrency,
+            showsSats = showsSats,
+        ) ?: 0L
+    )
 }
 
 // Why: the checkbox of "Igual".
@@ -237,7 +262,14 @@ internal fun SplitEditor.withValueTyped(
 ): SplitEditor = withRows { row ->
     if (row.person.id == memberId) {
         row.copy(
-            valueText = TypedText.toSplitValueText(row.valueText, typed, mode, currency, showsSats, decimalSeparator),
+            valueText = TypedText.toSplitValueText(
+                previous = row.valueText,
+                typed = typed,
+                mode = mode,
+                currency = currency,
+                showsSats = showsSats,
+                decimalSeparator = decimalSeparator,
+            ),
         )
     } else {
         row
@@ -333,7 +365,15 @@ internal fun billDefaultSplitOf(
                                 currency = incomes.currency,
                                 showsSats = showsSats,
                                 decimalSeparator = decimalSeparator,
-                            ).let { TypedText.toCurrency(it, incomes.currency, currency, showsSats, decimalSeparator) }
+                            ).let {
+                                TypedText.toCurrency(
+                                    text = it,
+                                    from = incomes.currency,
+                                    to = currency,
+                                    showsSats = showsSats,
+                                    decimalSeparator = decimalSeparator,
+                                )
+                            }
 
                     mode == SplitMode.PERCENT && weight > 0 -> weight.toString()
 
@@ -393,9 +433,23 @@ internal fun SplitBillUiState.withSplitAmong(
     val bill = if (followsDefault) {
         billDefault?.editor
             ?: createEmptySplit(currency, showsSats)
-                .withPeople(people, currency, showsSats, payerIds, includesNewcomers = true, decimalSeparator)
+                .withPeople(
+                    people = people,
+                    currency = currency,
+                    showsSats = showsSats,
+                    payerIds = payerIds,
+                    includesNewcomers = true,
+                    decimalSeparator = decimalSeparator,
+                )
     } else {
-        split.withPeople(people, currency, showsSats, payerIds, !isEditing, decimalSeparator)
+        split.withPeople(
+            people = people,
+            currency = currency,
+            showsSats = showsSats,
+            payerIds = payerIds,
+            includesNewcomers = !isEditing,
+            decimalSeparator = decimalSeparator,
+        )
     }
     return copy(
         split = bill,

@@ -60,12 +60,12 @@ class ProfileSetupViewModelTest {
         // Given
         prepareScenario(
             sessionUser = SessionUser(
-                "u",
-                AccountProvider.GOOGLE,
-                "Pierre Vieira",
-                "https://photo",
-                null,
-                listOf(AccountProvider.GOOGLE),
+                userId = "u",
+                socialProvider = AccountProvider.GOOGLE,
+                displayName = "Pierre Vieira",
+                photoUrl = "https://photo",
+                email = null,
+                linkedProviders = listOf(AccountProvider.GOOGLE),
             ),
         )
 
@@ -143,12 +143,12 @@ class ProfileSetupViewModelTest {
             val longName = "Pierre Vieira de Souza Albuquerque Cavalcanti"
             prepareScenario(
                 sessionUser = SessionUser(
-                    "u",
-                    AccountProvider.GOOGLE,
-                    longName,
-                    null,
-                    null,
-                    listOf(AccountProvider.GOOGLE),
+                    userId = "u",
+                    socialProvider = AccountProvider.GOOGLE,
+                    displayName = longName,
+                    photoUrl = null,
+                    email = null,
+                    linkedProviders = listOf(AccountProvider.GOOGLE),
                 ),
             )
 
@@ -166,7 +166,14 @@ class ProfileSetupViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(
-                sessionUser = SessionUser("u", AccountProvider.GOOGLE, "P", null, null, listOf(AccountProvider.GOOGLE)),
+                sessionUser = SessionUser(
+                    userId = "u",
+                    socialProvider = AccountProvider.GOOGLE,
+                    displayName = "P",
+                    photoUrl = null,
+                    email = null,
+                    linkedProviders = listOf(AccountProvider.GOOGLE),
+                ),
             )
 
             // When
@@ -190,7 +197,16 @@ class ProfileSetupViewModelTest {
             viewModel.onEvent(ProfileSetupUiEvent.OnContinueClicked)
 
             // Then
-            assertEquals(listOf(UserProfile("Pierre", AvatarColor.SAND, null)), profiles.savedProfiles)
+            assertEquals(
+                listOf(
+                    UserProfile(
+                        displayName = "Pierre",
+                        avatarColor = AvatarColor.SAND,
+                        photo = null,
+                    ),
+                ),
+                profiles.savedProfiles,
+            )
             assertEquals(listOf(Route.Home), navigator.backStack.value)
         }
 
@@ -252,7 +268,12 @@ class ProfileSetupViewModelTest {
     fun `GIVEN a stored picked photo and a Google session WHEN the screen opens THEN the stored photo wins`() =
         runTest(testDispatcher) {
             // Given
-            val stored = UserProfile("Pierre", AvatarColor.SAND, ProfilePhoto.Pending(jpegOf(photoSource)))
+            val stored =
+                UserProfile(
+                    displayName = "Pierre",
+                    avatarColor = AvatarColor.SAND,
+                    photo = ProfilePhoto.Pending(jpegOf(photoSource)),
+                )
             prepareScenario(
                 sessionUser = googleUser,
                 storedProfile = stored,
@@ -271,7 +292,12 @@ class ProfileSetupViewModelTest {
     fun `GIVEN a stored uploaded photo and a Google session WHEN the screen opens THEN the uploaded photo wins`() =
         runTest(testDispatcher) {
             // Given
-            val stored = UserProfile("Pierre", AvatarColor.SAND, ProfilePhoto.Remote(UPLOADED_PHOTO_URL))
+            val stored =
+                UserProfile(
+                    displayName = "Pierre",
+                    avatarColor = AvatarColor.SAND,
+                    photo = ProfilePhoto.Remote(UPLOADED_PHOTO_URL),
+                )
             prepareScenario(
                 sessionUser = googleUser,
                 storedProfile = stored,
@@ -288,7 +314,11 @@ class ProfileSetupViewModelTest {
     fun `GIVEN a stored profile without photo and Google WHEN the screen opens THEN shows the Google photo`() =
         runTest(testDispatcher) {
             // Given
-            val stored = UserProfile("Pierre", AvatarColor.SAND, photo = null)
+            val stored = UserProfile(
+                displayName = "Pierre",
+                avatarColor = AvatarColor.SAND,
+                photo = null,
+            )
             prepareScenario(
                 sessionUser = googleUser,
                 storedProfile = stored,
@@ -321,7 +351,7 @@ class ProfileSetupViewModelTest {
         // Given
         prepareScenario(
             sessionUser = SessionUser(
-                "anonymous",
+                userId = "anonymous",
                 socialProvider = null,
                 displayName = null,
                 photoUrl = null,
@@ -507,7 +537,12 @@ class ProfileSetupViewModelTest {
             heldPhotos[0].complete(Unit)
 
             // Then
-            val expected = UserProfile("Pierre", AvatarColor.SAND, ProfilePhoto.Pending(jpegOf(photoSource)))
+            val expected =
+                UserProfile(
+                    displayName = "Pierre",
+                    avatarColor = AvatarColor.SAND,
+                    photo = ProfilePhoto.Pending(jpegOf(photoSource)),
+                )
             assertEquals(listOf(expected), profiles.savedProfiles)
             assertEquals(listOf(Route.Home), navigator.backStack.value)
         }
@@ -596,7 +631,12 @@ class ProfileSetupViewModelTest {
         viewModel.onEvent(ProfileSetupUiEvent.OnContinueClicked)
 
         // Then
-        val expected = UserProfile("Pierre", AvatarColor.default, ProfilePhoto.Pending(jpegOf(photoSource)))
+        val expected =
+            UserProfile(
+                displayName = "Pierre",
+                avatarColor = AvatarColor.default,
+                photo = ProfilePhoto.Pending(jpegOf(photoSource)),
+            )
         assertEquals(listOf(expected), profiles.savedProfiles)
         assertEquals(listOf(Route.Home), navigator.backStack.value)
     }
@@ -611,7 +651,12 @@ class ProfileSetupViewModelTest {
             viewModel.onEvent(ProfileSetupUiEvent.OnContinueClicked)
 
             // Then
-            val expected = UserProfile("Pierre Vieira", AvatarColor.default, ProfilePhoto.Remote(GOOGLE_PHOTO_URL))
+            val expected =
+                UserProfile(
+                    displayName = "Pierre Vieira",
+                    avatarColor = AvatarColor.default,
+                    photo = ProfilePhoto.Remote(GOOGLE_PHOTO_URL),
+                )
             assertEquals(listOf(expected), profiles.savedProfiles)
         }
 
@@ -662,7 +707,12 @@ class ProfileSetupViewModelTest {
             heldPhotos.forEach { it.complete(Unit) }
 
             // Then
-            val expected = UserProfile("Pierre", AvatarColor.default, ProfilePhoto.Pending(jpegOf(photoSource)))
+            val expected =
+                UserProfile(
+                    displayName = "Pierre",
+                    avatarColor = AvatarColor.default,
+                    photo = ProfilePhoto.Pending(jpegOf(photoSource)),
+                )
             assertEquals(listOf(expected), profiles.savedProfiles)
         }
 
@@ -737,7 +787,15 @@ class ProfileSetupViewModelTest {
                     ),
                 ),
             )
-            viewModel.onEvent(ProfileSetupUiEvent.OnPhotoCrop(PhotoCropEvent.OnPinched(1.5f, 0f, 0f)))
+            viewModel.onEvent(
+                ProfileSetupUiEvent.OnPhotoCrop(
+                    PhotoCropEvent.OnPinched(
+                        zoomChange = 1.5f,
+                        focusX = 0f,
+                        focusY = 0f,
+                    ),
+                ),
+            )
             viewModel.onEvent(ProfileSetupUiEvent.OnPhotoCrop(PhotoCropEvent.OnZoomChanged(2f)))
 
             // Then
@@ -853,15 +911,22 @@ class ProfileSetupViewModelTest {
 
     private val googleUser =
         SessionUser(
-            "u",
-            AccountProvider.GOOGLE,
-            "Pierre Vieira",
-            GOOGLE_PHOTO_URL,
-            null,
-            listOf(AccountProvider.GOOGLE),
+            userId = "u",
+            socialProvider = AccountProvider.GOOGLE,
+            displayName = "Pierre Vieira",
+            photoUrl = GOOGLE_PHOTO_URL,
+            email = null,
+            linkedProviders = listOf(AccountProvider.GOOGLE),
         )
     private val appleUser =
-        SessionUser("u", AccountProvider.APPLE, "Pierre Vieira", APPLE_PHOTO_URL, null, listOf(AccountProvider.APPLE))
+        SessionUser(
+            userId = "u",
+            socialProvider = AccountProvider.APPLE,
+            displayName = "Pierre Vieira",
+            photoUrl = APPLE_PHOTO_URL,
+            email = null,
+            linkedProviders = listOf(AccountProvider.APPLE),
+        )
     private val photoSource = byteArrayOf(1, 2, 3)
     private val otherPhotoSource = byteArrayOf(4, 5, 6)
     private val notAnImage = "not an image".encodeToByteArray()

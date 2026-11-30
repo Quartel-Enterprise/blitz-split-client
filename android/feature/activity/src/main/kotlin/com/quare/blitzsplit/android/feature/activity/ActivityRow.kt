@@ -140,7 +140,11 @@ internal fun ActorAvatarIcon(
                     y = 5.dp,
                 ).size(20.dp)
                 .background(container, CircleShape)
-                .border(2.dp, rowColor, CircleShape),
+                .border(
+                    width = 2.dp,
+                    color = rowColor,
+                    shape = CircleShape,
+                ),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -318,7 +322,7 @@ private fun ChangesToggle(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Icon(
-                    Icons.Outlined.ExpandMore,
+                    imageVector = Icons.Outlined.ExpandMore,
                     contentDescription = null,
                     modifier = Modifier
                         .size(18.dp)

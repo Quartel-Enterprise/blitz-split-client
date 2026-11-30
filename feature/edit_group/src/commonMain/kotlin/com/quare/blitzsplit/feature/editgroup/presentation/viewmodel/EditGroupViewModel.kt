@@ -139,7 +139,11 @@ class EditGroupViewModel(
      * currency is only the default of new bills, so it is always editable and no bill or payment changes with it.
      */
     init {
-        navigator.guardUnsavedInput(viewModelScope, route, uiState.map { it.hasUnsavedInput })
+        navigator.guardUnsavedInput(
+            scope = viewModelScope,
+            route = route,
+            hasUnsavedInput = uiState.map { it.hasUnsavedInput },
+        )
         observeGroup(route.groupId)
             .onEach { group ->
                 isGroupGone = group == null
@@ -286,7 +290,13 @@ class EditGroupViewModel(
                 // Why: a sync turning it the other way meanwhile closes the question, which no longer asks the same.
                 simplifyConfirmation = state.simplifyConfirmation
                     ?.takeIf { it.isTurningOn != group.simplifiesDebts && raws != null }
-                    ?.let { simplifyConfirmationOf(group, checkNotNull(raws), settlements) },
+                    ?.let {
+                        simplifyConfirmationOf(
+                            group = group,
+                            raws = checkNotNull(raws),
+                            settlements = settlements,
+                        )
+                    },
             )
         }
     }
@@ -311,9 +321,21 @@ class EditGroupViewModel(
     private fun rawsOf(group: Group): List<CurrencyBalances>? = expenses?.let { bills ->
         val used = (bills.map { it.currency } + settlements.map { it.currency }).toSet()
         GroupBalances
-            .currenciesOf(group, bills, settlements)
-            .filter { used.isEmpty() || it in used }
-            .map { CurrencyBalances(it, GroupBalances.createUnsimplified(bills, settlements, it)) }
+            .currenciesOf(
+                group = group,
+                expenses = bills,
+                settlements = settlements,
+            ).filter { used.isEmpty() || it in used }
+            .map {
+                CurrencyBalances(
+                    it,
+                    GroupBalances.createUnsimplified(
+                        expenses = bills,
+                        settlements = settlements,
+                        currency = it,
+                    ),
+                )
+            }
     }
 
     private fun openSimplifyConfirmation() {
@@ -328,7 +350,15 @@ class EditGroupViewModel(
         val raws = rawsOf(group) ?: return
         if (!state.canChangeSimplifyDebts) return
         trackEvent("simplify_debts_clicked", emptyMap())
-        uiState.update { it.copy(simplifyConfirmation = simplifyConfirmationOf(group, raws, settlements)) }
+        uiState.update {
+            it.copy(
+                simplifyConfirmation = simplifyConfirmationOf(
+                    group = group,
+                    raws = raws,
+                    settlements = settlements,
+                ),
+            )
+        }
     }
 
     private fun selectCurrency(currency: GroupCurrency) {

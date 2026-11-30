@@ -1359,7 +1359,16 @@ class SharedBillViewModelTest {
             viewModel.onEvent(SharedBillUiEvent.OnSendCommentClicked)
 
             // Then
-            assertEquals(listOf(Triple(CODE, "mine", "Valeu, Bruno! Até a próxima")), links.editedComments)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = CODE,
+                        second = "mine",
+                        third = "Valeu, Bruno! Até a próxima",
+                    ),
+                ),
+                links.editedComments,
+            )
             assertTrue(links.postedComments.isEmpty())
             assertEquals(listOf(CODE, CODE), links.loadedCodes)
             val state = viewModel.uiState.value
@@ -1552,7 +1561,16 @@ class SharedBillViewModelTest {
             viewModel.onEvent(SharedBillUiEvent.OnCommentLikeClicked("c1"))
 
             // Then
-            assertEquals(listOf(Triple(CODE, "c1", true)), links.likedComments)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = CODE,
+                        second = "c1",
+                        third = true,
+                    ),
+                ),
+                links.likedComments,
+            )
             assertEquals(listOf(CODE, CODE), links.loadedCodes)
             assertFalse(viewModel.uiState.value.isChangingComment)
         }
@@ -1566,7 +1584,16 @@ class SharedBillViewModelTest {
         viewModel.onEvent(SharedBillUiEvent.OnCommentLikeClicked("c1"))
 
         // Then
-        assertEquals(listOf(Triple(CODE, "c1", false)), links.likedComments)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = CODE,
+                    second = "c1",
+                    third = false,
+                ),
+            ),
+            links.likedComments,
+        )
     }
 
     @Test
@@ -1640,7 +1667,16 @@ class SharedBillViewModelTest {
             gate.complete(Unit)
 
             // Then
-            assertEquals(listOf(Triple(CODE, "c1", true)), links.likedComments)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = CODE,
+                        second = "c1",
+                        third = true,
+                    ),
+                ),
+                links.likedComments,
+            )
             assertFalse(viewModel.uiState.value.isChangingComment)
         }
 
@@ -2878,11 +2914,29 @@ class SharedBillViewModelTest {
         spentAt = spentAt,
         categoryId = categoryId,
         splitMode = SplitMode.EQUAL,
-        payers = listOf(SharedBillPart(BRUNO, "Bruno", 64_200)),
+        payers = listOf(
+            SharedBillPart(
+                memberId = BRUNO,
+                name = "Bruno",
+                amountMinor = 64_200,
+            ),
+        ),
         shares = listOf(
-            SharedBillPart(ANA, "Ana", 21_400),
-            SharedBillPart(BRUNO, "Bruno", 21_400),
-            SharedBillPart(CARLA, "Carla", 21_400),
+            SharedBillPart(
+                memberId = ANA,
+                name = "Ana",
+                amountMinor = 21_400,
+            ),
+            SharedBillPart(
+                memberId = BRUNO,
+                name = "Bruno",
+                amountMinor = 21_400,
+            ),
+            SharedBillPart(
+                memberId = CARLA,
+                name = "Carla",
+                amountMinor = 21_400,
+            ),
         ),
         attachments = attachments,
         comments = comments,

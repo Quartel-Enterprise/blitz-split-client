@@ -40,8 +40,32 @@ class ReminderBannerTest {
         minute = 720,
     )
 
-    private val iOweBruno = listOf(CurrencyBalances(GroupCurrency.USD, balancesOf(Debt(ME, BRUNO, 4_000))))
-    private val brunoOwesMe = listOf(CurrencyBalances(GroupCurrency.USD, balancesOf(Debt(BRUNO, ME, 4_000))))
+    private val iOweBruno =
+        listOf(
+            CurrencyBalances(
+                GroupCurrency.USD,
+                balancesOf(
+                    Debt(
+                        fromMemberId = ME,
+                        toMemberId = BRUNO,
+                        amountMinor = 4_000,
+                    ),
+                ),
+            ),
+        )
+    private val brunoOwesMe =
+        listOf(
+            CurrencyBalances(
+                GroupCurrency.USD,
+                balancesOf(
+                    Debt(
+                        fromMemberId = BRUNO,
+                        toMemberId = ME,
+                        amountMinor = 4_000,
+                    ),
+                ),
+            ),
+        )
     private val everyoneSettled = listOf(CurrencyBalances(GroupCurrency.USD, balancesOf()))
 
     @Test
@@ -50,7 +74,13 @@ class ReminderBannerTest {
         val group = group(reminder = weekly)
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(
@@ -68,7 +98,13 @@ class ReminderBannerTest {
         val group = group(reminder = monthly)
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(
@@ -87,7 +123,13 @@ class ReminderBannerTest {
         val tenthOfNovember = millisOf("2026-11-10T09:00:00Z")
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, tenthOfNovember, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = tenthOfNovember,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(twentyFifthNoon, banner?.occurrenceAt)
@@ -99,7 +141,13 @@ class ReminderBannerTest {
         val group = group(reminder = weekly)
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, mondayTenOclock, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = mondayTenOclock,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(mondayTenOclock, banner?.occurrenceAt)
@@ -113,7 +161,13 @@ class ReminderBannerTest {
         val previousMonday = millisOf("2026-10-19T10:00:00Z")
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, aMinuteBefore, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = aMinuteBefore,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(previousMonday, banner?.occurrenceAt)
@@ -125,7 +179,13 @@ class ReminderBannerTest {
         val group = group(reminder = weekly)
 
         // When
-        val banner = ReminderBanner.of(group, brunoOwesMe, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = brunoOwesMe,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertNull(banner)
@@ -137,7 +197,13 @@ class ReminderBannerTest {
         val group = group(reminder = weekly)
 
         // When
-        val banner = ReminderBanner.of(group, everyoneSettled, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = everyoneSettled,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertNull(banner)
@@ -150,7 +216,7 @@ class ReminderBannerTest {
 
         // When
         val banner = ReminderBanner.of(
-            group,
+            group = group,
             byCurrency = emptyList(),
             meId = ME,
             nowMillis = now,
@@ -165,10 +231,28 @@ class ReminderBannerTest {
     fun `GIVEN two others owing each other and nothing from me WHEN the occurrence has passed THEN shows no banner`() {
         // Given
         val group = group(reminder = weekly)
-        val othersOnly = listOf(CurrencyBalances(GroupCurrency.USD, balancesOf(Debt(DIEGO, BRUNO, 4_000))))
+        val othersOnly =
+            listOf(
+                CurrencyBalances(
+                    GroupCurrency.USD,
+                    balancesOf(
+                        Debt(
+                            fromMemberId = DIEGO,
+                            toMemberId = BRUNO,
+                            amountMinor = 4_000,
+                        ),
+                    ),
+                ),
+            )
 
         // When
-        val banner = ReminderBanner.of(group, othersOnly, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = othersOnly,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertNull(banner)
@@ -180,11 +264,26 @@ class ReminderBannerTest {
         val group = group(reminder = weekly)
         val settledInDollarsOweInReais = listOf(
             CurrencyBalances(GroupCurrency.USD, balancesOf()),
-            CurrencyBalances(GroupCurrency.BRL, balancesOf(Debt(ME, BRUNO, 4_000))),
+            CurrencyBalances(
+                GroupCurrency.BRL,
+                balancesOf(
+                    Debt(
+                        fromMemberId = ME,
+                        toMemberId = BRUNO,
+                        amountMinor = 4_000,
+                    ),
+                ),
+            ),
         )
 
         // When
-        val banner = ReminderBanner.of(group, settledInDollarsOweInReais, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = settledInDollarsOweInReais,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(mondayTenOclock, banner?.occurrenceAt)
@@ -195,12 +294,36 @@ class ReminderBannerTest {
         // Given
         val group = group(reminder = weekly)
         val owedInDollarsOweInReais = listOf(
-            CurrencyBalances(GroupCurrency.USD, balancesOf(Debt(BRUNO, ME, 4_000))),
-            CurrencyBalances(GroupCurrency.BRL, balancesOf(Debt(ME, BRUNO, 4_000))),
+            CurrencyBalances(
+                GroupCurrency.USD,
+                balancesOf(
+                    Debt(
+                        fromMemberId = BRUNO,
+                        toMemberId = ME,
+                        amountMinor = 4_000,
+                    ),
+                ),
+            ),
+            CurrencyBalances(
+                GroupCurrency.BRL,
+                balancesOf(
+                    Debt(
+                        fromMemberId = ME,
+                        toMemberId = BRUNO,
+                        amountMinor = 4_000,
+                    ),
+                ),
+            ),
         )
 
         // When
-        val banner = ReminderBanner.of(group, owedInDollarsOweInReais, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = owedInDollarsOweInReais,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(mondayTenOclock, banner?.occurrenceAt)
@@ -213,8 +336,8 @@ class ReminderBannerTest {
 
         // When
         val banner = ReminderBanner.of(
-            group,
-            iOweBruno,
+            group = group,
+            byCurrency = iOweBruno,
             meId = null,
             nowMillis = now,
             timeZone = TimeZone.UTC,
@@ -230,7 +353,13 @@ class ReminderBannerTest {
         val group = group(reminder = weekly.copy(isEnabled = false))
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertNull(banner)
@@ -245,7 +374,13 @@ class ReminderBannerTest {
         )
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertNull(banner)
@@ -260,7 +395,13 @@ class ReminderBannerTest {
         )
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertNull(banner)
@@ -275,7 +416,13 @@ class ReminderBannerTest {
         )
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(mondayTenOclock, banner?.occurrenceAt)
@@ -291,7 +438,13 @@ class ReminderBannerTest {
         val nextMonday = millisOf("2026-11-02T10:00:00Z")
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, nextMonday, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = nextMonday,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(nextMonday, banner?.occurrenceAt)
@@ -307,7 +460,13 @@ class ReminderBannerTest {
         val nextOccurrence = millisOf("2026-11-25T12:00:00Z")
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, nextOccurrence, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = nextOccurrence,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(nextOccurrence, banner?.occurrenceAt)
@@ -322,7 +481,13 @@ class ReminderBannerTest {
         val lastMondayTenOnTheirClock = millisOf("2026-10-19T13:00:00Z")
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, mondayNineOnTheirClock, behindUtc)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = mondayNineOnTheirClock,
+            timeZone = behindUtc,
+        )
 
         // Then
         assertEquals(lastMondayTenOnTheirClock, banner?.occurrenceAt)
@@ -336,7 +501,13 @@ class ReminderBannerTest {
         val mondayTenOnTheirClock = millisOf("2026-10-26T13:00:00Z")
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, mondayTenOnTheirClock, behindUtc)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = mondayTenOnTheirClock,
+            timeZone = behindUtc,
+        )
 
         // Then
         assertEquals(mondayTenOnTheirClock, banner?.occurrenceAt)
@@ -352,7 +523,13 @@ class ReminderBannerTest {
         )
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, twentyFirst, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = twentyFirst,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertNull(banner)
@@ -368,7 +545,13 @@ class ReminderBannerTest {
         )
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, twentyFifthOfNovember, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = twentyFifthOfNovember,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(twentyFifthOfNovember, banner?.occurrenceAt)
@@ -383,7 +566,13 @@ class ReminderBannerTest {
         )
 
         // When
-        val banner = ReminderBanner.of(group, iOweBruno, ME, now, TimeZone.UTC)
+        val banner = ReminderBanner.of(
+            group = group,
+            byCurrency = iOweBruno,
+            meId = ME,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(mondayTenOclock, banner?.occurrenceAt)

@@ -40,21 +40,21 @@ private fun outcomeOf(
     val amount = money.toText(change.amountMinor)
     val (named, iOwe, owesMe) = when (change.outcome) {
         SettledPairOutcome.OWES_AGAIN -> Triple(
-            R.string.designsystem_settled_pair_owes_again,
-            R.string.designsystem_settled_pair_i_owe_again,
-            R.string.designsystem_settled_pair_owes_me_again,
+            first = R.string.designsystem_settled_pair_owes_again,
+            second = R.string.designsystem_settled_pair_i_owe_again,
+            third = R.string.designsystem_settled_pair_owes_me_again,
         )
 
         SettledPairOutcome.OWES -> Triple(
-            R.string.designsystem_settled_pair_owes,
-            R.string.designsystem_settled_pair_i_owe,
-            R.string.designsystem_settled_pair_owes_me,
+            first = R.string.designsystem_settled_pair_owes,
+            second = R.string.designsystem_settled_pair_i_owe,
+            third = R.string.designsystem_settled_pair_owes_me,
         )
 
         SettledPairOutcome.OWES_LESS -> Triple(
-            R.string.designsystem_settled_pair_owes_less,
-            R.string.designsystem_settled_pair_i_owe_less,
-            R.string.designsystem_settled_pair_owes_me_less,
+            first = R.string.designsystem_settled_pair_owes_less,
+            second = R.string.designsystem_settled_pair_i_owe_less,
+            third = R.string.designsystem_settled_pair_owes_me_less,
         )
 
         SettledPairOutcome.EVEN -> return when {

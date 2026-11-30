@@ -23,6 +23,7 @@ suspend fun Context.readPhotoBytes(uri: Uri): ByteArray? = withContext(Dispatche
 }
 
 // Why: the camera app writes the full size photo here, as a thumbnail would turn blurry at the avatar's 512px.
+@Suppress("ktlint:quare:named-arguments-required")
 fun Context.createCameraPhotoUri(): Uri {
     val file = File(cacheDir, "camera").apply { mkdirs() }.resolve("photo.jpg")
     return FileProvider.getUriForFile(this, "$packageName.photos", file)

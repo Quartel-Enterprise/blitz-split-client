@@ -27,10 +27,21 @@ class CustomColorTest {
         val color = CustomColor(0x3A7BD5)
 
         // When
-        val channels = Triple(color.red, color.green, color.blue)
+        val channels = Triple(
+            first = color.red,
+            second = color.green,
+            third = color.blue,
+        )
 
         // Then
-        assertEquals(Triple(58, 123, 213), channels)
+        assertEquals(
+            Triple(
+                first = 58,
+                second = 123,
+                third = 213,
+            ),
+            channels,
+        )
     }
 
     @Test
@@ -72,10 +83,33 @@ class CustomColorTest {
     @Test
     fun `GIVEN channels from 0 to 255 WHEN reading them as RGB THEN gives the color`() {
         // Given
-        val channels = listOf(Triple(58, 123, 213), Triple(0, 0, 0), Triple(255, 255, 255))
+        val channels =
+            listOf(
+                Triple(
+                    first = 58,
+                    second = 123,
+                    third = 213,
+                ),
+                Triple(
+                    first = 0,
+                    second = 0,
+                    third = 0,
+                ),
+                Triple(
+                    first = 255,
+                    second = 255,
+                    third = 255,
+                ),
+            )
 
         // When
-        val colors = channels.map { (r, g, b) -> CustomColor.fromRgbOrNull(r, g, b) }
+        val colors = channels.map { (r, g, b) ->
+            CustomColor.fromRgbOrNull(
+                red = r,
+                green = g,
+                blue = b,
+            )
+        }
 
         // Then
         assertEquals(listOf(CustomColor(0x3A7BD5), CustomColor(0x000000), CustomColor(0xFFFFFF)), colors)
@@ -85,10 +119,42 @@ class CustomColorTest {
     fun `GIVEN a channel out of 0 to 255 WHEN reading them as RGB THEN gives no color`() {
         // Given
         val channels =
-            listOf(Triple(256, 0, 0), Triple(0, 256, 0), Triple(0, 0, 256), Triple(-1, 0, 0), Triple(0, 0, -1))
+            listOf(
+                Triple(
+                    first = 256,
+                    second = 0,
+                    third = 0,
+                ),
+                Triple(
+                    first = 0,
+                    second = 256,
+                    third = 0,
+                ),
+                Triple(
+                    first = 0,
+                    second = 0,
+                    third = 256,
+                ),
+                Triple(
+                    first = -1,
+                    second = 0,
+                    third = 0,
+                ),
+                Triple(
+                    first = 0,
+                    second = 0,
+                    third = -1,
+                ),
+            )
 
         // When
-        val colors = channels.map { (r, g, b) -> CustomColor.fromRgbOrNull(r, g, b) }
+        val colors = channels.map { (r, g, b) ->
+            CustomColor.fromRgbOrNull(
+                red = r,
+                green = g,
+                blue = b,
+            )
+        }
 
         // Then
         assertTrue(colors.all { it == null })
@@ -100,7 +166,13 @@ class CustomColorTest {
         val hues = listOf(0.0, 120.0, 240.0)
 
         // When
-        val colors = hues.map { CustomColor.fromHsv(it, 1.0, 1.0) }
+        val colors = hues.map {
+            CustomColor.fromHsv(
+                hue = it,
+                saturation = 1.0,
+                value = 1.0,
+            )
+        }
 
         // Then
         assertEquals(listOf(CustomColor(0xFF0000), CustomColor(0x00FF00), CustomColor(0x0000FF)), colors)
@@ -112,7 +184,13 @@ class CustomColorTest {
         val hues = listOf(360.0, 480.0, -120.0, 720.0)
 
         // When
-        val colors = hues.map { CustomColor.fromHsv(it, 1.0, 1.0) }
+        val colors = hues.map {
+            CustomColor.fromHsv(
+                hue = it,
+                saturation = 1.0,
+                value = 1.0,
+            )
+        }
 
         // Then
         assertEquals(
@@ -124,12 +202,28 @@ class CustomColorTest {
     @Test
     fun `GIVEN saturation and value out of 0 to 1 WHEN reading them from the gradient THEN they are clamped`() {
         // Given
-        val oversaturated = Triple(0.0, 2.0, 5.0)
-        val belowZero = Triple(0.0, -1.0, -1.0)
+        val oversaturated = Triple(
+            first = 0.0,
+            second = 2.0,
+            third = 5.0,
+        )
+        val belowZero = Triple(
+            first = 0.0,
+            second = -1.0,
+            third = -1.0,
+        )
 
         // When
-        val bright = CustomColor.fromHsv(oversaturated.first, oversaturated.second, oversaturated.third)
-        val dark = CustomColor.fromHsv(belowZero.first, belowZero.second, belowZero.third)
+        val bright = CustomColor.fromHsv(
+            hue = oversaturated.first,
+            saturation = oversaturated.second,
+            value = oversaturated.third,
+        )
+        val dark = CustomColor.fromHsv(
+            hue = belowZero.first,
+            saturation = belowZero.second,
+            value = belowZero.third,
+        )
 
         // Then
         assertEquals(CustomColor(0xFF0000), bright)
@@ -145,7 +239,26 @@ class CustomColorTest {
         val hsvs = primaries.map { it.toHsv() }
 
         // Then
-        assertEquals(listOf(Hsv(0.0, 1.0, 1.0), Hsv(120.0, 1.0, 1.0), Hsv(240.0, 1.0, 1.0)), hsvs)
+        assertEquals(
+            listOf(
+                Hsv(
+                    hue = 0.0,
+                    saturation = 1.0,
+                    value = 1.0,
+                ),
+                Hsv(
+                    hue = 120.0,
+                    saturation = 1.0,
+                    value = 1.0,
+                ),
+                Hsv(
+                    hue = 240.0,
+                    saturation = 1.0,
+                    value = 1.0,
+                ),
+            ),
+            hsvs,
+        )
     }
 
     @Test
@@ -193,7 +306,11 @@ class CustomColorTest {
         // When
         val roundTrips = colors.map {
             it.toHsv().let { hsv ->
-                CustomColor.fromHsv(hsv.hue, hsv.saturation, hsv.value)
+                CustomColor.fromHsv(
+                    hue = hsv.hue,
+                    saturation = hsv.saturation,
+                    value = hsv.value,
+                )
             }
         }
 

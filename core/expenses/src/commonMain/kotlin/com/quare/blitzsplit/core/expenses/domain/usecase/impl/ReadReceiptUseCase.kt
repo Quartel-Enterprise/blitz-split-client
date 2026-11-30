@@ -25,14 +25,21 @@ class ReadReceiptUseCase(
     ): ReceiptScan {
         val photo = suspendRunCatching { encodeImage(source) }.getOrNull()
             ?: return ReceiptScan.Failed(ReceiptReadFailure.UNREADABLE)
-        return repository.readReceipt(photo.jpeg, currency, hints).fold(
-            onSuccess = { reading ->
-                reading?.let { ReceiptScan.Read(photo, it) } ?: ReceiptScan.Failed(ReceiptReadFailure.UNREADABLE)
-            },
-            // Why: a failure the data source didn't name (a response it couldn't decode) is the server's, not the photo's.
-            onFailure = { error ->
-                ReceiptScan.Failed((error as? ReceiptReaderException)?.failure ?: ReceiptReadFailure.READER_UNAVAILABLE)
-            },
-        )
+        return repository
+            .readReceipt(
+                jpeg = photo.jpeg,
+                currency = currency,
+                hints = hints,
+            ).fold(
+                onSuccess = { reading ->
+                    reading?.let { ReceiptScan.Read(photo, it) } ?: ReceiptScan.Failed(ReceiptReadFailure.UNREADABLE)
+                },
+                // Why: a failure the data source didn't name (a response it couldn't decode) is the server's, not the photo's.
+                onFailure = { error ->
+                    ReceiptScan.Failed(
+                        (error as? ReceiptReaderException)?.failure ?: ReceiptReadFailure.READER_UNAVAILABLE,
+                    )
+                },
+            )
     }
 }

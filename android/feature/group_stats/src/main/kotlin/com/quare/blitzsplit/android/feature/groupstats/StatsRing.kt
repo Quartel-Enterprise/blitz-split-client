@@ -96,13 +96,25 @@ internal fun StatsRingDisplay(
                 .pointerInput(percents) {
                     detectPickTaps { offset, isMouse ->
                         // Why: this.size is the pointer area's, in pixels; a bare size is the ring's Dp parameter.
-                        val index = findSliceAt(offset, this.size.width.toFloat(), percents)
+                        val index = findSliceAt(
+                            point = offset,
+                            side = this.size.width.toFloat(),
+                            percents = percents,
+                        )
                         // Why: off every slice (the hole, the corners) lets the picked one go, as the card around does.
                         if (index != null) currentOnTap(index, isMouse) else currentOnPick(null)
                     }
                 }.onMouseHover(
                     key = percents,
-                    onMove = { position -> currentOnPick(findSliceAt(position, this.size.width.toFloat(), percents)) },
+                    onMove = { position ->
+                        currentOnPick(
+                            findSliceAt(
+                                point = position,
+                                side = this.size.width.toFloat(),
+                                percents = percents,
+                            ),
+                        )
+                    },
                     onExit = { currentOnPick(null) },
                 ),
         ) {

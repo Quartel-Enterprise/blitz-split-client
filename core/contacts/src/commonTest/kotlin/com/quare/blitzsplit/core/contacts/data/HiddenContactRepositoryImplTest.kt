@@ -29,12 +29,12 @@ class HiddenContactRepositoryImplTest {
         prepareScenario(
             stored = listOf(
                 entity(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 10L,
                 ),
                 entity(
-                    "name:diego",
+                    personKey = "name:diego",
                     isHidden = false,
                     hiddenAt = 20L,
                 ),
@@ -48,12 +48,12 @@ class HiddenContactRepositoryImplTest {
         assertEquals(
             listOf(
                 HiddenContact(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 10L,
                 ),
                 HiddenContact(
-                    "name:diego",
+                    personKey = "name:diego",
                     isHidden = false,
                     hiddenAt = 20L,
                 ),
@@ -86,7 +86,7 @@ class HiddenContactRepositoryImplTest {
             // Then
             assertEquals(
                 entity(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 500L,
                     updatedAt = 500L,
@@ -105,7 +105,7 @@ class HiddenContactRepositoryImplTest {
             now = 900L,
             stored = listOf(
                 entity(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 500L,
                     updatedAt = 500L,
@@ -132,7 +132,7 @@ class HiddenContactRepositoryImplTest {
             now = 900L,
             stored = listOf(
                 entity(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = false,
                     hiddenAt = 500L,
                     updatedAt = 600L,
@@ -154,7 +154,7 @@ class HiddenContactRepositoryImplTest {
             now = 100L,
             stored = listOf(
                 entity(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = false,
                     updatedAt = 700L,
                 ),
@@ -175,19 +175,19 @@ class HiddenContactRepositoryImplTest {
             prepareScenario(
                 stored = listOf(
                     entity(
-                        "user:carla",
+                        personKey = "user:carla",
                         pendingSync = true,
                         ownerUserId = null,
                         updatedAt = 5L,
                     ),
                     entity(
-                        "name:diego",
+                        personKey = "name:diego",
                         pendingSync = true,
                         ownerUserId = "user-1",
                         updatedAt = 6L,
                     ),
                     entity(
-                        "user:bruno",
+                        personKey = "user:bruno",
                         pendingSync = false,
                         ownerUserId = "user-1",
                     ),
@@ -202,15 +202,15 @@ class HiddenContactRepositoryImplTest {
             assertEquals(
                 listOf(
                     HiddenContactDto(
-                        "user-1",
-                        "user:carla",
+                        userId = "user-1",
+                        personKey = "user:carla",
                         isHidden = true,
                         hiddenAt = 1L,
                         updatedAt = 5L,
                     ),
                     HiddenContactDto(
-                        "user-1",
-                        "name:diego",
+                        userId = "user-1",
+                        personKey = "name:diego",
                         isHidden = true,
                         hiddenAt = 1L,
                         updatedAt = 6L,
@@ -227,7 +227,7 @@ class HiddenContactRepositoryImplTest {
         prepareScenario(
             stored = listOf(
                 entity(
-                    "user:carla",
+                    personKey = "user:carla",
                     pendingSync = true,
                     ownerUserId = "user-2",
                 ),
@@ -279,7 +279,7 @@ class HiddenContactRepositoryImplTest {
                 now = 900L,
                 stored = listOf(
                     entity(
-                        "user:carla",
+                        personKey = "user:carla",
                         isHidden = true,
                         pendingSync = true,
                         updatedAt = 500L,
@@ -289,7 +289,7 @@ class HiddenContactRepositoryImplTest {
             remote.onUpsert = {
                 local.put(
                     entity(
-                        "user:carla",
+                        personKey = "user:carla",
                         isHidden = false,
                         pendingSync = true,
                         updatedAt = 900L,
@@ -312,7 +312,7 @@ class HiddenContactRepositoryImplTest {
         prepareScenario(
             remoteRows = listOf(
                 dto(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 40L,
                     updatedAt = 50L,
@@ -327,7 +327,7 @@ class HiddenContactRepositoryImplTest {
         assertTrue(result.isSuccess)
         assertEquals(
             entity(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 40L,
                 updatedAt = 50L,
@@ -344,7 +344,7 @@ class HiddenContactRepositoryImplTest {
         prepareScenario(
             stored = listOf(
                 entity(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 10L,
                     updatedAt = 10L,
@@ -352,7 +352,7 @@ class HiddenContactRepositoryImplTest {
             ),
             remoteRows = listOf(
                 dto(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = false,
                     hiddenAt = 10L,
                     updatedAt = 50L,
@@ -376,7 +376,7 @@ class HiddenContactRepositoryImplTest {
             prepareScenario(
                 stored = listOf(
                     entity(
-                        "user:carla",
+                        personKey = "user:carla",
                         isHidden = true,
                         hiddenAt = 80L,
                         updatedAt = 80L,
@@ -385,7 +385,7 @@ class HiddenContactRepositoryImplTest {
                 ),
                 remoteRows = listOf(
                     dto(
-                        "user:carla",
+                        personKey = "user:carla",
                         isHidden = false,
                         hiddenAt = 10L,
                         updatedAt = 50L,
@@ -399,7 +399,7 @@ class HiddenContactRepositoryImplTest {
             // Then
             assertEquals(
                 entity(
-                    "user:carla",
+                    personKey = "user:carla",
                     isHidden = true,
                     hiddenAt = 80L,
                     updatedAt = 80L,
@@ -415,7 +415,7 @@ class HiddenContactRepositoryImplTest {
         prepareScenario(
             stored = listOf(
                 entity(
-                    "user:carla",
+                    personKey = "user:carla",
                     pendingSync = true,
                     ownerUserId = null,
                 ),
@@ -438,7 +438,7 @@ class HiddenContactRepositoryImplTest {
             stored = listOf(entity("user:carla", ownerUserId = "user-2")),
             remoteRows = listOf(
                 dto(
-                    "name:diego",
+                    personKey = "name:diego",
                     isHidden = true,
                     hiddenAt = 1L,
                     updatedAt = 1L,
@@ -521,7 +521,12 @@ class HiddenContactRepositoryImplTest {
         fetchError: Throwable? = null,
     ) {
         local = FakeHiddenContactLocalDataSource(stored)
-        remote = FakeHiddenContactRemoteDataSource(remoteRows, upsertError, fetchError)
+        remote =
+            FakeHiddenContactRemoteDataSource(
+                rows = remoteRows,
+                upsertError = upsertError,
+                fetchError = fetchError,
+            )
         repository = HiddenContactRepositoryImpl(
             local = local,
             remote = remote,

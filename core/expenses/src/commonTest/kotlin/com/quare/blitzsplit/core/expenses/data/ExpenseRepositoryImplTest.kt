@@ -122,10 +122,24 @@ class ExpenseRepositoryImplTest {
         // Then
         assertEquals(
             listOf(
-                Triple("bill-1", GROUP_ID, false),
-                Triple("bill-2", OTHER_GROUP_ID, true),
+                Triple(
+                    first = "bill-1",
+                    second = GROUP_ID,
+                    third = false,
+                ),
+                Triple(
+                    first = "bill-2",
+                    second = OTHER_GROUP_ID,
+                    third = true,
+                ),
             ),
-            expenses.map { Triple(it.id, it.groupId, it.isPending) },
+            expenses.map {
+                Triple(
+                    first = it.id,
+                    second = it.groupId,
+                    third = it.isPending,
+                )
+            },
         )
         assertEquals(listOf("ana", null), expenses.map { it.updatedByMemberId })
     }
@@ -907,8 +921,16 @@ class ExpenseRepositoryImplTest {
         fetchError: Throwable? = null,
         editors: Map<String, String> = emptyMap(),
     ) {
-        local = FakeExpenseLocalDataSource(insertError, editors, stored)
-        remote = FakeExpenseRemoteDataSource(serverRows, upsertError, fetchError)
+        local = FakeExpenseLocalDataSource(
+            insertError = insertError,
+            editors = editors,
+            stored = stored,
+        )
+        remote = FakeExpenseRemoteDataSource(
+            rows = serverRows,
+            upsertError = upsertError,
+            fetchError = fetchError,
+        )
         repository = ExpenseRepositoryImpl(
             local = local,
             remote = remote,

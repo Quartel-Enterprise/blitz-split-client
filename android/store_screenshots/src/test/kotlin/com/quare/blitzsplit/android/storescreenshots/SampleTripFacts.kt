@@ -131,7 +131,13 @@ internal val SampleTrip.debts: List<Debt>
                 currency = bill.currency,
                 splitMode = if (bill.items == null) SplitMode.EQUAL else SplitMode.ITEMS,
                 payers = bill.payers.map { ExpensePayer(memberIdOf(it.person), it.amountMinor) },
-                shares = sharesOf(bill).map { (person, amount) -> ExpenseShare(memberIdOf(person), amount, amount) },
+                shares = sharesOf(bill).map { (person, amount) ->
+                    ExpenseShare(
+                        memberId = memberIdOf(person),
+                        amountMinor = amount,
+                        weight = amount,
+                    )
+                },
                 items = bill.items,
                 categoryId = bill.categoryKey,
                 spentAt = momentOf(bill.daysAgo, bill.minuteOfDay),
@@ -152,7 +158,12 @@ internal val SampleTrip.debts: List<Debt>
             isPending = false,
             updatedAt = momentOf(payment.daysAgo, payment.minuteOfDay),
         )
-        return GroupBalances.createUnsimplified(expenses, listOf(settlement), currency).debts
+        return GroupBalances
+            .createUnsimplified(
+                expenses = expenses,
+                settlements = listOf(settlement),
+                currency = currency,
+            ).debts
     }
 
 internal val SampleTrip.me: Int

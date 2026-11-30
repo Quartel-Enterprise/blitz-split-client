@@ -82,7 +82,11 @@ class EditProfileViewModel(
     val stateWatcher: FlowWatcher<EditProfileUiState> = FlowWatcher(uiState)
 
     init {
-        navigator.guardUnsavedInput(viewModelScope, Route.EditProfile, uiState.map { it.hasUnsavedInput })
+        navigator.guardUnsavedInput(
+            scope = viewModelScope,
+            route = Route.EditProfile,
+            hasUnsavedInput = uiState.map { it.hasUnsavedInput },
+        )
         observeProfile()
             .filterNotNull()
             .onEach(::onSavedProfileChanged)

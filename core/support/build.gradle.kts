@@ -42,6 +42,10 @@ buildkonfig {
     objectName = "SupportConfig"
     exposeObjectWithName = "SupportConfig"
     defaultConfigs {
-        buildConfigField(FieldSpec.Type.STRING, "APP_VERSION", project.property("versionName").toString())
+        buildConfigField(
+            type = FieldSpec.Type.STRING,
+            name = "APP_VERSION",
+            value = project.property("versionName").toString(),
+        )
     }
 }

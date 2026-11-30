@@ -963,7 +963,7 @@ class CurrencyPickerViewModelTest {
     private fun PayerAmounts.textByMember(): Map<String, String> = rows.associate { it.memberId to it.amountText }
 
     private fun newRoute(groupId: String = TRIP_ID): Route.SplitBill = Route.SplitBill(
-        groupId,
+        groupId = groupId,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = false,
@@ -971,18 +971,34 @@ class CurrencyPickerViewModelTest {
     )
 
     private val editRoute = Route.SplitBill(
-        TRIP_ID,
-        EXPENSE_ID,
+        groupId = TRIP_ID,
+        expenseId = EXPENSE_ID,
         picksGroupFirst = false,
         scansReceipt = false,
         duplicatesExpenseId = null,
     )
 
-    private val pierre = member(PIERRE, "Pierre", isMe = true)
-    private val ana = member(ANA, "Ana", isMe = false)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        isMe = true,
+    )
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        isMe = false,
+    )
 
-    private val trip = group(TRIP_ID, "Viagem Floripa", GroupCurrency.BRL)
-    private val home = group(HOME_ID, "Casa", GroupCurrency.USD)
+    private val trip = group(
+        id = TRIP_ID,
+        name = "Viagem Floripa",
+        currency = GroupCurrency.BRL,
+    )
+    private val home = group(
+        id = HOME_ID,
+        name = "Casa",
+        currency = GroupCurrency.USD,
+    )
 
     // Why: "Mercado", US$ 312,00 Ana paid, split equally between Ana and Pierre, in a group that splits in reais.
     private val dollarBill = Expense(
@@ -994,8 +1010,16 @@ class CurrencyPickerViewModelTest {
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer(ANA, 31_200L)),
         shares = listOf(
-            ExpenseShare(ANA, 15_600L, weight = 1L),
-            ExpenseShare(PIERRE, 15_600L, weight = 1L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 15_600L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 15_600L,
+                weight = 1L,
+            ),
         ),
         items = null,
         categoryId = null,
@@ -1012,8 +1036,16 @@ class CurrencyPickerViewModelTest {
         splitMode = SplitMode.ITEMS,
         payers = listOf(ExpensePayer(PIERRE, 10_000L)),
         shares = listOf(
-            ExpenseShare(ANA, 5_000L, weight = 5_000L),
-            ExpenseShare(PIERRE, 5_000L, weight = 5_000L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 5_000L,
+                weight = 5_000L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 5_000L,
+                weight = 5_000L,
+            ),
         ),
         items = BillItems(
             items = listOf(
@@ -1092,14 +1124,20 @@ class CurrencyPickerViewModelTest {
         val navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    route.groupId,
+                    groupId = route.groupId,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
             )
             route.expenseId?.let { expenseId ->
-                it.navigate(Route.BillDetail(route.groupId, expenseId, focusCommentId = null))
+                it.navigate(
+                    Route.BillDetail(
+                        groupId = route.groupId,
+                        expenseId = expenseId,
+                        focusCommentId = null,
+                    ),
+                )
             }
             it.navigate(route)
         }

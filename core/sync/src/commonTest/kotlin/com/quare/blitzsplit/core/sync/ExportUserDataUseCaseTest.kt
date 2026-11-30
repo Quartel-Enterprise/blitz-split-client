@@ -418,7 +418,11 @@ class ExportUserDataUseCaseTest {
     }
 
     private val anonymous = AccountStatus.Anonymous(FakeAccountRepository.ANONYMOUS_USER_ID)
-    private val pierre = UserProfile("Pierre", AvatarColor.BLUE, photo = null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.BLUE,
+        photo = null,
+    )
     private val pixKey = key(
         id = "pix-email",
         type = PaymentKeyType.EMAIL,

@@ -340,10 +340,10 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
             // When
             expenses.expenses.update {
                 it + bill(
-                    "pizza",
+                    id = "pizza",
                     payer = PIERRE,
                     debtor = DIEGO,
-                    2_000L,
+                    amountMinor = 2_000L,
                 )
             }
 
@@ -387,7 +387,7 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
                 it + settlement(
                     from = DIEGO,
                     to = BRUNO,
-                    5_000L,
+                    amountMinor = 5_000L,
                 )
             }
 
@@ -411,7 +411,7 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
                 it + settlement(
                     from = DIEGO,
                     to = BRUNO,
-                    8_000L,
+                    amountMinor = 8_000L,
                 )
             }
 
@@ -746,7 +746,7 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
     private fun screenUnderForm(): List<Route> = listOf(
         Route.Groups,
         Route.GroupDetail(
-            GROUP_ID,
+            groupId = GROUP_ID,
             joinedAs = null,
             tab = GroupTab.BALANCES,
             isOverBill = false,
@@ -778,22 +778,22 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
      */
     private val grownBills = listOf(
         bill(
-            "hotel",
+            id = "hotel",
             payer = BRUNO,
             debtor = DIEGO,
-            5_000L,
+            amountMinor = 5_000L,
         ),
         bill(
-            "dinner",
+            id = "dinner",
             payer = PIERRE,
             debtor = DIEGO,
-            3_000L,
+            amountMinor = 3_000L,
         ),
         bill(
-            "taxi",
+            id = "taxi",
             payer = BRUNO,
             debtor = PIERRE,
-            3_000L,
+            amountMinor = 3_000L,
         ),
     )
 
@@ -803,22 +803,22 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
      */
     private val simplifiedBills = listOf(
         bill(
-            "market",
+            id = "market",
             payer = PIERRE,
             debtor = ANA,
-            10_000L,
+            amountMinor = 10_000L,
         ),
         bill(
-            "hotel",
+            id = "hotel",
             payer = BRUNO,
             debtor = DIEGO,
-            8_000L,
+            amountMinor = 8_000L,
         ),
         bill(
-            "boat",
+            id = "boat",
             payer = PIERRE,
             debtor = BRUNO,
-            8_000L,
+            amountMinor = 8_000L,
         ),
     )
 
@@ -852,7 +852,13 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.AMOUNT,
         payers = listOf(ExpensePayer(payer, amountMinor)),
-        shares = listOf(ExpenseShare(debtor, amountMinor, weight = amountMinor)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = debtor,
+                amountMinor = amountMinor,
+                weight = amountMinor,
+            ),
+        ),
         items = null,
         categoryId = null,
         spentAt = nowMillis - HOUR,
@@ -888,7 +894,7 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
     ) {
         clockMillis = nowMillis
         route = Route.RegisterPayment(
-            GROUP_ID,
+            groupId = GROUP_ID,
             fromMemberId = from,
             toMemberId = to,
             currency = GroupCurrency.BRL,
@@ -903,10 +909,27 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
             photo = null,
             currency = GroupCurrency.BRL,
             members = listOf(
-                member(ANA, "Ana", ANA_USER),
-                member(PIERRE, "Pierre Vieira", PIERRE_USER, isMe = true),
-                member(BRUNO, "Bruno", BRUNO_USER),
-                member(DIEGO, "Diego", DIEGO_USER),
+                member(
+                    id = ANA,
+                    name = "Ana",
+                    userId = ANA_USER,
+                ),
+                member(
+                    id = PIERRE,
+                    name = "Pierre Vieira",
+                    userId = PIERRE_USER,
+                    isMe = true,
+                ),
+                member(
+                    id = BRUNO,
+                    name = "Bruno",
+                    userId = BRUNO_USER,
+                ),
+                member(
+                    id = DIEGO,
+                    name = "Diego",
+                    userId = DIEGO_USER,
+                ),
             ),
             isPending = false,
             inviteCode = null,
@@ -931,7 +954,7 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
         navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.BALANCES,
                     isOverBill = false,
@@ -954,7 +977,11 @@ class RegisterPaymentSimplifyDebtsViewModelTest {
             observeMemberPaymentKeys = ObserveMemberPaymentKeysUseCase(paymentKeys),
             encodeQrCode = EncodeQrCodeUseCase(),
             observeGroup = ObserveGroupUseCase(groups),
-            observeGroupBalances = ObserveGroupBalancesUseCase(expenses, settlements, groups),
+            observeGroupBalances = ObserveGroupBalancesUseCase(
+                expenseRepository = expenses,
+                settlementRepository = settlements,
+                groupRepository = groups,
+            ),
             observePeopleBalances = { emptyFlow() },
             observeFirstDownload = ObserveFirstDownload { flowOf(null) },
             observeBitcoinInSats = { flowOf(false) },

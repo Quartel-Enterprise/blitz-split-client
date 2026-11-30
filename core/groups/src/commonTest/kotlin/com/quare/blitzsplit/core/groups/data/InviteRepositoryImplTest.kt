@@ -245,7 +245,11 @@ class InviteRepositoryImplTest {
             val choice = JoinChoice.AsMember(memberId = "m-2")
 
             // When
-            repository.joinGroup("aB3dE5gH", choice, AvatarColor.GREEN)
+            repository.joinGroup(
+                code = "aB3dE5gH",
+                choice = choice,
+                avatarColor = AvatarColor.GREEN,
+            )
 
             // Then
             assertEquals(
@@ -268,7 +272,11 @@ class InviteRepositoryImplTest {
         val choice = JoinChoice.AsNewMember(name = "Carla")
 
         // When
-        repository.joinGroup("aB3dE5gH", choice, AvatarColor.SAND)
+        repository.joinGroup(
+            code = "aB3dE5gH",
+            choice = choice,
+            avatarColor = AvatarColor.SAND,
+        )
 
         // Then
         assertEquals(
@@ -296,7 +304,11 @@ class InviteRepositoryImplTest {
         )
 
         // When
-        val result = repository.joinGroup("aB3dE5gH", JoinChoice.AsMember("m-2"), AvatarColor.BLUE)
+        val result = repository.joinGroup(
+            code = "aB3dE5gH",
+            choice = JoinChoice.AsMember("m-2"),
+            avatarColor = AvatarColor.BLUE,
+        )
 
         // Then
         assertEquals(JoinOutcome.Joined("group-1"), result.getOrThrow())
@@ -314,7 +326,11 @@ class InviteRepositoryImplTest {
         )
 
         // When
-        val result = repository.joinGroup("aB3dE5gH", JoinChoice.AsMember("m-2"), AvatarColor.BLUE)
+        val result = repository.joinGroup(
+            code = "aB3dE5gH",
+            choice = JoinChoice.AsMember("m-2"),
+            avatarColor = AvatarColor.BLUE,
+        )
 
         // Then
         assertEquals(JoinOutcome.MemberTaken, result.getOrThrow())
@@ -326,7 +342,11 @@ class InviteRepositoryImplTest {
         prepareScenario(joinError = IllegalStateException("offline"))
 
         // When
-        val result = repository.joinGroup("aB3dE5gH", JoinChoice.AsMember("m-2"), AvatarColor.BLUE)
+        val result = repository.joinGroup(
+            code = "aB3dE5gH",
+            choice = JoinChoice.AsMember("m-2"),
+            avatarColor = AvatarColor.BLUE,
+        )
 
         // Then
         assertIs<IllegalStateException>(result.exceptionOrNull())
@@ -339,7 +359,11 @@ class InviteRepositoryImplTest {
 
         // When
         val error = assertFailsWith<CancellationException> {
-            repository.joinGroup("aB3dE5gH", JoinChoice.AsMember("m-2"), AvatarColor.BLUE)
+            repository.joinGroup(
+                code = "aB3dE5gH",
+                choice = JoinChoice.AsMember("m-2"),
+                avatarColor = AvatarColor.BLUE,
+            )
         }
 
         // Then
@@ -358,7 +382,11 @@ class InviteRepositoryImplTest {
         )
 
         // When
-        val result = repository.joinGroup("aB3dE5gH", JoinChoice.AsMember("m-2"), AvatarColor.BLUE)
+        val result = repository.joinGroup(
+            code = "aB3dE5gH",
+            choice = JoinChoice.AsMember("m-2"),
+            avatarColor = AvatarColor.BLUE,
+        )
 
         // Then
         assertTrue(result.isFailure)
@@ -396,7 +424,13 @@ class InviteRepositoryImplTest {
         ),
         joinError: Throwable? = null,
     ) {
-        remote = FakeInviteRemoteDataSource(invite, fetchError, joinResult, joinError)
+        remote =
+            FakeInviteRemoteDataSource(
+                invite = invite,
+                fetchError = fetchError,
+                joinResult = joinResult,
+                joinError = joinError,
+            )
         repository = InviteRepositoryImpl(
             remote = remote,
             mapper = InviteMapperImpl(),

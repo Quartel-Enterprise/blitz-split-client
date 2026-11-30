@@ -8,7 +8,6 @@ import com.quare.blitzsplit.core.expenses.domain.model.RelativeDay
 import com.quare.blitzsplit.core.expenses.domain.model.SharedBill
 import com.quare.blitzsplit.core.expenses.domain.model.SharedBillComment
 import com.quare.blitzsplit.core.expenses.domain.model.SharedBillLink
-import com.quare.blitzsplit.core.expenses.domain.model.SpentDay
 import com.quare.blitzsplit.core.expenses.domain.model.SplitMode
 import com.quare.blitzsplit.core.expenses.domain.usecase.CommentOnSharedBill
 import com.quare.blitzsplit.core.expenses.domain.usecase.DeleteSharedBillComment
@@ -28,11 +27,7 @@ import com.quare.blitzsplit.core.profile.domain.usecase.ObserveProfile
 import com.quare.blitzsplit.core.provider.analytics.domain.usecase.TrackEvent
 import com.quare.blitzsplit.core.utils.CurrentTimeMillis
 import com.quare.blitzsplit.feature.billdetail.presentation.mapper.findComment
-import com.quare.blitzsplit.feature.billdetail.presentation.mapper.payersOf
-import com.quare.blitzsplit.feature.billdetail.presentation.mapper.peopleOf
 import com.quare.blitzsplit.feature.billdetail.presentation.mapper.replyTargetOf
-import com.quare.blitzsplit.feature.billdetail.presentation.mapper.sharedTilesOf
-import com.quare.blitzsplit.feature.billdetail.presentation.mapper.threadsOf
 import com.quare.blitzsplit.feature.billdetail.presentation.model.BillCommentRow
 import com.quare.blitzsplit.feature.billdetail.presentation.model.BillCommentShare
 import com.quare.blitzsplit.feature.billdetail.presentation.model.BillReplyTarget
@@ -281,27 +276,10 @@ class SharedBillViewModel(
                 val nowMillis = currentTimeMillis()
                 val timeZone = currentTimeZone()
                 uiState.update { state ->
-                    state.copy(
-                        status = SharedBillStatus.OPEN,
-                        groupName = bill.groupName,
-                        currency = bill.currency,
-                        description = bill.description,
-                        totalMinor = bill.amountMinor,
-                        spentAt = bill.spentAt,
-                        spentDay = SpentDay.relativeDayOf(
-                            epochMillis = bill.spentAt,
-                            nowMillis = nowMillis,
-                            timeZone = timeZone,
-                        ),
-                        categoryId = bill.categoryId,
-                        splitMode = bill.splitMode,
-                        payers = payersOf(bill),
-                        people = peopleOf(bill),
-                        attachments = sharedTilesOf(bill.attachments, nowMillis, timeZone),
-                        viewedAttachmentId = state.viewedAttachmentId?.takeIf { id ->
-                            bill.attachments.any { it.id == id }
-                        },
-                        threads = threadsOf(bill.comments, emptyList(), nowMillis, timeZone),
+                    state.withOpenBill(
+                        bill = bill,
+                        nowMillis = nowMillis,
+                        timeZone = timeZone,
                     )
                 }
                 if (bill.isMember) watchExpense(bill.expenseId) else stopWatchingExpense()
@@ -467,9 +445,13 @@ class SharedBillViewModel(
         val state = uiState.value
         show(
             edit.start(
-                comment.id,
-                comment.body,
-                CommentComposer(state.editingCommentId, state.commentDraft, state.replyTarget),
+                commentId = comment.id,
+                body = comment.body,
+                composer = CommentComposer(
+                    editingCommentId = state.editingCommentId,
+                    draft = state.commentDraft,
+                    replyTarget = state.replyTarget,
+                ),
             ),
         )
     }
@@ -495,7 +477,11 @@ class SharedBillViewModel(
             onStarted = { trackSendClicked(isEdit = true) },
             onPosted = { if (uiState.value.editingCommentId == commentId) stopEditing() },
         ) {
-            editSharedBillComment(route.code, commentId, body)
+            editSharedBillComment(
+                code = route.code,
+                id = commentId,
+                body = body,
+            )
         }
     }
 
@@ -534,7 +520,13 @@ class SharedBillViewModel(
                     ),
                 )
             },
-        ) { likeSharedBillComment(route.code, comment.id, !comment.isLikedByMe) }
+        ) {
+            likeSharedBillComment(
+                code = route.code,
+                id = comment.id,
+                isLiked = !comment.isLikedByMe,
+            )
+        }
     }
 
     /*

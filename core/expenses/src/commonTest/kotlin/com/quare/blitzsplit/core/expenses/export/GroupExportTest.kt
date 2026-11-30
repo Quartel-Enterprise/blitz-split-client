@@ -75,7 +75,14 @@ class GroupExportTest {
         )
 
         // Then
-        assertEquals(LocalDate(2026, 11, 13), export.bills.single().date)
+        assertEquals(
+            LocalDate(
+                year = 2026,
+                month = 11,
+                day = 13,
+            ),
+            export.bills.single().date,
+        )
     }
 
     @Test
@@ -94,7 +101,14 @@ class GroupExportTest {
         )
 
         // Then
-        assertEquals(LocalDate(2026, 11, 13), export.payments.single().date)
+        assertEquals(
+            LocalDate(
+                year = 2026,
+                month = 11,
+                day = 13,
+            ),
+            export.payments.single().date,
+        )
     }
 
     @Test
@@ -109,7 +123,14 @@ class GroupExportTest {
         )
 
         // Then
-        assertEquals(LocalDate(2026, 11, 13), export.exportedOn)
+        assertEquals(
+            LocalDate(
+                year = 2026,
+                month = 11,
+                day = 13,
+            ),
+            export.exportedOn,
+        )
     }
 
     @Test

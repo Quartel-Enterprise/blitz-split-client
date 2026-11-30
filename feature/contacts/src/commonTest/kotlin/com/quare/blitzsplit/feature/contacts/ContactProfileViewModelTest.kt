@@ -114,10 +114,10 @@ class ContactProfileViewModelTest {
                 personKey = CARLA_KEY,
                 bills = (1..5).map { index ->
                     owes(
-                        FLORIPA,
-                        memberId("carla", FLORIPA),
-                        meId(FLORIPA),
-                        1_000L,
+                        groupId = FLORIPA,
+                        fromMemberId = memberId("carla", FLORIPA),
+                        toMemberId = meId(FLORIPA),
+                        amountMinor = 1_000L,
                         id = "bill-$index",
                         spentAt =
                             index * 10L,
@@ -377,7 +377,7 @@ class ContactProfileViewModelTest {
             // Then
             assertEquals(
                 Route.GroupDetail(
-                    APE,
+                    groupId = APE,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -464,7 +464,11 @@ class ContactProfileViewModelTest {
             // Given
             prepareScenario(
                 personKey = CARLA_KEY,
-                openedFrom = Route.BillDetail(FLORIPA, "dinner", focusCommentId = null),
+                openedFrom = Route.BillDetail(
+                    groupId = FLORIPA,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
             )
 
             // When
@@ -684,7 +688,7 @@ class ContactProfileViewModelTest {
             personKey = JULIA_KEY,
             storedHidden = listOf(
                 HiddenContact(
-                    JULIA_KEY,
+                    personKey = JULIA_KEY,
                     isHidden = true,
                     hiddenAt = 10L,
                 ),
@@ -792,7 +796,14 @@ class ContactProfileViewModelTest {
             viewModel.onEvent(ContactProfileUiEvent.OnHideClicked)
 
             // When
-            expenses.expenses.value += owes(FUTEBOL, memberId("julia", FUTEBOL), meId(FUTEBOL), 1_000L, id = "ball")
+            expenses.expenses.value +=
+                owes(
+                    groupId = FUTEBOL,
+                    fromMemberId = memberId("julia", FUTEBOL),
+                    toMemberId = meId(FUTEBOL),
+                    amountMinor = 1_000L,
+                    id = "ball",
+                )
 
             // Then
             assertFalse(viewModel.uiState.value.isHideConfirmOpen)
@@ -805,7 +816,7 @@ class ContactProfileViewModelTest {
             personKey = JULIA_KEY,
             storedHidden = listOf(
                 HiddenContact(
-                    JULIA_KEY,
+                    personKey = JULIA_KEY,
                     isHidden = true,
                     hiddenAt = 10L,
                 ),
@@ -832,7 +843,7 @@ class ContactProfileViewModelTest {
                 personKey = JULIA_KEY,
                 storedHidden = listOf(
                     HiddenContact(
-                        JULIA_KEY,
+                        personKey = JULIA_KEY,
                         isHidden = true,
                         hiddenAt = 10L,
                     ),
@@ -2185,7 +2196,7 @@ class ContactProfileViewModelTest {
                 personKey = JULIA_KEY,
                 storedHidden = listOf(
                     HiddenContact(
-                        JULIA_KEY,
+                        personKey = JULIA_KEY,
                         isHidden = true,
                         hiddenAt = 10L,
                     ),
@@ -3013,7 +3024,14 @@ class ContactProfileViewModelTest {
         viewModel.onEvent(ContactProfileUiEvent.OnPhotoClicked)
 
         // When
-        expenses.expenses.value += owes(APE, memberId("carla", APE), meId(APE), 1_000L, id = "rent")
+        expenses.expenses.value +=
+            owes(
+                groupId = APE,
+                fromMemberId = memberId("carla", APE),
+                toMemberId = meId(APE),
+                amountMinor = 1_000L,
+                id = "rent",
+            )
 
         // Then
         assertTrue(viewModel.uiState.value.isPhotoOpen)
@@ -3072,7 +3090,7 @@ class ContactProfileViewModelTest {
     private val mergeSource: Map<String, Any> = mapOf("source" to "contact_merge")
 
     private val floripaExpenses = Route.GroupDetail(
-        FLORIPA,
+        groupId = FLORIPA,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -3148,7 +3166,12 @@ class ContactProfileViewModelTest {
             observeSpokenLanguage = { flowOf("pt") },
             observeMemberShareCode = ObserveMemberShareCodeUseCase(groups),
             observeContactBook = if (bookAnswered) {
-                observeContactBookOf(groups, expenses, FakeSettlementRepository(), hidden)
+                observeContactBookOf(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = FakeSettlementRepository(),
+                    hidden = hidden,
+                )
             } else {
                 ObserveContactBook { flow { awaitCancellation() } }
             },

@@ -16,7 +16,11 @@ class BillDeletionTest {
         val myMemberId = ANA
 
         // When
-        val deletion = BillDeletion.of(mercado, myMemberId, null)
+        val deletion = BillDeletion.of(
+            expense = mercado,
+            myMemberId = myMemberId,
+            settledPair = null,
+        )
 
         // Then
         assertEquals(
@@ -36,7 +40,11 @@ class BillDeletionTest {
         val myMemberId = PIERRE
 
         // When
-        val deletion = BillDeletion.of(mercado, myMemberId, null)
+        val deletion = BillDeletion.of(
+            expense = mercado,
+            myMemberId = myMemberId,
+            settledPair = null,
+        )
 
         // Then
         assertEquals(400L, deletion.myBalanceMinor)
@@ -48,7 +56,11 @@ class BillDeletionTest {
         val inDollars = mercado.copy(currency = GroupCurrency.USD)
 
         // When
-        val deletion = BillDeletion.of(inDollars, ANA, null)
+        val deletion = BillDeletion.of(
+            expense = inDollars,
+            myMemberId = ANA,
+            settledPair = null,
+        )
 
         // Then
         assertEquals(GroupCurrency.USD, deletion.currency)
@@ -69,7 +81,11 @@ class BillDeletionTest {
         )
 
         // When
-        val deletion = BillDeletion.of(onlyMine, PIERRE, null)
+        val deletion = BillDeletion.of(
+            expense = onlyMine,
+            myMemberId = PIERRE,
+            settledPair = null,
+        )
 
         // Then
         assertEquals(0L, deletion.myBalanceMinor)
@@ -81,7 +97,11 @@ class BillDeletionTest {
         val myMemberId = "carla"
 
         // When
-        val deletion = BillDeletion.of(mercado, myMemberId, null)
+        val deletion = BillDeletion.of(
+            expense = mercado,
+            myMemberId = myMemberId,
+            settledPair = null,
+        )
 
         // Then
         assertEquals(
@@ -101,7 +121,11 @@ class BillDeletionTest {
         val myMemberId: String? = null
 
         // When
-        val deletion = BillDeletion.of(mercado, myMemberId, null)
+        val deletion = BillDeletion.of(
+            expense = mercado,
+            myMemberId = myMemberId,
+            settledPair = null,
+        )
 
         // Then
         assertEquals(

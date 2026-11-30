@@ -40,7 +40,7 @@ object ContactSuggestions {
 
     private fun toWords(text: String): String = TextFolding
         .toFolded(text)
-        .split(' ', '\t', '\n')
+        .split(delimiters = charArrayOf(' ', '\t', '\n'))
         .filter { it.isNotEmpty() }
         .joinToString(" ")
 

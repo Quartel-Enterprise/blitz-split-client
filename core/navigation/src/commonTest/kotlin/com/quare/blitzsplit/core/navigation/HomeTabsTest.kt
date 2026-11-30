@@ -16,15 +16,21 @@ class HomeTabsTest {
     fun `GIVEN a bill opened from Grupos WHEN opening Grupos THEN closes everything above Grupos`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.Groups,
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Home,
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
             ),
-            Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null),
         )
         val tab = Route.Groups
 
@@ -52,13 +58,15 @@ class HomeTabsTest {
     fun `GIVEN a group opened from Grupos WHEN opening Saldos THEN Saldos takes the place of Grupos and the group`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.Groups,
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Home,
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
             ),
         )
         val tab = Route.GlobalBalances(BalancesFilter.ALL)
@@ -93,9 +101,11 @@ class HomeTabsTest {
     fun `GIVEN Registrar pagamento over Saldos WHEN opening the same Saldos THEN closes Registrar pagamento`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.GlobalBalances(BalancesFilter.ALL),
-            Route.SettleUp("user:carla", GroupCurrency.BRL),
+            stack = arrayOf(
+                Route.Home,
+                Route.GlobalBalances(BalancesFilter.ALL),
+                Route.SettleUp("user:carla", GroupCurrency.BRL),
+            ),
         )
         val tab = Route.GlobalBalances(BalancesFilter.ALL)
 
@@ -191,9 +201,11 @@ class HomeTabsTest {
     fun `GIVEN Registrar pagamento over Saldos WHEN going back to Grupos THEN Grupos takes the place of both`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.GlobalBalances(BalancesFilter.ALL),
-            Route.SettleUp("user:carla", GroupCurrency.BRL),
+            stack = arrayOf(
+                Route.Home,
+                Route.GlobalBalances(BalancesFilter.ALL),
+                Route.SettleUp("user:carla", GroupCurrency.BRL),
+            ),
         )
 
         // When
@@ -207,19 +219,21 @@ class HomeTabsTest {
     fun `GIVEN a group opened from Grupos WHEN going back to Grupos THEN closes the group`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.Groups,
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
-            ),
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = null,
-                GroupTab.BALANCES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Home,
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.BALANCES,
+                    isOverBill = false,
+                ),
             ),
         )
 
@@ -270,13 +284,15 @@ class HomeTabsTest {
     fun `GIVEN a group over the groups WHEN its rail opens Grupos THEN goes back to the groups`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.Groups,
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Home,
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
             ),
         )
 
@@ -291,19 +307,21 @@ class HomeTabsTest {
     fun `GIVEN a group over the groups WHEN its rail opens Saldos THEN Saldos takes the groups place`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.Groups,
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
-            ),
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                GroupTab.MEMBERS,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Home,
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.MEMBERS,
+                    isOverBill = false,
+                ),
             ),
         )
 
@@ -322,13 +340,15 @@ class HomeTabsTest {
         // Given
         val balances = Route.GlobalBalances(BalancesFilter.YOU_OWE)
         prepareScenario(
-            Route.Home,
-            balances,
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Home,
+                balances,
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
             ),
         )
 
@@ -342,7 +362,7 @@ class HomeTabsTest {
     @Test
     fun `GIVEN statistics over the groups WHEN its rail opens Contatos THEN Contatos takes the groups place`() {
         // Given
-        prepareScenario(Route.Home, Route.Groups, Route.GroupStats("trip"))
+        prepareScenario(stack = arrayOf(Route.Home, Route.Groups, Route.GroupStats("trip")))
 
         // When
         navigator.openHomeTab(HomeTab.CONTACTS)
@@ -355,13 +375,15 @@ class HomeTabsTest {
     fun `GIVEN a group over the groups WHEN opening Atividade THEN Atividade takes the groups place over Inicio`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.Groups,
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Home,
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
             ),
         )
 
@@ -376,9 +398,15 @@ class HomeTabsTest {
     fun `GIVEN a bill opened from Atividade WHEN opening Atividade THEN goes back to Atividade`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.Activity.all,
-            Route.BillDetail("trip", "dinner", focusCommentId = null),
+            stack = arrayOf(
+                Route.Home,
+                Route.Activity.all,
+                Route.BillDetail(
+                    groupId = "trip",
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            ),
         )
 
         // When
@@ -404,13 +432,15 @@ class HomeTabsTest {
     fun `GIVEN a group over the groups WHEN searching from it THEN the search opens over the groups`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.Groups,
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Home,
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
             ),
         )
 
@@ -426,7 +456,7 @@ class HomeTabsTest {
     fun `GIVEN a profile over Saldos WHEN searching from it THEN the search opens over that Saldos`() {
         // Given
         val balances = Route.GlobalBalances(BalancesFilter.YOU_OWE)
-        prepareScenario(Route.Home, balances, Route.ContactProfile(PERSON_KEY))
+        prepareScenario(stack = arrayOf(Route.Home, balances, Route.ContactProfile(PERSON_KEY)))
 
         // When
         navigator.openSearchFromPage()
@@ -454,7 +484,7 @@ class HomeTabsTest {
         prepareScenario(
             Route.Home,
             Route.GroupDetail(
-                "trip",
+                groupId = "trip",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -472,9 +502,9 @@ class HomeTabsTest {
     fun `GIVEN a group over the groups WHEN asking its home tab THEN is Grupos`() {
         // Given
         val route = Route.GroupDetail(
-            "trip",
+            groupId = "trip",
             joinedAs = null,
-            GroupTab.MEMBERS,
+            tab = GroupTab.MEMBERS,
             isOverBill = false,
         )
         val stack =
@@ -482,7 +512,7 @@ class HomeTabsTest {
                 Route.Home,
                 Route.Groups,
                 Route.GroupDetail(
-                    "trip",
+                    groupId = "trip",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -501,7 +531,7 @@ class HomeTabsTest {
     fun `GIVEN a group Inicio opened WHEN asking its home tab THEN is Inicio`() {
         // Given
         val route = Route.GroupDetail(
-            "trip",
+            groupId = "trip",
             joinedAs = null,
             tab = GroupTab.EXPENSES,
             isOverBill = false,
@@ -518,7 +548,7 @@ class HomeTabsTest {
     fun `GIVEN a group over a contact WHEN asking its home tab THEN is Contatos`() {
         // Given
         val route = Route.GroupDetail(
-            "trip",
+            groupId = "trip",
             joinedAs = null,
             tab = GroupTab.EXPENSES,
             isOverBill = false,
@@ -548,7 +578,7 @@ class HomeTabsTest {
     fun `GIVEN no home in the back stack WHEN asking a screen home tab THEN is Inicio`() {
         // Given
         val route = Route.GroupDetail(
-            "trip",
+            groupId = "trip",
             joinedAs = null,
             tab = GroupTab.EXPENSES,
             isOverBill = false,
@@ -577,7 +607,7 @@ class HomeTabsTest {
     @Test
     fun `GIVEN a profile Contatos opened WHEN a late search over Contatos arrives THEN stacks nothing`() {
         // Given
-        prepareScenario(Route.Home, Route.Contacts, Route.Profile)
+        prepareScenario(stack = arrayOf(Route.Home, Route.Contacts, Route.Profile))
 
         // When
         val isOpened = navigator.openSearchOver(HomeTab.CONTACTS)
@@ -666,12 +696,16 @@ class HomeTabsTest {
                 Route.Home,
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
-                Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null),
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
                 route,
             )
 
@@ -691,7 +725,7 @@ class HomeTabsTest {
                 Route.Home,
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.MEMBERS,
                     isOverBill = false,
@@ -754,7 +788,11 @@ class HomeTabsTest {
                 Route.Home,
                 Route.Contacts,
                 route,
-                Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null),
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
                 route,
             )
 
@@ -772,7 +810,11 @@ class HomeTabsTest {
         val stack =
             listOf(
                 Route.Home,
-                Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null),
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
                 route,
                 Route.Contacts,
                 route,

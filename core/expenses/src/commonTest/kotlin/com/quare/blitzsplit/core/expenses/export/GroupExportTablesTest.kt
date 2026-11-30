@@ -61,7 +61,16 @@ class GroupExportTablesTest {
         val bills = GroupExportTables.of(export, words)[0]
 
         // Then
-        assertEquals(ExportCell.Day(LocalDate(2026, 11, 10)), bills.cellAt(0, "Date"))
+        assertEquals(
+            ExportCell.Day(
+                LocalDate(
+                    year = 2026,
+                    month = 11,
+                    day = 10,
+                ),
+            ),
+            bills.cellAt(0, "Date"),
+        )
         assertEquals(ExportCell.Text("Dinner at Lapa"), bills.cellAt(0, "Description"))
         assertEquals(ExportCell.Text("Food"), bills.cellAt(0, "Category"))
         assertEquals(ExportCell.Amount(12_050L, GroupCurrency.BRL), bills.cellAt(0, "Amount"))
@@ -264,7 +273,13 @@ class GroupExportTablesTest {
         // Then
         assertEquals(
             listOf(
-                ExportCell.Day(LocalDate(2026, 11, 11)),
+                ExportCell.Day(
+                    LocalDate(
+                        year = 2026,
+                        month = 11,
+                        day = 11,
+                    ),
+                ),
                 ExportCell.Text("Ana"),
                 ExportCell.Text("Pierre"),
                 ExportCell.Amount(4_500L, GroupCurrency.BRL),

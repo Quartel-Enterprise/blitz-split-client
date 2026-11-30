@@ -1705,7 +1705,16 @@ class BillDetailViewModelTest {
     fun `GIVEN Bruno paid Ana after the bill WHEN tapping Apagar THEN says Ana comes to owe him the payment`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(storedSettlements = listOf(settlement(BRUNO, ANA, 16_000, laterToday)))
+            prepareScenario(
+                storedSettlements = listOf(
+                    settlement(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 16_000,
+                        paidAt = laterToday,
+                    ),
+                ),
+            )
 
             // When
             viewModel.onEvent(BillDetailUiEvent.OnDeleteClicked)
@@ -1731,7 +1740,16 @@ class BillDetailViewModelTest {
     fun `GIVEN a payment dated before the bill WHEN tapping Apagar THEN says nothing about it`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(storedSettlements = listOf(settlement(BRUNO, ANA, 16_000, lastWeek)))
+            prepareScenario(
+                storedSettlements = listOf(
+                    settlement(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 16_000,
+                        paidAt = lastWeek,
+                    ),
+                ),
+            )
 
             // When
             viewModel.onEvent(BillDetailUiEvent.OnDeleteClicked)
@@ -1751,7 +1769,15 @@ class BillDetailViewModelTest {
             viewModel.onEvent(BillDetailUiEvent.OnDeleteClicked)
 
             // When
-            settlements.settlements.value = listOf(settlement(BRUNO, ANA, 16_000, laterToday))
+            settlements.settlements.value =
+                listOf(
+                    settlement(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 16_000,
+                        paidAt = laterToday,
+                    ),
+                )
 
             // Then
             assertEquals(
@@ -4840,7 +4866,7 @@ class BillDetailViewModelTest {
         focusCommentId = null,
     )
     private val groupRoute = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -4852,16 +4878,29 @@ class BillDetailViewModelTest {
     private val yesterdayEvening = Instant.parse("2026-10-29T20:00:00Z").toEpochMilliseconds()
     private val lastWeek = Instant.parse("2026-10-20T12:00:00Z").toEpochMilliseconds()
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH, hasJoined = true)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+        hasJoined = true,
+    )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -5050,7 +5089,11 @@ class BillDetailViewModelTest {
         id = "c1",
         likes = listOf(
             like(ANA, "Ana"),
-            like(PIERRE, "Pierre", isMine = true),
+            like(
+                memberId = PIERRE,
+                name = "Pierre",
+                isMine = true,
+            ),
         ),
     )
 
@@ -5145,14 +5188,14 @@ class BillDetailViewModelTest {
     // Why: "Padaria" became "Feira", then "Mercado", the most recent first.
     private val twoEdits = listOf(
         descriptionEdit(
-            "Feira",
-            "Mercado",
+            before = "Feira",
+            after = "Mercado",
             id = "edit-2",
             occurredAt = laterToday,
         ),
         descriptionEdit(
-            "Padaria",
-            "Feira",
+            before = "Padaria",
+            after = "Feira",
             id = "edit-1",
             occurredAt = earlierToday + 30 * 60_000L,
         ),
@@ -5220,7 +5263,11 @@ class BillDetailViewModelTest {
             trackEvent = { name, params -> trackedEvents += name to params },
             route = route,
             navigator = navigator,
-            deleteExpense = DeleteExpenseUseCase(expenses, deletedBills, currentTimeMillis = { nowMillis }),
+            deleteExpense = DeleteExpenseUseCase(
+                repository = expenses,
+                deletedBills = deletedBills,
+                currentTimeMillis = { nowMillis },
+            ),
             noticeBillGone = NoticeBillGoneUseCase(deletedBills),
             currentTimeMillis = { nowMillis },
             currentTimeZone = { timeZone },

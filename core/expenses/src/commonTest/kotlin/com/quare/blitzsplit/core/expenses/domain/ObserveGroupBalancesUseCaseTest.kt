@@ -77,7 +77,13 @@ class ObserveGroupBalancesUseCaseTest {
             // Then
             assertEquals(
                 GroupBalances(
-                    debts = listOf(Debt(ANA, PIERRE, 60L)),
+                    debts = listOf(
+                        Debt(
+                            fromMemberId = ANA,
+                            toMemberId = PIERRE,
+                            amountMinor = 60L,
+                        ),
+                    ),
                     hasBills = true,
                     unsimplifiedDebts = null,
                 ),
@@ -117,7 +123,13 @@ class ObserveGroupBalancesUseCaseTest {
 
         // Then
         assertEquals(
-            listOf(Debt(ANA, PIERRE, 100L)),
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100L,
+                ),
+            ),
             seen
                 .last()
                 .first()
@@ -181,7 +193,13 @@ class ObserveGroupBalancesUseCaseTest {
 
         // Then
         assertEquals(
-            listOf(Debt(ANA, PIERRE, 100L)),
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100L,
+                ),
+            ),
             seen
                 .last()
                 .first()
@@ -228,7 +246,16 @@ class ObserveGroupBalancesUseCaseTest {
             val balances = useCase(GROUP_ID).first().first().balances
 
             // Then
-            assertEquals(listOf(Debt(BRUNO, PIERRE, 100L)), balances.debts)
+            assertEquals(
+                listOf(
+                    Debt(
+                        fromMemberId = BRUNO,
+                        toMemberId = PIERRE,
+                        amountMinor = 100L,
+                    ),
+                ),
+                balances.debts,
+            )
             assertTrue(balances.isSimplified)
             assertEquals(2, balances.unsimplifiedCount)
         }
@@ -246,7 +273,21 @@ class ObserveGroupBalancesUseCaseTest {
             val balances = useCase(GROUP_ID).first().first().balances
 
             // Then
-            assertEquals(listOf(Debt(ANA, PIERRE, 100L), Debt(BRUNO, ANA, 100L)), balances.debts)
+            assertEquals(
+                listOf(
+                    Debt(
+                        fromMemberId = ANA,
+                        toMemberId = PIERRE,
+                        amountMinor = 100L,
+                    ),
+                    Debt(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 100L,
+                    ),
+                ),
+                balances.debts,
+            )
             assertFalse(balances.isSimplified)
         }
 
@@ -264,7 +305,13 @@ class ObserveGroupBalancesUseCaseTest {
 
         // Then
         assertEquals(
-            listOf(Debt(BRUNO, PIERRE, 100L)),
+            listOf(
+                Debt(
+                    fromMemberId = BRUNO,
+                    toMemberId = PIERRE,
+                    amountMinor = 100L,
+                ),
+            ),
             seen
                 .last()
                 .first()
@@ -288,7 +335,18 @@ class ObserveGroupBalancesUseCaseTest {
 
             // Then
             assertEquals(
-                listOf(Debt(ANA, PIERRE, 100L), Debt(BRUNO, ANA, 100L)),
+                listOf(
+                    Debt(
+                        fromMemberId = ANA,
+                        toMemberId = PIERRE,
+                        amountMinor = 100L,
+                    ),
+                    Debt(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 100L,
+                    ),
+                ),
                 seen
                     .last()
                     .first()
@@ -317,7 +375,18 @@ class ObserveGroupBalancesUseCaseTest {
 
             // Then
             assertEquals(
-                listOf(Debt(ANA, PIERRE, 100L), Debt(BRUNO, ANA, 100L)),
+                listOf(
+                    Debt(
+                        fromMemberId = ANA,
+                        toMemberId = PIERRE,
+                        amountMinor = 100L,
+                    ),
+                    Debt(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 100L,
+                    ),
+                ),
                 seen
                     .last()
                     .first()
@@ -382,8 +451,26 @@ class ObserveGroupBalancesUseCaseTest {
 
         // Then
         assertEquals(listOf(GroupCurrency.BRL, GroupCurrency.USD), byCurrency.map { it.currency })
-        assertEquals(listOf(Debt(ANA, PIERRE, 100L)), byCurrency[0].balances.debts)
-        assertEquals(listOf(Debt(ANA, PIERRE, 700L)), byCurrency[1].balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100L,
+                ),
+            ),
+            byCurrency[0].balances.debts,
+        )
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 700L,
+                ),
+            ),
+            byCurrency[1].balances.debts,
+        )
     }
 
     @Test
@@ -438,7 +525,16 @@ class ObserveGroupBalancesUseCaseTest {
         val byCurrency = useCase(GROUP_ID).first()
 
         // Then
-        assertEquals(listOf(Debt(ANA, PIERRE, 100L)), byCurrency.first().balances.debts)
+        assertEquals(
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100L,
+                ),
+            ),
+            byCurrency.first().balances.debts,
+        )
         assertFalse(byCurrency.isEveryoneSettled)
     }
 
@@ -448,9 +544,24 @@ class ObserveGroupBalancesUseCaseTest {
             // Given
             prepareScenario(
                 storedExpenses = listOf(
-                    owes(BRUNO, ANA, 100L, id = "uber"),
-                    owes(ANA, PIERRE, 100L, id = "pousada"),
-                    owes(ANA, PIERRE, 50L, id = "museu").copy(currency = GroupCurrency.USD),
+                    owes(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 100L,
+                        id = "uber",
+                    ),
+                    owes(
+                        fromMemberId = ANA,
+                        toMemberId = PIERRE,
+                        amountMinor = 100L,
+                        id = "pousada",
+                    ),
+                    owes(
+                        fromMemberId = ANA,
+                        toMemberId = PIERRE,
+                        amountMinor = 50L,
+                        id = "museu",
+                    ).copy(currency = GroupCurrency.USD),
                 ),
                 storedGroups = listOf(group(simplifiesDebts = true)),
             )
@@ -459,8 +570,26 @@ class ObserveGroupBalancesUseCaseTest {
             val byCurrency = useCase(GROUP_ID).first()
 
             // Then
-            assertEquals(listOf(Debt(BRUNO, PIERRE, 100L)), byCurrency[0].balances.debts)
-            assertEquals(listOf(Debt(ANA, PIERRE, 50L)), byCurrency[1].balances.debts)
+            assertEquals(
+                listOf(
+                    Debt(
+                        fromMemberId = BRUNO,
+                        toMemberId = PIERRE,
+                        amountMinor = 100L,
+                    ),
+                ),
+                byCurrency[0].balances.debts,
+            )
+            assertEquals(
+                listOf(
+                    Debt(
+                        fromMemberId = ANA,
+                        toMemberId = PIERRE,
+                        amountMinor = 50L,
+                    ),
+                ),
+                byCurrency[1].balances.debts,
+            )
         }
 
     @Test
@@ -492,7 +621,16 @@ class ObserveGroupBalancesUseCaseTest {
 
             // Then
             assertEquals(listOf(GroupCurrency.USD, GroupCurrency.BRL), byCurrency.map { it.currency })
-            assertEquals(listOf(Debt(ANA, PIERRE, 1_000L)), byCurrency[0].balances.debts)
+            assertEquals(
+                listOf(
+                    Debt(
+                        fromMemberId = ANA,
+                        toMemberId = PIERRE,
+                        amountMinor = 1_000L,
+                    ),
+                ),
+                byCurrency[0].balances.debts,
+            )
         }
 
     @Test
@@ -533,7 +671,13 @@ class ObserveGroupBalancesUseCaseTest {
         // Then
         assertEquals(listOf(GroupCurrency.BRL, GroupCurrency.USD), seen.last().map { it.currency })
         assertEquals(
-            listOf(Debt(ANA, PIERRE, 100L)),
+            listOf(
+                Debt(
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
+                    amountMinor = 100L,
+                ),
+            ),
             seen
                 .last()
                 .first()
@@ -543,8 +687,18 @@ class ObserveGroupBalancesUseCaseTest {
 
     // Why: Bruno owes Ana and Ana owes Pierre the same, which simplifying turns into Bruno paying Pierre.
     private val chain = listOf(
-        owes(BRUNO, ANA, 100L, id = "uber"),
-        owes(ANA, PIERRE, 100L, id = "pousada"),
+        owes(
+            fromMemberId = BRUNO,
+            toMemberId = ANA,
+            amountMinor = 100L,
+            id = "uber",
+        ),
+        owes(
+            fromMemberId = ANA,
+            toMemberId = PIERRE,
+            amountMinor = 100L,
+            id = "pousada",
+        ),
     )
 
     private fun group(

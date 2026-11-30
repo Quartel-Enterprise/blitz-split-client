@@ -95,13 +95,13 @@ internal fun StatsPeriodChip(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        Icons.Outlined.DateRange,
+                        imageVector = Icons.Outlined.DateRange,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
                     Text(periodLabelOf(state.period, state.isTrip), style = MaterialTheme.typography.labelLarge)
                     Icon(
-                        Icons.Outlined.KeyboardArrowDown,
+                        imageVector = Icons.Outlined.KeyboardArrowDown,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -136,7 +136,7 @@ internal fun StatsPeriodChip(
                             Box(modifier = Modifier.size(24.dp)) {
                                 if (option.period == state.period) {
                                     Icon(
-                                        Icons.Outlined.Check,
+                                        imageVector = Icons.Outlined.Check,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
                                     )
@@ -149,7 +149,11 @@ internal fun StatsPeriodChip(
         }
         if (showsRange) {
             Text(
-                text = dates.toRangeText(state.periodRangeStyle, state.periodStartMillis, state.periodEndMillis),
+                text = dates.toRangeText(
+                    style = state.periodRangeStyle,
+                    startMillis = state.periodStartMillis,
+                    endMillis = state.periodEndMillis,
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -179,7 +183,7 @@ internal fun StatsSummaryHero(
         val content = MaterialTheme.colorScheme.onSurface
         Text(
             // Why: "Total gasto até agora" (5.1d) while a new device's first download still brings bills down.
-            stringResource(
+            text = stringResource(
                 if (state.isFirstDownload) {
                     R.string.group_stats_total_spent_so_far
                 } else {
@@ -258,18 +262,18 @@ private fun StatsHeroFigureColumn(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
-            label,
+            text = label,
             style = MaterialTheme.typography.bodySmall,
             color = content,
         )
         Text(
-            value,
+            text = value,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = content,
         )
         Text(
-            hint,
+            text = hint,
             style = MaterialTheme.typography.labelSmall,
             color = content,
         )

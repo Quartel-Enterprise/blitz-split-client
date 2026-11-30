@@ -34,7 +34,13 @@ data class PushLink(
             return when (kind) {
                 BILL_CREATED, BILL_EDITED, COMMENT_ADDED -> listOfNotNull(
                     buildGroupRoute(groupId, GroupTab.EXPENSES),
-                    targetId?.let { Route.BillDetail(groupId, it, focusCommentId = null) },
+                    targetId?.let {
+                        Route.BillDetail(
+                            groupId = groupId,
+                            expenseId = it,
+                            focusCommentId = null,
+                        )
+                    },
                 )
 
                 CHARGE_SENT, SETTLE_REMINDER -> listOf(buildGroupRoute(groupId, GroupTab.BALANCES))
@@ -59,7 +65,7 @@ data class PushLink(
         groupId: String,
         tab: GroupTab,
     ): Route = Route.GroupDetail(
-        groupId,
+        groupId = groupId,
         joinedAs = null,
         tab = tab,
         isOverBill = false,

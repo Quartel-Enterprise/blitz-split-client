@@ -38,7 +38,18 @@ buildkonfig {
     packageName = "com.quare.blitzsplit.core.profile.generated"
     objectName = "StoreConfig"
     defaultConfigs {
-        buildConfigField(FieldSpec.Type.BOOLEAN, "GOOGLE_PLAY", (project.property("googlePlay") == "true").toString())
-        buildConfigField(FieldSpec.Type.STRING, "APP_STORE_ID", appStoreId)
+        buildConfigField(
+            type = FieldSpec.Type.BOOLEAN,
+            name = "GOOGLE_PLAY",
+            value = (
+                project.property("googlePlay") ==
+                    "true"
+            ).toString(),
+        )
+        buildConfigField(
+            type = FieldSpec.Type.STRING,
+            name = "APP_STORE_ID",
+            value = appStoreId,
+        )
     }
 }

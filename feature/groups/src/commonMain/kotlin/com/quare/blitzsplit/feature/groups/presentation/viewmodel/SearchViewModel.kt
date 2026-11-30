@@ -86,7 +86,11 @@ class SearchViewModel(
 
             is SearchUiEvent.OnBillClicked -> openInstead(
                 groupRouteOf(event.groupId, GroupTab.EXPENSES),
-                Route.BillDetail(event.groupId, event.expenseId, focusCommentId = null),
+                Route.BillDetail(
+                    groupId = event.groupId,
+                    expenseId = event.expenseId,
+                    focusCommentId = null,
+                ),
             )
 
             SearchUiEvent.OnClosed -> if (isOnTop()) navigator.navigateBack()
@@ -114,7 +118,7 @@ class SearchViewModel(
         groupId: String,
         tab: GroupTab,
     ): Route = Route.GroupDetail(
-        groupId,
+        groupId = groupId,
         joinedAs = null,
         tab = tab,
         isOverBill = false,

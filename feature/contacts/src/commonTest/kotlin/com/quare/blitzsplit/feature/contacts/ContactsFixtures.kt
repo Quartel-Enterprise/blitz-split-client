@@ -108,11 +108,19 @@ internal fun floripa(
     "Viagem Floripa",
     *listOfNotNull(
         me(FLORIPA, inviteCode = "pierr1"),
-        member(memberId("carla", FLORIPA), "Carla", "carla"),
-        member(memberId("bruno", FLORIPA), "Bruno", "bruno"),
         member(
-            memberId("diego", FLORIPA),
-            "Diego",
+            id = memberId("carla", FLORIPA),
+            name = "Carla",
+            userId = "carla",
+        ),
+        member(
+            id = memberId("bruno", FLORIPA),
+            name = "Bruno",
+            userId = "bruno",
+        ),
+        member(
+            id = memberId("diego", FLORIPA),
+            name = "Diego",
             userId = null,
             inviteCode = "diego1",
         ).takeIf { withDiego },
@@ -122,19 +130,31 @@ internal fun floripa(
 )
 
 internal fun ape(inviteCode: String? = "ApeCode2"): Group = group(
-    APE,
-    "Apê 302",
-    me(APE),
-    member(memberId("carla", APE), "Carla", "carla"),
+    id = APE,
+    name = "Apê 302",
+    members = arrayOf(
+        me(APE),
+        member(
+            id = memberId("carla", APE),
+            name = "Carla",
+            userId = "carla",
+        ),
+    ),
     updatedAt = 2_000L,
     inviteCode = inviteCode,
 )
 
 internal fun futebol(inviteCode: String? = null): Group = group(
-    FUTEBOL,
-    "Futebol de quinta",
-    me(FUTEBOL),
-    member(memberId("julia", FUTEBOL), "Júlia", "julia"),
+    id = FUTEBOL,
+    name = "Futebol de quinta",
+    members = arrayOf(
+        me(FUTEBOL),
+        member(
+            id = memberId("julia", FUTEBOL),
+            name = "Júlia",
+            userId = "julia",
+        ),
+    ),
     updatedAt = 1_000L,
     inviteCode = inviteCode,
 )
@@ -179,9 +199,27 @@ internal fun owes(
 )
 
 internal fun defaultBills(): List<Expense> = listOf(
-    owes(FLORIPA, memberId("carla", FLORIPA), meId(FLORIPA), 5_000L, id = "dinner"),
-    owes(FLORIPA, meId(FLORIPA), memberId("bruno", FLORIPA), 2_000L, id = "taxi"),
-    owes(FLORIPA, memberId("diego", FLORIPA), meId(FLORIPA), 4_500L, id = "meat"),
+    owes(
+        groupId = FLORIPA,
+        fromMemberId = memberId("carla", FLORIPA),
+        toMemberId = meId(FLORIPA),
+        amountMinor = 5_000L,
+        id = "dinner",
+    ),
+    owes(
+        groupId = FLORIPA,
+        fromMemberId = meId(FLORIPA),
+        toMemberId = memberId("bruno", FLORIPA),
+        amountMinor = 2_000L,
+        id = "taxi",
+    ),
+    owes(
+        groupId = FLORIPA,
+        fromMemberId = memberId("diego", FLORIPA),
+        toMemberId = meId(FLORIPA),
+        amountMinor = 4_500L,
+        id = "meat",
+    ),
 )
 
 // Why: the real book over the fakes, so hiding someone or a sync reaches the screen as it would from Room.

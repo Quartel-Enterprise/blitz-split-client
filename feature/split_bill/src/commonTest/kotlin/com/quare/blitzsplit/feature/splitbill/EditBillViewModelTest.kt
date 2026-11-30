@@ -209,9 +209,21 @@ class EditBillViewModelTest {
                 storedExpense = expense(
                     splitMode = SplitMode.PERCENT,
                     shares = listOf(
-                        ExpenseShare(ANA, 15_600L, weight = 50L),
-                        ExpenseShare(PIERRE, 7_800L, weight = 25L),
-                        ExpenseShare(CARLA, 7_800L, weight = 25L),
+                        ExpenseShare(
+                            memberId = ANA,
+                            amountMinor = 15_600L,
+                            weight = 50L,
+                        ),
+                        ExpenseShare(
+                            memberId = PIERRE,
+                            amountMinor = 7_800L,
+                            weight = 25L,
+                        ),
+                        ExpenseShare(
+                            memberId = CARLA,
+                            amountMinor = 7_800L,
+                            weight = 25L,
+                        ),
                     ),
                 ),
             )
@@ -232,9 +244,21 @@ class EditBillViewModelTest {
             storedExpense = expense(
                 splitMode = SplitMode.SHARES,
                 shares = listOf(
-                    ExpenseShare(ANA, 15_600L, weight = 2L),
-                    ExpenseShare(PIERRE, 7_800L, weight = 1L),
-                    ExpenseShare(BRUNO, 7_800L, weight = 1L),
+                    ExpenseShare(
+                        memberId = ANA,
+                        amountMinor = 15_600L,
+                        weight = 2L,
+                    ),
+                    ExpenseShare(
+                        memberId = PIERRE,
+                        amountMinor = 7_800L,
+                        weight = 1L,
+                    ),
+                    ExpenseShare(
+                        memberId = BRUNO,
+                        amountMinor = 7_800L,
+                        weight = 1L,
+                    ),
                 ),
             ),
         )
@@ -258,9 +282,21 @@ class EditBillViewModelTest {
             prepareScenario(
                 storedExpense = expense(
                     shares = listOf(
-                        ExpenseShare(ANA, 10_400L, weight = 1L),
-                        ExpenseShare(PIERRE, 10_400L, weight = 1L),
-                        ExpenseShare(DIEGO, 10_400L, weight = 1L),
+                        ExpenseShare(
+                            memberId = ANA,
+                            amountMinor = 10_400L,
+                            weight = 1L,
+                        ),
+                        ExpenseShare(
+                            memberId = PIERRE,
+                            amountMinor = 10_400L,
+                            weight = 1L,
+                        ),
+                        ExpenseShare(
+                            memberId = DIEGO,
+                            amountMinor = 10_400L,
+                            weight = 1L,
+                        ),
                     ),
                 ),
             )
@@ -312,9 +348,21 @@ class EditBillViewModelTest {
         assertEquals(SplitMode.EQUAL, updated.splitMode)
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 10_000L, weight = 1L),
-                ExpenseShare(PIERRE, 10_000L, weight = 1L),
-                ExpenseShare(BRUNO, 10_000L, weight = 1L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 10_000L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 10_000L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = BRUNO,
+                    amountMinor = 10_000L,
+                    weight = 1L,
+                ),
             ),
             updated.shares,
         )
@@ -353,7 +401,7 @@ class EditBillViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -589,7 +637,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -652,8 +700,16 @@ class EditBillViewModelTest {
             prepareScenario(
                 storedExpense = expense(
                     shares = listOf(
-                        ExpenseShare(ANA, 15_600L, weight = 1L),
-                        ExpenseShare(BRUNO, 15_600L, weight = 1L),
+                        ExpenseShare(
+                            memberId = ANA,
+                            amountMinor = 15_600L,
+                            weight = 1L,
+                        ),
+                        ExpenseShare(
+                            memberId = BRUNO,
+                            amountMinor = 15_600L,
+                            weight = 1L,
+                        ),
                     ),
                 ),
             )
@@ -743,7 +799,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -776,7 +832,7 @@ class EditBillViewModelTest {
                 underneath = listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -793,7 +849,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -809,7 +865,7 @@ class EditBillViewModelTest {
         runTest(testDispatcher) {
             // Given
             val otherBill = Route.BillDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 expenseId = "expense-2",
                 focusCommentId = null,
             )
@@ -817,7 +873,7 @@ class EditBillViewModelTest {
                 underneath = listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -835,7 +891,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -875,7 +931,15 @@ class EditBillViewModelTest {
         viewModel.onEvent(SplitBillUiEvent.OnDeleteDismissed)
 
         // Then
-        assertEquals(BillDeletion("Mercado", -10_400L, GroupCurrency.BRL, null), viewModel.uiState.value.deletion)
+        assertEquals(
+            BillDeletion(
+                description = "Mercado",
+                myBalanceMinor = -10_400L,
+                currency = GroupCurrency.BRL,
+                settledPair = null,
+            ),
+            viewModel.uiState.value.deletion,
+        )
     }
 
     @Test
@@ -942,7 +1006,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -971,7 +1035,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1019,7 +1083,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1060,7 +1124,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1092,7 +1156,7 @@ class EditBillViewModelTest {
                 underneath = listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1109,7 +1173,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1125,9 +1189,9 @@ class EditBillViewModelTest {
             // Given
             prepareScenario()
             val members = Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
-                GroupTab.MEMBERS,
+                tab = GroupTab.MEMBERS,
                 isOverBill = false,
             )
             navigator.navigate(members)
@@ -1145,9 +1209,9 @@ class EditBillViewModelTest {
             // Given
             prepareScenario()
             val members = Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
-                GroupTab.MEMBERS,
+                tab = GroupTab.MEMBERS,
                 isOverBill = false,
             )
             navigator.navigate(members)
@@ -1161,7 +1225,7 @@ class EditBillViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1203,7 +1267,7 @@ class EditBillViewModelTest {
         // Given
         prepareScenario(
             screen = Route.SplitBill(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 expenseId = null,
                 picksGroupFirst = false,
                 scansReceipt = false,
@@ -1244,7 +1308,7 @@ class EditBillViewModelTest {
         // Given
         prepareScenario(
             screen = Route.SplitBill(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 expenseId = null,
                 picksGroupFirst = false,
                 scansReceipt = false,
@@ -1392,8 +1456,16 @@ class EditBillViewModelTest {
                 description = "Feira",
                 amountMinor = 40_000L,
                 shares = listOf(
-                    ExpenseShare(ANA, 20_000L, weight = 1L),
-                    ExpenseShare(PIERRE, 20_000L, weight = 1L),
+                    ExpenseShare(
+                        memberId = ANA,
+                        amountMinor = 20_000L,
+                        weight = 1L,
+                    ),
+                    ExpenseShare(
+                        memberId = PIERRE,
+                        amountMinor = 20_000L,
+                        weight = 1L,
+                    ),
                 ),
                 payers = listOf(ExpensePayer(ANA, 40_000L)),
                 isPending = false,
@@ -1406,20 +1478,24 @@ class EditBillViewModelTest {
     private fun SplitEditor.valueByMember(): Map<String, String> = rows.associate { it.person.id to it.valueText }
 
     private val route = Route.SplitBill(
-        GROUP_ID,
-        EXPENSE_ID,
+        groupId = GROUP_ID,
+        expenseId = EXPENSE_ID,
         picksGroupFirst = false,
         scansReceipt = false,
         duplicatesExpenseId = null,
     )
 
-    private val billDetail = Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null)
+    private val billDetail = Route.BillDetail(
+        groupId = GROUP_ID,
+        expenseId = EXPENSE_ID,
+        focusCommentId = null,
+    )
 
     private val fullStack =
         listOf(
             Route.Groups,
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -1431,9 +1507,21 @@ class EditBillViewModelTest {
     private val yesterdayMillis = Instant.parse("2026-10-29T20:00:00Z").toEpochMilliseconds()
 
     private val savedEqualShares = listOf(
-        ExpenseShare(ANA, 10_400L, weight = 1L),
-        ExpenseShare(PIERRE, 10_400L, weight = 1L),
-        ExpenseShare(BRUNO, 10_400L, weight = 1L),
+        ExpenseShare(
+            memberId = ANA,
+            amountMinor = 10_400L,
+            weight = 1L,
+        ),
+        ExpenseShare(
+            memberId = PIERRE,
+            amountMinor = 10_400L,
+            weight = 1L,
+        ),
+        ExpenseShare(
+            memberId = BRUNO,
+            amountMinor = 10_400L,
+            weight = 1L,
+        ),
     )
 
     // Why: "Mercado", R$ 312,00 Ana paid yesterday, split equally among Ana, Pierre and Bruno, synced, saved by Ana.
@@ -1462,22 +1550,47 @@ class EditBillViewModelTest {
     private val valoresBill = expense(
         splitMode = SplitMode.AMOUNT,
         shares = listOf(
-            ExpenseShare(ANA, 20_000L, weight = 20_000L),
-            ExpenseShare(PIERRE, 11_200L, weight = 11_200L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 20_000L,
+                weight = 20_000L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 11_200L,
+                weight = 11_200L,
+            ),
         ),
     )
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH, hasJoined = true)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+        hasJoined = true,
+    )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
-    private val diego = member(DIEGO, "Diego", AvatarColor.SAND)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
+    private val diego = member(
+        id = DIEGO,
+        name = "Diego",
+        color = AvatarColor.SAND,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -1526,7 +1639,7 @@ class EditBillViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,

@@ -26,7 +26,11 @@ class CompleteSignInUseCaseTest {
         email = null,
         linkedProviders = listOf(AccountProvider.GOOGLE),
     )
-    private val pierre = UserProfile("Pierre", AvatarColor.GREEN, null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.GREEN,
+        photo = null,
+    )
     private lateinit var account: FakeAccountRepository
     private lateinit var profile: FakeProfileRepository
     private lateinit var firstDownload: FirstDownload

@@ -30,7 +30,16 @@ data class SplitEditor(
     // Why: "By income"'s percentages by member id, which each one's income gives; empty in any other mode.
     val incomePercents: Map<String, Long> = if (mode == SplitMode.INCOME) {
         IncomePercents.of(
-            rows.map { row -> row.person.id to (AmountInput.parse(row.valueText, currency, showsSats) ?: 0L) },
+            rows.map { row ->
+                row.person.id to
+                    (
+                        AmountInput.parse(
+                            text = row.valueText,
+                            currency = currency,
+                            showsSats = showsSats,
+                        ) ?: 0L
+                    )
+            },
         )
     } else {
         emptyMap()
@@ -43,10 +52,20 @@ data class SplitEditor(
     val entries: List<SplitEntry> = rows.map { row ->
         val value = when (mode) {
             SplitMode.EQUAL -> if (row.isIncluded) 1L else 0L
-            SplitMode.AMOUNT -> AmountInput.parse(row.valueText, currency, showsSats) ?: 0L
+
+            SplitMode.AMOUNT -> AmountInput.parse(
+                text = row.valueText,
+                currency = currency,
+                showsSats = showsSats,
+            )
+                ?: 0L
+
             SplitMode.PERCENT -> AmountInput.parseWhole(row.valueText) ?: 0L
+
             SplitMode.SHARES -> row.parts
+
             SplitMode.ITEMS -> itemsBreakdown?.people?.firstOrNull { it.memberId == row.person.id }?.totalMinor ?: 0L
+
             SplitMode.INCOME -> incomePercents[row.person.id] ?: 0L
         }
         SplitEntry(

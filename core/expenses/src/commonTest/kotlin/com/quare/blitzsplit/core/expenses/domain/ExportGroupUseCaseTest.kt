@@ -40,7 +40,11 @@ class ExportGroupUseCaseTest {
             prepareScenario(groups = listOf(exportGroup(name = "Trip to Rio")))
 
             // When
-            val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.XLSX, words).getOrThrow()
+            val file = useCase(
+                groupId = EXPORT_GROUP_ID,
+                format = GroupExportFormat.XLSX,
+                words = words,
+            ).getOrThrow()
 
             // Then
             assertEquals("Trip-to-Rio-2026-11-14.xlsx", file.fileName)
@@ -55,7 +59,13 @@ class ExportGroupUseCaseTest {
         val formats = listOf(GroupExportFormat.CSV, GroupExportFormat.JSON, GroupExportFormat.TXT)
 
         // When
-        val files = formats.map { useCase(EXPORT_GROUP_ID, it, words).getOrThrow() }
+        val files = formats.map {
+            useCase(
+                groupId = EXPORT_GROUP_ID,
+                format = it,
+                words = words,
+            ).getOrThrow()
+        }
 
         // Then
         assertEquals(
@@ -75,7 +85,11 @@ class ExportGroupUseCaseTest {
         prepareScenario(groups = listOf(exportGroup(name = "Rio: \"A/B\" <2026>?*|\\")))
 
         // When
-        val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words).getOrThrow()
+        val file = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.CSV,
+            words = words,
+        ).getOrThrow()
 
         // Then
         assertEquals("Rio-AB-2026-2026-11-14.csv", file.fileName)
@@ -87,7 +101,11 @@ class ExportGroupUseCaseTest {
         prepareScenario(groups = listOf(exportGroup(name = "  Trip   to    Rio  ")))
 
         // When
-        val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words).getOrThrow()
+        val file = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.CSV,
+            words = words,
+        ).getOrThrow()
 
         // Then
         assertEquals("Trip-to-Rio-2026-11-14.csv", file.fileName)
@@ -100,7 +118,11 @@ class ExportGroupUseCaseTest {
         prepareScenario(groups = listOf(exportGroup(name = name)))
 
         // When
-        val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words).getOrThrow()
+        val file = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.CSV,
+            words = words,
+        ).getOrThrow()
 
         // Then
         assertEquals("A".repeat(50) + "B".repeat(10) + "-2026-11-14.csv", file.fileName)
@@ -113,7 +135,11 @@ class ExportGroupUseCaseTest {
         prepareScenario(groups = listOf(exportGroup(name = name)))
 
         // When
-        val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words).getOrThrow()
+        val file = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.CSV,
+            words = words,
+        ).getOrThrow()
 
         // Then
         assertEquals("A".repeat(59) + "-2026-11-14.csv", file.fileName)
@@ -125,7 +151,11 @@ class ExportGroupUseCaseTest {
         prepareScenario(groups = listOf(exportGroup(name = "Trip\u0001Rio\u007F")))
 
         // When
-        val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.JSON, words).getOrThrow()
+        val file = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.JSON,
+            words = words,
+        ).getOrThrow()
 
         // Then
         assertEquals("TripRio-2026-11-14.json", file.fileName)
@@ -137,7 +167,11 @@ class ExportGroupUseCaseTest {
         prepareScenario(groups = listOf(exportGroup(name = "???")))
 
         // When
-        val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.TXT, words).getOrThrow()
+        val file = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.TXT,
+            words = words,
+        ).getOrThrow()
 
         // Then
         assertEquals("2026-11-14.txt", file.fileName)
@@ -153,7 +187,11 @@ class ExportGroupUseCaseTest {
         )
 
         // When
-        val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words).getOrThrow()
+        val file = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.CSV,
+            words = words,
+        ).getOrThrow()
 
         // Then
         assertEquals("Trip-to-Rio-2026-11-13.csv", file.fileName)
@@ -165,7 +203,11 @@ class ExportGroupUseCaseTest {
         prepareScenario(groups = listOf(exportGroup(id = "another-group")))
 
         // When
-        val result = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words)
+        val result = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.CSV,
+            words = words,
+        )
 
         // Then
         assertTrue(result.isFailure)
@@ -177,7 +219,11 @@ class ExportGroupUseCaseTest {
         prepareScenario(groups = listOf(exportGroup()))
 
         // When
-        val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words).getOrThrow()
+        val file = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.CSV,
+            words = words,
+        ).getOrThrow()
 
         // Then
         val lines = file.bytes
@@ -237,7 +283,11 @@ class ExportGroupUseCaseTest {
         )
 
         // When
-        val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words).getOrThrow()
+        val file = useCase(
+            groupId = EXPORT_GROUP_ID,
+            format = GroupExportFormat.CSV,
+            words = words,
+        ).getOrThrow()
 
         // Then
         val text = file.bytes.decodeToString()
@@ -271,7 +321,11 @@ class ExportGroupUseCaseTest {
             )
 
             // When
-            val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words).getOrThrow()
+            val file = useCase(
+                groupId = EXPORT_GROUP_ID,
+                format = GroupExportFormat.CSV,
+                words = words,
+            ).getOrThrow()
 
             // Then
             val text = file.bytes.decodeToString()
@@ -303,7 +357,11 @@ class ExportGroupUseCaseTest {
             )
 
             // When
-            val file = useCase(EXPORT_GROUP_ID, GroupExportFormat.CSV, words).getOrThrow()
+            val file = useCase(
+                groupId = EXPORT_GROUP_ID,
+                format = GroupExportFormat.CSV,
+                words = words,
+            ).getOrThrow()
 
             // Then
             val text = file.bytes.decodeToString()

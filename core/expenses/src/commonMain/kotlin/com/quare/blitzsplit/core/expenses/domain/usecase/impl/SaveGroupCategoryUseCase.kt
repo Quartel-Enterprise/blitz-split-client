@@ -27,7 +27,12 @@ class SaveGroupCategoryUseCase(
     ): Result<String> {
         val trimmed = CategoryRules.toCapped(name.trim()).trimEnd()
         if (!CategoryRules.isNameValid(trimmed)) return Result.failure(IllegalArgumentException("Invalid name"))
-        if (parentId != null && !canBeUnder(categoryId, groupId, parentId)) {
+        if (parentId != null && !canBeUnder(
+                categoryId = categoryId,
+                groupId = groupId,
+                parentId = parentId,
+            )
+        ) {
             return Result.failure(IllegalArgumentException("Invalid parent"))
         }
         val iconCode = icon.code.takeIf { parentId == null }

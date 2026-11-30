@@ -52,9 +52,19 @@ class RequestReviewIfNeededUseCase(
             repository.update { it.copy(firstEligibleAt = now) }
             return false
         }
-        val isAllowed = hasElapsed(now, firstEligibleAt, grace) &&
+        val isAllowed = hasElapsed(
+            now = now,
+            since = firstEligibleAt,
+            duration = grace,
+        ) &&
             state.lastPromptedVersion != appVersion &&
-            (state.lastPromptedAt == null || hasElapsed(now, state.lastPromptedAt, cooldown))
+            (
+                state.lastPromptedAt == null || hasElapsed(
+                    now = now,
+                    since = state.lastPromptedAt,
+                    duration = cooldown,
+                )
+            )
         if (!isAllowed) return false
         withTimeoutOrNull(restingScreenWait) {
             // Why: the form that noted the moment is still closing; what counts is the screen left once it has.

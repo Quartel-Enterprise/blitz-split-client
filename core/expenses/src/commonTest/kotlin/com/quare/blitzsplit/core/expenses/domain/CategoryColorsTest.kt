@@ -100,7 +100,12 @@ class CategoryColorsTest {
         val tree = CategoryTree.appOnly
 
         // When
-        val form = CategoryForm.create(tree, "group-1", null, "Pet")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = "group-1",
+            parentId = null,
+            name = "Pet",
+        )
 
         // Then
         assertTrue(tree.branches.none { it.category.color == form.color })
@@ -110,7 +115,12 @@ class CategoryColorsTest {
     fun `GIVEN a subcategory form WHEN picking a color THEN it keeps the parent color`() {
         // Given
         val tree = CategoryTree.appOnly
-        val form = CategoryForm.create(tree, "group-1", AppCategory.FOOD.key, "Feira")
+        val form = CategoryForm.create(
+            categories = tree,
+            groupId = "group-1",
+            parentId = AppCategory.FOOD.key,
+            name = "Feira",
+        )
 
         // When
         val picked = form.withColor(CategoryColor.RED.tint)
@@ -122,7 +132,12 @@ class CategoryColorsTest {
     @Test
     fun `GIVEN a main form WHEN picking a color THEN the form takes it`() {
         // Given
-        val form = CategoryForm.create(CategoryTree.appOnly, "group-1", null, "Pet")
+        val form = CategoryForm.create(
+            categories = CategoryTree.appOnly,
+            groupId = "group-1",
+            parentId = null,
+            name = "Pet",
+        )
 
         // When
         val picked = form.withColor(CategoryColor.BROWN.tint)
@@ -137,7 +152,15 @@ class CategoryColorsTest {
         val save = SaveGroupCategoryUseCase(repository) { 1_000L }
 
         // When
-        save(null, "group-1", "Pet", null, CategoryIcon.PAW, CategoryColor.BROWN.tint, "me")
+        save(
+            categoryId = null,
+            groupId = "group-1",
+            name = "Pet",
+            parentId = null,
+            icon = CategoryIcon.PAW,
+            color = CategoryColor.BROWN.tint,
+            createdByMemberId = "me",
+        )
 
         // Then
         assertEquals(
@@ -154,7 +177,15 @@ class CategoryColorsTest {
         val save = SaveGroupCategoryUseCase(repository) { 1_000L }
 
         // When
-        save(null, "group-1", "Feira", AppCategory.FOOD.key, CategoryIcon.PAW, CategoryColor.BROWN.tint, "me")
+        save(
+            categoryId = null,
+            groupId = "group-1",
+            name = "Feira",
+            parentId = AppCategory.FOOD.key,
+            icon = CategoryIcon.PAW,
+            color = CategoryColor.BROWN.tint,
+            createdByMemberId = "me",
+        )
 
         // Then
         assertNull(
@@ -277,7 +308,13 @@ class CategoryColorsTest {
             color = CategoryColor.PINK.tint,
         )
         val tree = CategoryTree.of(listOf(pet))
-        val form = CategoryForm.editingOrNull(tree, "group-1", "pet")!!.withColor(CategoryColor.RED.tint)
+        val form = CategoryForm
+            .editingOrNull(
+                categories = tree,
+                groupId = "group-1",
+                categoryId = "pet",
+            )!!
+            .withColor(CategoryColor.RED.tint)
 
         // When
         val again = form.withParent(tree, null)

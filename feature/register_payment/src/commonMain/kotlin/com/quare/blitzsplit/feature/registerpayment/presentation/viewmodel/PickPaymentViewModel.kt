@@ -92,8 +92,17 @@ class PickPaymentViewModel(
         group: Group,
         money: GroupMoney,
     ): List<PickPaymentGroup> = GroupBalances
-        .getByCurrency(group, money.expenses, money.settlements)
-        .mapNotNull { (currency, balances) -> pickGroupOrNull(group, currency, balances.debts) }
+        .getByCurrency(
+            group = group,
+            expenses = money.expenses,
+            settlements = money.settlements,
+        ).mapNotNull { (currency, balances) ->
+            pickGroupOrNull(
+                group = group,
+                currency = currency,
+                debts = balances.debts,
+            )
+        }
 
     private fun pickGroupOrNull(
         group: Group,

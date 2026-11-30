@@ -148,18 +148,24 @@ class GlobalBalancesViewModelTest {
             // Given
             prepareScenario(
                 storedGroups = defaultGroups + group(
-                    "usa",
-                    "Viagem EUA",
-                    me("me-usa"),
-                    joined("carla-usa", "Carla", "carla"),
+                    id = "usa",
+                    name = "Viagem EUA",
+                    members = arrayOf(
+                        me("me-usa"),
+                        joined(
+                            id = "carla-usa",
+                            name = "Carla",
+                            userId = "carla",
+                        ),
+                    ),
                     currency = GroupCurrency.USD,
                 ),
                 bills =
                     defaultBills + owes(
-                        "usa",
-                        "carla-usa",
-                        "me-usa",
-                        5_000L,
+                        groupId = "usa",
+                        fromMemberId = "carla-usa",
+                        toMemberId = "me-usa",
+                        amountMinor = 5_000L,
                         id = "e7",
                         currency = GroupCurrency.USD,
                     ),
@@ -403,7 +409,16 @@ class GlobalBalancesViewModelTest {
             viewModel.onEvent(GlobalBalancesUiEvent.OnPersonExpandToggled(bruno.id))
 
             // When
-            expenses.expenses.update { bills -> bills + owes(FLORIPA, ME_FLORIPA, ANA_FLORIPA, 20_000L, id = "e7") }
+            expenses.expenses.update { bills ->
+                bills +
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = ME_FLORIPA,
+                        toMemberId = ANA_FLORIPA,
+                        amountMinor = 20_000L,
+                        id = "e7",
+                    )
+            }
 
             // Then
             val rows = viewModel.uiState.value.sections
@@ -502,7 +517,16 @@ class GlobalBalancesViewModelTest {
     @Test
     fun `GIVEN nothing to pay WHEN filtering Voce deve THEN says you owe nothing`() = runTest(testDispatcher) {
         // Given
-        prepareScenario(bills = listOf(owes(FLORIPA, ANA_FLORIPA, ME_FLORIPA, 16_230L)))
+        prepareScenario(
+            bills = listOf(
+                owes(
+                    groupId = FLORIPA,
+                    fromMemberId = ANA_FLORIPA,
+                    toMemberId = ME_FLORIPA,
+                    amountMinor = 16_230L,
+                ),
+            ),
+        )
 
         // When
         viewModel.onEvent(GlobalBalancesUiEvent.OnFilterChanged(BalancesFilter.YOU_OWE))
@@ -523,7 +547,15 @@ class GlobalBalancesViewModelTest {
                 storedGroups = defaultGroups.map { group ->
                     if (group.id == CHURRASCO) group.copy(currency = GroupCurrency.USD) else group
                 },
-                bills = listOf(owes(CHURRASCO, CARLA_CHURRASCO, ME_CHURRASCO, 3_250L, currency = GroupCurrency.USD)),
+                bills = listOf(
+                    owes(
+                        groupId = CHURRASCO,
+                        fromMemberId = CARLA_CHURRASCO,
+                        toMemberId = ME_CHURRASCO,
+                        amountMinor = 3_250L,
+                        currency = GroupCurrency.USD,
+                    ),
+                ),
             )
 
             // When
@@ -543,7 +575,14 @@ class GlobalBalancesViewModelTest {
         // Given
         prepareScenario(
             filter = BalancesFilter.YOU_OWE,
-            bills = listOf(owes(FLORIPA, ANA_FLORIPA, ME_FLORIPA, 16_230L)),
+            bills = listOf(
+                owes(
+                    groupId = FLORIPA,
+                    fromMemberId = ANA_FLORIPA,
+                    toMemberId = ME_FLORIPA,
+                    amountMinor = 16_230L,
+                ),
+            ),
         )
 
         // When
@@ -560,7 +599,14 @@ class GlobalBalancesViewModelTest {
             // Given
             prepareScenario(
                 filter = BalancesFilter.OWES_YOU,
-                bills = listOf(owes(FLORIPA, ME_FLORIPA, ANA_FLORIPA, 1_000L)),
+                bills = listOf(
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = ME_FLORIPA,
+                        toMemberId = ANA_FLORIPA,
+                        amountMinor = 1_000L,
+                    ),
+                ),
             )
             val emptyState = viewModel.uiState.value.emptyState
 
@@ -655,7 +701,16 @@ class GlobalBalancesViewModelTest {
     fun `GIVEN nothing to pay WHEN filtering Voce deve THEN keeps the summary to switch the filter back`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(bills = listOf(owes(FLORIPA, ANA_FLORIPA, ME_FLORIPA, 16_230L)))
+            prepareScenario(
+                bills = listOf(
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = ANA_FLORIPA,
+                        toMemberId = ME_FLORIPA,
+                        amountMinor = 16_230L,
+                    ),
+                ),
+            )
 
             // When
             viewModel.onEvent(GlobalBalancesUiEvent.OnFilterChanged(BalancesFilter.YOU_OWE))
@@ -844,18 +899,24 @@ class GlobalBalancesViewModelTest {
             // Given
             prepareScenario(
                 storedGroups = defaultGroups + group(
-                    "usa",
-                    "Viagem EUA",
-                    me("me-usa"),
-                    joined("carla-usa", "Carla", "carla"),
+                    id = "usa",
+                    name = "Viagem EUA",
+                    members = arrayOf(
+                        me("me-usa"),
+                        joined(
+                            id = "carla-usa",
+                            name = "Carla",
+                            userId = "carla",
+                        ),
+                    ),
                     currency = GroupCurrency.USD,
                 ),
                 bills =
                     defaultBills + owes(
-                        "usa",
-                        "carla-usa",
-                        "me-usa",
-                        5_000L,
+                        groupId = "usa",
+                        fromMemberId = "carla-usa",
+                        toMemberId = "me-usa",
+                        amountMinor = 5_000L,
                         id = "e7",
                         currency = GroupCurrency.USD,
                     ),
@@ -964,7 +1025,7 @@ class GlobalBalancesViewModelTest {
                     Route.Home,
                     route,
                     Route.GroupDetail(
-                        APE,
+                        groupId = APE,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1057,18 +1118,24 @@ class GlobalBalancesViewModelTest {
             // Given
             prepareScenario(
                 storedGroups = defaultGroups + group(
-                    "usa",
-                    "Viagem EUA",
-                    me("me-usa"),
-                    joined("carla-usa", "Carla", "carla"),
+                    id = "usa",
+                    name = "Viagem EUA",
+                    members = arrayOf(
+                        me("me-usa"),
+                        joined(
+                            id = "carla-usa",
+                            name = "Carla",
+                            userId = "carla",
+                        ),
+                    ),
                     currency = GroupCurrency.USD,
                 ),
                 bills =
                     defaultBills + owes(
-                        "usa",
-                        "carla-usa",
-                        "me-usa",
-                        5_000L,
+                        groupId = "usa",
+                        fromMemberId = "carla-usa",
+                        toMemberId = "me-usa",
+                        amountMinor = 5_000L,
                         id = "e7",
                         currency = GroupCurrency.USD,
                     ),
@@ -1382,8 +1449,20 @@ class GlobalBalancesViewModelTest {
             prepareScenario(
                 storedGroups = listOf(floripaChangedLast, apeCreatedFirst),
                 bills = listOf(
-                    owes(FLORIPA, ANA_FLORIPA, ME_FLORIPA, 1_000L, id = "old").copy(updatedAt = 300L),
-                    owes(APE, ME_APE, CARLA_APE, 2_000L, id = "new").copy(updatedAt = 500L),
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = ANA_FLORIPA,
+                        toMemberId = ME_FLORIPA,
+                        amountMinor = 1_000L,
+                        id = "old",
+                    ).copy(updatedAt = 300L),
+                    owes(
+                        groupId = APE,
+                        fromMemberId = ME_APE,
+                        toMemberId = CARLA_APE,
+                        amountMinor = 2_000L,
+                        id = "new",
+                    ).copy(updatedAt = 500L),
                 ),
             )
 
@@ -1419,10 +1498,25 @@ class GlobalBalancesViewModelTest {
             // Given
             prepareScenario(
                 storedGroups = listOf(floripaChangedLast, apeCreatedFirst),
-                bills = listOf(owes(APE, ME_APE, CARLA_APE, 2_000L, id = "ape-bill").copy(updatedAt = 500L)),
+                bills = listOf(
+                    owes(
+                        groupId = APE,
+                        fromMemberId = ME_APE,
+                        toMemberId = CARLA_APE,
+                        amountMinor = 2_000L,
+                        id = "ape-bill",
+                    ).copy(updatedAt = 500L),
+                ),
             )
             expenses.expenses.update {
-                it + owes(FLORIPA, ANA_FLORIPA, ME_FLORIPA, 1_000L, id = "floripa-bill").copy(updatedAt = 900L)
+                it +
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = ANA_FLORIPA,
+                        toMemberId = ME_FLORIPA,
+                        amountMinor = 1_000L,
+                        id = "floripa-bill",
+                    ).copy(updatedAt = 900L)
             }
 
             // When
@@ -1546,7 +1640,7 @@ class GlobalBalancesViewModelTest {
         navigator.navigate(Route.SettleUp("user:carla", GroupCurrency.BRL))
         recordedPayments.post(
             RecordedPayment.SettledUp(
-                listOf("p1", "p2"),
+                settlementIds = listOf("p1", "p2"),
                 personName = "Carla",
                 isPaidByMe = false,
             ),
@@ -1576,7 +1670,7 @@ class GlobalBalancesViewModelTest {
             )
             recordedPayments.post(
                 RecordedPayment.SettledUp(
-                    listOf("p1", "p2"),
+                    settlementIds = listOf("p1", "p2"),
                     personName = "Bruno",
                     isPaidByMe = true,
                 ),
@@ -1598,7 +1692,7 @@ class GlobalBalancesViewModelTest {
         prepareScenario()
         recordedPayments.post(
             RecordedPayment.SettledUp(
-                listOf("p1"),
+                settlementIds = listOf("p1"),
                 personName = "Bruno",
                 isPaidByMe = true,
             ),
@@ -1618,7 +1712,7 @@ class GlobalBalancesViewModelTest {
         prepareScenario()
         recordedPayments.post(
             RecordedPayment.SettledUp(
-                listOf("p1"),
+                settlementIds = listOf("p1"),
                 personName = "Bruno",
                 isPaidByMe = true,
             ),
@@ -1860,7 +1954,14 @@ class GlobalBalancesViewModelTest {
             // Given
             prepareScenario(
                 filter = BalancesFilter.YOU_OWE,
-                bills = listOf(owes(FLORIPA, ANA_FLORIPA, ME_FLORIPA, 16_230L)),
+                bills = listOf(
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = ANA_FLORIPA,
+                        toMemberId = ME_FLORIPA,
+                        amountMinor = 16_230L,
+                    ),
+                ),
             )
 
             // When
@@ -1918,7 +2019,7 @@ class GlobalBalancesViewModelTest {
             )
             recordedPayments.post(
                 RecordedPayment.SettledUp(
-                    listOf("p1", "p2"),
+                    settlementIds = listOf("p1", "p2"),
                     personName = "Bruno",
                     isPaidByMe = true,
                 ),
@@ -1940,7 +2041,7 @@ class GlobalBalancesViewModelTest {
         prepareScenario()
         recordedPayments.post(
             RecordedPayment.SettledUp(
-                listOf("p1"),
+                settlementIds = listOf("p1"),
                 personName = "Bruno",
                 isPaidByMe = true,
             ),
@@ -2088,7 +2189,14 @@ class GlobalBalancesViewModelTest {
         .id
 
     // Why: you owe someone the group no longer has, whom Saldos calls "Ex-membro".
-    private val exMemberBill = owes(FLORIPA, ME_FLORIPA, "gone-floripa", 2_000L, id = "e8")
+    private val exMemberBill =
+        owes(
+            groupId = FLORIPA,
+            fromMemberId = ME_FLORIPA,
+            toMemberId = "gone-floripa",
+            amountMinor = 2_000L,
+            id = "e8",
+        )
 
     private fun payment(
         id: String,
@@ -2151,7 +2259,13 @@ class GlobalBalancesViewModelTest {
             ),
             observeSettledUp = ObserveSettledUpUseCase(recordedPayments),
             observeProfile = ObserveProfileUseCase(
-                FakeProfileRepository(UserProfile("Pierre", AvatarColor.BLUE, null)),
+                FakeProfileRepository(
+                    UserProfile(
+                        displayName = "Pierre",
+                        avatarColor = AvatarColor.BLUE,
+                        photo = null,
+                    ),
+                ),
             ),
             observeAccount = ObserveAccountUseCase(
                 FakeAccountRepository(AccountStatus.Connected("pierre", AccountProvider.GOOGLE)),

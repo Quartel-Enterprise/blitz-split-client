@@ -18,7 +18,7 @@ object PhoneLink {
      * Why: true when a phone took the message; its answer comes later through startListeningForReplies. A cancel still
      * cancels: :core:utils' suspendRunCatching can't be inlined here, since the app compiles for an older JVM.
      */
-    @Suppress("ktlint:quare:suspend-run-catching")
+    @Suppress("ktlint:quare:suspend-run-catching", "ktlint:quare:named-arguments-required")
     suspend fun sendCode(
         context: Context,
         code: String,

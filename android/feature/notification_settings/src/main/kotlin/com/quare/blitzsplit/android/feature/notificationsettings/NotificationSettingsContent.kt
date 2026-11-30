@@ -396,7 +396,15 @@ private fun ChannelToggle(
     )
     FilledIconToggleButton(
         checked = isChecked,
-        onCheckedChange = { onEvent(NotificationSettingsUiEvent.OnToggled(type, channel, it)) },
+        onCheckedChange = {
+            onEvent(
+                NotificationSettingsUiEvent.OnToggled(
+                    type = type,
+                    channel = channel,
+                    isEnabled = it,
+                ),
+            )
+        },
         enabled = isEnabled,
         modifier = Modifier.semantics {
             contentDescription = description

@@ -513,11 +513,29 @@ class CategoryMapCategoriesTest {
         prepareScenario(
             expenses = mapOf(
                 TRIP_ID to listOf(
-                    bill("trip-1", TRIP_ID, PRAIA_ID),
-                    bill("trip-2", TRIP_ID, SURF_ID),
-                    bill("trip-3", TRIP_ID, AppCategory.FOOD_MARKET.key),
+                    bill(
+                        id = "trip-1",
+                        groupId = TRIP_ID,
+                        categoryId = PRAIA_ID,
+                    ),
+                    bill(
+                        id = "trip-2",
+                        groupId = TRIP_ID,
+                        categoryId = SURF_ID,
+                    ),
+                    bill(
+                        id = "trip-3",
+                        groupId = TRIP_ID,
+                        categoryId = AppCategory.FOOD_MARKET.key,
+                    ),
                 ),
-                HOUSE_ID to listOf(bill("house-1", HOUSE_ID, PRAIA_ID)),
+                HOUSE_ID to listOf(
+                    bill(
+                        id = "house-1",
+                        groupId = HOUSE_ID,
+                        categoryId = PRAIA_ID,
+                    ),
+                ),
             ),
         )
 
@@ -956,7 +974,17 @@ class CategoryMapCategoriesTest {
     @Test
     fun `GIVEN Surf with a bill being edited WHEN Apagar THEN asks saying its bill goes to Praia`() = runTest {
         // Given
-        prepareScenario(expenses = mapOf(TRIP_ID to listOf(bill("trip-1", TRIP_ID, SURF_ID))))
+        prepareScenario(
+            expenses = mapOf(
+                TRIP_ID to listOf(
+                    bill(
+                        id = "trip-1",
+                        groupId = TRIP_ID,
+                        categoryId = SURF_ID,
+                    ),
+                ),
+            ),
+        )
         viewModel.onEvent(CategoryMapUiEvent.OnEditCategoryClicked(SURF_ID))
 
         // When
@@ -977,8 +1005,16 @@ class CategoryMapCategoriesTest {
             prepareScenario(
                 expenses = mapOf(
                     TRIP_ID to listOf(
-                        bill("trip-1", TRIP_ID, PRAIA_ID),
-                        bill("trip-2", TRIP_ID, SURF_ID),
+                        bill(
+                            id = "trip-1",
+                            groupId = TRIP_ID,
+                            categoryId = PRAIA_ID,
+                        ),
+                        bill(
+                            id = "trip-2",
+                            groupId = TRIP_ID,
+                            categoryId = SURF_ID,
+                        ),
                     ),
                 ),
             )
@@ -1018,7 +1054,21 @@ class CategoryMapCategoriesTest {
 
         // When
         billsByGroup.value =
-            mapOf(TRIP_ID to listOf(bill("trip-1", TRIP_ID, PRAIA_ID), bill("trip-2", TRIP_ID, SURF_ID)))
+            mapOf(
+                TRIP_ID to
+                    listOf(
+                        bill(
+                            id = "trip-1",
+                            groupId = TRIP_ID,
+                            categoryId = PRAIA_ID,
+                        ),
+                        bill(
+                            id = "trip-2",
+                            groupId = TRIP_ID,
+                            categoryId = SURF_ID,
+                        ),
+                    ),
+            )
 
         // Then
         assertEquals(
@@ -1032,7 +1082,17 @@ class CategoryMapCategoriesTest {
     fun `GIVEN Editar Praia with a bill in Surf WHEN a sync deletes Surf THEN Praia still counts that bill`() =
         runTest {
             // Given
-            prepareScenario(expenses = mapOf(TRIP_ID to listOf(bill("trip-1", TRIP_ID, SURF_ID))))
+            prepareScenario(
+                expenses = mapOf(
+                    TRIP_ID to listOf(
+                        bill(
+                            id = "trip-1",
+                            groupId = TRIP_ID,
+                            categoryId = SURF_ID,
+                        ),
+                    ),
+                ),
+            )
             viewModel.onEvent(CategoryMapUiEvent.OnEditCategoryClicked(PRAIA_ID))
 
             // When
@@ -1639,21 +1699,69 @@ class CategoryMapCategoriesTest {
     private val trip = group(
         id = TRIP_ID,
         name = "Viagem Floripa",
-        members = listOf(member(PIERRE_IN_TRIP, "Pierre", isMe = true), member(ANA_IN_TRIP, "Ana", isMe = false)),
+        members = listOf(
+            member(
+                id = PIERRE_IN_TRIP,
+                name = "Pierre",
+                isMe = true,
+            ),
+            member(
+                id = ANA_IN_TRIP,
+                name = "Ana",
+                isMe = false,
+            ),
+        ),
     )
 
     private val house = group(
         id = HOUSE_ID,
         name = "Apê 302",
-        members = listOf(member(BRUNO_IN_HOUSE, "Bruno", isMe = false), member(PIERRE_IN_HOUSE, "Pierre", isMe = true)),
+        members = listOf(
+            member(
+                id = BRUNO_IN_HOUSE,
+                name = "Bruno",
+                isMe = false,
+            ),
+            member(
+                id = PIERRE_IN_HOUSE,
+                name = "Pierre",
+                isMe = true,
+            ),
+        ),
     )
 
     // Why: Churrasco under the app's Alimentação and Praia with Surf in the trip, Pet in the house.
     private val defaultGroupCategories = listOf(
-        groupCategory(CHURRASCO_ID, TRIP_ID, "Churrasco", AppCategory.FOOD.key, createdBy = ANA_IN_TRIP),
-        groupCategory(PRAIA_ID, TRIP_ID, "Praia", null, CategoryIcon.SUN, createdBy = PIERRE_IN_TRIP),
-        groupCategory(SURF_ID, TRIP_ID, "Surf", PRAIA_ID, createdBy = PIERRE_IN_TRIP),
-        groupCategory(PET_ID, HOUSE_ID, "Pet", null, CategoryIcon.PAW, createdBy = BRUNO_IN_HOUSE),
+        groupCategory(
+            id = CHURRASCO_ID,
+            groupId = TRIP_ID,
+            name = "Churrasco",
+            parentId = AppCategory.FOOD.key,
+            createdBy = ANA_IN_TRIP,
+        ),
+        groupCategory(
+            id = PRAIA_ID,
+            groupId = TRIP_ID,
+            name = "Praia",
+            parentId = null,
+            icon = CategoryIcon.SUN,
+            createdBy = PIERRE_IN_TRIP,
+        ),
+        groupCategory(
+            id = SURF_ID,
+            groupId = TRIP_ID,
+            name = "Surf",
+            parentId = PRAIA_ID,
+            createdBy = PIERRE_IN_TRIP,
+        ),
+        groupCategory(
+            id = PET_ID,
+            groupId = HOUSE_ID,
+            name = "Pet",
+            parentId = null,
+            icon = CategoryIcon.PAW,
+            createdBy = BRUNO_IN_HOUSE,
+        ),
     )
 
     private fun group(
@@ -1773,7 +1881,15 @@ class CategoryMapCategoriesTest {
                 createdByMemberId,
                 ->
                 if (holdsWrites) writeGate.await()
-                saveGroupCategory(categoryId, groupId, name, parentId, icon, color, createdByMemberId)
+                saveGroupCategory(
+                    categoryId = categoryId,
+                    groupId = groupId,
+                    name = name,
+                    parentId = parentId,
+                    icon = icon,
+                    color = color,
+                    createdByMemberId = createdByMemberId,
+                )
             },
             customColorUseCases = createFakeCustomColorUseCases(),
             deleteGroupCategory = { categoryId ->

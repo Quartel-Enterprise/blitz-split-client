@@ -189,7 +189,7 @@ private fun ExpenseMetaLine(
         parts = listOfNotNull(
             stringResource(R.string.group_detail_queued).takeIf { expense.isPending },
             paidTextOrNull(
-                expense.payers,
+                payers = expense.payers,
                 isMe = { it.isMe },
                 nameOf = { it.name },
             ),

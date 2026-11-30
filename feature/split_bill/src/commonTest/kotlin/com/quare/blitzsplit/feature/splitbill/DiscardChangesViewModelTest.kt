@@ -997,7 +997,7 @@ class DiscardChangesViewModelTest {
     private val tripOverBill = tripExpenses.copy(isOverBill = true)
 
     private val newRoute = Route.SplitBill(
-        TRIP_ID,
+        groupId = TRIP_ID,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = false,
@@ -1010,7 +1010,11 @@ class DiscardChangesViewModelTest {
 
     private val duplicateRoute = newRoute.copy(duplicatesExpenseId = EXPENSE_ID)
 
-    private val billDetail = Route.BillDetail(TRIP_ID, EXPENSE_ID, focusCommentId = null)
+    private val billDetail = Route.BillDetail(
+        groupId = TRIP_ID,
+        expenseId = EXPENSE_ID,
+        focusCommentId = null,
+    )
 
     private val editUnderneath = listOf(Route.Groups, tripExpenses, billDetail)
 
@@ -1028,9 +1032,21 @@ class DiscardChangesViewModelTest {
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer(ANA, 31_200L)),
         shares = listOf(
-            ExpenseShare(ANA, 10_400L, weight = 1L),
-            ExpenseShare(PIERRE, 10_400L, weight = 1L),
-            ExpenseShare(BRUNO, 10_400L, weight = 1L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = BRUNO,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
         ),
         items = null,
         categoryId = null,
@@ -1041,14 +1057,34 @@ class DiscardChangesViewModelTest {
     )
 
     private val ana = member(ANA, "Ana")
-    private val pierre = member(PIERRE, "Pierre", isMe = true)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        isMe = true,
+    )
     private val bruno = member(BRUNO, "Bruno")
     private val carla = member(CARLA, "Carla")
     private val diego = member(DIEGO, "Diego")
 
-    private val trip = group(TRIP_ID, "Viagem Floripa", listOf(ana, pierre, bruno, carla))
+    private val trip = group(
+        id = TRIP_ID,
+        name = "Viagem Floripa",
+        members = listOf(ana, pierre, bruno, carla),
+    )
 
-    private val home = group(HOME_ID, "Apê 302", listOf(member(PIERRE_HOME, "Pierre", isMe = true), carla))
+    private val home =
+        group(
+            id = HOME_ID,
+            name = "Apê 302",
+            members = listOf(
+                member(
+                    id = PIERRE_HOME,
+                    name = "Pierre",
+                    isMe = true,
+                ),
+                carla,
+            ),
+        )
 
     private fun group(
         id: String,

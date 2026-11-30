@@ -41,7 +41,12 @@ class ContactHistoryTest {
         val money = mapOf("floripa" to moneyOf(listOf(dinner)))
 
         // When
-        val history = ContactHistory.of(carlaIn("floripa"), groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carlaIn("floripa"),
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         assertEquals(
@@ -76,7 +81,12 @@ class ContactHistoryTest {
         val money = mapOf("floripa" to moneyOf(listOf(market)))
 
         // When
-        val history = ContactHistory.of(carlaIn("floripa"), groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carlaIn("floripa"),
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         val bill = assertIs<ContactHistoryItem.Bill>(history.single())
@@ -95,7 +105,12 @@ class ContactHistoryTest {
         val money = mapOf("floripa" to moneyOf(listOf(dinner)))
 
         // When
-        val history = ContactHistory.of(carlaIn("floripa"), groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carlaIn("floripa"),
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         val item = assertIs<ContactHistoryItem.Bill>(history.single())
@@ -107,10 +122,27 @@ class ContactHistoryTest {
     @Test
     fun `GIVEN a bill only between Carla and Bruno WHEN reading her history THEN it is not there`() {
         // Given
-        val money = mapOf("floripa" to moneyOf(listOf(owes("floripa", "carla-floripa", "bruno-floripa", 5_000L))))
+        val money = mapOf(
+            "floripa" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "floripa",
+                            fromMemberId = "carla-floripa",
+                            toMemberId = "bruno-floripa",
+                            amountMinor = 5_000L,
+                        ),
+                    ),
+                ),
+        )
 
         // When
-        val history = ContactHistory.of(carlaIn("floripa"), groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carlaIn("floripa"),
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         assertTrue(history.isEmpty())
@@ -128,7 +160,12 @@ class ContactHistoryTest {
         val money = mapOf("floripa" to moneyOf(listOf(pizza)))
 
         // When
-        val history = ContactHistory.of(carlaIn("floripa"), groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carlaIn("floripa"),
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         assertEquals(emptyList(), history)
@@ -150,7 +187,12 @@ class ContactHistoryTest {
         val money = mapOf("floripa" to moneyOf(listOf(groceries)))
 
         // When
-        val history = ContactHistory.of(carlaIn("floripa"), groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carlaIn("floripa"),
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         val item = assertIs<ContactHistoryItem.Bill>(history.single())
@@ -168,10 +210,10 @@ class ContactHistoryTest {
             "floripa" to moneyOf(
                 settlements = listOf(
                     payment(
-                        "floripa",
-                        "carla-floripa",
-                        meId("floripa"),
-                        5_000L,
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 5_000L,
                         id = "pay-1",
                         paidAt = 700L,
                         method = SettlementMethod.CASH,
@@ -181,7 +223,12 @@ class ContactHistoryTest {
         )
 
         // When
-        val history = ContactHistory.of(carlaIn("floripa"), groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carlaIn("floripa"),
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         assertEquals(
@@ -204,11 +251,26 @@ class ContactHistoryTest {
     fun `GIVEN you paid Carla WHEN reading her history THEN shows the payment as yours`() {
         // Given
         val money = mapOf(
-            "floripa" to moneyOf(settlements = listOf(payment("floripa", meId("floripa"), "carla-floripa", 2_000L))),
+            "floripa" to
+                moneyOf(
+                    settlements = listOf(
+                        payment(
+                            groupId = "floripa",
+                            fromMemberId = meId("floripa"),
+                            toMemberId = "carla-floripa",
+                            amountMinor = 2_000L,
+                        ),
+                    ),
+                ),
         )
 
         // When
-        val history = ContactHistory.of(carlaIn("floripa"), groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carlaIn("floripa"),
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         val item = assertIs<ContactHistoryItem.Payment>(history.single())
@@ -220,11 +282,26 @@ class ContactHistoryTest {
     fun `GIVEN Carla paid Bruno WHEN reading her history THEN the payment is not there`() {
         // Given
         val money = mapOf(
-            "floripa" to moneyOf(settlements = listOf(payment("floripa", "carla-floripa", "bruno-floripa", 2_000L))),
+            "floripa" to
+                moneyOf(
+                    settlements = listOf(
+                        payment(
+                            groupId = "floripa",
+                            fromMemberId = "carla-floripa",
+                            toMemberId = "bruno-floripa",
+                            amountMinor = 2_000L,
+                        ),
+                    ),
+                ),
         )
 
         // When
-        val history = ContactHistory.of(carlaIn("floripa"), groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carlaIn("floripa"),
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         assertTrue(history.isEmpty())
@@ -238,10 +315,14 @@ class ContactHistoryTest {
             name = "Carla",
             userId = "carla",
             groups = listOf(
-                contactGroup("floripa", "carla-floripa", groupName = "Viagem Floripa"),
                 contactGroup(
-                    "lisboa",
-                    "carla-lisboa",
+                    groupId = "floripa",
+                    memberId = "carla-floripa",
+                    groupName = "Viagem Floripa",
+                ),
+                contactGroup(
+                    groupId = "lisboa",
+                    memberId = "carla-lisboa",
                     groupName = "Lisboa",
                     currency = GroupCurrency.EUR,
                 ),
@@ -251,19 +332,19 @@ class ContactHistoryTest {
             "floripa" to moneyOf(
                 expenses = listOf(
                     owes(
-                        "floripa",
-                        "carla-floripa",
-                        meId("floripa"),
-                        1_000L,
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
                         id = "old",
                         spentAt = 100L,
                         updatedAt = 9L,
                     ),
                     owes(
-                        "floripa",
-                        "carla-floripa",
-                        meId("floripa"),
-                        1_000L,
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
                         id = "new",
                         spentAt = 300L,
                         updatedAt = 1L,
@@ -273,10 +354,10 @@ class ContactHistoryTest {
             "lisboa" to moneyOf(
                 settlements = listOf(
                     payment(
-                        "lisboa",
-                        "carla-lisboa",
-                        meId("lisboa"),
-                        500L,
+                        groupId = "lisboa",
+                        fromMemberId = "carla-lisboa",
+                        toMemberId = meId("lisboa"),
+                        amountMinor = 500L,
                         id = "paid",
                         paidAt = 200L,
                         updatedAt = 99L,
@@ -287,7 +368,12 @@ class ContactHistoryTest {
         )
 
         // When
-        val history = ContactHistory.of(carla, groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carla,
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         assertEquals(listOf("new", "paid", "old"), history.map { it.id })
@@ -304,10 +390,27 @@ class ContactHistoryTest {
             userId = "carla",
             groups = listOf(contactGroup("gone", "carla-gone")),
         )
-        val money = mapOf("gone" to moneyOf(listOf(owes("gone", "carla-gone", meId("gone"), 1_000L))))
+        val money = mapOf(
+            "gone" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "gone",
+                            fromMemberId = "carla-gone",
+                            toMemberId = meId("gone"),
+                            amountMinor = 1_000L,
+                        ),
+                    ),
+                ),
+        )
 
         // When
-        val history = ContactHistory.of(carla, groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carla,
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         assertTrue(history.isEmpty())
@@ -321,10 +424,14 @@ class ContactHistoryTest {
             name = "Carla",
             userId = "carla",
             groups = listOf(
-                contactGroup("floripa", "carla-floripa", groupName = "Viagem Floripa"),
                 contactGroup(
-                    "floripa",
-                    "carla-floripa",
+                    groupId = "floripa",
+                    memberId = "carla-floripa",
+                    groupName = "Viagem Floripa",
+                ),
+                contactGroup(
+                    groupId = "floripa",
+                    memberId = "carla-floripa",
                     groupName = "Viagem Floripa",
                     currency = GroupCurrency.USD,
                 ),
@@ -334,18 +441,18 @@ class ContactHistoryTest {
             "floripa" to moneyOf(
                 expenses = listOf(
                     owes(
-                        "floripa",
-                        "carla-floripa",
-                        meId("floripa"),
-                        1_000L,
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
                         id = "reais",
                         spentAt = 100L,
                     ),
                     owes(
-                        "floripa",
-                        "carla-floripa",
-                        meId("floripa"),
-                        500L,
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 500L,
                         id = "dollars",
                         spentAt = 200L,
                         currency = GroupCurrency.USD,
@@ -353,10 +460,10 @@ class ContactHistoryTest {
                 ),
                 settlements = listOf(
                     payment(
-                        "floripa",
-                        "carla-floripa",
-                        meId("floripa"),
-                        500L,
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 500L,
                         id = "paid",
                         paidAt = 300L,
                         currency = GroupCurrency.USD,
@@ -366,7 +473,12 @@ class ContactHistoryTest {
         )
 
         // When
-        val history = ContactHistory.of(carla, groups, money, CategoryTree.appOnly)
+        val history = ContactHistory.of(
+            contact = carla,
+            groups = groups,
+            money = money,
+            categories = CategoryTree.appOnly,
+        )
 
         // Then
         assertEquals(listOf("paid", "dollars", "reais"), history.map { it.id })
@@ -375,16 +487,32 @@ class ContactHistoryTest {
 
     private val groups = listOf(
         group(
-            "floripa",
-            me("floripa"),
-            member("carla-floripa", "Carla", userId = "carla"),
-            member("bruno-floripa", "Bruno", userId = "bruno"),
+            id = "floripa",
+            members = arrayOf(
+                me("floripa"),
+                member(
+                    id = "carla-floripa",
+                    name = "Carla",
+                    userId = "carla",
+                ),
+                member(
+                    id = "bruno-floripa",
+                    name = "Bruno",
+                    userId = "bruno",
+                ),
+            ),
             name = "Viagem Floripa",
         ),
         group(
-            "lisboa",
-            me("lisboa"),
-            member("carla-lisboa", "Carla", userId = "carla"),
+            id = "lisboa",
+            members = arrayOf(
+                me("lisboa"),
+                member(
+                    id = "carla-lisboa",
+                    name = "Carla",
+                    userId = "carla",
+                ),
+            ),
             name = "Lisboa",
             currency = GroupCurrency.EUR,
         ),
@@ -394,6 +522,12 @@ class ContactHistoryTest {
         key = "user:carla",
         name = "Carla",
         userId = "carla",
-        groups = listOf(contactGroup(groupId, "carla-$groupId", groupName = "Viagem Floripa")),
+        groups = listOf(
+            contactGroup(
+                groupId = groupId,
+                memberId = "carla-$groupId",
+                groupName = "Viagem Floripa",
+            ),
+        ),
     )
 }

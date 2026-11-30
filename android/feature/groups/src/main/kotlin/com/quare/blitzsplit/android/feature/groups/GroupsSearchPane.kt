@@ -394,7 +394,7 @@ private fun SearchBillRow(
 ) {
     val money = rememberMoneyFormatter(hit.currency)
     val paidBy = paidTextOrNull(
-        hit.payers,
+        payers = hit.payers,
         isMe = { it.isMe },
         nameOf = { it.name },
     )

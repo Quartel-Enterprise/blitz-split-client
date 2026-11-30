@@ -227,9 +227,9 @@ class RouteScreenViewTest {
 
         // Then
         assertEquals(
-            names.size,
-            names.toSet().size,
-            "Screen names repeated: ${names.groupBy { it }.filter { it.value.size > 1 }.keys}",
+            expected = names.size,
+            actual = names.toSet().size,
+            message = "Screen names repeated: ${names.groupBy { it }.filter { it.value.size > 1 }.keys}",
         )
     }
 }

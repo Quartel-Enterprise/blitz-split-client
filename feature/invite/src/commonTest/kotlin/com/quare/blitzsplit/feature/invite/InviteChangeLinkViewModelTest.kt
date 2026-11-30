@@ -612,9 +612,9 @@ class InviteChangeLinkViewModelTest {
         }
 
     private val pierre = GroupMember(
-        "member-1",
-        "Pierre",
-        AvatarColor.BLUE,
+        id = "member-1",
+        name = "Pierre",
+        avatarColor = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
         userId = null,
@@ -622,9 +622,9 @@ class InviteChangeLinkViewModelTest {
         photoUrl = null,
     )
     private val ana = GroupMember(
-        "member-2",
-        "Ana",
-        AvatarColor.PEACH,
+        id = "member-2",
+        name = "Ana",
+        avatarColor = AvatarColor.PEACH,
         isMe = false,
         hasJoined = true,
         userId = null,
@@ -683,7 +683,7 @@ class InviteChangeLinkViewModelTest {
             } else {
                 it.navigate(
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,

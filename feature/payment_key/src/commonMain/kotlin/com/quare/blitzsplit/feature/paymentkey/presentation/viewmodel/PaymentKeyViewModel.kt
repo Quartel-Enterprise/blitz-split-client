@@ -232,7 +232,12 @@ class PaymentKeyViewModel(
         if (type.method != route.method || type == uiState.value.type) return
         trackEvent("payment_key_type_selected", mapOf("type" to type))
         hasChosenType = true
-        drafts[uiState.value.type] = Draft(uiState.value.input, isErrorRevealed, keyId)
+        drafts[uiState.value.type] =
+            Draft(
+                input = uiState.value.input,
+                isErrorRevealed = isErrorRevealed,
+                keyId = keyId,
+            )
         val target = keyIdFor(type)
         // Why: a draft left for another key (a held key deleted or synced in since) never comes back onto this one.
         val draft = drafts[type]?.takeIf { it.keyId == target }
@@ -272,18 +277,36 @@ class PaymentKeyViewModel(
         val detected = detectPaymentKeyType(route.method, raw)
             ?.takeIf {
                 (isPaste || state.type != PaymentKeyType.RANDOM) && it != state.type && validatePaymentKey(
-                    state.type,
-                    raw,
-                    otherKeys,
+                    type = state.type,
+                    input = raw,
+                    otherKeys = otherKeys,
                 ) !is PaymentKeyValidation.Valid
             }
         val type = detected ?: state.type
         if (raw.isNotBlank()) hasChosenType = true
         val input =
-            formatPaymentKeyInput(type, toInputAfterErase(state.input, raw, type, isSwitched = detected != null))
+            formatPaymentKeyInput(
+                type,
+                toInputAfterErase(
+                    previous = state.input,
+                    raw = raw,
+                    type = type,
+                    isSwitched =
+                        detected != null,
+                ),
+            )
         // Why: what was typed moved to the type detected, while a paste replaced the field, so what it held stays.
         if (detected != null) {
-            if (isPaste) drafts[state.type] = Draft(state.input, isErrorRevealed, keyId) else drafts.remove(state.type)
+            if (isPaste) {
+                drafts[state.type] =
+                    Draft(
+                        input = state.input,
+                        isErrorRevealed = isErrorRevealed,
+                        keyId = keyId,
+                    )
+            } else {
+                drafts.remove(state.type)
+            }
             isErrorRevealed = false
         }
         if (isPaste || input.isComplete) isErrorRevealed = true
@@ -295,7 +318,11 @@ class PaymentKeyViewModel(
                 // Why: the note names what the key is, so only a key valid as that type earns it.
                 hasSwitchedNetwork = if (detected != null) {
                     route.method == PaymentMethod.BITCOIN &&
-                        validatePaymentKey(type, raw, otherKeys) is PaymentKeyValidation.Valid
+                        validatePaymentKey(
+                            type = type,
+                            input = raw,
+                            otherKeys = otherKeys,
+                        ) is PaymentKeyValidation.Valid
                 } else {
                     it.hasSwitchedNetwork
                 },
@@ -342,7 +369,13 @@ class PaymentKeyViewModel(
         val state = uiState.value
         val validation = state.input
             .takeIf(String::isNotBlank)
-            ?.let { input -> validatePaymentKey(state.type, input, otherKeys) }
+            ?.let { input ->
+                validatePaymentKey(
+                    type = state.type,
+                    input = input,
+                    otherKeys = otherKeys,
+                )
+            }
         val valid = validation as? PaymentKeyValidation.Valid
         val error = (validation as? PaymentKeyValidation.Invalid)?.error
         validValue = valid?.value

@@ -29,11 +29,32 @@ class ContactBookTest {
     @Test
     fun `GIVEN a bill you paid all on Carla WHEN listing the contacts THEN Carla owes you that much`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
-        val money = mapOf("floripa" to moneyOf(listOf(owes("floripa", "carla-floripa", meId("floripa"), 9_840L))))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
+        val money = mapOf(
+            "floripa" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "floripa",
+                            fromMemberId = "carla-floripa",
+                            toMemberId = meId("floripa"),
+                            amountMinor = 9_840L,
+                        ),
+                    ),
+                ),
+        )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         val contact = contacts.single()
@@ -47,11 +68,32 @@ class ContactBookTest {
     @Test
     fun `GIVEN a bill Carla paid all on you WHEN listing the contacts THEN you owe Carla that much`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
-        val money = mapOf("floripa" to moneyOf(listOf(owes("floripa", meId("floripa"), "carla-floripa", 9_800L))))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
+        val money = mapOf(
+            "floripa" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "floripa",
+                            fromMemberId = meId("floripa"),
+                            toMemberId = "carla-floripa",
+                            amountMinor = 9_800L,
+                        ),
+                    ),
+                ),
+        )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         assertEquals(-9_800L, contacts.single().net.amountMinor)
@@ -64,7 +106,7 @@ class ContactBookTest {
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = emptyList(),
         )
@@ -76,11 +118,16 @@ class ContactBookTest {
     @Test
     fun `GIVEN a group you are not a member of WHEN listing the contacts THEN nobody of it is listed`() {
         // Given
-        val groups = listOf(group("other", carla("other"), bruno("other")))
+        val groups = listOf(
+            group(
+                id = "other",
+                members = arrayOf(carla("other"), bruno("other")),
+            ),
+        )
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = emptyList(),
         )
@@ -93,18 +140,61 @@ class ContactBookTest {
     fun `GIVEN Carla owes you in one group and you owe her in another WHEN listing THEN shows her once with the net`() {
         // Given
         val groups = listOf(
-            group("floripa", me("floripa"), carla("floripa")),
-            group("ape", me("ape"), carla("ape")),
-            group("churrasco", me("churrasco"), carla("churrasco")),
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+            group(
+                id = "ape",
+                members = arrayOf(me("ape"), carla("ape")),
+            ),
+            group(
+                id = "churrasco",
+                members = arrayOf(me("churrasco"), carla("churrasco")),
+            ),
         )
         val money = mapOf(
-            "floripa" to moneyOf(listOf(owes("floripa", "carla-floripa", meId("floripa"), 9_840L))),
-            "ape" to moneyOf(listOf(owes("ape", meId("ape"), "carla-ape", 9_800L))),
-            "churrasco" to moneyOf(listOf(owes("churrasco", "carla-churrasco", meId("churrasco"), 3_250L))),
+            "floripa" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "floripa",
+                            fromMemberId = "carla-floripa",
+                            toMemberId = meId("floripa"),
+                            amountMinor = 9_840L,
+                        ),
+                    ),
+                ),
+            "ape" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "ape",
+                            fromMemberId = meId("ape"),
+                            toMemberId = "carla-ape",
+                            amountMinor = 9_800L,
+                        ),
+                    ),
+                ),
+            "churrasco" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "churrasco",
+                            fromMemberId = "carla-churrasco",
+                            toMemberId = meId("churrasco"),
+                            amountMinor = 3_250L,
+                        ),
+                    ),
+                ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         val contact = contacts.single()
@@ -116,16 +206,39 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla paid part of what she owes WHEN listing the contacts THEN counts what is still open`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                expenses = listOf(owes("floripa", "carla-floripa", meId("floripa"), 9_840L)),
-                settlements = listOf(payment("floripa", "carla-floripa", meId("floripa"), 4_000L)),
+                expenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 9_840L,
+                    ),
+                ),
+                settlements = listOf(
+                    payment(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 4_000L,
+                    ),
+                ),
             ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         assertEquals(5_840L, contacts.single().net.amountMinor)
@@ -134,11 +247,32 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla owes Bruno and not you WHEN listing the contacts THEN neither owes you anything`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa"), bruno("floripa")))
-        val money = mapOf("floripa" to moneyOf(listOf(owes("floripa", "carla-floripa", "bruno-floripa", 5_000L))))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa"), bruno("floripa")),
+            ),
+        )
+        val money = mapOf(
+            "floripa" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "floripa",
+                            fromMemberId = "carla-floripa",
+                            toMemberId = "bruno-floripa",
+                            amountMinor = 5_000L,
+                        ),
+                    ),
+                ),
+        )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         assertEquals(listOf(0L, 0L), contacts.map { it.net.amountMinor })
@@ -150,19 +284,21 @@ class ContactBookTest {
         // Given
         val groups = listOf(
             group(
-                "ape",
-                me("ape"),
-                member("m1", "bruno"),
-                member("m2", "Carla"),
-                member("m3", "Álvaro"),
-                member("m4", "ana"),
-                member("m5", "Éder"),
+                id = "ape",
+                members = arrayOf(
+                    me("ape"),
+                    member("m1", "bruno"),
+                    member("m2", "Carla"),
+                    member("m3", "Álvaro"),
+                    member("m4", "ana"),
+                    member("m5", "Éder"),
+                ),
             ),
         )
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = emptyList(),
         )
@@ -177,16 +313,46 @@ class ContactBookTest {
         val diegoHere = member("d1", "Diego")
         val diegoThere = member("d2", " diego ")
         val groups = listOf(
-            group("churrasco", me("churrasco"), diegoHere),
-            group("futebol", me("futebol"), diegoThere),
+            group(
+                id = "churrasco",
+                members = arrayOf(me("churrasco"), diegoHere),
+            ),
+            group(
+                id = "futebol",
+                members = arrayOf(me("futebol"), diegoThere),
+            ),
         )
         val money = mapOf(
-            "churrasco" to moneyOf(listOf(owes("churrasco", diegoHere.id, meId("churrasco"), 4_500L))),
-            "futebol" to moneyOf(listOf(owes("futebol", diegoThere.id, meId("futebol"), 1_000L))),
+            "churrasco" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "churrasco",
+                            fromMemberId = diegoHere.id,
+                            toMemberId = meId("churrasco"),
+                            amountMinor = 4_500L,
+                        ),
+                    ),
+                ),
+            "futebol" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "futebol",
+                            fromMemberId = diegoThere.id,
+                            toMemberId = meId("futebol"),
+                            amountMinor = 1_000L,
+                        ),
+                    ),
+                ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         val contact = contacts.single()
@@ -202,13 +368,19 @@ class ContactBookTest {
     fun `GIVEN a guest name written with and without accents WHEN listing THEN counts them as Saldos does`() {
         // Given
         val groups = listOf(
-            group("churrasco", me("churrasco"), member("j1", "José")),
-            group("futebol", me("futebol"), member("j2", "Jose")),
+            group(
+                id = "churrasco",
+                members = arrayOf(me("churrasco"), member("j1", "José")),
+            ),
+            group(
+                id = "futebol",
+                members = arrayOf(me("futebol"), member("j2", "Jose")),
+            ),
         )
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = emptyList(),
         )
@@ -220,19 +392,53 @@ class ContactBookTest {
     @Test
     fun `GIVEN Ana joined in one group and is a guest name in another WHEN listing THEN they are two people`() {
         // Given
-        val anaAccount = member("a1", "Ana", userId = "ana")
+        val anaAccount = member(
+            id = "a1",
+            name = "Ana",
+            userId = "ana",
+        )
         val anaGuest = member("a2", "Ana")
         val groups = listOf(
-            group("floripa", me("floripa"), anaAccount),
-            group("ape", me("ape"), anaGuest),
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), anaAccount),
+            ),
+            group(
+                id = "ape",
+                members = arrayOf(me("ape"), anaGuest),
+            ),
         )
         val money = mapOf(
-            "floripa" to moneyOf(listOf(owes("floripa", anaAccount.id, meId("floripa"), 2_000L))),
-            "ape" to moneyOf(listOf(owes("ape", anaGuest.id, meId("ape"), 1_000L))),
+            "floripa" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "floripa",
+                            fromMemberId = anaAccount.id,
+                            toMemberId = meId("floripa"),
+                            amountMinor = 2_000L,
+                        ),
+                    ),
+                ),
+            "ape" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "ape",
+                            fromMemberId = anaGuest.id,
+                            toMemberId = meId("ape"),
+                            amountMinor = 1_000L,
+                        ),
+                    ),
+                ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         val account = contacts.single { it.key == "user:ana" }
@@ -249,30 +455,34 @@ class ContactBookTest {
         // Given
         val groups = listOf(
             group(
-                "ape",
-                me("ape"),
-                member(
-                    "carla-ape",
-                    "Carlinha",
-                    userId = "carla",
-                    color = AvatarColor.SAND,
+                id = "ape",
+                members = arrayOf(
+                    me("ape"),
+                    member(
+                        id = "carla-ape",
+                        name = "Carlinha",
+                        userId = "carla",
+                        color = AvatarColor.SAND,
+                    ),
                 ),
             ),
             group(
-                "floripa",
-                me("floripa"),
-                member(
-                    "carla-floripa",
-                    "Carla",
-                    userId = "carla",
-                    color = AvatarColor.PEACH,
+                id = "floripa",
+                members = arrayOf(
+                    me("floripa"),
+                    member(
+                        id = "carla-floripa",
+                        name = "Carla",
+                        userId = "carla",
+                        color = AvatarColor.PEACH,
+                    ),
                 ),
             ),
         )
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = emptyList(),
         )
@@ -290,18 +500,27 @@ class ContactBookTest {
         val picked = ProfilePhoto.Pending(byteArrayOf(1, 2, 3))
         val groups = listOf(
             group(
-                "ape",
-                me("ape"),
-                member("diego-ape", "Diego"),
+                id = "ape",
+                members = arrayOf(
+                    me("ape"),
+                    member("diego-ape", "Diego"),
+                ),
                 photo = ProfilePhoto.Remote("https://example.com/ape.jpg"),
             ),
-            group("floripa", me("floripa"), member("diego-floripa", "Diego")),
-            group("praia", me("praia"), member("diego-praia", "Diego"), photo = picked),
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), member("diego-floripa", "Diego")),
+            ),
+            group(
+                id = "praia",
+                members = arrayOf(me("praia"), member("diego-praia", "Diego")),
+                photo = picked,
+            ),
         )
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = emptyList(),
         )
@@ -316,12 +535,18 @@ class ContactBookTest {
     @Test
     fun `GIVEN a guest with invite codes WHEN listing THEN the group in common carries the personal link codes`() {
         // Given
-        val diego = member("diego-ape", "Diego", inviteCode = "dg1234")
+        val diego = member(
+            id = "diego-ape",
+            name = "Diego",
+            inviteCode = "dg1234",
+        )
         val groups = listOf(
             group(
-                "ape",
-                me("ape", inviteCode = "me1234"),
-                diego,
+                id = "ape",
+                members = arrayOf(
+                    me("ape", inviteCode = "me1234"),
+                    diego,
+                ),
                 name = "Apê 302",
                 currency = GroupCurrency.EUR,
                 inviteCode = "Code1234",
@@ -329,10 +554,27 @@ class ContactBookTest {
             ),
         )
         val money =
-            mapOf("ape" to moneyOf(listOf(owes("ape", diego.id, meId("ape"), 1_500L, currency = GroupCurrency.EUR))))
+            mapOf(
+                "ape" to
+                    moneyOf(
+                        listOf(
+                            owes(
+                                groupId = "ape",
+                                fromMemberId = diego.id,
+                                toMemberId = meId("ape"),
+                                amountMinor = 1_500L,
+                                currency = GroupCurrency.EUR,
+                            ),
+                        ),
+                    ),
+            )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         assertEquals(
@@ -358,19 +600,63 @@ class ContactBookTest {
     fun `GIVEN Carla in groups of two currencies WHEN listing THEN keeps a net per currency never added up`() {
         // Given
         val groups = listOf(
-            group("lisboa", me("lisboa"), carla("lisboa"), currency = GroupCurrency.EUR),
-            group("floripa", me("floripa"), carla("floripa")),
-            group("ape", me("ape"), carla("ape")),
+            group(
+                id = "lisboa",
+                members = arrayOf(me("lisboa"), carla("lisboa")),
+                currency = GroupCurrency.EUR,
+            ),
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+            group(
+                id = "ape",
+                members = arrayOf(me("ape"), carla("ape")),
+            ),
         )
         val money = mapOf(
             "lisboa" to
-                moneyOf(listOf(owes("lisboa", "carla-lisboa", meId("lisboa"), 700L, currency = GroupCurrency.EUR))),
-            "floripa" to moneyOf(listOf(owes("floripa", "carla-floripa", meId("floripa"), 2_000L))),
-            "ape" to moneyOf(listOf(owes("ape", meId("ape"), "carla-ape", 500L))),
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "lisboa",
+                            fromMemberId = "carla-lisboa",
+                            toMemberId = meId("lisboa"),
+                            amountMinor = 700L,
+                            currency = GroupCurrency.EUR,
+                        ),
+                    ),
+                ),
+            "floripa" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "floripa",
+                            fromMemberId = "carla-floripa",
+                            toMemberId = meId("floripa"),
+                            amountMinor = 2_000L,
+                        ),
+                    ),
+                ),
+            "ape" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "ape",
+                            fromMemberId = meId("ape"),
+                            toMemberId = "carla-ape",
+                            amountMinor = 500L,
+                        ),
+                    ),
+                ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         assertEquals(
@@ -383,14 +669,25 @@ class ContactBookTest {
     fun `GIVEN Carla in more groups of the second currency WHEN listing THEN that currency comes first`() {
         // Given
         val groups = listOf(
-            group("floripa", me("floripa"), carla("floripa")),
-            group("lisboa", me("lisboa"), carla("lisboa"), currency = GroupCurrency.EUR),
-            group("porto", me("porto"), carla("porto"), currency = GroupCurrency.EUR),
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+            group(
+                id = "lisboa",
+                members = arrayOf(me("lisboa"), carla("lisboa")),
+                currency = GroupCurrency.EUR,
+            ),
+            group(
+                id = "porto",
+                members = arrayOf(me("porto"), carla("porto")),
+                currency = GroupCurrency.EUR,
+            ),
         )
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = emptyList(),
         )
@@ -403,13 +700,20 @@ class ContactBookTest {
     fun `GIVEN Carla in one group of each of two currencies WHEN listing THEN orders them by currency code`() {
         // Given
         val groups = listOf(
-            group("lisboa", me("lisboa"), carla("lisboa"), currency = GroupCurrency.EUR),
-            group("floripa", me("floripa"), carla("floripa")),
+            group(
+                id = "lisboa",
+                members = arrayOf(me("lisboa"), carla("lisboa")),
+                currency = GroupCurrency.EUR,
+            ),
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
         )
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = emptyList(),
         )
@@ -422,15 +726,35 @@ class ContactBookTest {
     fun `GIVEN a debt with someone no longer in the group WHEN listing THEN that group does not list them`() {
         // Given
         val groups = listOf(
-            group("floripa", me("floripa"), carla("floripa")),
-            group("ape", me("ape"), bruno("ape")),
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+            group(
+                id = "ape",
+                members = arrayOf(me("ape"), bruno("ape")),
+            ),
         )
         val money = mapOf(
-            "floripa" to moneyOf(listOf(owes("floripa", "bruno-floripa", meId("floripa"), 3_000L))),
+            "floripa" to
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "floripa",
+                            fromMemberId = "bruno-floripa",
+                            toMemberId = meId("floripa"),
+                            amountMinor = 3_000L,
+                        ),
+                    ),
+                ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden = emptyList())
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = emptyList(),
+        )
 
         // Then
         val bruno = contacts.single { it.key == "user:bruno" }
@@ -442,23 +766,48 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla hidden and settled with no bill since WHEN listing THEN she is listed as hidden`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                expenses = listOf(owes("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 100L)),
-                settlements = listOf(payment("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 150L)),
+                expenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 5_000L,
+                        updatedAt = 100L,
+                    ),
+                ),
+                settlements = listOf(
+                    payment(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 5_000L,
+                        updatedAt = 150L,
+                    ),
+                ),
             ),
         )
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 200L,
             ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden)
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = hidden,
+        )
 
         // Then
         val contact = contacts.single()
@@ -469,10 +818,15 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla hidden with no bill ever WHEN listing THEN she is listed as hidden`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 200L,
             ),
@@ -480,7 +834,7 @@ class ContactBookTest {
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = hidden,
         )
@@ -492,10 +846,15 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla shown again after being hidden WHEN listing THEN she is not hidden`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = false,
                 hiddenAt = 200L,
             ),
@@ -503,7 +862,7 @@ class ContactBookTest {
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = hidden,
         )
@@ -515,10 +874,15 @@ class ContactBookTest {
     @Test
     fun `GIVEN someone else hidden WHEN listing THEN Carla is not hidden`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
         val hidden = listOf(
             HiddenContact(
-                "user:bruno",
+                personKey = "user:bruno",
                 isHidden = true,
                 hiddenAt = 200L,
             ),
@@ -526,7 +890,7 @@ class ContactBookTest {
 
         // When
         val contacts = ContactBook.of(
-            groups,
+            groups = groups,
             money = emptyMap(),
             hidden = hidden,
         )
@@ -538,22 +902,39 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla hidden whose balance is open again WHEN listing THEN she comes back by herself`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                listOf(owes("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 100L)),
+                listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 5_000L,
+                        updatedAt = 100L,
+                    ),
+                ),
             ),
         )
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 200L,
             ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden)
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = hidden,
+        )
 
         // Then
         assertFalse(contacts.single().isHidden)
@@ -563,23 +944,44 @@ class ContactBookTest {
     fun `GIVEN Carla hidden and open only in another currency WHEN listing THEN she comes back by herself`() {
         // Given
         val groups = listOf(
-            group("floripa", me("floripa"), carla("floripa")),
-            group("lisboa", me("lisboa"), carla("lisboa"), currency = GroupCurrency.EUR),
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+            group(
+                id = "lisboa",
+                members = arrayOf(me("lisboa"), carla("lisboa")),
+                currency = GroupCurrency.EUR,
+            ),
         )
         val money = mapOf(
             "lisboa" to
-                moneyOf(listOf(owes("lisboa", "carla-lisboa", meId("lisboa"), 700L, currency = GroupCurrency.EUR))),
+                moneyOf(
+                    listOf(
+                        owes(
+                            groupId = "lisboa",
+                            fromMemberId = "carla-lisboa",
+                            toMemberId = meId("lisboa"),
+                            amountMinor = 700L,
+                            currency = GroupCurrency.EUR,
+                        ),
+                    ),
+                ),
         )
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 200L,
             ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden)
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = hidden,
+        )
 
         // Then
         assertFalse(contacts.single().isHidden)
@@ -588,23 +990,48 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla hidden and a bill with her saved since and settled WHEN listing THEN she comes back by herself`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                expenses = listOf(owes("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 300L)),
-                settlements = listOf(payment("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 310L)),
+                expenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 5_000L,
+                        updatedAt = 300L,
+                    ),
+                ),
+                settlements = listOf(
+                    payment(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 5_000L,
+                        updatedAt = 310L,
+                    ),
+                ),
             ),
         )
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 200L,
             ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden)
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = hidden,
+        )
 
         // Then
         val contact = contacts.single()
@@ -615,7 +1042,12 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla hidden and a bill Bruno paid for both of you saved since WHEN listing THEN she comes back`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa"), bruno("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa"), bruno("floripa")),
+            ),
+        )
         val sharedByBoth = bill(
             id = "pizza",
             groupId = "floripa",
@@ -626,14 +1058,18 @@ class ContactBookTest {
         val money = mapOf("floripa" to moneyOf(listOf(sharedByBoth)))
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 200L,
             ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden)
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = hidden,
+        )
 
         // Then
         val carla = contacts.single { it.key == "user:carla" }
@@ -644,22 +1080,39 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla hidden and a bill saved since only between her and Bruno WHEN listing THEN she stays hidden`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa"), bruno("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa"), bruno("floripa")),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                expenses = listOf(owes("floripa", "carla-floripa", "bruno-floripa", 5_000L, updatedAt = 300L)),
+                expenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = "bruno-floripa",
+                        amountMinor = 5_000L,
+                        updatedAt = 300L,
+                    ),
+                ),
             ),
         )
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 200L,
             ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden)
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = hidden,
+        )
 
         // Then
         assertTrue(contacts.single { it.key == "user:carla" }.isHidden)
@@ -668,29 +1121,62 @@ class ContactBookTest {
     @Test
     fun `GIVEN Carla hidden at the very moment a settled bill with her was saved WHEN listing THEN she stays hidden`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla("floripa")))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla("floripa")),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                expenses = listOf(owes("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 200L)),
-                settlements = listOf(payment("floripa", "carla-floripa", meId("floripa"), 5_000L, updatedAt = 150L)),
+                expenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 5_000L,
+                        updatedAt = 200L,
+                    ),
+                ),
+                settlements = listOf(
+                    payment(
+                        groupId = "floripa",
+                        fromMemberId = "carla-floripa",
+                        toMemberId = meId("floripa"),
+                        amountMinor = 5_000L,
+                        updatedAt = 150L,
+                    ),
+                ),
             ),
         )
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 200L,
             ),
         )
 
         // When
-        val contacts = ContactBook.of(groups, money, hidden)
+        val contacts = ContactBook.of(
+            groups = groups,
+            money = money,
+            hidden = hidden,
+        )
 
         // Then
         assertTrue(contacts.single().isHidden)
     }
 
-    private fun carla(groupId: String): GroupMember = member("carla-$groupId", "Carla", userId = "carla")
+    private fun carla(groupId: String): GroupMember = member(
+        id = "carla-$groupId",
+        name = "Carla",
+        userId = "carla",
+    )
 
-    private fun bruno(groupId: String): GroupMember = member("bruno-$groupId", "Bruno", userId = "bruno")
+    private fun bruno(groupId: String): GroupMember = member(
+        id = "bruno-$groupId",
+        name = "Bruno",
+        userId = "bruno",
+    )
 }

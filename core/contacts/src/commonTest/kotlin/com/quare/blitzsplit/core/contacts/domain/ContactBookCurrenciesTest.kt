@@ -17,21 +17,36 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class ContactBookCurrenciesTest {
-    private val carla = member("carla-floripa", "Carla", userId = "carla")
+    private val carla = member(
+        id = "carla-floripa",
+        name = "Carla",
+        userId = "carla",
+    )
 
     @Test
     fun `GIVEN one group with reais and dollar bills WHEN listing the contacts THEN Carla has a net per currency`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
                 listOf(
-                    owes("floripa", carla.id, meId("floripa"), 1_000L, id = "b1"),
                     owes(
-                        "floripa",
-                        carla.id,
-                        meId("floripa"),
-                        500L,
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
+                        id = "b1",
+                    ),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 500L,
                         id = "b2",
                         currency = GroupCurrency.USD,
                     ),
@@ -40,7 +55,12 @@ class ContactBookCurrenciesTest {
         )
 
         // When
-        val contact = ContactBook.of(groups, money, hidden = emptyList()).single()
+        val contact = ContactBook
+            .of(
+                groups = groups,
+                money = money,
+                hidden = emptyList(),
+            ).single()
 
         // Then
         assertEquals(
@@ -55,16 +75,27 @@ class ContactBookCurrenciesTest {
     @Test
     fun `GIVEN a debt in reais and a credit in dollars WHEN listing the contacts THEN never nets them`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
                 listOf(
-                    owes("floripa", carla.id, meId("floripa"), 1_000L, id = "b1"),
                     owes(
-                        "floripa",
-                        meId("floripa"),
-                        carla.id,
-                        1_000L,
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
+                        id = "b1",
+                    ),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = meId("floripa"),
+                        toMemberId = carla.id,
+                        amountMinor = 1_000L,
                         id = "b2",
                         currency = GroupCurrency.USD,
                     ),
@@ -73,7 +104,12 @@ class ContactBookCurrenciesTest {
         )
 
         // When
-        val contact = ContactBook.of(groups, money, hidden = emptyList()).single()
+        val contact = ContactBook
+            .of(
+                groups = groups,
+                money = money,
+                hidden = emptyList(),
+            ).single()
 
         // Then
         assertEquals(
@@ -86,23 +122,29 @@ class ContactBookCurrenciesTest {
     @Test
     fun `GIVEN bills all in other currencies WHEN listing the contacts THEN includes the group currency at zero`() {
         // Given
-        val groups = listOf(group("lisboa", me("lisboa"), carla, currency = GroupCurrency.EUR))
+        val groups = listOf(
+            group(
+                id = "lisboa",
+                members = arrayOf(me("lisboa"), carla),
+                currency = GroupCurrency.EUR,
+            ),
+        )
         val money = mapOf(
             "lisboa" to moneyOf(
                 listOf(
                     owes(
-                        "lisboa",
-                        carla.id,
-                        meId("lisboa"),
-                        1_000L,
+                        groupId = "lisboa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("lisboa"),
+                        amountMinor = 1_000L,
                         id = "b1",
                         currency = GroupCurrency.BRL,
                     ),
                     owes(
-                        "lisboa",
-                        carla.id,
-                        meId("lisboa"),
-                        300L,
+                        groupId = "lisboa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("lisboa"),
+                        amountMinor = 300L,
                         id = "b2",
                         currency = GroupCurrency.USD,
                     ),
@@ -111,7 +153,12 @@ class ContactBookCurrenciesTest {
         )
 
         // When
-        val contact = ContactBook.of(groups, money, hidden = emptyList()).single()
+        val contact = ContactBook
+            .of(
+                groups = groups,
+                money = money,
+                hidden = emptyList(),
+            ).single()
 
         // Then
         assertEquals(
@@ -128,18 +175,41 @@ class ContactBookCurrenciesTest {
     @Test
     fun `GIVEN a debt in reais WHEN Carla pays the same amount in euros THEN the debt in reais stays open`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
-                expenses = listOf(owes("floripa", carla.id, meId("floripa"), 1_000L)),
+                expenses = listOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
+                    ),
+                ),
                 settlements = listOf(
-                    payment("floripa", carla.id, meId("floripa"), 1_000L, currency = GroupCurrency.EUR),
+                    payment(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
+                        currency = GroupCurrency.EUR,
+                    ),
                 ),
             ),
         )
 
         // When
-        val contact = ContactBook.of(groups, money, hidden = emptyList()).single()
+        val contact = ContactBook
+            .of(
+                groups = groups,
+                money = money,
+                hidden = emptyList(),
+            ).single()
 
         // Then
         assertEquals(
@@ -151,27 +221,44 @@ class ContactBookCurrenciesTest {
     @Test
     fun `GIVEN debts each paid back in their currency WHEN listing the contacts THEN Carla is settled`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
                 expenses = listOf(
-                    owes("floripa", carla.id, meId("floripa"), 1_000L, id = "b1"),
                     owes(
-                        "floripa",
-                        carla.id,
-                        meId("floripa"),
-                        500L,
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
+                        id = "b1",
+                    ),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 500L,
                         id = "b2",
                         currency = GroupCurrency.USD,
                     ),
                 ),
                 settlements = listOf(
-                    payment("floripa", carla.id, meId("floripa"), 1_000L, id = "p1"),
                     payment(
-                        "floripa",
-                        carla.id,
-                        meId("floripa"),
-                        500L,
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
+                        id = "p1",
+                    ),
+                    payment(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 500L,
                         id = "p2",
                         currency = GroupCurrency.USD,
                     ),
@@ -180,7 +267,12 @@ class ContactBookCurrenciesTest {
         )
 
         // When
-        val contact = ContactBook.of(groups, money, hidden = emptyList()).single()
+        val contact = ContactBook
+            .of(
+                groups = groups,
+                money = money,
+                hidden = emptyList(),
+            ).single()
 
         // Then
         assertEquals(
@@ -193,33 +285,56 @@ class ContactBookCurrenciesTest {
     @Test
     fun `GIVEN reais settled but dollars open WHEN the contact was hidden THEN it comes back`() {
         // Given
-        val groups = listOf(group("floripa", me("floripa"), carla))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                members = arrayOf(me("floripa"), carla),
+            ),
+        )
         val money = mapOf(
             "floripa" to moneyOf(
                 expenses = listOf(
-                    owes("floripa", carla.id, meId("floripa"), 1_000L, id = "b1"),
                     owes(
-                        "floripa",
-                        carla.id,
-                        meId("floripa"),
-                        500L,
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
+                        id = "b1",
+                    ),
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 500L,
                         id = "b2",
                         currency = GroupCurrency.USD,
                     ),
                 ),
-                settlements = listOf(payment("floripa", carla.id, meId("floripa"), 1_000L)),
+                settlements = listOf(
+                    payment(
+                        groupId = "floripa",
+                        fromMemberId = carla.id,
+                        toMemberId = meId("floripa"),
+                        amountMinor = 1_000L,
+                    ),
+                ),
             ),
         )
         val hidden = listOf(
             HiddenContact(
-                "user:carla",
+                personKey = "user:carla",
                 isHidden = true,
                 hiddenAt = 10L,
             ),
         )
 
         // When
-        val contact = ContactBook.of(groups, money, hidden).single()
+        val contact = ContactBook
+            .of(
+                groups = groups,
+                money = money,
+                hidden = hidden,
+            ).single()
 
         // Then
         assertEquals(listOf(ContactNet(GroupCurrency.BRL, 0L), ContactNet(GroupCurrency.USD, 500L)), contact.nets)

@@ -24,7 +24,15 @@ internal class BrowserAvatarImageEncoder : AvatarImageEncoder {
     override suspend fun invoke(
         source: ByteArray,
         transform: CropTransform,
-    ): ByteArray = toJpeg(createCrop(source, transform, AVATAR_SIZE_PX, AVATAR_SIZE_PX), AVATAR_JPEG_QUALITY)
+    ): ByteArray = toJpeg(
+        createCrop(
+            source = source,
+            transform = transform,
+            width = AVATAR_SIZE_PX,
+            height = AVATAR_SIZE_PX,
+        ),
+        AVATAR_JPEG_QUALITY,
+    )
 }
 
 internal class BrowserBillCropEncoder : BillCropEncoder {
@@ -34,7 +42,12 @@ internal class BrowserBillCropEncoder : BillCropEncoder {
         width: Int,
         height: Int,
     ): BillImage {
-        val canvas = createCrop(source, transform, width, height)
+        val canvas = createCrop(
+            source = source,
+            transform = transform,
+            width = width,
+            height = height,
+        )
         return BillImage(
             jpeg = encodeUnderLimit { quality -> toJpeg(canvas, quality) },
             width = width,
@@ -43,6 +56,7 @@ internal class BrowserBillCropEncoder : BillCropEncoder {
     }
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 private suspend fun createCrop(
     source: ByteArray,
     transform: CropTransform,
@@ -106,6 +120,7 @@ private suspend fun decode(source: ByteArray): dynamic {
 }
 
 // Why: JPEG has no alpha, so transparent pixels land on white instead of black. Closes the bitmap.
+@Suppress("ktlint:quare:named-arguments-required")
 private fun createOnWhite(
     bitmap: dynamic,
     from: Area,
@@ -119,6 +134,7 @@ private fun createOnWhite(
 }
 
 // Why: JPEG has no alpha, so the canvas starts white.
+@Suppress("ktlint:quare:named-arguments-required")
 private fun createCanvas(
     width: Int,
     height: Int,
@@ -134,6 +150,7 @@ private fun createCanvas(
     return canvas
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 private suspend fun toJpeg(
     canvas: dynamic,
     quality: Int,

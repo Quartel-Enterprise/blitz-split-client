@@ -298,9 +298,9 @@ class PaymentKeyMapperImplTest {
         assertEquals(
             listOf(
                 PaymentKey(
-                    "pix-1",
-                    PaymentKeyType.PHONE,
-                    "+5511912345678",
+                    id = "pix-1",
+                    type = PaymentKeyType.PHONE,
+                    value = "+5511912345678",
                     isDefault = true,
                     addedAt = 7L,
                 ),
@@ -322,7 +322,7 @@ class PaymentKeyMapperImplTest {
 
         // When
         val row = mapper.toEntity(
-            key,
+            key = key,
             updatedAt = 42L,
             ownerUserId = "user-1",
         )
@@ -348,16 +348,16 @@ class PaymentKeyMapperImplTest {
     fun `GIVEN a key made before any account WHEN mapping to a row THEN the row has no owner`() {
         // Given
         val key = PaymentKey(
-            "pix-1",
-            PaymentKeyType.CPF,
-            "12345678909",
+            id = "pix-1",
+            type = PaymentKeyType.CPF,
+            value = "12345678909",
             isDefault = true,
             addedAt = 7L,
         )
 
         // When
         val row = mapper.toEntity(
-            key,
+            key = key,
             updatedAt = 42L,
             ownerUserId = null,
         )

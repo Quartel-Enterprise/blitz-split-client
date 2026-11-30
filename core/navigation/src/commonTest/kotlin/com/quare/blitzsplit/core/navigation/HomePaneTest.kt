@@ -19,7 +19,7 @@ class HomePaneTest {
         // When
         navigator.openBesideGroups(
             Route.GroupDetail(
-                "trip",
+                groupId = "trip",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -31,7 +31,7 @@ class HomePaneTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    "trip",
+                    groupId = "trip",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -47,9 +47,9 @@ class HomePaneTest {
         prepareScenario(
             Route.Groups,
             Route.GroupDetail(
-                "trip",
+                groupId = "trip",
                 joinedAs = null,
-                GroupTab.MEMBERS,
+                tab = GroupTab.MEMBERS,
                 isOverBill = false,
             ),
         )
@@ -57,7 +57,7 @@ class HomePaneTest {
         // When
         navigator.openBesideGroups(
             Route.GroupDetail(
-                "flat",
+                groupId = "flat",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -69,7 +69,7 @@ class HomePaneTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    "flat",
+                    groupId = "flat",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -87,7 +87,7 @@ class HomePaneTest {
         // When
         navigator.openBesideGroups(
             Route.GroupDetail(
-                "trip",
+                groupId = "trip",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -99,7 +99,7 @@ class HomePaneTest {
             listOf(
                 Route.Welcome,
                 Route.GroupDetail(
-                    "trip",
+                    groupId = "trip",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -113,14 +113,16 @@ class HomePaneTest {
     fun `GIVEN the Saldos of a group right above the groups WHEN reading the group beside them THEN is that group`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                GroupTab.BALANCES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.BALANCES,
+                    isOverBill = false,
+                ),
+                Route.GroupStats("trip"),
             ),
-            Route.GroupStats("trip"),
         )
 
         // When
@@ -160,7 +162,7 @@ class HomePaneTest {
         prepareScenario(
             Route.Groups,
             Route.GroupDetail(
-                "trip",
+                groupId = "trip",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -178,14 +180,16 @@ class HomePaneTest {
     fun `GIVEN the Estatisticas of the group beside the groups WHEN asking if only the pane is above THEN it is`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                tab = GroupTab.BALANCES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.BALANCES,
+                    isOverBill = false,
+                ),
+                Route.GroupStats("trip"),
             ),
-            Route.GroupStats("trip"),
         )
 
         // When
@@ -199,14 +203,20 @@ class HomePaneTest {
     fun `GIVEN a bill over the group beside the groups WHEN asking whether only the pane is above THEN it is not`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.BillDetail(
+                    groupId = "trip",
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
             ),
-            Route.BillDetail("trip", "dinner", focusCommentId = null),
         )
 
         // When
@@ -232,18 +242,20 @@ class HomePaneTest {
     fun `GIVEN a group stacked on the one beside the groups WHEN reading the pane THEN shows the last`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                "trip",
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
-            ),
-            Route.GroupDetail(
-                "flat",
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            stack = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = "trip",
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.GroupDetail(
+                    groupId = "flat",
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
             ),
         )
 

@@ -125,5 +125,11 @@ val syncModule = module {
 
 // Why: the watch apps add it after the shared modules, so each sync that went through keeps its time there.
 val lastSyncRecordingModule = module {
-    single<LastSyncRecorder> { DeviceSettingsLastSyncRecorder(get(), get(), get()) }
+    single<LastSyncRecorder> {
+        DeviceSettingsLastSyncRecorder(
+            updateLastSyncedAt = get(),
+            profileRepository = get(),
+            currentTimeMillis = get(),
+        )
+    }
 }

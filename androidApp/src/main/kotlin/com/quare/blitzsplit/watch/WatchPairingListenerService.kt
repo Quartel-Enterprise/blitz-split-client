@@ -30,6 +30,7 @@ class WatchPairingListenerService : WearableListenerService() {
     }
 
     // Why: runs off the main thread, one message at a time, so the approval may block it until the server answers.
+    @Suppress("ktlint:quare:named-arguments-required")
     override fun onMessageReceived(event: MessageEvent) {
         if (event.path != WatchLink.PAIR_PATH) return
         val code = event.data.decodeToString()

@@ -279,7 +279,11 @@ private fun AddMemberRow(
             Box(
                 modifier = Modifier
                     .size(36.dp)
-                    .border(2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(18.dp)),
+                    .border(
+                        width = 2.dp,
+                        color = MaterialTheme.colorScheme.outline,
+                        shape = RoundedCornerShape(18.dp),
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(

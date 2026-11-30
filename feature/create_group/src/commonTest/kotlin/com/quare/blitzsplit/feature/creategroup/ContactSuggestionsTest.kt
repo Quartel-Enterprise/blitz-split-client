@@ -18,7 +18,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "",
             addedKeys = emptySet(),
         )
@@ -34,7 +34,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "   ",
             addedKeys = emptySet(),
         )
@@ -50,7 +50,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana",
             addedKeys = emptySet(),
         )
@@ -66,7 +66,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana",
             addedKeys = emptySet(),
         )
@@ -82,7 +82,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana",
             addedKeys = emptySet(),
         )
@@ -98,7 +98,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "jose",
             addedKeys = emptySet(),
         )
@@ -114,7 +114,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "JOSÉ",
             addedKeys = emptySet(),
         )
@@ -130,7 +130,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "  ana   p",
             addedKeys = emptySet(),
         )
@@ -146,7 +146,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana so",
             addedKeys = emptySet(),
         )
@@ -168,7 +168,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana",
             addedKeys = emptySet(),
         )
@@ -184,7 +184,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana",
             addedKeys = emptySet(),
         )
@@ -201,7 +201,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana",
             addedKeys = emptySet(),
         )
@@ -217,7 +217,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana",
             addedKeys = emptySet(),
         )
@@ -233,7 +233,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana",
             addedKeys = setOf("user:u-ana"),
         )
@@ -249,7 +249,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "a",
             addedKeys = emptySet(),
         )
@@ -272,7 +272,7 @@ class ContactSuggestionsTest {
 
         // When
         val suggestions = ContactSuggestions.of(
-            contacts,
+            contacts = contacts,
             draft = "ana",
             addedKeys = emptySet(),
         )

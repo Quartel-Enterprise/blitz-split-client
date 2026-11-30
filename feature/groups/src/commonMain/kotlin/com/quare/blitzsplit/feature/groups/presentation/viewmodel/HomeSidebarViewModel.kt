@@ -105,7 +105,7 @@ class HomeSidebarViewModel(
         val groupsIndex = stack.indexOf(Route.Groups)
         val homeIndex = stack.indexOf(Route.Home)
         val group = Route.GroupDetail(
-            groupId,
+            groupId = groupId,
             joinedAs = null,
             tab = GroupTab.EXPENSES,
             isOverBill = false,

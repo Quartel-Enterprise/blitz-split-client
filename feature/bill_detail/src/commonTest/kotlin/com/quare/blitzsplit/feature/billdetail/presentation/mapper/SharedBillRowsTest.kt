@@ -25,7 +25,21 @@ class SharedBillRowsTest {
     @Test
     fun `GIVEN Ana and Bruno paid WHEN listing the payers THEN names both in order with their initials`() {
         // Given
-        val bill = bill(payers = listOf(part(ANA, "Ana Paula", 30_000), part(BRUNO, "Bruno", 34_200)))
+        val bill =
+            bill(
+                payers = listOf(
+                    part(
+                        memberId = ANA,
+                        name = "Ana Paula",
+                        amountMinor = 30_000,
+                    ),
+                    part(
+                        memberId = BRUNO,
+                        name = "Bruno",
+                        amountMinor = 34_200,
+                    ),
+                ),
+            )
 
         // When
         val payers = payersOf(bill)
@@ -59,7 +73,15 @@ class SharedBillRowsTest {
     @Test
     fun `GIVEN whoever paid left the group WHEN listing the payers THEN the payer has no name nor initials`() {
         // Given
-        val bill = bill(payers = listOf(part(FORMER, null, 64_200)))
+        val bill = bill(
+            payers = listOf(
+                part(
+                    memberId = FORMER,
+                    name = null,
+                    amountMinor = 64_200,
+                ),
+            ),
+        )
 
         // When
         val payer = payersOf(bill).single()
@@ -87,7 +109,15 @@ class SharedBillRowsTest {
     @Test
     fun `GIVEN Diego paid without a part WHEN listing the people THEN he comes last with what he paid and no part`() {
         // Given
-        val bill = bill(payers = listOf(part(DIEGO, "Diego", 64_200)))
+        val bill = bill(
+            payers = listOf(
+                part(
+                    memberId = DIEGO,
+                    name = "Diego",
+                    amountMinor = 64_200,
+                ),
+            ),
+        )
 
         // When
         val people = peopleOf(bill)
@@ -114,7 +144,21 @@ class SharedBillRowsTest {
     @Test
     fun `GIVEN someone who left the group has a part WHEN listing the people THEN that row has no name`() {
         // Given
-        val bill = bill(shares = listOf(part(ANA, "Ana Paula", 32_100), part(FORMER, null, 32_100)))
+        val bill =
+            bill(
+                shares = listOf(
+                    part(
+                        memberId = ANA,
+                        name = "Ana Paula",
+                        amountMinor = 32_100,
+                    ),
+                    part(
+                        memberId = FORMER,
+                        name = null,
+                        amountMinor = 32_100,
+                    ),
+                ),
+            )
 
         // When
         val row = peopleOf(bill).first { it.memberId == FORMER }
@@ -142,7 +186,15 @@ class SharedBillRowsTest {
     @Test
     fun `GIVEN whoever paid left the group WHEN listing the payers THEN keeps their member id and opens no profile`() {
         // Given
-        val bill = bill(payers = listOf(part(FORMER, null, 64_200)))
+        val bill = bill(
+            payers = listOf(
+                part(
+                    memberId = FORMER,
+                    name = null,
+                    amountMinor = 64_200,
+                ),
+            ),
+        )
 
         // When
         val payer = payersOf(bill).single()
@@ -155,7 +207,15 @@ class SharedBillRowsTest {
     @Test
     fun `GIVEN a part and a payer named WHEN listing the people of a link THEN nobody opens a profile`() {
         // Given
-        val bill = bill(payers = listOf(part(DIEGO, "Diego", 64_200)))
+        val bill = bill(
+            payers = listOf(
+                part(
+                    memberId = DIEGO,
+                    name = "Diego",
+                    amountMinor = 64_200,
+                ),
+            ),
+        )
 
         // When
         val people = peopleOf(bill)
@@ -175,7 +235,11 @@ class SharedBillRowsTest {
         )
 
         // When
-        val tiles = sharedTilesOf(attachments, now, TimeZone.UTC)
+        val tiles = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf("receipt", "photo-1", "photo-2"), tiles.map { it.id })
@@ -192,7 +256,11 @@ class SharedBillRowsTest {
         )
 
         // When
-        val tiles = sharedTilesOf(attachments, now, TimeZone.UTC)
+        val tiles = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf(false, false), tiles.map { it.canRemove })
@@ -204,7 +272,11 @@ class SharedBillRowsTest {
         val attachments = listOf(attachment("photo-1"))
 
         // When
-        val tile = sharedTilesOf(attachments, now, TimeZone.UTC).single()
+        val tile = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single()
 
         // Then
         assertEquals("https://signed/photo-1.jpg", tile.imageUrl)
@@ -223,7 +295,11 @@ class SharedBillRowsTest {
         val attachments = listOf(attachment("photo-1", imageUrl = null))
 
         // When
-        val tile = sharedTilesOf(attachments, now, TimeZone.UTC).single()
+        val tile = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single()
 
         // Then
         assertNull(tile.imageUrl)
@@ -238,7 +314,11 @@ class SharedBillRowsTest {
         )
 
         // When
-        val tiles = sharedTilesOf(attachments, now, TimeZone.UTC)
+        val tiles = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf(false, false), tiles.map { it.isImageLoading })
@@ -250,7 +330,11 @@ class SharedBillRowsTest {
         val attachments = listOf(attachment("photo-1", addedByName = null))
 
         // When
-        val tile = sharedTilesOf(attachments, now, TimeZone.UTC).single()
+        val tile = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single()
 
         // Then
         assertNull(tile.adderName)
@@ -266,7 +350,11 @@ class SharedBillRowsTest {
         )
 
         // When
-        val tiles = sharedTilesOf(attachments, now, TimeZone.UTC)
+        val tiles = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf(RelativeDay.TODAY, RelativeDay.YESTERDAY, RelativeDay.OTHER), tiles.map { it.addedDay })
@@ -279,7 +367,11 @@ class SharedBillRowsTest {
         val attachments = listOf(attachment("photo-1", addedAt = earlyToday))
 
         // When
-        val tile = sharedTilesOf(attachments, now, UtcOffset(hours = -3).asTimeZone()).single()
+        val tile = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = UtcOffset(hours = -3).asTimeZone(),
+        ).single()
 
         // Then
         assertEquals(RelativeDay.YESTERDAY, tile.addedDay)
@@ -296,7 +388,11 @@ class SharedBillRowsTest {
         )
 
         // When
-        val tile = sharedTilesOf(attachments, now, TimeZone.UTC).single()
+        val tile = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single()
 
         // Then
         assertEquals(tallFrame.toPlacement(1600, 1200), tile.thumbnailPlacement)
@@ -313,7 +409,11 @@ class SharedBillRowsTest {
         )
 
         // When
-        val tile = sharedTilesOf(attachments, now, TimeZone.UTC).single()
+        val tile = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        ).single()
 
         // Then
         assertNull(tile.thumbnailPlacement)
@@ -336,7 +436,11 @@ class SharedBillRowsTest {
         )
 
         // When
-        val tiles = sharedTilesOf(attachments, now, TimeZone.UTC)
+        val tiles = sharedTilesOf(
+            attachments = attachments,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertEquals(listOf(null, null), tiles.map { it.thumbnailPlacement })
@@ -364,11 +468,29 @@ class SharedBillRowsTest {
     )
 
     private fun bill(
-        payers: List<SharedBillPart> = listOf(part(BRUNO, "Bruno", 64_200)),
+        payers: List<SharedBillPart> = listOf(
+            part(
+                memberId = BRUNO,
+                name = "Bruno",
+                amountMinor = 64_200,
+            ),
+        ),
         shares: List<SharedBillPart> = listOf(
-            part(ANA, "Ana Paula", 21_400),
-            part(BRUNO, "Bruno", 21_400),
-            part(CARLA, "Carla", 21_400),
+            part(
+                memberId = ANA,
+                name = "Ana Paula",
+                amountMinor = 21_400,
+            ),
+            part(
+                memberId = BRUNO,
+                name = "Bruno",
+                amountMinor = 21_400,
+            ),
+            part(
+                memberId = CARLA,
+                name = "Carla",
+                amountMinor = 21_400,
+            ),
         ),
     ): SharedBill.Open = SharedBill.Open(
         isMember = false,

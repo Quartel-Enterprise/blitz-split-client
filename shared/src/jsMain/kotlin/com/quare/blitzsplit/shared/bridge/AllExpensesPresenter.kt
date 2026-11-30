@@ -99,18 +99,24 @@ class AllExpensesPresenter(
                 isFiltering = state.filters.isFiltering,
                 groupOptions = state.groupOptions
                     .map {
-                        JsFilterGroupOption(it.id, it.name, it.initials, it.color.code, it.photoUrl)
+                        JsFilterGroupOption(
+                            id = it.id,
+                            name = it.name,
+                            initials = it.initials,
+                            color = it.color.code,
+                            photoUrl = it.photoUrl,
+                        )
                     }.toTypedArray(),
                 categoryOptions = state.categoryOptions.map(::toJsCategory).toTypedArray(),
                 payerOptions = state.payerOptions
                     .map {
                         JsFilterPayerOption(
-                            it.key,
-                            it.name,
-                            it.isMe,
-                            it.face.initials,
-                            it.face.color.code,
-                            it.face.photoUrl,
+                            key = it.key,
+                            name = it.name,
+                            isMe = it.isMe,
+                            initials = it.face.initials,
+                            color = it.face.color.code,
+                            photoUrl = it.face.photoUrl,
                         )
                     }.toTypedArray(),
                 showsNoResults = state.showsNoResults,

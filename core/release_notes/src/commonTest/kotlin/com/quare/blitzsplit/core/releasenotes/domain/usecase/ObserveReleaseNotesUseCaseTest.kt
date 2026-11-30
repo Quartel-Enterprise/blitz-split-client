@@ -51,7 +51,13 @@ class ObserveReleaseNotesUseCaseTest {
                 saved = listOf(
                     published(
                         version = "3.1.0",
-                        notes = listOf(note("Faster sync", "all"), note("Scan a receipt", "android", "ios")),
+                        notes = listOf(
+                            note("Faster sync", "all"),
+                            note(
+                                text = "Scan a receipt",
+                                platforms = arrayOf("android", "ios"),
+                            ),
+                        ),
                     ),
                 ),
             )
@@ -137,7 +143,10 @@ class ObserveReleaseNotesUseCaseTest {
                     published(
                         version = "3.1.0",
                         notes = listOf(
-                            note("A wider sidebar", "mac", "web"),
+                            note(
+                                text = "A wider sidebar",
+                                platforms = arrayOf("mac", "web"),
+                            ),
                             note("Widgets", "android"),
                             note("Faster sync", "all"),
                             note("Menu bar shortcuts", "mac"),
@@ -163,7 +172,15 @@ class ObserveReleaseNotesUseCaseTest {
             prepareScenario(
                 platform = ClientPlatform.WEB,
                 saved = listOf(
-                    published("3.1.0", notes = listOf(note("Scan a receipt", "android", "ios"))),
+                    published(
+                        "3.1.0",
+                        notes = listOf(
+                            note(
+                                text = "Scan a receipt",
+                                platforms = arrayOf("android", "ios"),
+                            ),
+                        ),
+                    ),
                     published("3.0.0", notes = listOf(note("Faster sync", "all"))),
                 ),
             )
@@ -192,7 +209,17 @@ class ObserveReleaseNotesUseCaseTest {
         // Given
         prepareScenario(
             platform = ClientPlatform.IOS,
-            saved = listOf(published("3.1.0", notes = listOf(note("A complication", "watch", "IOS", "ipad")))),
+            saved = listOf(
+                published(
+                    "3.1.0",
+                    notes = listOf(
+                        note(
+                            text = "A complication",
+                            platforms = arrayOf("watch", "IOS", "ipad"),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         // When

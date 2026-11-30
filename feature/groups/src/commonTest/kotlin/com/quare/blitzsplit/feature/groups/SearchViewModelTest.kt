@@ -371,7 +371,7 @@ class SearchViewModelTest {
                     Route.Home,
                     balances,
                     Route.GroupDetail(
-                        "ape",
+                        groupId = "ape",
                         joinedAs = null,
                         tab = GroupTab.MEMBERS,
                         isOverBill = false,
@@ -396,7 +396,11 @@ class SearchViewModelTest {
                     Route.Home,
                     activity,
                     expensesOf("churrasco"),
-                    Route.BillDetail("churrasco", "carne", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "churrasco",
+                        expenseId = "carne",
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -447,7 +451,11 @@ class SearchViewModelTest {
                     Route.Home,
                     activity,
                     expensesOf("churrasco"),
-                    Route.BillDetail("churrasco", "carne", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "churrasco",
+                        expenseId = "carne",
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -1355,7 +1363,7 @@ class SearchViewModelTest {
     )
 
     private fun expensesOf(groupId: String): Route = Route.GroupDetail(
-        groupId,
+        groupId = groupId,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -1416,7 +1424,13 @@ class SearchViewModelTest {
         amountMinor = 600L,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer("$groupId-$paidBy", 600L)),
-        shares = splitOver.map { ExpenseShare("$groupId-$it", 600L / splitOver.size, 1L) },
+        shares = splitOver.map {
+            ExpenseShare(
+                memberId = "$groupId-$it",
+                amountMinor = 600L / splitOver.size,
+                weight = 1L,
+            )
+        },
         items = null,
         categoryId = null,
         spentAt = updatedAt,

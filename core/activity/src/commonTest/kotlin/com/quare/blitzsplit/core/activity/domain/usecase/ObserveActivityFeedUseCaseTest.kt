@@ -213,7 +213,11 @@ class ObserveActivityFeedUseCaseTest {
 
         // When
         preferences.preferences.update {
-            it.with(NotificationType.BILLS, NotificationChannel.PUSH, isEnabled = false)
+            it.with(
+                type = NotificationType.BILLS,
+                channel = NotificationChannel.PUSH,
+                isEnabled = false,
+            )
         }
         runCurrent()
 
@@ -248,7 +252,13 @@ class ObserveActivityFeedUseCaseTest {
         type: NotificationType,
         isEnabled: Boolean,
     ) {
-        preferences.preferences.update { it.with(type, NotificationChannel.IN_APP, isEnabled) }
+        preferences.preferences.update {
+            it.with(
+                type = type,
+                channel = NotificationChannel.IN_APP,
+                isEnabled = isEnabled,
+            )
+        }
     }
 
     private fun TestScope.collectFeeds() {

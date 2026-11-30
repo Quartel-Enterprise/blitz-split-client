@@ -110,7 +110,11 @@ class NotificationPreferencesTest {
         val preferences = NotificationPreferences.DEFAULT
 
         // When
-        val changed = preferences.with(NotificationType.BILLS, NotificationChannel.PUSH, isEnabled = false)
+        val changed = preferences.with(
+            type = NotificationType.BILLS,
+            channel = NotificationChannel.PUSH,
+            isEnabled = false,
+        )
 
         // Then
         assertEquals(
@@ -128,7 +132,11 @@ class NotificationPreferencesTest {
         val preferences = NotificationPreferences.DEFAULT
 
         // When
-        val changed = preferences.with(NotificationType.PEOPLE_AND_GROUPS, NotificationChannel.PUSH, isEnabled = true)
+        val changed = preferences.with(
+            type = NotificationType.PEOPLE_AND_GROUPS,
+            channel = NotificationChannel.PUSH,
+            isEnabled = true,
+        )
 
         // Then
         assertEquals(
@@ -146,7 +154,11 @@ class NotificationPreferencesTest {
         val preferences = NotificationPreferences.DEFAULT
 
         // When
-        val changed = preferences.with(NotificationType.COMMENTS, NotificationChannel.IN_APP, isEnabled = false)
+        val changed = preferences.with(
+            type = NotificationType.COMMENTS,
+            channel = NotificationChannel.IN_APP,
+            isEnabled = false,
+        )
 
         // Then
         assertEquals(
@@ -167,7 +179,11 @@ class NotificationPreferencesTest {
         )
 
         // When
-        val changed = preferences.with(NotificationType.PAYMENT_REQUESTS, NotificationChannel.IN_APP, isEnabled = true)
+        val changed = preferences.with(
+            type = NotificationType.PAYMENT_REQUESTS,
+            channel = NotificationChannel.IN_APP,
+            isEnabled = true,
+        )
 
         // Then
         assertEquals(
@@ -185,7 +201,11 @@ class NotificationPreferencesTest {
         val preferences = NotificationPreferences.DEFAULT
 
         // When
-        val changed = preferences.with(NotificationType.BALANCE_REMINDER, NotificationChannel.IN_APP, isEnabled = true)
+        val changed = preferences.with(
+            type = NotificationType.BALANCE_REMINDER,
+            channel = NotificationChannel.IN_APP,
+            isEnabled = true,
+        )
 
         // Then
         assertEquals(NotificationPreferences.DEFAULT, changed)
@@ -201,7 +221,11 @@ class NotificationPreferencesTest {
         )
 
         // When
-        val changed = preferences.with(NotificationType.BALANCE_REMINDER, NotificationChannel.IN_APP, isEnabled = true)
+        val changed = preferences.with(
+            type = NotificationType.BALANCE_REMINDER,
+            channel = NotificationChannel.IN_APP,
+            isEnabled = true,
+        )
 
         // Then
         assertTrue(changed.inApp.isEmpty())
@@ -214,7 +238,11 @@ class NotificationPreferencesTest {
         val preferences = NotificationPreferences.DEFAULT
 
         // When
-        val changed = preferences.with(NotificationType.BALANCE_REMINDER, NotificationChannel.PUSH, isEnabled = false)
+        val changed = preferences.with(
+            type = NotificationType.BALANCE_REMINDER,
+            channel = NotificationChannel.PUSH,
+            isEnabled = false,
+        )
 
         // Then
         assertEquals(
@@ -232,7 +260,11 @@ class NotificationPreferencesTest {
         val preferences = NotificationPreferences.DEFAULT
 
         // When
-        val changed = preferences.with(NotificationType.PAYMENTS, NotificationChannel.IN_APP, isEnabled = true)
+        val changed = preferences.with(
+            type = NotificationType.PAYMENTS,
+            channel = NotificationChannel.IN_APP,
+            isEnabled = true,
+        )
 
         // Then
         assertEquals(preferences, changed)
@@ -242,13 +274,17 @@ class NotificationPreferencesTest {
     fun `GIVEN the push of bills off WHEN turning off the in-app of bills too THEN both channels of bills are off`() {
         // Given
         val preferences = NotificationPreferences.DEFAULT.with(
-            NotificationType.BILLS,
-            NotificationChannel.PUSH,
+            type = NotificationType.BILLS,
+            channel = NotificationChannel.PUSH,
             isEnabled = false,
         )
 
         // When
-        val changed = preferences.with(NotificationType.BILLS, NotificationChannel.IN_APP, isEnabled = false)
+        val changed = preferences.with(
+            type = NotificationType.BILLS,
+            channel = NotificationChannel.IN_APP,
+            isEnabled = false,
+        )
 
         // Then
         assertFalse(changed.isEnabled(NotificationType.BILLS, NotificationChannel.PUSH))

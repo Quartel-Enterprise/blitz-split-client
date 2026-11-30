@@ -72,6 +72,7 @@ enum class PushChannel(
          * Why: all at once, so the system's settings list them before the first notification of each. Again on every
          * start, which renames the ones an older version named.
          */
+        @Suppress("ktlint:quare:named-arguments-required")
         fun createAll(context: Context) {
             val manager = context.getSystemService(NotificationManager::class.java)
             manager.createNotificationChannels(

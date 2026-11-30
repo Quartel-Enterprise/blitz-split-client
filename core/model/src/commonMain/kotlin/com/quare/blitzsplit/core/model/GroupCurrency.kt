@@ -91,30 +91,58 @@ class GroupCurrency private constructor(
         )
         val GBP = GroupCurrency("GBP", setOf("GB"))
         val ARS = GroupCurrency("ARS", setOf("AR"))
-        val CLP = GroupCurrency("CLP", setOf("CL"), fractionDigits = 0)
+        val CLP = GroupCurrency(
+            code = "CLP",
+            regions = setOf("CL"),
+            fractionDigits = 0,
+        )
         val COP = GroupCurrency("COP", setOf("CO"))
         val MXN = GroupCurrency("MXN", setOf("MX"))
         val PEN = GroupCurrency("PEN", setOf("PE"))
         val UYU = GroupCurrency("UYU", setOf("UY"))
-        val PYG = GroupCurrency("PYG", setOf("PY"), fractionDigits = 0)
+        val PYG = GroupCurrency(
+            code = "PYG",
+            regions = setOf("PY"),
+            fractionDigits = 0,
+        )
         val BOB = GroupCurrency("BOB", setOf("BO"))
         val VES = GroupCurrency("VES", setOf("VE"))
-        val CRC = GroupCurrency("CRC", setOf("CR"), fractionDigits = 0)
+        val CRC = GroupCurrency(
+            code = "CRC",
+            regions = setOf("CR"),
+            fractionDigits = 0,
+        )
         val GTQ = GroupCurrency("GTQ", setOf("GT"))
         val HNL = GroupCurrency("HNL", setOf("HN"))
         val NIO = GroupCurrency("NIO", setOf("NI"))
         val DOP = GroupCurrency("DOP", setOf("DO"))
-        val CUP = GroupCurrency("CUP", setOf("CU"), fractionDigits = 0)
+        val CUP = GroupCurrency(
+            code = "CUP",
+            regions = setOf("CU"),
+            fractionDigits = 0,
+        )
         val CAD = GroupCurrency("CAD", setOf("CA"))
         val AUD = GroupCurrency("AUD", setOf("AU"))
-        val JPY = GroupCurrency("JPY", setOf("JP"), fractionDigits = 0)
+        val JPY = GroupCurrency(
+            code = "JPY",
+            regions = setOf("JP"),
+            fractionDigits = 0,
+        )
         val CHF = GroupCurrency("CHF", setOf("CH", "LI"))
         val PLN = GroupCurrency("PLN", setOf("PL"))
         val TRY = GroupCurrency("TRY", setOf("TR"))
-        val IDR = GroupCurrency("IDR", setOf("ID"), fractionDigits = 0)
+        val IDR = GroupCurrency(
+            code = "IDR",
+            regions = setOf("ID"),
+            fractionDigits = 0,
+        )
         val RUB = GroupCurrency("RUB", setOf("RU"))
         val UAH = GroupCurrency("UAH", setOf("UA"))
-        val KRW = GroupCurrency("KRW", setOf("KR"), fractionDigits = 0)
+        val KRW = GroupCurrency(
+            code = "KRW",
+            regions = setOf("KR"),
+            fractionDigits = 0,
+        )
         val INR = GroupCurrency("INR", setOf("IN"))
         val SAR = GroupCurrency("SAR", setOf("SA"))
         val AED = GroupCurrency("AED", setOf("AE"))
@@ -123,66 +151,122 @@ class GroupCurrency private constructor(
         val CNY = GroupCurrency("CNY", setOf("CN"))
         val ILS = GroupCurrency("ILS", setOf("IL"))
         val THB = GroupCurrency("THB", setOf("TH"))
-        val VND = GroupCurrency("VND", setOf("VN"), fractionDigits = 0)
-        val TWD = GroupCurrency("TWD", setOf("TW"), fractionDigits = 0)
+        val VND = GroupCurrency(
+            code = "VND",
+            regions = setOf("VN"),
+            fractionDigits = 0,
+        )
+        val TWD = GroupCurrency(
+            code = "TWD",
+            regions = setOf("TW"),
+            fractionDigits = 0,
+        )
         val SEK = GroupCurrency("SEK", setOf("SE"))
         val CZK = GroupCurrency("CZK", setOf("CZ"))
         val RON = GroupCurrency("RON", setOf("RO"))
         val BDT = GroupCurrency("BDT", setOf("BD"))
         val MYR = GroupCurrency("MYR", setOf("MY"))
-        val HUF = GroupCurrency("HUF", setOf("HU"), fractionDigits = 0)
+        val HUF = GroupCurrency(
+            code = "HUF",
+            regions = setOf("HU"),
+            fractionDigits = 0,
+        )
         val PKR = GroupCurrency("PKR", setOf("PK"))
         val PHP = GroupCurrency("PHP", setOf("PH"))
         val RSD = GroupCurrency("RSD", setOf("RS"))
         val NOK = GroupCurrency("NOK", setOf("NO", "SJ", "BV"))
         val KES = GroupCurrency("KES", setOf("KE"))
-        val TZS = GroupCurrency("TZS", setOf("TZ"), fractionDigits = 0)
+        val TZS = GroupCurrency(
+            code = "TZS",
+            regions = setOf("TZ"),
+            fractionDigits = 0,
+        )
         val DKK = GroupCurrency("DKK", setOf("DK", "GL", "FO"))
-        val MMK = GroupCurrency("MMK", setOf("MM"), fractionDigits = 0)
-        val KHR = GroupCurrency("KHR", setOf("KH"), fractionDigits = 0)
+        val MMK = GroupCurrency(
+            code = "MMK",
+            regions = setOf("MM"),
+            fractionDigits = 0,
+        )
+        val KHR = GroupCurrency(
+            code = "KHR",
+            regions = setOf("KH"),
+            fractionDigits = 0,
+        )
         val NPR = GroupCurrency("NPR", setOf("NP"))
         val AZN = GroupCurrency("AZN", setOf("AZ"))
         val ETB = GroupCurrency("ETB", setOf("ET"))
         val LKR = GroupCurrency("LKR", setOf("LK"))
 
         // Why: no decimals, as the kyat: ISO gives it 2, but no price in Kazakhstan shows tiyn.
-        val KZT = GroupCurrency("KZT", setOf("KZ"), fractionDigits = 0)
+        val KZT = GroupCurrency(
+            code = "KZT",
+            regions = setOf("KZ"),
+            fractionDigits = 0,
+        )
 
         // Why: no decimals, as the tenge: ISO gives it 2, but no price in Mongolia shows möngö.
-        val MNT = GroupCurrency("MNT", setOf("MN"), fractionDigits = 0)
+        val MNT = GroupCurrency(
+            code = "MNT",
+            regions = setOf("MN"),
+            fractionDigits = 0,
+        )
         val KGS = GroupCurrency("KGS", setOf("KG"))
 
         // Why: no decimals, as the riel: ISO gives it 2, but no price in Laos shows att.
-        val LAK = GroupCurrency("LAK", setOf("LA"), fractionDigits = 0)
-        val ISK = GroupCurrency("ISK", setOf("IS"), fractionDigits = 0)
+        val LAK = GroupCurrency(
+            code = "LAK",
+            regions = setOf("LA"),
+            fractionDigits = 0,
+        )
+        val ISK = GroupCurrency(
+            code = "ISK",
+            regions = setOf("IS"),
+            fractionDigits = 0,
+        )
         val ZAR = GroupCurrency("ZAR", setOf("ZA"))
         val GEL = GroupCurrency("GEL", setOf("GE"))
 
         // Why: no decimals, as the tenge: ISO gives it 2, but no price in Armenia shows luma.
-        val AMD = GroupCurrency("AMD", setOf("AM"), fractionDigits = 0)
+        val AMD = GroupCurrency(
+            code = "AMD",
+            regions = setOf("AM"),
+            fractionDigits = 0,
+        )
 
         // Why: no decimals, as the tenge: ISO gives it 2, but no price in Albania shows qindarka.
-        val ALL = GroupCurrency("ALL", setOf("AL"), fractionDigits = 0)
+        val ALL = GroupCurrency(
+            code = "ALL",
+            regions = setOf("AL"),
+            fractionDigits = 0,
+        )
 
         // Why: no decimals, as the tenge: ISO gives it 2, but no price in North Macedonia shows deni.
-        val MKD = GroupCurrency("MKD", setOf("MK"), fractionDigits = 0)
+        val MKD = GroupCurrency(
+            code = "MKD",
+            regions = setOf("MK"),
+            fractionDigits = 0,
+        )
         val BYN = GroupCurrency("BYN", setOf("BY"))
 
         // Why: no decimals, as the rupiah: ISO gives it 2, but no price in Iran shows a fraction of a rial.
-        val IRR = GroupCurrency("IRR", setOf("IR"), fractionDigits = 0)
+        val IRR = GroupCurrency(
+            code = "IRR",
+            regions = setOf("IR"),
+            fractionDigits = 0,
+        )
 
         // Why: 8 decimals, a satoshi each, which typing or reading "Bitcoin em satoshis" shows as whole sats.
         val BTC = GroupCurrency(
-            "BTC",
-            emptySet(),
+            code = "BTC",
+            regions = emptySet(),
             fractionDigits = 8,
             isCrypto = true,
         )
 
         // Why: 8 decimals, not ETH's 18 (wei), which a Long of the minor unit holds only up to about 9 ether.
         val ETH = GroupCurrency(
-            "ETH",
-            emptySet(),
+            code = "ETH",
+            regions = emptySet(),
             fractionDigits = 8,
             isCrypto = true,
         )

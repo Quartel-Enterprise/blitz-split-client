@@ -206,7 +206,12 @@ internal class ReceiptScanning(
         }
         onReadStarted()
         reading = scope.launch {
-            val scan = readReceipt(source, state.currency, ReceiptCategoryHints.of(state.categories, categoryTerms()))
+            val scan =
+                readReceipt(
+                    source = source,
+                    currency = state.currency,
+                    hints = ReceiptCategoryHints.of(state.categories, categoryTerms()),
+                )
             // Why: a photo nothing was read from may be no receipt at all, so the bill never keeps it (7.1g).
             val scanned = scan as? ReceiptScan.Read
             if (scanned == null) {

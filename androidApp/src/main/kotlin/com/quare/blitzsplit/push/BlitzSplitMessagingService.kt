@@ -47,6 +47,7 @@ class BlitzSplitMessagingService : FirebaseMessagingService() {
         PushTokens.handOver(setPushDevice, token)
     }
 
+    @Suppress("ktlint:quare:named-arguments-required")
     @SuppressLint("MissingPermission") // Why: canPostNotifications() checks it, on the versions that have it.
     override fun onMessageReceived(message: RemoteMessage) {
         val data = message.data
@@ -95,6 +96,7 @@ class BlitzSplitMessagingService : FirebaseMessagingService() {
      */
     private fun isPushEnabled(): Boolean = runBlocking { observePushEnabled().first() }
 
+    @Suppress("ktlint:quare:named-arguments-required")
     private fun openIntent(
         link: String,
         tag: String,

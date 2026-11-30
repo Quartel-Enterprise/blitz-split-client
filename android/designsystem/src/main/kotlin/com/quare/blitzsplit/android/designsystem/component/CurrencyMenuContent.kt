@@ -25,7 +25,13 @@ fun CurrencyMenuContent(
     onSelected: (GroupCurrency) -> Unit,
 ) {
     val (crypto, fiat) = currencies.partition { it.isCrypto }
-    fiat.forEach { CurrencyMenuItem(it, isSelected = it == selected, onSelected) }
+    fiat.forEach {
+        CurrencyMenuItem(
+            currency = it,
+            isSelected = it == selected,
+            onSelected = onSelected,
+        )
+    }
     if (crypto.isEmpty()) return
     HorizontalDivider()
     Text(
@@ -37,7 +43,13 @@ fun CurrencyMenuContent(
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    crypto.forEach { CurrencyMenuItem(it, isSelected = it == selected, onSelected) }
+    crypto.forEach {
+        CurrencyMenuItem(
+            currency = it,
+            isSelected = it == selected,
+            onSelected = onSelected,
+        )
+    }
 }
 
 @Composable

@@ -81,7 +81,13 @@ internal class GroupsDetailPane(
     ) {
         if (!isListShown) return
         openGroup(groupId, GroupTab.EXPENSES)
-        navigator.navigate(Route.BillDetail(groupId, expenseId, focusCommentId = null))
+        navigator.navigate(
+            Route.BillDetail(
+                groupId = groupId,
+                expenseId = expenseId,
+                focusCommentId = null,
+            ),
+        )
     }
 
     // Why: the sections show Grupos, then Pessoas, then Despesas.
@@ -95,7 +101,7 @@ internal class GroupsDetailPane(
         groupId: String,
         tab: GroupTab,
     ): Route = Route.GroupDetail(
-        groupId,
+        groupId = groupId,
         joinedAs = null,
         tab = tab,
         isOverBill = false,

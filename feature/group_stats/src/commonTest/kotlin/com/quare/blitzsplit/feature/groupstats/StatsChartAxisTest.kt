@@ -11,7 +11,7 @@ class StatsChartAxisTest {
     @Test
     fun `GIVEN the most expensive day at R 1458 WHEN creating the lines THEN they climb by R 500 to R 1500`() {
         // Given
-        val bars = bars(145_800, 30_000, 0)
+        val bars = bars(amounts = longArrayOf(145_800, 30_000, 0))
 
         // When
         val ticks = StatsChartAxis.createTicks(bars)
@@ -95,7 +95,7 @@ class StatsChartAxisTest {
     @Test
     fun `GIVEN the most expensive day in the middle WHEN creating the lines THEN they reach it not the last day`() {
         // Given
-        val bars = bars(1_000, 7_000, 2_000)
+        val bars = bars(amounts = longArrayOf(1_000, 7_000, 2_000))
 
         // When
         val ticks = StatsChartAxis.createTicks(bars)
@@ -131,7 +131,7 @@ class StatsChartAxisTest {
     @Test
     fun `GIVEN only empty days WHEN creating the lines THEN there are none`() {
         // Given
-        val bars = bars(0, 0, 0)
+        val bars = bars(amounts = longArrayOf(0, 0, 0))
 
         // When
         val ticks = StatsChartAxis.createTicks(bars)
@@ -151,9 +151,17 @@ class StatsChartAxisTest {
         // Then
         ticksByLargest.forEach { (largest, ticks) ->
             val step = ticks[1]
-            assertEquals(0L, ticks.first(), "largest $largest")
+            assertEquals(
+                expected = 0L,
+                actual = ticks.first(),
+                message = "largest $largest",
+            )
             assertTrue(ticks.size in 2..4, "largest $largest: $ticks")
-            assertEquals(ticks.indices.map { it * step }, ticks, "largest $largest")
+            assertEquals(
+                expected = ticks.indices.map { it * step },
+                actual = ticks,
+                message = "largest $largest",
+            )
             assertTrue(ticks.last() >= largest, "largest $largest: $ticks")
             assertTrue(ticks[ticks.size - 2] < largest, "largest $largest: $ticks")
         }
@@ -172,14 +180,18 @@ class StatsChartAxisTest {
         stepsByLargest.forEach { (largest, step) ->
             val third = (largest + 2) / 3
             val expected = roundSteps.first { it >= third }
-            assertEquals(expected, step, "largest $largest")
+            assertEquals(
+                expected = expected,
+                actual = step,
+                message = "largest $largest",
+            )
         }
     }
 
     @Test
     fun `GIVEN bills on the first and last of five days WHEN averaging THEN the empty days count too`() {
         // Given
-        val bars = bars(30_000, 0, 0, 0, 60_000)
+        val bars = bars(amounts = longArrayOf(30_000, 0, 0, 0, 60_000))
 
         // When
         val average = StatsChartAxis.createAverageOrNull(bars)
@@ -203,7 +215,7 @@ class StatsChartAxisTest {
     @Test
     fun `GIVEN a mean a quarter past a minor unit WHEN averaging THEN rounds down`() {
         // Given
-        val bars = bars(5, 0, 0, 0)
+        val bars = bars(amounts = longArrayOf(5, 0, 0, 0))
 
         // When
         val average = StatsChartAxis.createAverageOrNull(bars)
@@ -215,7 +227,7 @@ class StatsChartAxisTest {
     @Test
     fun `GIVEN a mean under half of one minor unit WHEN averaging THEN there is no line`() {
         // Given
-        val bars = bars(1, 0, 0)
+        val bars = bars(amounts = longArrayOf(1, 0, 0))
 
         // When
         val average = StatsChartAxis.createAverageOrNull(bars)
@@ -263,7 +275,7 @@ class StatsChartAxisTest {
     @Test
     fun `GIVEN only empty days WHEN averaging THEN there is no average`() {
         // Given
-        val bars = bars(0, 0, 0)
+        val bars = bars(amounts = longArrayOf(0, 0, 0))
 
         // When
         val average = StatsChartAxis.createAverageOrNull(bars)

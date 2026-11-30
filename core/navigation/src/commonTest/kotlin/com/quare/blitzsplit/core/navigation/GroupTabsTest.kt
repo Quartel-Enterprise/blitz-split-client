@@ -27,9 +27,9 @@ class GroupTabsTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -41,14 +41,16 @@ class GroupTabsTest {
     fun `GIVEN Convidar over Despesas WHEN opening Despesas THEN goes back to it`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            routes = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.Invite(GROUP_ID, isNewGroup = false),
             ),
-            Route.Invite(GROUP_ID, isNewGroup = false),
         )
 
         // When
@@ -63,7 +65,7 @@ class GroupTabsTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -77,14 +79,16 @@ class GroupTabsTest {
     fun `GIVEN Convidar over Despesas just joined WHEN opening Despesas THEN goes back to it`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = "Bruno",
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            routes = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = "Bruno",
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.Invite(GROUP_ID, isNewGroup = false),
             ),
-            Route.Invite(GROUP_ID, isNewGroup = false),
         )
 
         // When
@@ -99,7 +103,7 @@ class GroupTabsTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = "Bruno",
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -113,14 +117,16 @@ class GroupTabsTest {
     fun `GIVEN Convidar over Despesas WHEN opening Membros THEN puts the group on Membros in its place`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            routes = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.Invite(GROUP_ID, isNewGroup = false),
             ),
-            Route.Invite(GROUP_ID, isNewGroup = false),
         )
 
         // When
@@ -135,9 +141,9 @@ class GroupTabsTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -149,14 +155,16 @@ class GroupTabsTest {
     fun `GIVEN Convidar over Despesas WHEN opening Membros THEN the group below is never on top in between`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            routes = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.Invite(GROUP_ID, isNewGroup = false),
             ),
-            Route.Invite(GROUP_ID, isNewGroup = false),
         )
         val recording = StackRecordingNavigator(navigator)
 
@@ -173,9 +181,9 @@ class GroupTabsTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                 ),
@@ -188,14 +196,16 @@ class GroupTabsTest {
     fun `GIVEN Convidar over the group opened on Membros WHEN opening Membros THEN goes back to it`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = null,
-                GroupTab.MEMBERS,
-                isOverBill = false,
+            routes = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.MEMBERS,
+                    isOverBill = false,
+                ),
+                Route.Invite(GROUP_ID, isNewGroup = false),
             ),
-            Route.Invite(GROUP_ID, isNewGroup = false),
         )
 
         // When
@@ -210,9 +220,9 @@ class GroupTabsTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -224,23 +234,25 @@ class GroupTabsTest {
     fun `GIVEN Convidar over the group opened over a bill WHEN opening Membros THEN keeps it over the bill`() {
         // Given
         val membersUnderBill = Route.GroupDetail(
-            GROUP_ID,
+            groupId = GROUP_ID,
             joinedAs = null,
-            GroupTab.MEMBERS,
+            tab = GroupTab.MEMBERS,
             isOverBill = false,
         )
         val bill = Route.SplitBill.createNew(GROUP_ID)
         prepareScenario(
-            Route.Groups,
-            membersUnderBill,
-            bill,
-            Route.GroupDetail(
-                GROUP_ID,
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = true,
+            routes = arrayOf(
+                Route.Groups,
+                membersUnderBill,
+                bill,
+                Route.GroupDetail(
+                    groupId = GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = true,
+                ),
+                Route.Invite(GROUP_ID, isNewGroup = false),
             ),
-            Route.Invite(GROUP_ID, isNewGroup = false),
         )
 
         // When
@@ -257,9 +269,9 @@ class GroupTabsTest {
                 membersUnderBill,
                 bill,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = true,
                 ),
             ),
@@ -271,14 +283,16 @@ class GroupTabsTest {
     fun `GIVEN Convidar over another group WHEN opening the group THEN takes the place of Convidar`() {
         // Given
         prepareScenario(
-            Route.Groups,
-            Route.GroupDetail(
-                OTHER_GROUP_ID,
-                joinedAs = null,
-                tab = GroupTab.EXPENSES,
-                isOverBill = false,
+            routes = arrayOf(
+                Route.Groups,
+                Route.GroupDetail(
+                    groupId = OTHER_GROUP_ID,
+                    joinedAs = null,
+                    tab = GroupTab.EXPENSES,
+                    isOverBill = false,
+                ),
+                Route.Invite(GROUP_ID, isNewGroup = false),
             ),
-            Route.Invite(GROUP_ID, isNewGroup = false),
         )
 
         // When
@@ -293,13 +307,13 @@ class GroupTabsTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    OTHER_GROUP_ID,
+                    groupId = OTHER_GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -315,7 +329,7 @@ class GroupTabsTest {
         prepareScenario(
             Route.Groups,
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -334,7 +348,7 @@ class GroupTabsTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -348,9 +362,9 @@ class GroupTabsTest {
     fun `GIVEN the group screen WHEN reading its group THEN is the group`() {
         // Given
         val route = Route.GroupDetail(
-            GROUP_ID,
+            groupId = GROUP_ID,
             joinedAs = null,
-            GroupTab.BALANCES,
+            tab = GroupTab.BALANCES,
             isOverBill = false,
         )
 
@@ -377,10 +391,16 @@ class GroupTabsTest {
     fun `GIVEN a bill opened from All expenses over the group WHEN asking whether it is over the group THEN is not`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.GroupDetail.expensesOf(GROUP_ID),
-            Route.AllExpenses.create(groupId = GROUP_ID),
-            Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null),
+            routes = arrayOf(
+                Route.Home,
+                Route.GroupDetail.expensesOf(GROUP_ID),
+                Route.AllExpenses.create(groupId = GROUP_ID),
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            ),
         )
 
         // When
@@ -394,9 +414,15 @@ class GroupTabsTest {
     fun `GIVEN a bill opened from the group WHEN asking whether it is over the group THEN is`() {
         // Given
         prepareScenario(
-            Route.Home,
-            Route.GroupDetail.expensesOf(GROUP_ID),
-            Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null),
+            routes = arrayOf(
+                Route.Home,
+                Route.GroupDetail.expensesOf(GROUP_ID),
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            ),
         )
 
         // When

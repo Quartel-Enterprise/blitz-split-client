@@ -69,7 +69,11 @@ internal fun narrowedOf(
             .associate { group -> group.id to group.members.associate { it.id to payerKeyOf(it) } }
     }
     val filtered = bills.filter {
-        it.isPassing(filters, categories, payerKeysByGroup[it.group.id].orEmpty()) &&
+        it.isPassing(
+            filters = filters,
+            categories = categories,
+            payerKeys = payerKeysByGroup[it.group.id].orEmpty(),
+        ) &&
             (period == null || it.expense.spentAt in period)
     }
     val typed = TypoTolerantQuery.of(filters.query)
@@ -106,7 +110,7 @@ internal fun AllExpensesFilters.periodSpanOrNull(
     }
     return period
         .findSpanOrNull(
-            SpentDay.dateOf(nowMillis, timeZone),
+            today = SpentDay.dateOf(nowMillis, timeZone),
             wholeSpan = null,
             customSpan = customSpan,
         )?.let { DatedSpan(it, timeZone) }

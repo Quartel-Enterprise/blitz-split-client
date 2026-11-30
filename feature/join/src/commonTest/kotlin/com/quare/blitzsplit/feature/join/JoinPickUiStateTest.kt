@@ -170,10 +170,26 @@ class JoinPickUiStateTest {
     }
 
     private val members = listOf(
-        member("member-1", "Pierre", hasJoined = true),
-        member("member-2", "Ana", hasJoined = true),
-        member("member-3", "Bruno", hasJoined = false),
-        member("member-4", "Carla", hasJoined = false),
+        member(
+            id = "member-1",
+            name = "Pierre",
+            hasJoined = true,
+        ),
+        member(
+            id = "member-2",
+            name = "Ana",
+            hasJoined = true,
+        ),
+        member(
+            id = "member-3",
+            name = "Bruno",
+            hasJoined = false,
+        ),
+        member(
+            id = "member-4",
+            name = "Carla",
+            hasJoined = false,
+        ),
     )
 
     private fun member(

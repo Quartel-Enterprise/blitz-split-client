@@ -151,11 +151,24 @@ class GroupIncomeRepositoryImplTest {
         val typed = mapOf(MEMBER_A to 900_000L, MEMBER_B to 0L)
 
         // When
-        val result = repository.saveIncomes(GROUP_1, typed, updatedAt = 1_000L)
+        val result = repository.saveIncomes(
+            groupId = GROUP_1,
+            incomes = typed,
+            updatedAt = 1_000L,
+        )
 
         // Then
         assertTrue(result.isSuccess)
-        assertEquals(listOf(Triple(GROUP_1, typed, 1_000L)), local.saved)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = GROUP_1,
+                    second = typed,
+                    third = 1_000L,
+                ),
+            ),
+            local.saved,
+        )
     }
 
     @Test
@@ -165,7 +178,11 @@ class GroupIncomeRepositoryImplTest {
         val typed = mapOf(MEMBER_A to -500L, MEMBER_B to 300_000L)
 
         // When
-        repository.saveIncomes(GROUP_1, typed, updatedAt = 1_000L)
+        repository.saveIncomes(
+            groupId = GROUP_1,
+            incomes = typed,
+            updatedAt = 1_000L,
+        )
 
         // Then
         assertEquals(mapOf(MEMBER_A to 0L, MEMBER_B to 300_000L), local.saved.single().second)
@@ -177,7 +194,11 @@ class GroupIncomeRepositoryImplTest {
         prepareScenario(saveError = IllegalStateException("disk full"))
 
         // When
-        val result = repository.saveIncomes(GROUP_1, mapOf(MEMBER_A to 900_000L), updatedAt = 1_000L)
+        val result = repository.saveIncomes(
+            groupId = GROUP_1,
+            incomes = mapOf(MEMBER_A to 900_000L),
+            updatedAt = 1_000L,
+        )
 
         // Then
         assertIs<IllegalStateException>(result.exceptionOrNull())
@@ -572,7 +593,12 @@ class GroupIncomeRepositoryImplTest {
             pendingVersions = pendingVersions,
             saveError = saveError,
         )
-        remote = FakeGroupIncomeRemoteDataSource(serverIncomes, fetchError, upsertError)
+        remote =
+            FakeGroupIncomeRemoteDataSource(
+                serverIncomes = serverIncomes,
+                fetchError = fetchError,
+                upsertError = upsertError,
+            )
         repository = GroupIncomeRepositoryImpl(
             local = local,
             remote = remote,
@@ -622,7 +648,11 @@ private class FakeGroupIncomeLocalDataSource(
         updatedAt: Long,
     ) {
         saveError?.let { throw it }
-        saved += Triple(groupId, incomes, updatedAt)
+        saved += Triple(
+            first = groupId,
+            second = incomes,
+            third = updatedAt,
+        )
     }
 
     override suspend fun getPending(ownerUserId: String): List<GroupMemberIncomeEntity> {

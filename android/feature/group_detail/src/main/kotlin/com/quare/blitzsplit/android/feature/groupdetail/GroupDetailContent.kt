@@ -71,9 +71,18 @@ fun GroupDetailContent(
         onHomeTabClick = { tab -> onEvent(GroupDetailUiEvent.OnRailTabClicked(tab)) },
         onSearchClick = { onEvent(GroupDetailUiEvent.OnRailSearchClicked) },
         body = when (state.tab) {
-            GroupTab.EXPENSES -> expensesTabOf(state, onAction, onEvent)
+            GroupTab.EXPENSES -> expensesTabOf(
+                state = state,
+                onAction = onAction,
+                onEvent = onEvent,
+            )
 
-            GroupTab.BALANCES -> balancesTabOf(state, money, onAction, onEvent)
+            GroupTab.BALANCES -> balancesTabOf(
+                state = state,
+                money = money,
+                onAction = onAction,
+                onEvent = onEvent,
+            )
 
             // Why: Membros draws only its rows; "Rachar conta" stays its main button as on the other tabs.
             GroupTab.MEMBERS -> GroupTabBody(

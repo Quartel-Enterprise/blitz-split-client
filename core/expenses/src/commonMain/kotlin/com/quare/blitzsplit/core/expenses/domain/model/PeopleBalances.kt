@@ -51,7 +51,13 @@ data class PeopleBalances(
             }
             val everyone = parts
                 .groupBy { it.key to it.currency }
-                .map { (keyAndCurrency, ofPerson) -> personOf(keyAndCurrency.first, ofPerson, money) }
+                .map { (keyAndCurrency, ofPerson) ->
+                    personOf(
+                        key = keyAndCurrency.first,
+                        parts = ofPerson,
+                        money = money,
+                    )
+                }
             val people = everyone
                 // Why: someone whose groups offset each other to zero owes nothing and is owed nothing.
                 .filter { it.netMinor != 0L }
@@ -61,7 +67,11 @@ data class PeopleBalances(
                 ).map { it.value }
             return PeopleBalances(
                 people = people,
-                totals = totalsOf(groups, money, people),
+                totals = totalsOf(
+                    groups = groups,
+                    money = money,
+                    people = people,
+                ),
                 me = groups.firstNotNullOfOrNull { group -> group.members.firstOrNull { it.isMe } },
                 evenPeople = everyone.filter { it.netMinor == 0L },
             )
@@ -76,8 +86,9 @@ data class PeopleBalances(
         fun keyOf(member: GroupMember): String = member.userId?.let(::toUserKey) ?: toNameKey(member.name)
 
         // Why: the key of a name nobody joined as, the same person wherever it is written the same.
-        fun toNameKey(name: String): String =
-            "name:${name.lowercase().split(' ', '\t', '\n').filter { it.isNotEmpty() }.joinToString(" ")}"
+        fun toNameKey(name: String): String = "name:${name.lowercase().split(
+            delimiters = charArrayOf(' ', '\t', '\n'),
+        ).filter { it.isNotEmpty() }.joinToString(" ")}"
 
         // Why: the key of an account, as keyOf makes it for whoever joined as it (a profile link names the account).
         fun toUserKey(userId: String): String = "$USER_KEY_PREFIX$userId"
@@ -97,8 +108,18 @@ data class PeopleBalances(
         ): List<Part> {
             val me = group.members.firstOrNull { it.isMe } ?: return emptyList()
             return GroupBalances
-                .getByCurrency(group, money.expenses, money.settlements)
-                .flatMap { (currency, balances) -> partsOf(group, currency, balances, me) }
+                .getByCurrency(
+                    group = group,
+                    expenses = money.expenses,
+                    settlements = money.settlements,
+                ).flatMap { (currency, balances) ->
+                    partsOf(
+                        group = group,
+                        currency = currency,
+                        balances = balances,
+                        me = me,
+                    )
+                }
         }
 
         private fun partsOf(
@@ -189,7 +210,11 @@ data class PeopleBalances(
         ): List<PeopleTotal> = groups
             .flatMap { group ->
                 val ofGroup = money[group.id] ?: GroupMoney.NONE
-                GroupBalances.currenciesOf(group, ofGroup.expenses, ofGroup.settlements)
+                GroupBalances.currenciesOf(
+                    group = group,
+                    expenses = ofGroup.expenses,
+                    settlements = ofGroup.settlements,
+                )
             }.groupingBy { it }
             .eachCount()
             .entries

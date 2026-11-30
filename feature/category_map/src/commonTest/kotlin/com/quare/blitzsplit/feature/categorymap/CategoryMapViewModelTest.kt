@@ -253,7 +253,15 @@ class CategoryMapViewModelTest {
     fun `GIVEN a term of a group no longer on the device WHEN the map opens THEN it is hidden but still queued`() =
         runTest {
             // Given
-            prepareScenario(changes = listOf(changeOf("picanha", "gone-category", isPending = true)))
+            prepareScenario(
+                changes = listOf(
+                    changeOf(
+                        term = "picanha",
+                        categoryId = "gone-category",
+                        isPending = true,
+                    ),
+                ),
+            )
 
             // When
             viewModel.onEvent(CategoryMapUiEvent.OnQueryChanged("picanha"))
@@ -276,7 +284,15 @@ class CategoryMapViewModelTest {
     @Test
     fun `GIVEN offline with a change queued WHEN the map shows THEN the queue notice shows`() = runTest {
         // Given
-        prepareScenario(changes = listOf(changeOf("pizzaria", AppCategory.FOOD_RESTAURANT.key, isPending = true)))
+        prepareScenario(
+            changes = listOf(
+                changeOf(
+                    term = "pizzaria",
+                    categoryId = AppCategory.FOOD_RESTAURANT.key,
+                    isPending = true,
+                ),
+            ),
+        )
 
         // When
         isOnline.value = false

@@ -84,10 +84,10 @@ class PickGroupViewModelTest {
             assertEquals(GroupSelection(groupId = TRIP_ID), state.groupSelection)
             assertEquals(
                 BillGroup(
-                    TRIP_ID,
-                    "Viagem Floripa",
-                    "VF",
-                    AvatarColor.GREEN,
+                    id = TRIP_ID,
+                    name = "Viagem Floripa",
+                    initials = "VF",
+                    color = AvatarColor.GREEN,
                     photoUrl = null,
                     memberCount = 3,
                 ),
@@ -337,7 +337,7 @@ class PickGroupViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    TRIP_ID,
+                    groupId = TRIP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -352,8 +352,8 @@ class PickGroupViewModelTest {
         // Given
         prepareScenario(
             screen = Route.SplitBill(
-                TRIP_ID,
-                "bill-1",
+                groupId = TRIP_ID,
+                expenseId = "bill-1",
                 picksGroupFirst = false,
                 scansReceipt = false,
                 duplicatesExpenseId = null,
@@ -389,7 +389,7 @@ class PickGroupViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        TRIP_ID,
+                        groupId = TRIP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -419,7 +419,7 @@ class PickGroupViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        HOME_ID,
+                        groupId = HOME_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -447,13 +447,13 @@ class PickGroupViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        TRIP_ID,
+                        groupId = TRIP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
                     Route.GroupDetail(
-                        HOME_ID,
+                        groupId = HOME_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -602,7 +602,7 @@ class PickGroupViewModelTest {
     }
 
     private val fromHome = Route.SplitBill(
-        TRIP_ID,
+        groupId = TRIP_ID,
         expenseId = null,
         picksGroupFirst = true,
         scansReceipt = false,
@@ -610,7 +610,7 @@ class PickGroupViewModelTest {
     )
 
     private val fromGroup = Route.SplitBill(
-        TRIP_ID,
+        groupId = TRIP_ID,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = false,
@@ -624,7 +624,11 @@ class PickGroupViewModelTest {
         currency = GroupCurrency.BRL,
         members = listOf(
             member(ANA, "Ana"),
-            member(PIERRE_TRIP, "Pierre", isMe = true),
+            member(
+                id = PIERRE_TRIP,
+                name = "Pierre",
+                isMe = true,
+            ),
             member(BRUNO, "Bruno"),
         ),
     )
@@ -635,7 +639,11 @@ class PickGroupViewModelTest {
         color = AvatarColor.BLUE,
         currency = GroupCurrency.USD,
         members = listOf(
-            member(PIERRE_HOME, "Pierre", isMe = true),
+            member(
+                id = PIERRE_HOME,
+                name = "Pierre",
+                isMe = true,
+            ),
             member(CARLA, "Carla"),
         ),
     )
@@ -645,7 +653,13 @@ class PickGroupViewModelTest {
         name = "Futebol de quinta",
         color = AvatarColor.SAND,
         currency = GroupCurrency.BRL,
-        members = listOf(member("soccer-me", "Pierre", isMe = true)),
+        members = listOf(
+            member(
+                id = "soccer-me",
+                name = "Pierre",
+                isMe = true,
+            ),
+        ),
     )
 
     private fun group(
@@ -702,7 +716,7 @@ class PickGroupViewModelTest {
             if (!screen.picksGroupFirst) {
                 it.navigate(
                     Route.GroupDetail(
-                        screen.groupId,
+                        groupId = screen.groupId,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,

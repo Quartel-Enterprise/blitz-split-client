@@ -56,10 +56,26 @@ class JoinInviteUiStateTest {
         assertEquals(0 to emptyList<String>(), summary)
     }
 
-    private val pierre = member("member-1", "Pierre", hasJoined = true)
-    private val ana = member("member-2", "Ana", hasJoined = false)
-    private val bruno = member("member-3", "Bruno", hasJoined = true)
-    private val carla = member("member-4", "Carla", hasJoined = false)
+    private val pierre = member(
+        id = "member-1",
+        name = "Pierre",
+        hasJoined = true,
+    )
+    private val ana = member(
+        id = "member-2",
+        name = "Ana",
+        hasJoined = false,
+    )
+    private val bruno = member(
+        id = "member-3",
+        name = "Bruno",
+        hasJoined = true,
+    )
+    private val carla = member(
+        id = "member-4",
+        name = "Carla",
+        hasJoined = false,
+    )
 
     private fun member(
         id: String,

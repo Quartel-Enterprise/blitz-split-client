@@ -26,6 +26,7 @@ object WatchSignOutRelay {
             .launchIn(scope)
     }
 
+    @Suppress("ktlint:quare:named-arguments-required")
     private suspend fun tellWatches(
         context: Context,
         userId: String,

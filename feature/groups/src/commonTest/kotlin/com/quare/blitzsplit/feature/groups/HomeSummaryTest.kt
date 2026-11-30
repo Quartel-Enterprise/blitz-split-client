@@ -59,7 +59,7 @@ class HomeSummaryTest {
         val summary = HomeSummary(
             totals = listOf(
                 total(
-                    GroupCurrency.BRL,
+                    currency = GroupCurrency.BRL,
                     toReceiveMinor = 500L,
                     toPayMinor = 500L,
                 ),

@@ -14,7 +14,11 @@ object CategoryNames {
     ): Boolean {
         val folded = TextFolding.toFolded(query.trim())
         return namesOf(category).any { name ->
-            val words = TextFolding.toFolded(name).split(' ', '-', '&', ',').filter { it.isNotEmpty() }
+            val words = TextFolding
+                .toFolded(
+                    name,
+                ).split(delimiters = charArrayOf(' ', '-', '&', ','))
+                .filter { it.isNotEmpty() }
             words.any { it.startsWith(folded) } || TextFolding.toFolded(name).startsWith(folded)
         }
     }

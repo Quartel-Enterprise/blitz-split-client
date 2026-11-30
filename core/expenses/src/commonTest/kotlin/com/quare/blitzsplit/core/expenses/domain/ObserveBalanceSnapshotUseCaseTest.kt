@@ -37,8 +37,20 @@ class ObserveBalanceSnapshotUseCaseTest {
         prepareScenario(
             storedGroups = listOf(group("recent", updatedAt = 5_000L), group("old", updatedAt = 1_000L)),
             storedMoney = mapOf(
-                "recent" to moneyOf(anaOwesMe("recent", 1_000L, updatedAt = 5_000L)),
-                "old" to moneyOf(anaOwesMe("old", 2_000L, updatedAt = 9_000L)),
+                "recent" to moneyOf(
+                    anaOwesMe(
+                        groupId = "recent",
+                        amountMinor = 1_000L,
+                        updatedAt = 5_000L,
+                    ),
+                ),
+                "old" to moneyOf(
+                    anaOwesMe(
+                        groupId = "old",
+                        amountMinor = 2_000L,
+                        updatedAt = 9_000L,
+                    ),
+                ),
             ),
         )
 
@@ -56,14 +68,29 @@ class ObserveBalanceSnapshotUseCaseTest {
         runCurrent()
 
         // When
-        money.value = mapOf("ape" to moneyOf(anaOwesMe("ape", 1_000L, updatedAt = 2_000L)))
+        money.value = mapOf(
+            "ape" to moneyOf(
+                anaOwesMe(
+                    groupId = "ape",
+                    amountMinor = 1_000L,
+                    updatedAt = 2_000L,
+                ),
+            ),
+        )
         runCurrent()
 
         // Then
         assertEquals(2, snapshots.size)
         assertTrue(snapshots.first().isSettled)
         assertEquals(
-            listOf(OpenGroupBalance("ape", "ape", GroupCurrency.BRL, 1_000L)),
+            listOf(
+                OpenGroupBalance(
+                    groupId = "ape",
+                    name = "ape",
+                    currency = GroupCurrency.BRL,
+                    netMinor = 1_000L,
+                ),
+            ),
             snapshots.last().openGroups,
         )
     }
@@ -73,7 +100,15 @@ class ObserveBalanceSnapshotUseCaseTest {
         // Given
         prepareScenario(
             storedGroups = listOf(group("ape", updatedAt = 1_000L)),
-            storedMoney = mapOf("ape" to moneyOf(anaOwesMe("ape", 1_000L, updatedAt = 2_000L))),
+            storedMoney = mapOf(
+                "ape" to moneyOf(
+                    anaOwesMe(
+                        groupId = "ape",
+                        amountMinor = 1_000L,
+                        updatedAt = 2_000L,
+                    ),
+                ),
+            ),
         )
         runCurrent()
 
@@ -100,7 +135,15 @@ class ObserveBalanceSnapshotUseCaseTest {
         // Given
         prepareScenario(
             storedGroups = listOf(group("ape", updatedAt = 1_000L)),
-            storedMoney = mapOf("ape" to moneyOf(anaOwesMe("ape", 1_000L, updatedAt = 2_000L))),
+            storedMoney = mapOf(
+                "ape" to moneyOf(
+                    anaOwesMe(
+                        groupId = "ape",
+                        amountMinor = 1_000L,
+                        updatedAt = 2_000L,
+                    ),
+                ),
+            ),
         )
         runCurrent()
 
@@ -112,7 +155,11 @@ class ObserveBalanceSnapshotUseCaseTest {
         assertEquals(1, snapshots.size)
     }
 
-    private val me = member("me", "Pierre", isMe = true)
+    private val me = member(
+        id = "me",
+        name = "Pierre",
+        isMe = true,
+    )
     private val ana = member("ana", "Ana")
 
     private fun member(

@@ -75,7 +75,11 @@ data class GroupReminder(
                 if (thisMonth <= nowMillis) {
                     thisMonth
                 } else {
-                    val previous = LocalDate(today.year, today.month.number, 1).minus(DatePeriod(months = 1))
+                    val previous = LocalDate(
+                        year = today.year,
+                        month = today.month.number,
+                        day = 1,
+                    ).minus(DatePeriod(months = 1))
                     toOccurrenceOn(findClampedInMonth(previous.year, previous.month.number), timeZone)
                 }
             }
@@ -93,7 +97,11 @@ data class GroupReminder(
             ReminderKind.WEEKLY -> lastDate.plus(DatePeriod(days = DAYS_PER_WEEK))
 
             ReminderKind.MONTHLY -> {
-                val next = LocalDate(lastDate.year, lastDate.month.number, 1).plus(DatePeriod(months = 1))
+                val next = LocalDate(
+                    year = lastDate.year,
+                    month = lastDate.month.number,
+                    day = 1,
+                ).plus(DatePeriod(months = 1))
                 findClampedInMonth(next.year, next.month.number)
             }
         }
@@ -112,9 +120,17 @@ data class GroupReminder(
         year: Int,
         month: Int,
     ): LocalDate {
-        val first = LocalDate(year, month, 1)
+        val first = LocalDate(
+            year = year,
+            month = month,
+            day = 1,
+        )
         val lastDay = first.plus(DatePeriod(months = 1)).minus(DatePeriod(days = 1)).day
-        return LocalDate(year, month, day.coerceAtMost(lastDay))
+        return LocalDate(
+            year = year,
+            month = month,
+            day = day.coerceAtMost(lastDay),
+        )
     }
 
     companion object {

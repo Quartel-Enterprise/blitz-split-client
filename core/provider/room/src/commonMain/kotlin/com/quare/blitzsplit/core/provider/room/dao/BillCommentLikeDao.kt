@@ -56,7 +56,13 @@ interface BillCommentLikeDao {
 
     @Transaction
     suspend fun markSynced(entities: List<BillCommentLikeEntity>) {
-        entities.forEach { markSynced(it.commentId, it.likerKey, it.updatedAt) }
+        entities.forEach {
+            markSynced(
+                commentId = it.commentId,
+                likerKey = it.likerKey,
+                updatedAt = it.updatedAt,
+            )
+        }
     }
 
     @Query(

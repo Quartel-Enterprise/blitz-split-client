@@ -57,6 +57,7 @@ internal class GooglePlayUpdateRepository(
         UpdateAvailability.CheckFailed
     }
 
+    @Suppress("ktlint:quare:named-arguments-required")
     override suspend fun startUpdate() {
         suspendRunCatching {
             val activity = activityProvider.activity ?: return

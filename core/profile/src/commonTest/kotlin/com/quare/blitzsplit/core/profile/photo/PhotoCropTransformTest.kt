@@ -19,21 +19,21 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = SIDE / 2.0,
             toY = SIDE / 2.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 300.0,
             y = 0.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 900.0,
             y = 600.0,
             toX = SIDE.toDouble(),
@@ -54,14 +54,14 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 300.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 900.0,
             toX = SIDE.toDouble(),
@@ -79,21 +79,21 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = SIDE.toDouble(),
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 1000.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1000.0,
             y = 0.0,
             toX = SIDE.toDouble(),
@@ -111,14 +111,14 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = SIDE.toDouble(),
             toY = SIDE.toDouble(),
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1000.0,
             y = 0.0,
             toX = 0.0,
@@ -136,14 +136,14 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = 0.0,
             toY = SIDE.toDouble(),
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1000.0,
             y = 0.0,
             toX = 0.0,
@@ -161,14 +161,14 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = SIDE.toDouble(),
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1000.0,
             y = 1000.0,
             toX = 0.0,
@@ -190,14 +190,14 @@ class PhotoCropTransformTest {
         // Then
         // Mirrored, the top left corner is at the top right, which the clockwise turn takes to the bottom right
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = SIDE.toDouble(),
             toY = SIDE.toDouble(),
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1000.0,
             y = 0.0,
             toX = SIDE.toDouble(),
@@ -219,21 +219,21 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = SIDE / 2.0,
             toY = SIDE / 2.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 750.0,
             y = 300.0,
             toX = SIDE / 2.0 + SIDE / 2.0,
             toY = SIDE / 2.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 150.0,
             toX = SIDE / 2.0,
@@ -255,7 +255,7 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = 0.75 * SIDE,
@@ -280,7 +280,7 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = SIDE / 2.0,
@@ -301,14 +301,14 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 300.0,
             y = 0.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 900.0,
             y = 600.0,
             toX = 100.0,
@@ -326,21 +326,21 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1200.0,
             y = 600.0,
             toX = 1200.0,
             toY = 600.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = 600.0,
@@ -362,14 +362,14 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1200.0,
             y = 600.0,
             toX = 1200.0,
@@ -388,28 +388,28 @@ class PhotoCropTransformTest {
         // Then
         // Turned, the 1200 by 600 photo is 600 by 1200
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = 600.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 600.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1200.0,
             y = 600.0,
             toX = 0.0,
             toY = 1200.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = 300.0,
@@ -427,21 +427,21 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = 1200.0,
             toY = 600.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1200.0,
             y = 600.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = 600.0,
@@ -459,28 +459,28 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = 0.0,
             toY = 1200.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1200.0,
             y = 0.0,
             toX = 0.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1200.0,
             y = 600.0,
             toX = 600.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = 300.0,
@@ -498,21 +498,21 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = 1200.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1200.0,
             y = 600.0,
             toX = 0.0,
             toY = 600.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = 600.0,
@@ -534,21 +534,21 @@ class PhotoCropTransformTest {
         // Then
         // Mirrored, the top left corner is at the top right, which the clockwise turn takes to the bottom right
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = 600.0,
             toY = 1200.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 1200.0,
             y = 0.0,
             toX = 600.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 300.0,
             toX = 300.0,
@@ -581,14 +581,14 @@ class PhotoCropTransformTest {
 
         // Then
         assertMaps(
-            transform,
+            transform = transform,
             x = 0.0,
             y = 0.0,
             toX = SIDE / 4.0,
             toY = 0.0,
         )
         assertMaps(
-            transform,
+            transform = transform,
             x = 600.0,
             y = 1200.0,
             toX = SIDE * 3 / 4.0,
@@ -605,8 +605,18 @@ class PhotoCropTransformTest {
     ) {
         val mappedX = transform.scaleX * x + transform.skewX * y + transform.translateX
         val mappedY = transform.skewY * x + transform.scaleY * y + transform.translateY
-        assertEquals(toX, mappedX, TOLERANCE, "x of ($x, $y)")
-        assertEquals(toY, mappedY, TOLERANCE, "y of ($x, $y)")
+        assertEquals(
+            expected = toX,
+            actual = mappedX,
+            absoluteTolerance = TOLERANCE,
+            message = "x of ($x, $y)",
+        )
+        assertEquals(
+            expected = toY,
+            actual = mappedY,
+            absoluteTolerance = TOLERANCE,
+            message = "y of ($x, $y)",
+        )
     }
 
     private companion object {

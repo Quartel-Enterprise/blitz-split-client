@@ -27,6 +27,7 @@ class ReceiptCamera internal constructor() {
         get() = capture != null
 
     // Why: null when the camera failed to take it (closed meanwhile, or a hardware error).
+    @Suppress("ktlint:quare:named-arguments-required")
     fun takePhoto(
         context: Context,
         onTaken: (ByteArray?) -> Unit,

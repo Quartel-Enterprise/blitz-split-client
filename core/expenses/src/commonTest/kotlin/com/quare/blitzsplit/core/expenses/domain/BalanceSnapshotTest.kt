@@ -41,7 +41,19 @@ class BalanceSnapshotTest {
     @Test
     fun `GIVEN groups with no bills WHEN building THEN shows a zero balance in their currency and all settled`() {
         // Given
-        val groups = listOf(group("ape", "Apê 302", me, ana), group("floripa", "Viagem Floripa", me, bruno))
+        val groups =
+            listOf(
+                group(
+                    id = "ape",
+                    name = "Apê 302",
+                    members = arrayOf(me, ana),
+                ),
+                group(
+                    id = "floripa",
+                    name = "Viagem Floripa",
+                    members = arrayOf(me, bruno),
+                ),
+            )
 
         // When
         val snapshot = BalanceSnapshot.of(groups, emptyMap())
@@ -55,8 +67,24 @@ class BalanceSnapshotTest {
     @Test
     fun `GIVEN Ana owes you in a group WHEN building THEN shows what you are owed and the group as positive`() {
         // Given
-        val groups = listOf(group("ape", "Apê 302", me, ana))
-        val money = mapOf("ape" to moneyOf(owes("ape", ana.id, me.id, 1_000L)))
+        val groups = listOf(
+            group(
+                id = "ape",
+                name = "Apê 302",
+                members = arrayOf(me, ana),
+            ),
+        )
+        val money =
+            mapOf(
+                "ape" to moneyOf(
+                    owes(
+                        groupId = "ape",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
+            )
 
         // When
         val snapshot = BalanceSnapshot.of(groups, money)
@@ -64,22 +92,48 @@ class BalanceSnapshotTest {
         // Then
         assertEquals(
             total(
-                GroupCurrency.BRL,
+                currency = GroupCurrency.BRL,
                 netMinor = 1_000L,
                 toReceiveMinor = 1_000L,
                 toReceiveCount = 1,
             ),
             snapshot.overall,
         )
-        assertEquals(listOf(OpenGroupBalance("ape", "Apê 302", GroupCurrency.BRL, 1_000L)), snapshot.openGroups)
+        assertEquals(
+            listOf(
+                OpenGroupBalance(
+                    groupId = "ape",
+                    name = "Apê 302",
+                    currency = GroupCurrency.BRL,
+                    netMinor = 1_000L,
+                ),
+            ),
+            snapshot.openGroups,
+        )
         assertFalse(snapshot.isSettled)
     }
 
     @Test
     fun `GIVEN you owe Bruno in a group WHEN building THEN shows what you owe and the group as negative`() {
         // Given
-        val groups = listOf(group("floripa", "Viagem Floripa", me, bruno))
-        val money = mapOf("floripa" to moneyOf(owes("floripa", me.id, bruno.id, 2_500L)))
+        val groups = listOf(
+            group(
+                id = "floripa",
+                name = "Viagem Floripa",
+                members = arrayOf(me, bruno),
+            ),
+        )
+        val money = mapOf(
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = me.id,
+                        toMemberId = bruno.id,
+                        amountMinor = 2_500L,
+                    ),
+                ),
+        )
 
         // When
         val snapshot = BalanceSnapshot.of(groups, money)
@@ -87,7 +141,7 @@ class BalanceSnapshotTest {
         // Then
         assertEquals(
             total(
-                GroupCurrency.BRL,
+                currency = GroupCurrency.BRL,
                 netMinor = -2_500L,
                 toPayMinor = 2_500L,
                 toPayCount = 1,
@@ -95,7 +149,14 @@ class BalanceSnapshotTest {
             snapshot.overall,
         )
         assertEquals(
-            listOf(OpenGroupBalance("floripa", "Viagem Floripa", GroupCurrency.BRL, -2_500L)),
+            listOf(
+                OpenGroupBalance(
+                    groupId = "floripa",
+                    name = "Viagem Floripa",
+                    currency = GroupCurrency.BRL,
+                    netMinor = -2_500L,
+                ),
+            ),
             snapshot.openGroups,
         )
         assertFalse(snapshot.isSettled)
@@ -104,7 +165,13 @@ class BalanceSnapshotTest {
     @Test
     fun `GIVEN a bill you paid for three WHEN building the snapshot THEN the group shows your own net in it`() {
         // Given
-        val groups = listOf(group("churrasco", "Churrasco", me, ana, bruno))
+        val groups = listOf(
+            group(
+                id = "churrasco",
+                name = "Churrasco",
+                members = arrayOf(me, ana, bruno),
+            ),
+        )
         val bill = bill(
             id = "carne",
             groupId = "churrasco",
@@ -118,12 +185,19 @@ class BalanceSnapshotTest {
 
         // Then
         assertEquals(
-            listOf(OpenGroupBalance("churrasco", "Churrasco", GroupCurrency.BRL, 2_000L)),
+            listOf(
+                OpenGroupBalance(
+                    groupId = "churrasco",
+                    name = "Churrasco",
+                    currency = GroupCurrency.BRL,
+                    netMinor = 2_000L,
+                ),
+            ),
             snapshot.openGroups,
         )
         assertEquals(
             total(
-                GroupCurrency.BRL,
+                currency = GroupCurrency.BRL,
                 netMinor = 2_000L,
                 toReceiveMinor = 2_000L,
                 toReceiveCount = 2,
@@ -135,10 +209,37 @@ class BalanceSnapshotTest {
     @Test
     fun `GIVEN Ana owes you what you owe Bruno elsewhere WHEN building THEN the net is zero but not settled`() {
         // Given
-        val groups = listOf(group("ape", "Apê 302", me, ana), group("floripa", "Viagem Floripa", me, bruno))
+        val groups =
+            listOf(
+                group(
+                    id = "ape",
+                    name = "Apê 302",
+                    members = arrayOf(me, ana),
+                ),
+                group(
+                    id = "floripa",
+                    name = "Viagem Floripa",
+                    members = arrayOf(me, bruno),
+                ),
+            )
         val money = mapOf(
-            "ape" to moneyOf(owes("ape", ana.id, me.id, 1_000L)),
-            "floripa" to moneyOf(owes("floripa", me.id, bruno.id, 1_000L)),
+            "ape" to moneyOf(
+                owes(
+                    groupId = "ape",
+                    fromMemberId = ana.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                ),
+            ),
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = me.id,
+                        toMemberId = bruno.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
         )
 
         // When
@@ -147,7 +248,7 @@ class BalanceSnapshotTest {
         // Then
         assertEquals(
             total(
-                GroupCurrency.BRL,
+                currency = GroupCurrency.BRL,
                 netMinor = 0L,
                 toReceiveMinor = 1_000L,
                 toPayMinor = 1_000L,
@@ -158,8 +259,18 @@ class BalanceSnapshotTest {
         )
         assertEquals(
             listOf(
-                OpenGroupBalance("ape", "Apê 302", GroupCurrency.BRL, 1_000L),
-                OpenGroupBalance("floripa", "Viagem Floripa", GroupCurrency.BRL, -1_000L),
+                OpenGroupBalance(
+                    groupId = "ape",
+                    name = "Apê 302",
+                    currency = GroupCurrency.BRL,
+                    netMinor = 1_000L,
+                ),
+                OpenGroupBalance(
+                    groupId = "floripa",
+                    name = "Viagem Floripa",
+                    currency = GroupCurrency.BRL,
+                    netMinor = -1_000L,
+                ),
             ),
             snapshot.openGroups,
         )
@@ -169,11 +280,37 @@ class BalanceSnapshotTest {
     @Test
     fun `GIVEN a group already paid back WHEN building the snapshot THEN it is not an open group and all is settled`() {
         // Given
-        val groups = listOf(group("ape", "Apê 302", me, ana), group("floripa", "Viagem Floripa", me, bruno))
+        val groups =
+            listOf(
+                group(
+                    id = "ape",
+                    name = "Apê 302",
+                    members = arrayOf(me, ana),
+                ),
+                group(
+                    id = "floripa",
+                    name = "Viagem Floripa",
+                    members = arrayOf(me, bruno),
+                ),
+            )
         val money = mapOf(
             "ape" to GroupMoney(
-                expenses = listOf(owes("ape", ana.id, me.id, 1_000L)),
-                settlements = listOf(paid("ape", ana.id, me.id, 1_000L)),
+                expenses = listOf(
+                    owes(
+                        groupId = "ape",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
+                settlements = listOf(
+                    paid(
+                        groupId = "ape",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
                 pendingDeletionCount = 0,
             ),
         )
@@ -190,22 +327,28 @@ class BalanceSnapshotTest {
     @Test
     fun `GIVEN a group with bills in two currencies WHEN building THEN lists the group once per open currency`() {
         // Given
-        val groups = listOf(group("viagem", "Eurotrip", me, ana))
+        val groups = listOf(
+            group(
+                id = "viagem",
+                name = "Eurotrip",
+                members = arrayOf(me, ana),
+            ),
+        )
         val money = mapOf(
             "viagem" to moneyOf(
                 owes(
-                    "viagem",
-                    ana.id,
-                    me.id,
-                    1_000L,
+                    groupId = "viagem",
+                    fromMemberId = ana.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
                     id = "hotel",
                     currency = GroupCurrency.EUR,
                 ),
                 owes(
-                    "viagem",
-                    me.id,
-                    ana.id,
-                    500L,
+                    groupId = "viagem",
+                    fromMemberId = me.id,
+                    toMemberId = ana.id,
+                    amountMinor = 500L,
                     id = "taxi",
                     currency = GroupCurrency.USD,
                 ),
@@ -218,8 +361,18 @@ class BalanceSnapshotTest {
         // Then
         assertEquals(
             listOf(
-                OpenGroupBalance("viagem", "Eurotrip", GroupCurrency.EUR, 1_000L),
-                OpenGroupBalance("viagem", "Eurotrip", GroupCurrency.USD, -500L),
+                OpenGroupBalance(
+                    groupId = "viagem",
+                    name = "Eurotrip",
+                    currency = GroupCurrency.EUR,
+                    netMinor = 1_000L,
+                ),
+                OpenGroupBalance(
+                    groupId = "viagem",
+                    name = "Eurotrip",
+                    currency = GroupCurrency.USD,
+                    netMinor = -500L,
+                ),
             ),
             snapshot.openGroups,
         )
@@ -229,21 +382,40 @@ class BalanceSnapshotTest {
     @Test
     fun `GIVEN one of the currencies of a group paid back WHEN building THEN lists it only in the other`() {
         // Given
-        val groups = listOf(group("viagem", "Eurotrip", me, ana))
+        val groups = listOf(
+            group(
+                id = "viagem",
+                name = "Eurotrip",
+                members = arrayOf(me, ana),
+            ),
+        )
         val money = mapOf(
             "viagem" to GroupMoney(
                 expenses = listOf(
-                    owes("viagem", ana.id, me.id, 1_000L, id = "jantar"),
                     owes(
-                        "viagem",
-                        ana.id,
-                        me.id,
-                        700L,
+                        groupId = "viagem",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                        id = "jantar",
+                    ),
+                    owes(
+                        groupId = "viagem",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 700L,
                         id = "hotel",
                         currency = GroupCurrency.EUR,
                     ),
                 ),
-                settlements = listOf(paid("viagem", ana.id, me.id, 1_000L)),
+                settlements = listOf(
+                    paid(
+                        groupId = "viagem",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
                 pendingDeletionCount = 0,
             ),
         )
@@ -253,7 +425,14 @@ class BalanceSnapshotTest {
 
         // Then
         assertEquals(
-            listOf(OpenGroupBalance("viagem", "Eurotrip", GroupCurrency.EUR, 700L)),
+            listOf(
+                OpenGroupBalance(
+                    groupId = "viagem",
+                    name = "Eurotrip",
+                    currency = GroupCurrency.EUR,
+                    netMinor = 700L,
+                ),
+            ),
             snapshot.openGroups,
         )
     }
@@ -262,11 +441,35 @@ class BalanceSnapshotTest {
     fun `GIVEN the main currency settled and another open WHEN building THEN shows the open one`() {
         // Given
         val groups = listOf(
-            group("ape", "Apê 302", me, ana),
-            group("churrasco", "Churrasco", me, bruno),
-            group("nyc", "Nova York", me, ana, currency = GroupCurrency.USD),
+            group(
+                id = "ape",
+                name = "Apê 302",
+                members = arrayOf(me, ana),
+            ),
+            group(
+                id = "churrasco",
+                name = "Churrasco",
+                members = arrayOf(me, bruno),
+            ),
+            group(
+                id = "nyc",
+                name = "Nova York",
+                members = arrayOf(me, ana),
+                currency = GroupCurrency.USD,
+            ),
         )
-        val money = mapOf("nyc" to moneyOf(owes("nyc", ana.id, me.id, 4_000L, currency = GroupCurrency.USD)))
+        val money = mapOf(
+            "nyc" to
+                moneyOf(
+                    owes(
+                        groupId = "nyc",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 4_000L,
+                        currency = GroupCurrency.USD,
+                    ),
+                ),
+        )
 
         // When
         val snapshot = BalanceSnapshot.of(groups, money)
@@ -274,7 +477,7 @@ class BalanceSnapshotTest {
         // Then
         assertEquals(
             total(
-                GroupCurrency.USD,
+                currency = GroupCurrency.USD,
                 netMinor = 4_000L,
                 toReceiveMinor = 4_000L,
                 toReceiveCount = 1,
@@ -287,13 +490,42 @@ class BalanceSnapshotTest {
     fun `GIVEN two currencies with a balance WHEN building the snapshot THEN shows the one of the most groups`() {
         // Given
         val groups = listOf(
-            group("nyc", "Nova York", me, ana, currency = GroupCurrency.USD),
-            group("ape", "Apê 302", me, ana),
-            group("churrasco", "Churrasco", me, bruno),
+            group(
+                id = "nyc",
+                name = "Nova York",
+                members = arrayOf(me, ana),
+                currency = GroupCurrency.USD,
+            ),
+            group(
+                id = "ape",
+                name = "Apê 302",
+                members = arrayOf(me, ana),
+            ),
+            group(
+                id = "churrasco",
+                name = "Churrasco",
+                members = arrayOf(me, bruno),
+            ),
         )
         val money = mapOf(
-            "nyc" to moneyOf(owes("nyc", ana.id, me.id, 4_000L, currency = GroupCurrency.USD)),
-            "ape" to moneyOf(owes("ape", me.id, ana.id, 300L)),
+            "nyc" to
+                moneyOf(
+                    owes(
+                        groupId = "nyc",
+                        fromMemberId = ana.id,
+                        toMemberId = me.id,
+                        amountMinor = 4_000L,
+                        currency = GroupCurrency.USD,
+                    ),
+                ),
+            "ape" to moneyOf(
+                owes(
+                    groupId = "ape",
+                    fromMemberId = me.id,
+                    toMemberId = ana.id,
+                    amountMinor = 300L,
+                ),
+            ),
         )
 
         // When
@@ -302,7 +534,7 @@ class BalanceSnapshotTest {
         // Then
         assertEquals(
             total(
-                GroupCurrency.BRL,
+                currency = GroupCurrency.BRL,
                 netMinor = -300L,
                 toPayMinor = 300L,
                 toPayCount = 1,
@@ -314,8 +546,24 @@ class BalanceSnapshotTest {
     @Test
     fun `GIVEN a group you are not a member of WHEN building THEN adds no open group and all is settled`() {
         // Given
-        val groups = listOf(group("outro", "Grupo dos outros", ana, bruno))
-        val money = mapOf("outro" to moneyOf(owes("outro", ana.id, bruno.id, 1_000L)))
+        val groups = listOf(
+            group(
+                id = "outro",
+                name = "Grupo dos outros",
+                members = arrayOf(ana, bruno),
+            ),
+        )
+        val money = mapOf(
+            "outro" to
+                moneyOf(
+                    owes(
+                        groupId = "outro",
+                        fromMemberId = ana.id,
+                        toMemberId = bruno.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
+        )
 
         // When
         val snapshot = BalanceSnapshot.of(groups, money)
@@ -329,14 +577,47 @@ class BalanceSnapshotTest {
     fun `GIVEN open groups in a given order WHEN building the snapshot THEN keeps that order`() {
         // Given
         val groups = listOf(
-            group("c", "Churrasco", me, ana),
-            group("a", "Apê 302", me, ana),
-            group("b", "Viagem Floripa", me, bruno),
+            group(
+                id = "c",
+                name = "Churrasco",
+                members = arrayOf(me, ana),
+            ),
+            group(
+                id = "a",
+                name = "Apê 302",
+                members = arrayOf(me, ana),
+            ),
+            group(
+                id = "b",
+                name = "Viagem Floripa",
+                members = arrayOf(me, bruno),
+            ),
         )
         val money = mapOf(
-            "a" to moneyOf(owes("a", ana.id, me.id, 100L)),
-            "b" to moneyOf(owes("b", me.id, bruno.id, 200L)),
-            "c" to moneyOf(owes("c", ana.id, me.id, 300L)),
+            "a" to moneyOf(
+                owes(
+                    groupId = "a",
+                    fromMemberId = ana.id,
+                    toMemberId = me.id,
+                    amountMinor = 100L,
+                ),
+            ),
+            "b" to moneyOf(
+                owes(
+                    groupId = "b",
+                    fromMemberId = me.id,
+                    toMemberId = bruno.id,
+                    amountMinor = 200L,
+                ),
+            ),
+            "c" to moneyOf(
+                owes(
+                    groupId = "c",
+                    fromMemberId = ana.id,
+                    toMemberId = me.id,
+                    amountMinor = 300L,
+                ),
+            ),
         )
 
         // When
@@ -349,10 +630,37 @@ class BalanceSnapshotTest {
     @Test
     fun `GIVEN Ana owes you in one group what you owe her in another WHEN building THEN both groups stay open`() {
         // Given
-        val groups = listOf(group("ape", "Apê 302", me, ana), group("floripa", "Viagem Floripa", me, ana))
+        val groups =
+            listOf(
+                group(
+                    id = "ape",
+                    name = "Apê 302",
+                    members = arrayOf(me, ana),
+                ),
+                group(
+                    id = "floripa",
+                    name = "Viagem Floripa",
+                    members = arrayOf(me, ana),
+                ),
+            )
         val money = mapOf(
-            "ape" to moneyOf(owes("ape", ana.id, me.id, 1_000L)),
-            "floripa" to moneyOf(owes("floripa", me.id, ana.id, 1_000L)),
+            "ape" to moneyOf(
+                owes(
+                    groupId = "ape",
+                    fromMemberId = ana.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
+                ),
+            ),
+            "floripa" to
+                moneyOf(
+                    owes(
+                        groupId = "floripa",
+                        fromMemberId = me.id,
+                        toMemberId = ana.id,
+                        amountMinor = 1_000L,
+                    ),
+                ),
         )
 
         // When
@@ -361,8 +669,18 @@ class BalanceSnapshotTest {
         // Then
         assertEquals(
             listOf(
-                OpenGroupBalance("ape", "Apê 302", GroupCurrency.BRL, 1_000L),
-                OpenGroupBalance("floripa", "Viagem Floripa", GroupCurrency.BRL, -1_000L),
+                OpenGroupBalance(
+                    groupId = "ape",
+                    name = "Apê 302",
+                    currency = GroupCurrency.BRL,
+                    netMinor = 1_000L,
+                ),
+                OpenGroupBalance(
+                    groupId = "floripa",
+                    name = "Viagem Floripa",
+                    currency = GroupCurrency.BRL,
+                    netMinor = -1_000L,
+                ),
             ),
             snapshot.openGroups,
         )
@@ -373,25 +691,38 @@ class BalanceSnapshotTest {
     fun `GIVEN the main currency settled and another offsetting WHEN building THEN its totals are the open ones`() {
         // Given
         val groups = listOf(
-            group("ape", "Apê 302", me, ana),
-            group("churrasco", "Churrasco", me, bruno),
-            group("nyc", "Nova York", me, ana, bruno, currency = GroupCurrency.USD),
+            group(
+                id = "ape",
+                name = "Apê 302",
+                members = arrayOf(me, ana),
+            ),
+            group(
+                id = "churrasco",
+                name = "Churrasco",
+                members = arrayOf(me, bruno),
+            ),
+            group(
+                id = "nyc",
+                name = "Nova York",
+                members = arrayOf(me, ana, bruno),
+                currency = GroupCurrency.USD,
+            ),
         )
         val money = mapOf(
             "nyc" to moneyOf(
                 owes(
-                    "nyc",
-                    ana.id,
-                    me.id,
-                    1_000L,
+                    groupId = "nyc",
+                    fromMemberId = ana.id,
+                    toMemberId = me.id,
+                    amountMinor = 1_000L,
                     id = "dinner",
                     currency = GroupCurrency.USD,
                 ),
                 owes(
-                    "nyc",
-                    me.id,
-                    bruno.id,
-                    1_000L,
+                    groupId = "nyc",
+                    fromMemberId = me.id,
+                    toMemberId = bruno.id,
+                    amountMinor = 1_000L,
                     id = "taxi",
                     currency = GroupCurrency.USD,
                 ),
@@ -404,7 +735,7 @@ class BalanceSnapshotTest {
         // Then
         assertEquals(total(GroupCurrency.BRL), snapshot.overall)
         val usd = total(
-            GroupCurrency.USD,
+            currency = GroupCurrency.USD,
             toReceiveMinor = 1_000L,
             toPayMinor = 1_000L,
             toReceiveCount = 1,
@@ -415,9 +746,21 @@ class BalanceSnapshotTest {
         assertFalse(snapshot.isSettled)
     }
 
-    private val me = member("me", "Pierre", isMe = true)
-    private val ana = member("ana", "Ana", userId = "ana")
-    private val bruno = member("bruno", "Bruno", userId = "bruno")
+    private val me = member(
+        id = "me",
+        name = "Pierre",
+        isMe = true,
+    )
+    private val ana = member(
+        id = "ana",
+        name = "Ana",
+        userId = "ana",
+    )
+    private val bruno = member(
+        id = "bruno",
+        name = "Bruno",
+        userId = "bruno",
+    )
 
     private fun total(
         currency: GroupCurrency,

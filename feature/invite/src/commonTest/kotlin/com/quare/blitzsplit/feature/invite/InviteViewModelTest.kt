@@ -113,37 +113,37 @@ class InviteViewModelTest {
             assertEquals(
                 listOf(
                     InviteMember(
-                        "member-1",
-                        "Pierre",
-                        "P",
-                        AvatarColor.BLUE,
+                        id = "member-1",
+                        name = "Pierre",
+                        initials = "P",
+                        avatarColor = AvatarColor.BLUE,
                         isMe = true,
                         hasJoined = true,
                         photoUrl = null,
                     ),
                     InviteMember(
-                        "member-2",
-                        "Ana",
-                        "A",
-                        AvatarColor.PEACH,
+                        id = "member-2",
+                        name = "Ana",
+                        initials = "A",
+                        avatarColor = AvatarColor.PEACH,
                         isMe = false,
                         hasJoined = false,
                         photoUrl = null,
                     ),
                     InviteMember(
-                        "member-3",
-                        "Bruno",
-                        "B",
-                        AvatarColor.GREEN,
+                        id = "member-3",
+                        name = "Bruno",
+                        initials = "B",
+                        avatarColor = AvatarColor.GREEN,
                         isMe = false,
                         hasJoined = false,
                         photoUrl = null,
                     ),
                     InviteMember(
-                        "member-4",
-                        "Carla",
-                        "C",
-                        AvatarColor.LILAC,
+                        id = "member-4",
+                        name = "Carla",
+                        initials = "C",
+                        avatarColor = AvatarColor.LILAC,
                         isMe = false,
                         hasJoined = false,
                         photoUrl = null,
@@ -519,9 +519,9 @@ class InviteViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                 ),
@@ -543,7 +543,7 @@ class InviteViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -560,7 +560,7 @@ class InviteViewModelTest {
             prepareScenario(storedGroup = trip.copy(inviteCode = null))
             navigator.replaceTop(
                 Route.GroupDetail(
-                    "group-1",
+                    groupId = "group-1",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -576,7 +576,7 @@ class InviteViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -601,9 +601,9 @@ class InviteViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                 ),
@@ -632,9 +632,9 @@ class InviteViewModelTest {
             prepareScenario()
             navigator.replaceTop(
                 Route.GroupDetail(
-                    "group-1",
+                    groupId = "group-1",
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             )
@@ -648,9 +648,9 @@ class InviteViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                 ),
@@ -665,7 +665,7 @@ class InviteViewModelTest {
             prepareScenario()
             navigator.replaceTop(
                 Route.GroupDetail(
-                    "group-1",
+                    groupId = "group-1",
                     joinedAs = "Bruno",
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -681,7 +681,7 @@ class InviteViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = "Bruno",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1213,9 +1213,9 @@ class InviteViewModelTest {
         }
 
     private val pierre = GroupMember(
-        "member-1",
-        "Pierre",
-        AvatarColor.BLUE,
+        id = "member-1",
+        name = "Pierre",
+        avatarColor = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
         userId = null,
@@ -1223,9 +1223,9 @@ class InviteViewModelTest {
         photoUrl = null,
     )
     private val ana = GroupMember(
-        "member-2",
-        "Ana",
-        AvatarColor.PEACH,
+        id = "member-2",
+        name = "Ana",
+        avatarColor = AvatarColor.PEACH,
         isMe = false,
         hasJoined = false,
         userId = null,
@@ -1233,9 +1233,9 @@ class InviteViewModelTest {
         photoUrl = null,
     )
     private val bruno = GroupMember(
-        "member-3",
-        "Bruno",
-        AvatarColor.GREEN,
+        id = "member-3",
+        name = "Bruno",
+        avatarColor = AvatarColor.GREEN,
         isMe = false,
         hasJoined = false,
         userId = null,
@@ -1243,9 +1243,9 @@ class InviteViewModelTest {
         photoUrl = null,
     )
     private val carla = GroupMember(
-        "member-4",
-        "Carla",
-        AvatarColor.LILAC,
+        id = "member-4",
+        name = "Carla",
+        avatarColor = AvatarColor.LILAC,
         isMe = false,
         hasJoined = false,
         userId = null,
@@ -1301,7 +1301,7 @@ class InviteViewModelTest {
             } else {
                 it.navigate(
                     Route.GroupDetail(
-                        "group-1",
+                        groupId = "group-1",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,

@@ -1061,19 +1061,19 @@ class RegisterPaymentUiStateTest {
     }
 
     private val me = PaymentPerson(
-        "member-2",
-        "Pierre",
-        "PI",
-        AvatarColor.BLUE,
+        id = "member-2",
+        name = "Pierre",
+        initials = "PI",
+        avatarColor = AvatarColor.BLUE,
         photoUrl = null,
         isMe = true,
         personKey = "name:pierre",
     )
     private val ana = PaymentPerson(
-        "member-1",
-        "Ana",
-        "AN",
-        AvatarColor.PEACH,
+        id = "member-1",
+        name = "Ana",
+        initials = "AN",
+        avatarColor = AvatarColor.PEACH,
         photoUrl = null,
         isMe = false,
         personKey = "name:ana",
@@ -1094,10 +1094,10 @@ class RegisterPaymentUiStateTest {
     }
 
     private val diego = PaymentPerson(
-        "member-4",
-        "Diego",
-        "DI",
-        AvatarColor.SAND,
+        id = "member-4",
+        name = "Diego",
+        initials = "DI",
+        avatarColor = AvatarColor.SAND,
         photoUrl = null,
         isMe = false,
         personKey = "name:diego",
@@ -1161,12 +1161,41 @@ class RegisterPaymentUiStateTest {
         )
     }
 
-    private val pixCpf = key("cpf", PaymentKeyType.CPF, "12345678909")
-    private val pixPhone = key("phone", PaymentKeyType.PHONE, "+5521987654321", isDefault = true)
-    private val pixEmail = key("email", PaymentKeyType.EMAIL, "ana@email.com")
-    private val pixRandom = key("random", PaymentKeyType.RANDOM, "123e4567-e89b-12d3-a456-426614174000")
-    private val lightning = key("lightning", PaymentKeyType.LIGHTNING, "ana@walletofsatoshi.com", isDefault = true)
-    private val onchain = key("onchain", PaymentKeyType.ONCHAIN, "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq")
+    private val pixCpf = key(
+        id = "cpf",
+        type = PaymentKeyType.CPF,
+        value = "12345678909",
+    )
+    private val pixPhone = key(
+        id = "phone",
+        type = PaymentKeyType.PHONE,
+        value = "+5521987654321",
+        isDefault = true,
+    )
+    private val pixEmail = key(
+        id = "email",
+        type = PaymentKeyType.EMAIL,
+        value = "ana@email.com",
+    )
+    private val pixRandom =
+        key(
+            id = "random",
+            type = PaymentKeyType.RANDOM,
+            value = "123e4567-e89b-12d3-a456-426614174000",
+        )
+    private val lightning =
+        key(
+            id = "lightning",
+            type = PaymentKeyType.LIGHTNING,
+            value = "ana@walletofsatoshi.com",
+            isDefault = true,
+        )
+    private val onchain =
+        key(
+            id = "onchain",
+            type = PaymentKeyType.ONCHAIN,
+            value = "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+        )
 
     private fun key(
         id: String,

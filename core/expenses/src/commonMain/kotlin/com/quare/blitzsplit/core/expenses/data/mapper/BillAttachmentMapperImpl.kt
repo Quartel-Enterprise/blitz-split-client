@@ -23,7 +23,12 @@ class BillAttachmentMapperImpl : BillAttachmentMapper {
             updatedAt = row.updatedAt,
             isPending = row.pendingSync,
             hasPendingImage = row.hasPendingJpeg,
-            frame = PhotoFrame.ofOrNull(row.frameLeft, row.frameTop, row.frameWidth, row.frameHeight),
+            frame = PhotoFrame.ofOrNull(
+                left = row.frameLeft,
+                top = row.frameTop,
+                width = row.frameWidth,
+                height = row.frameHeight,
+            ),
         )
     }
 

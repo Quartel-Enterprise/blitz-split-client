@@ -48,7 +48,7 @@ class BlitzSplitApplication : Application() {
         }
         PushSetup.start(this, setPushDevice = get())
         WatchSignOutRelay.start(
-            this,
+            context = this,
             observeAccountSignOuts = get(),
             scope = appScope,
         )

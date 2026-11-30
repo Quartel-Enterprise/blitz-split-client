@@ -362,10 +362,26 @@ class PhotoFrameTest {
         expected: PhotoFramePlacement,
         actual: PhotoFramePlacement,
     ) {
-        assertEquals(expected.width, actual.width, TOLERANCE)
-        assertEquals(expected.height, actual.height, TOLERANCE)
-        assertEquals(expected.x, actual.x, TOLERANCE)
-        assertEquals(expected.y, actual.y, TOLERANCE)
+        assertEquals(
+            expected = expected.width,
+            actual = actual.width,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = expected.height,
+            actual = actual.height,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = expected.x,
+            actual = actual.x,
+            absoluteTolerance = TOLERANCE,
+        )
+        assertEquals(
+            expected = expected.y,
+            actual = actual.y,
+            absoluteTolerance = TOLERANCE,
+        )
     }
 
     private companion object {

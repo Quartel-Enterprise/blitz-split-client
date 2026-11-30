@@ -392,7 +392,7 @@ internal fun deletedNoticeTextOf(
     val date = dates.toWeekdayDateText(atMillis)
     if (!isYouSubject) return stringResource(noticeRes, subject, byName, date)
     return templateForActorOf(
-        stringResource(noticeRes),
+        template = stringResource(noticeRes),
         isMe = true,
         actorPlaceholder = "%2\$s",
     ).format(LocalLocale.current.platformLocale, subject, byName, date)

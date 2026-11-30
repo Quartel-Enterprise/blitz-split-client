@@ -253,7 +253,13 @@ class RestoreViewModelTest {
 
             // When
             viewModel.onEvent(
-                RestoreUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", "nonce", "Pierre Vieira", null),
+                RestoreUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.APPLE,
+                    idToken = "token",
+                    rawNonce = "nonce",
+                    fullName = "Pierre Vieira",
+                    authorizationCode = null,
+                ),
             )
 
             // Then
@@ -266,7 +272,15 @@ class RestoreViewModelTest {
         prepareScenario(outcome = SignInOutcome.PROFILE_RESTORED)
 
         // When
-        viewModel.onEvent(RestoreUiEvent.OnIdTokenReceived(AccountProvider.GOOGLE, "token", "nonce", null, null))
+        viewModel.onEvent(
+            RestoreUiEvent.OnIdTokenReceived(
+                provider = AccountProvider.GOOGLE,
+                idToken = "token",
+                rawNonce = "nonce",
+                fullName = null,
+                authorizationCode = null,
+            ),
+        )
 
         // Then
         assertEquals(listOf(AccountProvider.GOOGLE to "token"), account.idTokenConnections)
@@ -280,7 +294,15 @@ class RestoreViewModelTest {
             prepareScenario(outcome = SignInOutcome.NEEDS_PROFILE)
 
             // When
-            viewModel.onEvent(RestoreUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", null, null, null))
+            viewModel.onEvent(
+                RestoreUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.APPLE,
+                    idToken = "token",
+                    rawNonce = null,
+                    fullName = null,
+                    authorizationCode = null,
+                ),
+            )
 
             // Then
             assertEquals(Route.ProfileSetup, navigator.backStack.value.last())
@@ -307,7 +329,15 @@ class RestoreViewModelTest {
             prepareScenario(connectResult = Result.failure(IllegalStateException("rejected")))
 
             // When
-            viewModel.onEvent(RestoreUiEvent.OnIdTokenReceived(AccountProvider.GOOGLE, "token", null, null, null))
+            viewModel.onEvent(
+                RestoreUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.GOOGLE,
+                    idToken = "token",
+                    rawNonce = null,
+                    fullName = null,
+                    authorizationCode = null,
+                ),
+            )
 
             // Then
             assertEquals(RestoreError.SIGN_IN_FAILED, viewModel.uiState.value.error)
@@ -461,7 +491,15 @@ class RestoreViewModelTest {
             // Given
             prepareScenario(profilePullError = IllegalStateException("offline"))
             account.defersStatusUpdates = true
-            viewModel.onEvent(RestoreUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", "nonce", null, null))
+            viewModel.onEvent(
+                RestoreUiEvent.OnIdTokenReceived(
+                    provider = AccountProvider.APPLE,
+                    idToken = "token",
+                    rawNonce = "nonce",
+                    fullName = null,
+                    authorizationCode = null,
+                ),
+            )
 
             // When
             account.requeryStatus()
@@ -653,7 +691,13 @@ class RestoreViewModelTest {
 
         // When
         viewModel.onEvent(
-            RestoreUiEvent.OnIdTokenReceived(AccountProvider.APPLE, "token", "nonce", "Pierre Vieira", "code"),
+            RestoreUiEvent.OnIdTokenReceived(
+                provider = AccountProvider.APPLE,
+                idToken = "token",
+                rawNonce = "nonce",
+                fullName = "Pierre Vieira",
+                authorizationCode = "code",
+            ),
         )
 
         // Then

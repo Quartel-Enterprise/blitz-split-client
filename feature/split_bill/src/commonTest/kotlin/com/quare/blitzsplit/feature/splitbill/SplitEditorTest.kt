@@ -18,7 +18,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with cents left over WHEN reading the amount each THEN rounds it down`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_001L, row(ANA), row(PIERRE), row(BRUNO))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 10_001L,
+                rows = arrayOf(row(ANA), row(PIERRE), row(BRUNO)),
+            )
 
         // When
         val perPerson = editor.perPersonMinor
@@ -30,7 +35,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with cents left over WHEN reading the shares THEN the payer takes them`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_001L, row(ANA), row(PIERRE), row(BRUNO))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 10_001L,
+                rows = arrayOf(row(ANA), row(PIERRE), row(BRUNO)),
+            )
 
         // When
         val shares = editor.shares
@@ -38,9 +48,21 @@ class SplitEditorTest {
         // Then
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 3_333L, weight = 1L),
-                ExpenseShare(PIERRE, 3_335L, weight = 1L),
-                ExpenseShare(BRUNO, 3_333L, weight = 1L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 3_333L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 3_335L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = BRUNO,
+                    amountMinor = 3_333L,
+                    weight = 1L,
+                ),
             ),
             shares,
         )
@@ -50,12 +72,14 @@ class SplitEditorTest {
     fun `GIVEN the payer out of an equal split WHEN reading the shares THEN the first members take one cent each`() {
         // Given
         val editor = editor(
-            SplitMode.EQUAL,
+            mode = SplitMode.EQUAL,
             totalMinor = 10_001L,
-            row(ANA),
-            row(PIERRE, isIncluded = false),
-            row(BRUNO),
-            row(CARLA),
+            rows = arrayOf(
+                row(ANA),
+                row(PIERRE, isIncluded = false),
+                row(BRUNO),
+                row(CARLA),
+            ),
         )
 
         // When
@@ -64,9 +88,21 @@ class SplitEditorTest {
         // Then
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 3_334L, weight = 1L),
-                ExpenseShare(BRUNO, 3_334L, weight = 1L),
-                ExpenseShare(CARLA, 3_333L, weight = 1L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 3_334L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = BRUNO,
+                    amountMinor = 3_334L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = CARLA,
+                    amountMinor = 3_333L,
+                    weight = 1L,
+                ),
             ),
             shares,
         )
@@ -75,7 +111,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN nobody in an equal split WHEN reading it THEN nobody gets anything and it does not add up`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_000L, row(ANA, isIncluded = false))
+        val editor = editor(
+            mode = SplitMode.EQUAL,
+            totalMinor = 10_000L,
+            rows = arrayOf(row(ANA, isIncluded = false)),
+        )
 
         // When
         val perPerson = editor.perPersonMinor
@@ -89,7 +129,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN no total WHEN reading the split THEN it does not add up`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 0L, row(ANA), row(PIERRE))
+        val editor = editor(
+            mode = SplitMode.EQUAL,
+            totalMinor = 0L,
+            rows = arrayOf(row(ANA), row(PIERRE)),
+        )
 
         // When
         val addsUp = editor.addsUp
@@ -103,11 +147,13 @@ class SplitEditorTest {
     fun `GIVEN Valores with a field that is no amount WHEN reading what is assigned THEN counts it as zero`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "abc"),
-            row(BRUNO, valueText = ""),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "abc"),
+                row(BRUNO, valueText = ""),
+            ),
         )
 
         // When
@@ -124,10 +170,12 @@ class SplitEditorTest {
     fun `GIVEN Valores over the total WHEN reading what remains THEN it is negative`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "50,00"),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "50,00"),
+            ),
         )
 
         // When
@@ -142,11 +190,13 @@ class SplitEditorTest {
     fun `GIVEN Valores adding up to the total WHEN reading the shares THEN each gets what was typed`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "40.00"),
-            row(BRUNO, valueText = "0"),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "40.00"),
+                row(BRUNO, valueText = "0"),
+            ),
         )
 
         // When
@@ -155,8 +205,16 @@ class SplitEditorTest {
         // Then
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 6_000L, weight = 6_000L),
-                ExpenseShare(PIERRE, 4_000L, weight = 4_000L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 6_000L,
+                    weight = 6_000L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 4_000L,
+                    weight = 4_000L,
+                ),
             ),
             shares,
         )
@@ -167,7 +225,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with someone out WHEN reading the Valores status THEN nothing is missing`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_000L, row(ANA), row(PIERRE, isIncluded = false))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 10_000L,
+                rows = arrayOf(row(ANA), row(PIERRE, isIncluded = false)),
+            )
 
         // When
         val remaining = editor.remainingMinor
@@ -182,11 +245,13 @@ class SplitEditorTest {
     fun `GIVEN percentages under 100 WHEN reading the percent status THEN shows what is missing`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "50"),
-            row(PIERRE, valueText = "35"),
-            row(BRUNO, valueText = ""),
+            rows = arrayOf(
+                row(ANA, valueText = "50"),
+                row(PIERRE, valueText = "35"),
+                row(BRUNO, valueText = ""),
+            ),
         )
 
         // When
@@ -202,10 +267,12 @@ class SplitEditorTest {
     fun `GIVEN percentages adding up to 100 with a cent left over WHEN reading the shares THEN the payer takes it`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_001L,
-            row(ANA, valueText = "50"),
-            row(PIERRE, valueText = "50"),
+            rows = arrayOf(
+                row(ANA, valueText = "50"),
+                row(PIERRE, valueText = "50"),
+            ),
         )
 
         // When
@@ -214,8 +281,16 @@ class SplitEditorTest {
         // Then
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 5_000L, weight = 50L),
-                ExpenseShare(PIERRE, 5_001L, weight = 50L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 5_000L,
+                    weight = 50L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 5_001L,
+                    weight = 50L,
+                ),
             ),
             shares,
         )
@@ -224,7 +299,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split WHEN reading the percent status THEN nothing is missing`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_000L, row(ANA), row(PIERRE))
+        val editor = editor(
+            mode = SplitMode.EQUAL,
+            totalMinor = 10_000L,
+            rows = arrayOf(row(ANA), row(PIERRE)),
+        )
 
         // When
         val sum = editor.percentSum
@@ -238,11 +317,13 @@ class SplitEditorTest {
     fun `GIVEN Partes WHEN reading the parts THEN counts them and the value of each`() {
         // Given
         val editor = editor(
-            SplitMode.SHARES,
+            mode = SplitMode.SHARES,
             totalMinor = 10_000L,
-            row(ANA, parts = 2L),
-            row(PIERRE, parts = 3L),
-            row(BRUNO, parts = 0L),
+            rows = arrayOf(
+                row(ANA, parts = 2L),
+                row(PIERRE, parts = 3L),
+                row(BRUNO, parts = 0L),
+            ),
         )
 
         // When
@@ -255,8 +336,16 @@ class SplitEditorTest {
         assertEquals(listOf(BRUNO), editor.excluded.map { it.id })
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 4_000L, weight = 2L),
-                ExpenseShare(PIERRE, 6_000L, weight = 3L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 4_000L,
+                    weight = 2L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 6_000L,
+                    weight = 3L,
+                ),
             ),
             editor.shares,
         )
@@ -265,7 +354,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN Partes with no parts WHEN reading the value of a part THEN it is zero`() {
         // Given
-        val editor = editor(SplitMode.SHARES, totalMinor = 10_000L, row(ANA, parts = 0L), row(PIERRE, parts = 0L))
+        val editor =
+            editor(
+                mode = SplitMode.SHARES,
+                totalMinor = 10_000L,
+                rows = arrayOf(row(ANA, parts = 0L), row(PIERRE, parts = 0L)),
+            )
 
         // When
         val partValue = editor.partValueMinor
@@ -278,7 +372,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split WHEN reading the Partes status THEN counts no parts`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_000L, row(ANA, parts = 2L), row(PIERRE, parts = 1L))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 10_000L,
+                rows = arrayOf(row(ANA, parts = 2L), row(PIERRE, parts = 1L)),
+            )
 
         // When
         val totalParts = editor.totalParts
@@ -291,7 +390,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN everyone checked WHEN reading the toggle THEN everyone is included`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_000L, row(ANA), row(PIERRE))
+        val editor = editor(
+            mode = SplitMode.EQUAL,
+            totalMinor = 10_000L,
+            rows = arrayOf(row(ANA), row(PIERRE)),
+        )
 
         // When
         val isEveryoneIncluded = editor.isEveryoneIncluded
@@ -304,7 +407,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN someone unchecked WHEN reading the toggle THEN not everyone is included`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_000L, row(ANA), row(PIERRE, isIncluded = false))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 10_000L,
+                rows = arrayOf(row(ANA), row(PIERRE, isIncluded = false)),
+            )
 
         // When
         val isEveryoneIncluded = editor.isEveryoneIncluded
@@ -318,7 +426,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an editor WHEN copying it with someone unchecked THEN the copy splits without them`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 9_000L, row(ANA), row(PIERRE), row(BRUNO))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 9_000L,
+                rows = arrayOf(row(ANA), row(PIERRE), row(BRUNO)),
+            )
         val rows = editor.rows.map { if (it.person.id == BRUNO) it.copy(isIncluded = false) else it }
 
         // When
@@ -328,8 +441,16 @@ class SplitEditorTest {
         assertEquals(listOf(1L, 1L, 0L), copy.entries.map { it.value })
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 4_500L, weight = 1L),
-                ExpenseShare(PIERRE, 4_500L, weight = 1L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 4_500L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 4_500L,
+                    weight = 1L,
+                ),
             ),
             copy.shares,
         )
@@ -339,7 +460,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an editor WHEN copying it with a new total THEN the copy splits the new total`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 9_000L, row(ANA), row(PIERRE))
+        val editor = editor(
+            mode = SplitMode.EQUAL,
+            totalMinor = 9_000L,
+            rows = arrayOf(row(ANA), row(PIERRE)),
+        )
 
         // When
         val copy = editor.copy(totalMinor = 3_000L)
@@ -347,8 +472,16 @@ class SplitEditorTest {
         // Then
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 1_500L, weight = 1L),
-                ExpenseShare(PIERRE, 1_500L, weight = 1L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 1_500L,
+                    weight = 1L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 1_500L,
+                    weight = 1L,
+                ),
             ),
             copy.shares,
         )
@@ -358,10 +491,12 @@ class SplitEditorTest {
     fun `GIVEN an equal split with nobody checked WHEN reading the status title THEN nobody takes part`() {
         // Given
         val editor = editor(
-            SplitMode.EQUAL,
+            mode = SplitMode.EQUAL,
             totalMinor = 10_000L,
-            row(ANA, isIncluded = false),
-            row(PIERRE, isIncluded = false),
+            rows = arrayOf(
+                row(ANA, isIncluded = false),
+                row(PIERRE, isIncluded = false),
+            ),
         )
 
         // When
@@ -374,7 +509,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with cents left over WHEN reading the status title THEN rounds each down`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_001L, row(ANA), row(PIERRE), row(BRUNO))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 10_001L,
+                rows = arrayOf(row(ANA), row(PIERRE), row(BRUNO)),
+            )
 
         // When
         val title = editor.statusTitle
@@ -386,7 +526,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with no total WHEN reading the status title THEN each pays nothing`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 0L, row(ANA), row(PIERRE))
+        val editor = editor(
+            mode = SplitMode.EQUAL,
+            totalMinor = 0L,
+            rows = arrayOf(row(ANA), row(PIERRE)),
+        )
 
         // When
         val title = editor.statusTitle
@@ -399,10 +543,12 @@ class SplitEditorTest {
     fun `GIVEN Valores under the total WHEN reading the status title THEN says what is missing`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 64_200L,
-            row(ANA, valueText = "300,00"),
-            row(PIERRE, valueText = "258,00"),
+            rows = arrayOf(
+                row(ANA, valueText = "300,00"),
+                row(PIERRE, valueText = "258,00"),
+            ),
         )
 
         // When
@@ -416,10 +562,12 @@ class SplitEditorTest {
     fun `GIVEN Valores over the total WHEN reading the status title THEN says how much is over as a positive amount`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "52,00"),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "52,00"),
+            ),
         )
 
         // When
@@ -433,10 +581,12 @@ class SplitEditorTest {
     fun `GIVEN Valores adding up to the total WHEN reading the status title THEN says it adds up to the total`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "40,00"),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "40,00"),
+            ),
         )
 
         // When
@@ -449,7 +599,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN Valores with no total nor values WHEN reading the status title THEN adds up to zero`() {
         // Given
-        val editor = editor(SplitMode.AMOUNT, totalMinor = 0L, row(ANA), row(PIERRE))
+        val editor = editor(
+            mode = SplitMode.AMOUNT,
+            totalMinor = 0L,
+            rows = arrayOf(row(ANA), row(PIERRE)),
+        )
 
         // When
         val title = editor.statusTitle
@@ -462,10 +616,12 @@ class SplitEditorTest {
     fun `GIVEN percentages under 100 WHEN reading the status title THEN says the percent missing`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "50"),
-            row(PIERRE, valueText = "35"),
+            rows = arrayOf(
+                row(ANA, valueText = "50"),
+                row(PIERRE, valueText = "35"),
+            ),
         )
 
         // When
@@ -479,10 +635,12 @@ class SplitEditorTest {
     fun `GIVEN percentages over 100 WHEN reading the status title THEN says the percent over as a positive number`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "70"),
-            row(PIERRE, valueText = "45"),
+            rows = arrayOf(
+                row(ANA, valueText = "70"),
+                row(PIERRE, valueText = "45"),
+            ),
         )
 
         // When
@@ -496,10 +654,12 @@ class SplitEditorTest {
     fun `GIVEN percentages adding up to 100 WHEN reading the status title THEN says it adds up`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60"),
-            row(PIERRE, valueText = "40"),
+            rows = arrayOf(
+                row(ANA, valueText = "60"),
+                row(PIERRE, valueText = "40"),
+            ),
         )
 
         // When
@@ -512,7 +672,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN Partes with no parts WHEN reading the status title THEN nobody takes part`() {
         // Given
-        val editor = editor(SplitMode.SHARES, totalMinor = 10_000L, row(ANA, parts = 0L), row(PIERRE, parts = 0L))
+        val editor =
+            editor(
+                mode = SplitMode.SHARES,
+                totalMinor = 10_000L,
+                rows = arrayOf(row(ANA, parts = 0L), row(PIERRE, parts = 0L)),
+            )
 
         // When
         val title = editor.statusTitle
@@ -525,11 +690,13 @@ class SplitEditorTest {
     fun `GIVEN Partes with cents left over WHEN reading the status title THEN rounds a part down`() {
         // Given
         val editor = editor(
-            SplitMode.SHARES,
+            mode = SplitMode.SHARES,
             totalMinor = 10_000L,
-            row(ANA, parts = 2L),
-            row(PIERRE, parts = 1L),
-            row(BRUNO, parts = 0L),
+            rows = arrayOf(
+                row(ANA, parts = 2L),
+                row(PIERRE, parts = 1L),
+                row(BRUNO, parts = 0L),
+            ),
         )
 
         // When
@@ -549,10 +716,12 @@ class SplitEditorTest {
     fun `GIVEN an equal split with nobody checked WHEN reading the details THEN asks to check someone`() {
         // Given
         val editor = editor(
-            SplitMode.EQUAL,
+            mode = SplitMode.EQUAL,
             totalMinor = 31_200L,
-            row(ANA, isIncluded = false),
-            row(PIERRE, isIncluded = false),
+            rows = arrayOf(
+                row(ANA, isIncluded = false),
+                row(PIERRE, isIncluded = false),
+            ),
         )
 
         // When
@@ -565,7 +734,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with everyone in WHEN reading the status details THEN says the total among everyone`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 31_200L, row(ANA), row(PIERRE), row(BRUNO))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 31_200L,
+                rows = arrayOf(row(ANA), row(PIERRE), row(BRUNO)),
+            )
 
         // When
         val details = editor.statusDetails
@@ -586,12 +760,14 @@ class SplitEditorTest {
     fun `GIVEN an equal split without the payer and me WHEN reading the details THEN says who is out`() {
         // Given
         val editor = editor(
-            SplitMode.EQUAL,
+            mode = SplitMode.EQUAL,
             totalMinor = 31_200L,
-            row(ANA),
-            row(PIERRE, isIncluded = false),
-            row(BRUNO),
-            row(CARLA, isIncluded = false),
+            rows = arrayOf(
+                row(ANA),
+                row(PIERRE, isIncluded = false),
+                row(BRUNO),
+                row(CARLA, isIncluded = false),
+            ),
         )
 
         // When
@@ -614,7 +790,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with no total WHEN reading the status details THEN says the zero total among those in`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 0L, row(ANA), row(PIERRE))
+        val editor = editor(
+            mode = SplitMode.EQUAL,
+            totalMinor = 0L,
+            rows = arrayOf(row(ANA), row(PIERRE)),
+        )
 
         // When
         val details = editor.statusDetails
@@ -635,11 +815,13 @@ class SplitEditorTest {
     fun `GIVEN Valores adding up with someone at zero WHEN reading the details THEN only says it matches`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "40,00"),
-            row(BRUNO, valueText = "0"),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "40,00"),
+                row(BRUNO, valueText = "0"),
+            ),
         )
 
         // When
@@ -653,11 +835,13 @@ class SplitEditorTest {
     fun `GIVEN Valores under with blank and zero fields WHEN reading the details THEN says so far and who has none`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 64_200L,
-            row(ANA, valueText = "558,00"),
-            row(PIERRE, valueText = ""),
-            row(BRUNO, valueText = "0"),
+            rows = arrayOf(
+                row(ANA, valueText = "558,00"),
+                row(PIERRE, valueText = ""),
+                row(BRUNO, valueText = "0"),
+            ),
         )
 
         // When
@@ -680,10 +864,12 @@ class SplitEditorTest {
     fun `GIVEN Valores over with everyone valued WHEN reading the details THEN only says what was assigned`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "52,00"),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "52,00"),
+            ),
         )
 
         // When
@@ -704,7 +890,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN Valores with no total nor values WHEN reading the details THEN says the parts match the total`() {
         // Given
-        val editor = editor(SplitMode.AMOUNT, totalMinor = 0L, row(ANA), row(PIERRE))
+        val editor = editor(
+            mode = SplitMode.AMOUNT,
+            totalMinor = 0L,
+            rows = arrayOf(row(ANA), row(PIERRE)),
+        )
 
         // When
         val details = editor.statusDetails
@@ -717,10 +907,12 @@ class SplitEditorTest {
     fun `GIVEN percentages with everyone in WHEN reading the status details THEN says the total among everyone`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60"),
-            row(PIERRE, valueText = "40"),
+            rows = arrayOf(
+                row(ANA, valueText = "60"),
+                row(PIERRE, valueText = "40"),
+            ),
         )
 
         // When
@@ -742,12 +934,14 @@ class SplitEditorTest {
     fun `GIVEN percent over 100 with me at zero WHEN reading the details THEN says among those in and who is out`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "70"),
-            row(PIERRE, valueText = "0"),
-            row(BRUNO, valueText = "45"),
-            row(CARLA, valueText = ""),
+            rows = arrayOf(
+                row(ANA, valueText = "70"),
+                row(PIERRE, valueText = "0"),
+                row(BRUNO, valueText = "45"),
+                row(CARLA, valueText = ""),
+            ),
         )
 
         // When
@@ -769,7 +963,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN Partes with no parts WHEN reading the status details THEN asks to give someone a part of the total`() {
         // Given
-        val editor = editor(SplitMode.SHARES, totalMinor = 31_200L, row(ANA, parts = 0L), row(PIERRE, parts = 0L))
+        val editor =
+            editor(
+                mode = SplitMode.SHARES,
+                totalMinor = 31_200L,
+                rows = arrayOf(row(ANA, parts = 0L), row(PIERRE, parts = 0L)),
+            )
 
         // When
         val details = editor.statusDetails
@@ -782,11 +981,13 @@ class SplitEditorTest {
     fun `GIVEN Partes with one part each WHEN reading the status details THEN says the total among everyone`() {
         // Given
         val editor = editor(
-            SplitMode.SHARES,
+            mode = SplitMode.SHARES,
             totalMinor = 31_200L,
-            row(ANA, parts = 1L),
-            row(PIERRE, parts = 1L),
-            row(BRUNO, parts = 1L),
+            rows = arrayOf(
+                row(ANA, parts = 1L),
+                row(PIERRE, parts = 1L),
+                row(BRUNO, parts = 1L),
+            ),
         )
 
         // When
@@ -808,12 +1009,14 @@ class SplitEditorTest {
     fun `GIVEN Partes with several parts and someone out WHEN reading the details THEN lists them in order then out`() {
         // Given
         val editor = editor(
-            SplitMode.SHARES,
+            mode = SplitMode.SHARES,
             totalMinor = 31_200L,
-            row(ANA, parts = 2L),
-            row(PIERRE, parts = 3L),
-            row(BRUNO, parts = 0L),
-            row(CARLA, parts = 1L),
+            rows = arrayOf(
+                row(ANA, parts = 2L),
+                row(PIERRE, parts = 3L),
+                row(BRUNO, parts = 0L),
+                row(CARLA, parts = 1L),
+            ),
         )
 
         // When
@@ -840,11 +1043,13 @@ class SplitEditorTest {
     fun `GIVEN Partes with one part each and the payer out WHEN reading the details THEN only says who is out`() {
         // Given
         val editor = editor(
-            SplitMode.SHARES,
+            mode = SplitMode.SHARES,
             totalMinor = 31_200L,
-            row(ANA, parts = 1L),
-            row(PIERRE, parts = 0L),
-            row(BRUNO, parts = 1L),
+            rows = arrayOf(
+                row(ANA, parts = 1L),
+                row(PIERRE, parts = 0L),
+                row(BRUNO, parts = 1L),
+            ),
         )
 
         // When
@@ -857,7 +1062,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with everyone in WHEN reading the summary THEN says the amount each`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 10_001L, row(ANA), row(PIERRE), row(BRUNO))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 10_001L,
+                rows = arrayOf(row(ANA), row(PIERRE), row(BRUNO)),
+            )
 
         // When
         val summary = editor.summary
@@ -870,7 +1080,11 @@ class SplitEditorTest {
     fun `GIVEN an equal split without me WHEN reading the summary THEN says the amount each and who is out`() {
         // Given
         val editor =
-            editor(SplitMode.EQUAL, totalMinor = 10_000L, row(ANA), row(PIERRE, isIncluded = false), row(BRUNO))
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 10_000L,
+                rows = arrayOf(row(ANA), row(PIERRE, isIncluded = false), row(BRUNO)),
+            )
 
         // When
         val summary = editor.summary
@@ -882,7 +1096,11 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with no total WHEN reading the summary THEN says nothing`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 0L, row(ANA), row(PIERRE))
+        val editor = editor(
+            mode = SplitMode.EQUAL,
+            totalMinor = 0L,
+            rows = arrayOf(row(ANA), row(PIERRE)),
+        )
 
         // When
         val summary = editor.summary
@@ -894,7 +1112,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN an equal split with no total and someone out WHEN reading the summary THEN only says who is out`() {
         // Given
-        val editor = editor(SplitMode.EQUAL, totalMinor = 0L, row(ANA), row(PIERRE), row(BRUNO, isIncluded = false))
+        val editor =
+            editor(
+                mode = SplitMode.EQUAL,
+                totalMinor = 0L,
+                rows = arrayOf(row(ANA), row(PIERRE), row(BRUNO, isIncluded = false)),
+            )
 
         // When
         val summary = editor.summary
@@ -907,10 +1130,12 @@ class SplitEditorTest {
     fun `GIVEN an equal split with nobody checked WHEN reading the summary THEN only says everyone is out`() {
         // Given
         val editor = editor(
-            SplitMode.EQUAL,
+            mode = SplitMode.EQUAL,
             totalMinor = 10_000L,
-            row(ANA, isIncluded = false),
-            row(PIERRE, isIncluded = false),
+            rows = arrayOf(
+                row(ANA, isIncluded = false),
+                row(PIERRE, isIncluded = false),
+            ),
         )
 
         // When
@@ -924,10 +1149,12 @@ class SplitEditorTest {
     fun `GIVEN Valores under with a blank field WHEN reading the summary THEN says what is missing and who is out`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = ""),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = ""),
+            ),
         )
 
         // When
@@ -941,10 +1168,12 @@ class SplitEditorTest {
     fun `GIVEN Valores over the total WHEN reading the summary THEN says how much is over as a positive amount`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "52,00"),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "52,00"),
+            ),
         )
 
         // When
@@ -958,10 +1187,12 @@ class SplitEditorTest {
     fun `GIVEN Valores adding up WHEN reading the summary THEN says nothing`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "40,00"),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "40,00"),
+            ),
         )
 
         // When
@@ -975,11 +1206,13 @@ class SplitEditorTest {
     fun `GIVEN Valores adding up with someone at zero WHEN reading the summary THEN only says who is out`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
+            mode = SplitMode.AMOUNT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60,00"),
-            row(PIERRE, valueText = "40,00"),
-            row(BRUNO, valueText = "0"),
+            rows = arrayOf(
+                row(ANA, valueText = "60,00"),
+                row(PIERRE, valueText = "40,00"),
+                row(BRUNO, valueText = "0"),
+            ),
         )
 
         // When
@@ -993,10 +1226,12 @@ class SplitEditorTest {
     fun `GIVEN percentages under 100 WHEN reading the summary THEN says the percent missing`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "50"),
-            row(PIERRE, valueText = "35"),
+            rows = arrayOf(
+                row(ANA, valueText = "50"),
+                row(PIERRE, valueText = "35"),
+            ),
         )
 
         // When
@@ -1010,11 +1245,13 @@ class SplitEditorTest {
     fun `GIVEN percent over 100 with someone at zero WHEN reading the summary THEN says the over and who is out`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "70"),
-            row(PIERRE, valueText = "45"),
-            row(BRUNO, valueText = "0"),
+            rows = arrayOf(
+                row(ANA, valueText = "70"),
+                row(PIERRE, valueText = "45"),
+                row(BRUNO, valueText = "0"),
+            ),
         )
 
         // When
@@ -1028,10 +1265,12 @@ class SplitEditorTest {
     fun `GIVEN percentages adding up to 100 WHEN reading the summary THEN says nothing`() {
         // Given
         val editor = editor(
-            SplitMode.PERCENT,
+            mode = SplitMode.PERCENT,
             totalMinor = 10_000L,
-            row(ANA, valueText = "60"),
-            row(PIERRE, valueText = "40"),
+            rows = arrayOf(
+                row(ANA, valueText = "60"),
+                row(PIERRE, valueText = "40"),
+            ),
         )
 
         // When
@@ -1044,7 +1283,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN Partes with everyone in WHEN reading the summary THEN says nothing`() {
         // Given
-        val editor = editor(SplitMode.SHARES, totalMinor = 10_000L, row(ANA, parts = 2L), row(PIERRE, parts = 1L))
+        val editor =
+            editor(
+                mode = SplitMode.SHARES,
+                totalMinor = 10_000L,
+                rows = arrayOf(row(ANA, parts = 2L), row(PIERRE, parts = 1L)),
+            )
 
         // When
         val summary = editor.summary
@@ -1056,7 +1300,12 @@ class SplitEditorTest {
     @Test
     fun `GIVEN Partes with this device user at zero parts WHEN reading the summary THEN only says who is out`() {
         // Given
-        val editor = editor(SplitMode.SHARES, totalMinor = 10_000L, row(ANA, parts = 2L), row(PIERRE, parts = 0L))
+        val editor =
+            editor(
+                mode = SplitMode.SHARES,
+                totalMinor = 10_000L,
+                rows = arrayOf(row(ANA, parts = 2L), row(PIERRE, parts = 0L)),
+            )
 
         // When
         val summary = editor.summary
@@ -1085,10 +1334,12 @@ class SplitEditorTest {
     fun `GIVEN Valores of a bitcoin bill in sats WHEN reading the shares THEN each gets the sats typed`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
-            12_345L,
-            row(ANA, valueText = "12.000"),
-            row(PIERRE, valueText = "345"),
+            mode = SplitMode.AMOUNT,
+            totalMinor = 12_345L,
+            rows = arrayOf(
+                row(ANA, valueText = "12.000"),
+                row(PIERRE, valueText = "345"),
+            ),
             currency = GroupCurrency.BTC,
             showsSats = true,
         )
@@ -1099,8 +1350,16 @@ class SplitEditorTest {
         // Then
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 12_000L, weight = 12_000L),
-                ExpenseShare(PIERRE, 345L, weight = 345L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 12_000L,
+                    weight = 12_000L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 345L,
+                    weight = 345L,
+                ),
             ),
             shares,
         )
@@ -1111,10 +1370,12 @@ class SplitEditorTest {
     fun `GIVEN Valores of a bitcoin bill not in sats WHEN reading the shares THEN reads 8 decimals`() {
         // Given
         val editor = editor(
-            SplitMode.AMOUNT,
-            12_345L,
-            row(ANA, valueText = "0,00012"),
-            row(PIERRE, valueText = "0,00000345"),
+            mode = SplitMode.AMOUNT,
+            totalMinor = 12_345L,
+            rows = arrayOf(
+                row(ANA, valueText = "0,00012"),
+                row(PIERRE, valueText = "0,00000345"),
+            ),
             currency = GroupCurrency.BTC,
         )
 
@@ -1124,8 +1385,16 @@ class SplitEditorTest {
         // Then
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 12_000L, weight = 12_000L),
-                ExpenseShare(PIERRE, 345L, weight = 345L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 12_000L,
+                    weight = 12_000L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 345L,
+                    weight = 345L,
+                ),
             ),
             shares,
         )
@@ -1136,10 +1405,12 @@ class SplitEditorTest {
     fun `GIVEN By income with 3 to 1 incomes WHEN reading the split THEN each puts in the percentage it gives`() {
         // Given
         val editor = editor(
-            SplitMode.INCOME,
-            12_000L,
-            row(ANA, valueText = "3.000,00"),
-            row(PIERRE, valueText = "9.000,00"),
+            mode = SplitMode.INCOME,
+            totalMinor = 12_000L,
+            rows = arrayOf(
+                row(ANA, valueText = "3.000,00"),
+                row(PIERRE, valueText = "9.000,00"),
+            ),
         )
 
         // When
@@ -1149,8 +1420,16 @@ class SplitEditorTest {
         assertEquals(listOf(25L, 75L), entries.map { it.value })
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 3_000L, weight = 25L),
-                ExpenseShare(PIERRE, 9_000L, weight = 75L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 3_000L,
+                    weight = 25L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 9_000L,
+                    weight = 75L,
+                ),
             ),
             editor.shares,
         )
@@ -1161,11 +1440,13 @@ class SplitEditorTest {
     fun `GIVEN By income with three equal incomes WHEN reading the percentages THEN the first takes the point left`() {
         // Given
         val editor = editor(
-            SplitMode.INCOME,
-            10_000L,
-            row(ANA, valueText = "1.000,00"),
-            row(PIERRE, valueText = "1.000,00"),
-            row(BRUNO, valueText = "1.000,00"),
+            mode = SplitMode.INCOME,
+            totalMinor = 10_000L,
+            rows = arrayOf(
+                row(ANA, valueText = "1.000,00"),
+                row(PIERRE, valueText = "1.000,00"),
+                row(BRUNO, valueText = "1.000,00"),
+            ),
         )
 
         // When
@@ -1179,11 +1460,13 @@ class SplitEditorTest {
     fun `GIVEN By income with 1 to 2 to 4 incomes WHEN reading them THEN the largest remainder takes the point left`() {
         // Given
         val editor = editor(
-            SplitMode.INCOME,
-            10_000L,
-            row(ANA, valueText = "100,00"),
-            row(PIERRE, valueText = "200,00"),
-            row(BRUNO, valueText = "400,00"),
+            mode = SplitMode.INCOME,
+            totalMinor = 10_000L,
+            rows = arrayOf(
+                row(ANA, valueText = "100,00"),
+                row(PIERRE, valueText = "200,00"),
+                row(BRUNO, valueText = "400,00"),
+            ),
         )
 
         // When
@@ -1197,10 +1480,12 @@ class SplitEditorTest {
     fun `GIVEN By income with a cent left over WHEN reading the shares THEN the payer takes it`() {
         // Given
         val editor = editor(
-            SplitMode.INCOME,
-            10_001L,
-            row(ANA, valueText = "9.000,00"),
-            row(PIERRE, valueText = "3.000,00"),
+            mode = SplitMode.INCOME,
+            totalMinor = 10_001L,
+            rows = arrayOf(
+                row(ANA, valueText = "9.000,00"),
+                row(PIERRE, valueText = "3.000,00"),
+            ),
         )
 
         // When
@@ -1209,8 +1494,16 @@ class SplitEditorTest {
         // Then
         assertEquals(
             listOf(
-                ExpenseShare(ANA, 7_500L, weight = 75L),
-                ExpenseShare(PIERRE, 2_501L, weight = 25L),
+                ExpenseShare(
+                    memberId = ANA,
+                    amountMinor = 7_500L,
+                    weight = 75L,
+                ),
+                ExpenseShare(
+                    memberId = PIERRE,
+                    amountMinor = 2_501L,
+                    weight = 25L,
+                ),
             ),
             shares,
         )
@@ -1220,11 +1513,13 @@ class SplitEditorTest {
     fun `GIVEN By income with a blank and a zero income WHEN reading the details THEN both are out`() {
         // Given
         val editor = editor(
-            SplitMode.INCOME,
-            12_000L,
-            row(ANA, valueText = "5.000,00"),
-            row(PIERRE, valueText = ""),
-            row(BRUNO, valueText = "0,00"),
+            mode = SplitMode.INCOME,
+            totalMinor = 12_000L,
+            rows = arrayOf(
+                row(ANA, valueText = "5.000,00"),
+                row(PIERRE, valueText = ""),
+                row(BRUNO, valueText = "0,00"),
+            ),
         )
 
         // When
@@ -1243,10 +1538,12 @@ class SplitEditorTest {
     fun `GIVEN By income with nobody having an income WHEN reading it THEN nobody is in it and it does not add up`() {
         // Given
         val editor = editor(
-            SplitMode.INCOME,
-            12_000L,
-            row(ANA),
-            row(PIERRE),
+            mode = SplitMode.INCOME,
+            totalMinor = 12_000L,
+            rows = arrayOf(
+                row(ANA),
+                row(PIERRE),
+            ),
         )
 
         // When
@@ -1263,10 +1560,12 @@ class SplitEditorTest {
     fun `GIVEN By income with incomes in yen WHEN reading the percentages THEN it reads them without decimals`() {
         // Given
         val editor = editor(
-            SplitMode.INCOME,
-            1_200L,
-            row(ANA, valueText = "9.000"),
-            row(PIERRE, valueText = "3.000"),
+            mode = SplitMode.INCOME,
+            totalMinor = 1_200L,
+            rows = arrayOf(
+                row(ANA, valueText = "9.000"),
+                row(PIERRE, valueText = "3.000"),
+            ),
             currency = GroupCurrency.JPY,
         )
 
@@ -1282,10 +1581,12 @@ class SplitEditorTest {
     fun `GIVEN By income adding up with someone out WHEN reading the summary THEN only says who is out`() {
         // Given
         val editor = editor(
-            SplitMode.INCOME,
-            12_000L,
-            row(ANA, valueText = "5.000,00"),
-            row(PIERRE),
+            mode = SplitMode.INCOME,
+            totalMinor = 12_000L,
+            rows = arrayOf(
+                row(ANA, valueText = "5.000,00"),
+                row(PIERRE),
+            ),
         )
 
         // When

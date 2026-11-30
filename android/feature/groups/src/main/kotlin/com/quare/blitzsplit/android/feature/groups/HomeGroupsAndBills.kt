@@ -323,7 +323,7 @@ internal fun HomeBillRow(
     val shared = rememberBillSharedModifiers(bill.id.takeIf { onClick != null })
     val money = rememberMoneyFormatter(bill.currency)
     val paidBy = paidTextOrNull(
-        bill.payers,
+        payers = bill.payers,
         isMe = { it.isMe },
         nameOf = { it.name },
     )

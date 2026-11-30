@@ -94,18 +94,24 @@ class ChargeViewModelTest {
             // Given
             prepareScenario(
                 storedGroups = defaultGroups + group(
-                    "usa",
-                    "Viagem EUA",
-                    me("me-usa"),
-                    joined("carla-usa", "Carla", "carla"),
+                    id = "usa",
+                    name = "Viagem EUA",
+                    members = arrayOf(
+                        me("me-usa"),
+                        joined(
+                            id = "carla-usa",
+                            name = "Carla",
+                            userId = "carla",
+                        ),
+                    ),
                     currency = GroupCurrency.USD,
                 ),
                 bills =
                     defaultBills + owes(
-                        "usa",
-                        "carla-usa",
-                        "me-usa",
-                        5_000L,
+                        groupId = "usa",
+                        fromMemberId = "carla-usa",
+                        toMemberId = "me-usa",
+                        amountMinor = 5_000L,
                         id = "e7",
                         currency = GroupCurrency.USD,
                     ),
@@ -272,7 +278,16 @@ class ChargeViewModelTest {
             viewModel.onEvent(ChargeUiEvent.OnMessageChanged("Carla, me paga!"))
 
             // When
-            expenses.expenses.update { it + owes(FLORIPA, CARLA_FLORIPA, ME_FLORIPA, 1_000L, id = "e9") }
+            expenses.expenses.update {
+                it +
+                    owes(
+                        groupId = FLORIPA,
+                        fromMemberId = CARLA_FLORIPA,
+                        toMemberId = ME_FLORIPA,
+                        amountMinor = 1_000L,
+                        id = "e9",
+                    )
+            }
 
             // Then
             val charge = viewModel.uiState.value.charge
@@ -403,7 +418,17 @@ class ChargeViewModelTest {
             viewModel.onEvent(ChargeUiEvent.OnShareClicked("Oi, Ana!"))
 
             // Then
-            assertEquals(listOf(ChargeSent(FLORIPA, ANA_FLORIPA, "Ana", 16_230L)), activity.recordedCharges)
+            assertEquals(
+                listOf(
+                    ChargeSent(
+                        groupId = FLORIPA,
+                        memberId = ANA_FLORIPA,
+                        memberName = "Ana",
+                        amountMinor = 16_230L,
+                    ),
+                ),
+                activity.recordedCharges,
+            )
         }
 
     @Test
@@ -561,9 +586,9 @@ class ChargeViewModelTest {
         runTest(testDispatcher) {
             // Given
             val phoneKey = PaymentKey(
-                "key-3",
-                PaymentKeyType.PHONE,
-                "+5511999999999",
+                id = "key-3",
+                type = PaymentKeyType.PHONE,
+                value = "+5511999999999",
                 isDefault = false,
                 addedAt = 2L,
             )
@@ -581,9 +606,9 @@ class ChargeViewModelTest {
         runTest(testDispatcher) {
             // Given
             val phoneKey = PaymentKey(
-                "key-3",
-                PaymentKeyType.PHONE,
-                "+5511999999999",
+                id = "key-3",
+                type = PaymentKeyType.PHONE,
+                value = "+5511999999999",
                 isDefault = false,
                 addedAt = 2L,
             )
@@ -635,9 +660,9 @@ class ChargeViewModelTest {
         runTest(testDispatcher) {
             // Given
             val diego = GroupMember(
-                DIEGO_BAR,
-                "Diego",
-                AvatarColor.GREEN,
+                id = DIEGO_BAR,
+                name = "Diego",
+                avatarColor = AvatarColor.GREEN,
                 isMe = false,
                 hasJoined = false,
                 userId = null,
@@ -645,18 +670,35 @@ class ChargeViewModelTest {
                 photoUrl = null,
             )
             val beer = owes(
-                BAR,
-                DIEGO_BAR,
-                ME_BAR,
-                10_000L,
+                groupId = BAR,
+                fromMemberId = DIEGO_BAR,
+                toMemberId = ME_BAR,
+                amountMinor = 10_000L,
                 id = "e10",
                 description = "Cerveja",
             ).copy(
                 payers = listOf(ExpensePayer(ME_BAR, 7_000L), ExpensePayer(DIEGO_BAR, 3_000L)),
-                shares = listOf(ExpenseShare(DIEGO_BAR, 6_000L, 6_000L), ExpenseShare(ME_BAR, 4_000L, 4_000L)),
+                shares = listOf(
+                    ExpenseShare(
+                        memberId = DIEGO_BAR,
+                        amountMinor = 6_000L,
+                        weight = 6_000L,
+                    ),
+                    ExpenseShare(
+                        memberId = ME_BAR,
+                        amountMinor = 4_000L,
+                        weight = 4_000L,
+                    ),
+                ),
             )
             prepareScenario(
-                storedGroups = listOf(group(BAR, "Bar", me(ME_BAR), diego)),
+                storedGroups = listOf(
+                    group(
+                        id = BAR,
+                        name = "Bar",
+                        members = arrayOf(me(ME_BAR), diego),
+                    ),
+                ),
                 bills = listOf(beer),
                 personKey = PeopleBalances.keyOf(diego),
             )
@@ -682,7 +724,17 @@ class ChargeViewModelTest {
             viewModel.onEvent(ChargeUiEvent.OnShareClicked("Oi, Diego!"))
 
             // Then
-            assertEquals(listOf(ChargeSent(CHURRASCO, DIEGO_CHURRASCO, "Diego", 4_500L)), activity.recordedCharges)
+            assertEquals(
+                listOf(
+                    ChargeSent(
+                        groupId = CHURRASCO,
+                        memberId = DIEGO_CHURRASCO,
+                        memberName = "Diego",
+                        amountMinor = 4_500L,
+                    ),
+                ),
+                activity.recordedCharges,
+            )
         }
 
     @Test
@@ -691,18 +743,24 @@ class ChargeViewModelTest {
             // Given
             prepareScenario(
                 storedGroups = defaultGroups + group(
-                    "usa",
-                    "Viagem EUA",
-                    me("me-usa"),
-                    joined("carla-usa", "Carla", "carla"),
+                    id = "usa",
+                    name = "Viagem EUA",
+                    members = arrayOf(
+                        me("me-usa"),
+                        joined(
+                            id = "carla-usa",
+                            name = "Carla",
+                            userId = "carla",
+                        ),
+                    ),
                     currency = GroupCurrency.USD,
                 ),
                 bills =
                     defaultBills + owes(
-                        "usa",
-                        "carla-usa",
-                        "me-usa",
-                        5_000L,
+                        groupId = "usa",
+                        fromMemberId = "carla-usa",
+                        toMemberId = "me-usa",
+                        amountMinor = 5_000L,
                         id = "e7",
                         currency = GroupCurrency.USD,
                     ),
@@ -713,7 +771,17 @@ class ChargeViewModelTest {
             viewModel.onEvent(ChargeUiEvent.OnShareClicked("Hi, Carla!"))
 
             // Then
-            assertEquals(listOf(ChargeSent("usa", "carla-usa", "Carla", 5_000L)), activity.recordedCharges)
+            assertEquals(
+                listOf(
+                    ChargeSent(
+                        groupId = "usa",
+                        memberId = "carla-usa",
+                        memberName = "Carla",
+                        amountMinor = 5_000L,
+                    ),
+                ),
+                activity.recordedCharges,
+            )
         }
 
     @Test

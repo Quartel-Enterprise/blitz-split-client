@@ -1142,7 +1142,13 @@ class PayingMethodRepositoryImplTest {
             billsOnDevice = setOf(DINNER, TAXI),
             syncedBills = syncedBills,
         )
-        remote = FakePayingMethodRemoteDataSource(serverMethods, serverMarks, fetchError, upsertError)
+        remote =
+            FakePayingMethodRemoteDataSource(
+                methods = serverMethods,
+                marks = serverMarks,
+                fetchError = fetchError,
+                upsertError = upsertError,
+            )
         repository = PayingMethodRepositoryImpl(
             local = local,
             remote = remote,

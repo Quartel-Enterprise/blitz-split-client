@@ -19,7 +19,12 @@ class ReminderCalendarEventTest {
         day = 15,
         minute = 600,
     )
-    private val wednesday = millisAt(2026, 11, 18, 12)
+    private val wednesday = millisAt(
+        year = 2026,
+        month = 11,
+        day = 18,
+        hour = 12,
+    )
     private val tokyo = TimeZone.of("UTC+09:00")
 
     @Test
@@ -28,7 +33,12 @@ class ReminderCalendarEventTest {
         val reminder = weeklyMonday.copy(isEnabled = false)
 
         // When
-        val event = ReminderCalendarEvent.of("Viagem", reminder, wednesday, TimeZone.UTC)
+        val event = ReminderCalendarEvent.of(
+            groupName = "Viagem",
+            reminder = reminder,
+            nowMillis = wednesday,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertNull(event)
@@ -40,12 +50,25 @@ class ReminderCalendarEventTest {
         val groupName = "Viagem Floripa"
 
         // When
-        val event = ReminderCalendarEvent.of(groupName, weeklyMonday, wednesday, TimeZone.UTC)
+        val event = ReminderCalendarEvent.of(
+            groupName = groupName,
+            reminder = weeklyMonday,
+            nowMillis = wednesday,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
         assertNotNull(event)
         assertEquals(groupName, event.groupName)
-        assertEquals(millisAt(2026, 11, 23, 10), event.startMillis)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 23,
+                hour = 10,
+            ),
+            event.startMillis,
+        )
         assertEquals("FREQ=WEEKLY;BYDAY=MO", event.rrule)
     }
 
@@ -104,46 +127,102 @@ class ReminderCalendarEventTest {
     fun `GIVEN a monthly 30th reminder and February next WHEN building the event THEN starts on March 30th`() {
         // Given
         val reminder = monthly15.copy(day = 30)
-        val afterJanuary30th = millisAt(2027, 1, 31, 12)
+        val afterJanuary30th = millisAt(
+            year = 2027,
+            month = 1,
+            day = 31,
+            hour = 12,
+        )
 
         // When
-        val event = ReminderCalendarEvent.of("Viagem", reminder, afterJanuary30th, TimeZone.UTC)
+        val event = ReminderCalendarEvent.of(
+            groupName = "Viagem",
+            reminder = reminder,
+            nowMillis = afterJanuary30th,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
-        assertEquals(millisAt(2027, 3, 30, 10), event?.startMillis)
+        assertEquals(
+            millisAt(
+                year = 2027,
+                month = 3,
+                day = 30,
+                hour = 10,
+            ),
+            event?.startMillis,
+        )
     }
 
     @Test
     fun `GIVEN a monthly 31st reminder and a short month next WHEN building the event THEN starts on its last day`() {
         // Given
         val reminder = monthly15.copy(day = 31)
-        val afterJanuary31st = millisAt(2027, 1, 31, 12)
+        val afterJanuary31st = millisAt(
+            year = 2027,
+            month = 1,
+            day = 31,
+            hour = 12,
+        )
 
         // When
-        val event = ReminderCalendarEvent.of("Viagem", reminder, afterJanuary31st, TimeZone.UTC)
+        val event = ReminderCalendarEvent.of(
+            groupName = "Viagem",
+            reminder = reminder,
+            nowMillis = afterJanuary31st,
+            timeZone = TimeZone.UTC,
+        )
 
         // Then
-        assertEquals(millisAt(2027, 2, 28, 10), event?.startMillis)
+        assertEquals(
+            millisAt(
+                year = 2027,
+                month = 2,
+                day = 28,
+                hour = 10,
+            ),
+            event?.startMillis,
+        )
     }
 
     @Test
     fun `GIVEN a start in Tokyo WHEN writing its local time THEN has the date and time of that clock with no zone`() {
         // Given
-        val event = ReminderCalendarEvent.of("Viagem", weeklyMonday, wednesday, tokyo)
+        val event = ReminderCalendarEvent.of(
+            groupName = "Viagem",
+            reminder = weeklyMonday,
+            nowMillis = wednesday,
+            timeZone = tokyo,
+        )
 
         // When
         val local = event?.startLocal
 
         // Then
         assertEquals("20261123T100000", local)
-        assertEquals(millisAt(2026, 11, 23, 10, 0, tokyo), event?.startMillis)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 23,
+                hour = 10,
+                minute = 0,
+                timeZone = tokyo,
+            ),
+            event?.startMillis,
+        )
     }
 
     @Test
     fun `GIVEN a reminder at 10 05 WHEN writing the local time THEN pads the minutes and seconds`() {
         // Given
         val reminder = weeklyMonday.copy(minute = 605)
-        val event = ReminderCalendarEvent.of("Viagem", reminder, wednesday, TimeZone.UTC)
+        val event = ReminderCalendarEvent.of(
+            groupName = "Viagem",
+            reminder = reminder,
+            nowMillis = wednesday,
+            timeZone = TimeZone.UTC,
+        )
 
         // When
         val local = event?.startLocal
@@ -159,7 +238,17 @@ class ReminderCalendarEventTest {
             day = 5,
             minute = 0,
         )
-        val event = ReminderCalendarEvent.of("Viagem", reminder, millisAt(2026, 11, 20, 12), TimeZone.UTC)
+        val event = ReminderCalendarEvent.of(
+            groupName = "Viagem",
+            reminder = reminder,
+            nowMillis = millisAt(
+                year = 2026,
+                month = 11,
+                day = 20,
+                hour = 12,
+            ),
+            timeZone = TimeZone.UTC,
+        )
 
         // When
         val local = event?.startLocal
@@ -171,7 +260,12 @@ class ReminderCalendarEventTest {
     @Test
     fun `GIVEN an event WHEN writing the ics THEN it is a calendar with one event and CRLF lines`() {
         // Given
-        val event = ReminderCalendarEvent.of("Viagem Floripa", weeklyMonday, wednesday, TimeZone.UTC)
+        val event = ReminderCalendarEvent.of(
+            groupName = "Viagem Floripa",
+            reminder = weeklyMonday,
+            nowMillis = wednesday,
+            timeZone = TimeZone.UTC,
+        )
 
         // When
         val ics = event?.toIcs(
@@ -208,7 +302,12 @@ class ReminderCalendarEventTest {
     @Test
     fun `GIVEN a start in Tokyo WHEN writing the ics THEN DTSTART has no zone and DTSTAMP is in UTC`() {
         // Given
-        val event = ReminderCalendarEvent.of("Viagem", weeklyMonday, wednesday, tokyo)
+        val event = ReminderCalendarEvent.of(
+            groupName = "Viagem",
+            reminder = weeklyMonday,
+            nowMillis = wednesday,
+            timeZone = tokyo,
+        )
 
         // When
         val lines = event
@@ -227,7 +326,12 @@ class ReminderCalendarEventTest {
     @Test
     fun `GIVEN a title with commas and line breaks WHEN writing the ics THEN escapes them`() {
         // Given
-        val event = ReminderCalendarEvent.of("Viagem", weeklyMonday, wednesday, TimeZone.UTC)
+        val event = ReminderCalendarEvent.of(
+            groupName = "Viagem",
+            reminder = weeklyMonday,
+            nowMillis = wednesday,
+            timeZone = TimeZone.UTC,
+        )
         val title = "Pay, now; or \\ else"
         val description = "Line one\nLine two\r\nLine three"
 

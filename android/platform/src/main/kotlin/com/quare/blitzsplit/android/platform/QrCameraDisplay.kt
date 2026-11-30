@@ -22,6 +22,7 @@ private const val REPEAT_READ_INTERVAL_MILLIS = 250L
  * torch; one missing, or that CameraX can't start, bind or open (another app holds it), is reported unavailable, until
  * it opens again.
  */
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 fun QrCameraDisplay(
     isTorchOn: Boolean,

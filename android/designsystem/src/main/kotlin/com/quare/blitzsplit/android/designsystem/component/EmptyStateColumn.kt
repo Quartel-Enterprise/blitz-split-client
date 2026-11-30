@@ -52,7 +52,7 @@ fun EmptyStateColumn(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    icon,
+                    imageVector = icon,
                     contentDescription = null,
                     modifier = Modifier.size(32.dp),
                 )

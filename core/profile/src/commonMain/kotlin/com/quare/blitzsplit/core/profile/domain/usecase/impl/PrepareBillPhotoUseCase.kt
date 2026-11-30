@@ -22,13 +22,23 @@ class PrepareBillPhotoUseCase(
     ): Result<PreparedBillPhoto> = suspendRunCatching {
         if (keepsWholePhoto) {
             PreparedBillPhoto(
-                image = encodeCrop(photo.jpeg, crop.toWholeTransform(), crop.turnedWidth, crop.turnedHeight),
+                image = encodeCrop(
+                    source = photo.jpeg,
+                    transform = crop.toWholeTransform(),
+                    width = crop.turnedWidth,
+                    height = crop.turnedHeight,
+                ),
                 frame = crop.toFrameInTurnedPhoto(),
             )
         } else {
             val side = sideOf(crop)
             PreparedBillPhoto(
-                image = encodeCrop(photo.jpeg, crop.toTransform(side), side, side),
+                image = encodeCrop(
+                    source = photo.jpeg,
+                    transform = crop.toTransform(side),
+                    width = side,
+                    height = side,
+                ),
                 frame = null,
             )
         }

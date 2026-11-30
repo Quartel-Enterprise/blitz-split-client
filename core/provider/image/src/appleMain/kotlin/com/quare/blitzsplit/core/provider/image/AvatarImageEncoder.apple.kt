@@ -100,7 +100,13 @@ internal class AppleAvatarImageEncoder : AvatarImageEncoder {
         source: ByteArray,
         transform: CropTransform,
     ): ByteArray = withContext(Dispatchers.IO) {
-        val square = createCrop(source, transform, AVATAR_SIZE_PX, AVATAR_SIZE_PX)
+        val square =
+            createCrop(
+                source = source,
+                transform = transform,
+                outputWidth = AVATAR_SIZE_PX,
+                outputHeight = AVATAR_SIZE_PX,
+            )
         square.toJpeg(AVATAR_JPEG_QUALITY).also { CGImageRelease(square) }
     }
 }
@@ -113,7 +119,12 @@ internal class AppleBillCropEncoder : BillCropEncoder {
         width: Int,
         height: Int,
     ): BillImage = withContext(Dispatchers.IO) {
-        val square = createCrop(source, transform, width, height)
+        val square = createCrop(
+            source = source,
+            transform = transform,
+            outputWidth = width,
+            outputHeight = height,
+        )
         // Why: released also when no quality fits the limit, which throws.
         try {
             BillImage(
@@ -136,7 +147,11 @@ private fun createCrop(
 ): CGImageRef = withImageSource(source) { imageSource, width, height ->
     // Why: decoded whole and upright, since the transform is in the photo's own pixels.
     val upright = imageSource.createUprightThumbnail(maxOf(width, height)) ?: throw UnsupportedImageException()
-    val framed = upright.createFramed(transform, outputWidth, outputHeight)
+    val framed = upright.createFramed(
+        transform = transform,
+        widthPx = outputWidth,
+        heightPx = outputHeight,
+    )
     CGImageRelease(upright)
     framed ?: throw UnsupportedImageException()
 }
@@ -146,6 +161,7 @@ private fun createCrop(
  * Graphics draws y up, so the context flips the output's y and the photo's around the editor's transform, which has y
  * down on both.
  */
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private fun CGImageRef.createFramed(
     transform: CropTransform,
@@ -220,6 +236,7 @@ internal class AppleBillImageEncoder : BillImageEncoder {
 }
 
 // Why: the picked file's decoder and its size in pixels, released once the block is done with them.
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private inline fun <T> withImageSource(
     source: ByteArray,
@@ -246,6 +263,7 @@ private inline fun <T> withImageSource(
  * Why: the thumbnail API decodes HEIC, applies the EXIF rotation and downsamples while decoding, its longest side at
  * most the size given.
  */
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private fun CGImageSourceRef.createUprightThumbnail(maxPixelSize: Int): CGImageRef? = memScoped {
     val size = alloc<IntVar>().apply { value = maxPixelSize }
@@ -261,6 +279,7 @@ private fun CGImageSourceRef.createUprightThumbnail(maxPixelSize: Int): CGImageR
 }
 
 // Why: JPEG has no alpha, so transparent pixels land on white instead of black.
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private fun CGImageRef.createOnWhite(
     width: Int,
@@ -285,6 +304,7 @@ private fun CGImageRef.createOnWhite(
     return CGBitmapContextCreateImage(context).also { CGContextRelease(context) }
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private fun CGImageRef.toJpeg(quality: Int): ByteArray = memScoped {
     val output = CFDataCreateMutable(null, 0) ?: throw UnsupportedImageException()
@@ -309,10 +329,12 @@ private fun CGImageRef.toJpeg(quality: Int): ByteArray = memScoped {
     }
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private fun createMutableDictionary(): CFMutableDictionaryRef? =
     CFDictionaryCreateMutable(null, 0, kCFTypeDictionaryKeyCallBacks.ptr, kCFTypeDictionaryValueCallBacks.ptr)
 
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private fun CFDictionaryRef.getIntValue(key: CFTypeRef?): Int = memScoped {
     val number: CFNumberRef = CFDictionaryGetValue(this@getIntValue, key)?.reinterpret() ?: return 0
@@ -320,6 +342,7 @@ private fun CFDictionaryRef.getIntValue(key: CFTypeRef?): Int = memScoped {
     if (CFNumberGetValue(number, kCFNumberIntType, result.ptr)) result.value else 0
 }
 
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private fun ByteArray.toCFData(): CFDataRef? = usePinned { pinned ->
     CFDataCreate(null, pinned.addressOf(0).reinterpret<UByteVar>(), size.convert())
@@ -338,12 +361,14 @@ private inline fun <reified T> Double.toNativeWidth(): T = (if (T::class == Floa
 
 private fun Double.toCGFloat(): CGFloat = toNativeWidth()
 
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private fun createRect(
     width: Double,
     height: Double,
 ): CValue<CGRect> = CGRectMake(0.0.toCGFloat(), 0.0.toCGFloat(), width.toCGFloat(), height.toCGFloat())
 
+@Suppress("ktlint:quare:named-arguments-required")
 @OptIn(ExperimentalForeignApi::class)
 private fun CGContextRef.fillWhite(
     width: Double,

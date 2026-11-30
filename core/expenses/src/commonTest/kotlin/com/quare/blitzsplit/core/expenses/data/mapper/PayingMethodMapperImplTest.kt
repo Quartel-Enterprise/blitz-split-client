@@ -230,7 +230,7 @@ class PayingMethodMapperImplTest {
 
         // When
         val entity = mapper.toEntity(
-            method,
+            method = method,
             updatedAt = 42L,
             ownerUserId = USER,
         )
@@ -267,7 +267,7 @@ class PayingMethodMapperImplTest {
 
         // When
         val entity = mapper.toEntity(
-            method,
+            method = method,
             updatedAt = 42L,
             ownerUserId = null,
         )
@@ -406,7 +406,7 @@ class PayingMethodMapperImplTest {
 
         // When
         val entity = mapper.toEntity(
-            method,
+            method = method,
             updatedAt = 42L,
             ownerUserId = USER,
         )
@@ -430,7 +430,7 @@ class PayingMethodMapperImplTest {
 
         // When
         val entity = mapper.toEntity(
-            method,
+            method = method,
             updatedAt = 42L,
             ownerUserId = USER,
         )

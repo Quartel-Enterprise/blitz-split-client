@@ -165,9 +165,9 @@ class PaymentKeyRepositoryImplTest {
             ),
         )
         val newDefault = PaymentKey(
-            "pix-2",
-            PaymentKeyType.EMAIL,
-            "pierre@email.com",
+            id = "pix-2",
+            type = PaymentKeyType.EMAIL,
+            value = "pierre@email.com",
             isDefault = true,
             addedAt = 5L,
         )
@@ -1294,7 +1294,13 @@ class PaymentKeyRepositoryImplTest {
     ) {
         local = FakePaymentKeyLocalDataSource(stored)
         memberLocal = FakeMemberPaymentKeyLocalDataSource(storedMemberKeys)
-        remote = FakePaymentKeyRemoteDataSource(remoteKeys, upsertError, fetchError, othersKeys)
+        remote =
+            FakePaymentKeyRemoteDataSource(
+                keys = remoteKeys,
+                upsertError = upsertError,
+                fetchError = fetchError,
+                othersKeys = othersKeys,
+            )
         repository = PaymentKeyRepositoryImpl(
             local = local,
             memberLocal = memberLocal,

@@ -38,7 +38,11 @@ internal fun rowOf(
     clock: ActivityClock,
 ): GroupRow {
     val group = item.group
-    val byCurrency = GroupBalances.getByCurrency(group, item.expenses, item.settlements)
+    val byCurrency = GroupBalances.getByCurrency(
+        group = group,
+        expenses = item.expenses,
+        settlements = item.settlements,
+    )
     val me = group.members.firstOrNull { it.isMe }
     // Why: a row has one amount: the group's default currency, or the first one with something open for this person.
     val shown = byCurrency.firstOrNull { me != null && !it.balances.balanceOf(me.id).isSettled } ?: byCurrency.first()
@@ -136,9 +140,14 @@ internal fun summaryOf(
 ): GroupsSummary {
     val groupNets = groups.flatMap { item ->
         val me = item.group.members.firstOrNull { it.isMe }
-        GroupBalances.getByCurrency(item.group, item.expenses, item.settlements).mapNotNull { (currency, balances) ->
-            me?.let { currency to balances.balanceOf(it.id).netMinor }
-        }
+        GroupBalances
+            .getByCurrency(
+                group = item.group,
+                expenses = item.expenses,
+                settlements = item.settlements,
+            ).mapNotNull { (currency, balances) ->
+                me?.let { currency to balances.balanceOf(it.id).netMinor }
+            }
     }
     return GroupsSummary(
         totals = people.totals.map { total ->

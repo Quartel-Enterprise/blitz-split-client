@@ -1176,7 +1176,7 @@ class PaidWithViewModelTest {
     }
 
     private val newBill = Route.SplitBill(
-        GROUP_ID,
+        groupId = GROUP_ID,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = false,
@@ -1190,14 +1190,19 @@ class PaidWithViewModelTest {
     private val groupStack = listOf(
         Route.Groups,
         Route.GroupDetail(
-            GROUP_ID,
+            groupId = GROUP_ID,
             joinedAs = null,
             tab = GroupTab.EXPENSES,
             isOverBill = false,
         ),
     )
 
-    private val withBill = groupStack + Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null)
+    private val withBill =
+        groupStack + Route.BillDetail(
+            groupId = GROUP_ID,
+            expenseId = EXPENSE_ID,
+            focusCommentId = null,
+        )
 
     private val nubank = PayingMethod(
         id = NUBANK,
@@ -1236,9 +1241,21 @@ class PaidWithViewModelTest {
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer(payerId, 31_200L)),
         shares = listOf(
-            ExpenseShare(ANA, 10_400L, weight = 1L),
-            ExpenseShare(PIERRE, 10_400L, weight = 1L),
-            ExpenseShare(BRUNO, 10_400L, weight = 1L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = BRUNO,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
         ),
         items = null,
         categoryId = null,
@@ -1261,9 +1278,21 @@ class PaidWithViewModelTest {
         photo = null,
         currency = GroupCurrency.BRL,
         members = listOf(
-            member(ANA, "Ana", isMe = false),
-            member(PIERRE, "Pierre", isMe = true),
-            member(BRUNO, "Bruno", isMe = false),
+            member(
+                id = ANA,
+                name = "Ana",
+                isMe = false,
+            ),
+            member(
+                id = PIERRE,
+                name = "Pierre",
+                isMe = true,
+            ),
+            member(
+                id = BRUNO,
+                name = "Bruno",
+                isMe = false,
+            ),
         ),
         isPending = false,
         inviteCode = null,

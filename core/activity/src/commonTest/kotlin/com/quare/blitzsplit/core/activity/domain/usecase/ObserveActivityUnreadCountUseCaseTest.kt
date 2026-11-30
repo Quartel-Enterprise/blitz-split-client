@@ -356,7 +356,13 @@ class ObserveActivityUnreadCountUseCaseTest {
         type: NotificationType,
         isEnabled: Boolean,
     ) {
-        preferences.preferences.update { it.with(type, NotificationChannel.IN_APP, isEnabled) }
+        preferences.preferences.update {
+            it.with(
+                type = type,
+                channel = NotificationChannel.IN_APP,
+                isEnabled = isEnabled,
+            )
+        }
     }
 
     private fun TestScope.collectCounts() {

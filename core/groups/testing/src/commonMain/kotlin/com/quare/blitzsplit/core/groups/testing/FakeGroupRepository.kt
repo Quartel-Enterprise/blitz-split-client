@@ -152,7 +152,11 @@ class FakeGroupRepository(
     ): Result<Unit> {
         simplifyDebtsGate?.await()
         simplifyDebtsError?.let { return Result.failure(it) }
-        simplifyDebtsChanges += Triple(groupId, simplifiesDebts, change)
+        simplifyDebtsChanges += Triple(
+            first = groupId,
+            second = simplifiesDebts,
+            third = change,
+        )
         simplifyDebtsChangeTimes += changedAt
         groups.value = groups.value.map { group ->
             if (group.id == groupId) {

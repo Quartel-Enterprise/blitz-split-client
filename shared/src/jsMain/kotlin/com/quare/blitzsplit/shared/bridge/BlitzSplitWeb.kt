@@ -117,7 +117,11 @@ private fun openInviteLink(launchUrl: String) {
         PushLink.of(launchUrl) != null
     if (isLink) {
         inbox.receive(launchUrl)
-        window.history.replaceState(null, "", "/")
+        window.history.replaceState(
+            data = null,
+            title = "",
+            url = "/",
+        )
     } else {
         sharedBillLeftToSignIn?.let(inbox::receive)
     }

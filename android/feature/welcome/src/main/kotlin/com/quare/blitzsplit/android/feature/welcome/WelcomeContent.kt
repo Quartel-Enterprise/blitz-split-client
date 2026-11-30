@@ -371,31 +371,31 @@ private fun WelcomeBenefitsList(
         verticalArrangement = Arrangement.spacedBy(spacing),
     ) {
         BenefitItem(
-            Icons.Outlined.CloudOff,
-            R.string.welcome_offline_title,
-            R.string.welcome_offline_body,
-            iconSize,
-            tileColor,
-            iconColor,
-            bodyColor,
+            icon = Icons.Outlined.CloudOff,
+            title = R.string.welcome_offline_title,
+            body = R.string.welcome_offline_body,
+            iconSize = iconSize,
+            tileColor = tileColor,
+            iconColor = iconColor,
+            bodyColor = bodyColor,
         )
         BenefitItem(
-            Icons.Outlined.Shield,
-            R.string.welcome_optional_title,
-            R.string.welcome_optional_body,
-            iconSize,
-            tileColor,
-            iconColor,
-            bodyColor,
+            icon = Icons.Outlined.Shield,
+            title = R.string.welcome_optional_title,
+            body = R.string.welcome_optional_body,
+            iconSize = iconSize,
+            tileColor = tileColor,
+            iconColor = iconColor,
+            bodyColor = bodyColor,
         )
         BenefitItem(
-            Icons.Outlined.Link,
-            R.string.welcome_invite_title,
-            R.string.welcome_invite_body,
-            iconSize,
-            tileColor,
-            iconColor,
-            bodyColor,
+            icon = Icons.Outlined.Link,
+            title = R.string.welcome_invite_title,
+            body = R.string.welcome_invite_body,
+            iconSize = iconSize,
+            tileColor = tileColor,
+            iconColor = iconColor,
+            bodyColor = bodyColor,
         )
     }
 }

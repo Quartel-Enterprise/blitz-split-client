@@ -12,6 +12,12 @@ internal fun SplitBillViewModel.pickSpentAt(
     timeZone: TimeZone = TimeZone.UTC,
 ) {
     val picked = Instant.fromEpochMilliseconds(epochMillis).toLocalDateTime(timeZone)
-    onEvent(SplitBillUiEvent.OnSpentDayPicked(picked.year, picked.month.ordinal + 1, picked.day))
+    onEvent(
+        SplitBillUiEvent.OnSpentDayPicked(
+            year = picked.year,
+            month = picked.month.ordinal + 1,
+            day = picked.day,
+        ),
+    )
     onEvent(SplitBillUiEvent.OnSpentTimePicked(picked.hour, picked.minute))
 }

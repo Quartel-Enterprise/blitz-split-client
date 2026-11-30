@@ -79,7 +79,7 @@ class ReceiptLockViewModelTest {
         navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -401,7 +401,7 @@ class ReceiptLockViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -417,7 +417,13 @@ class ReceiptLockViewModelTest {
         viewModel.onEvent(SplitBillUiEvent.OnReceiptPhotoPicked(source))
         answerRead(scanOf(reading()))
         viewModel.onEvent(SplitBillUiEvent.OnAmountChanged(""))
-        val spentAt = millisOf(2026, 10, 29, 9, 30)
+        val spentAt = millisOf(
+            year = 2026,
+            month = 10,
+            day = 29,
+            hour = 9,
+            minute = 30,
+        )
 
         // When
         viewModel.onEvent(SplitBillUiEvent.OnAmountChanged("100,00"))
@@ -437,7 +443,13 @@ class ReceiptLockViewModelTest {
             // Given
             viewModel.onEvent(SplitBillUiEvent.OnReceiptPhotoPicked(source))
             answerRead(ReceiptScan.Failed(ReceiptReadFailure.UNREADABLE))
-            val spentAt = millisOf(2026, 10, 29, 9, 30)
+            val spentAt = millisOf(
+                year = 2026,
+                month = 10,
+                day = 29,
+                hour = 9,
+                minute = 30,
+            )
 
             // When
             viewModel.onEvent(SplitBillUiEvent.OnAmountChanged("100,00"))
@@ -516,14 +528,26 @@ class ReceiptLockViewModelTest {
             // Given
             viewModel.onEvent(SplitBillUiEvent.OnAmountChanged("100,00"))
             viewModel.onEvent(SplitBillUiEvent.OnDescriptionChanged("Mercado do mês"))
-            viewModel.pickSpentAt(millisOf(2026, 10, 29, 9, 30))
+            viewModel.pickSpentAt(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 29,
+                    hour = 9,
+                    minute = 30,
+                ),
+            )
             viewModel.onEvent(SplitBillUiEvent.OnReceiptPhotoPicked(source))
 
             // When
             answerRead(
                 scanOf(
                     reading(
-                        date = LocalDate(2026, 10, 28),
+                        date = LocalDate(
+                            year = 2026,
+                            month = 10,
+                            day = 28,
+                        ),
                         time = LocalTime(12, 34),
                     ),
                 ),
@@ -533,7 +557,16 @@ class ReceiptLockViewModelTest {
             val state = viewModel.uiState.value
             assertEquals("259,90", state.amountText)
             assertEquals("Bom Preço", state.description)
-            assertEquals(millisOf(2026, 10, 28, 12, 34), state.spentAt)
+            assertEquals(
+                millisOf(
+                    year = 2026,
+                    month = 10,
+                    day = 28,
+                    hour = 12,
+                    minute = 34,
+                ),
+                state.spentAt,
+            )
         }
 
     @Test
@@ -709,7 +742,13 @@ class ReceiptLockViewModelTest {
         day: Int,
         hour: Int,
         minute: Int,
-    ): Long = LocalDateTime(year, month, day, hour, minute).toInstant(TimeZone.UTC).toEpochMilliseconds()
+    ): Long = LocalDateTime(
+        year = year,
+        month = month,
+        day = day,
+        hour = hour,
+        minute = minute,
+    ).toInstant(TimeZone.UTC).toEpochMilliseconds()
 
     private fun scanOf(reading: ReceiptReading): ReceiptScan = ReceiptScan.Read(
         photo = encodedPhoto,
@@ -786,7 +825,7 @@ class ReceiptLockViewModelTest {
     )
 
     private val newRoute = Route.SplitBill(
-        GROUP_ID,
+        groupId = GROUP_ID,
         expenseId = null,
         picksGroupFirst = false,
         scansReceipt = false,
@@ -797,8 +836,16 @@ class ReceiptLockViewModelTest {
         id = GROUP_ID,
         name = "Jantar",
         members = listOf(
-            member(PIERRE, "Pierre", isMe = true),
-            member(ANA, "Ana", isMe = false),
+            member(
+                id = PIERRE,
+                name = "Pierre",
+                isMe = true,
+            ),
+            member(
+                id = ANA,
+                name = "Ana",
+                isMe = false,
+            ),
         ),
     )
 
@@ -806,8 +853,16 @@ class ReceiptLockViewModelTest {
         id = TRIP_ID,
         name = "Viagem Floripa",
         members = listOf(
-            member(PIERRE_TRIP, "Pierre", isMe = true),
-            member(CARLA, "Carla", isMe = false),
+            member(
+                id = PIERRE_TRIP,
+                name = "Pierre",
+                isMe = true,
+            ),
+            member(
+                id = CARLA,
+                name = "Carla",
+                isMe = false,
+            ),
         ),
     )
 

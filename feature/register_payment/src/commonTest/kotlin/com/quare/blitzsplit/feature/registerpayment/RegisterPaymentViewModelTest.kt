@@ -112,7 +112,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -140,7 +140,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -166,7 +166,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -316,10 +316,10 @@ class RegisterPaymentViewModelTest {
             // Given
             prepareScenario(
                 storedExpenses = defaultBills + bill(
-                    "lunch",
+                    id = "lunch",
                     payer = ANA,
                     debtor = PIERRE,
-                    6_230L,
+                    amountMinor = 6_230L,
                 ),
             )
 
@@ -365,10 +365,10 @@ class RegisterPaymentViewModelTest {
             // Then
             assertEquals(
                 PaymentPerson(
-                    ANA,
-                    "Ana",
-                    "A",
-                    AvatarColor.PEACH,
+                    id = ANA,
+                    name = "Ana",
+                    initials = "A",
+                    avatarColor = AvatarColor.PEACH,
                     photoUrl = null,
                     isMe = false,
                     personKey = "name:ana",
@@ -377,10 +377,10 @@ class RegisterPaymentViewModelTest {
             )
             assertEquals(
                 PaymentPerson(
-                    PIERRE,
-                    "Pierre Vieira",
-                    "P",
-                    AvatarColor.BLUE,
+                    id = PIERRE,
+                    name = "Pierre Vieira",
+                    initials = "P",
+                    avatarColor = AvatarColor.BLUE,
                     photoUrl = null,
                     isMe = true,
                     personKey = "name:pierre vieira",
@@ -404,10 +404,10 @@ class RegisterPaymentViewModelTest {
         // Then
         assertEquals(
             PaymentPerson(
-                PIERRE,
-                "Pierre Vieira",
-                "P",
-                AvatarColor.BLUE,
+                id = PIERRE,
+                name = "Pierre Vieira",
+                initials = "P",
+                avatarColor = AvatarColor.BLUE,
                 photoUrl = null,
                 isMe = true,
                 personKey = "name:pierre vieira",
@@ -416,10 +416,10 @@ class RegisterPaymentViewModelTest {
         )
         assertEquals(
             PaymentPerson(
-                BRUNO,
-                "Bruno",
-                "B",
-                AvatarColor.GREEN,
+                id = BRUNO,
+                name = "Bruno",
+                initials = "B",
+                avatarColor = AvatarColor.GREEN,
                 photoUrl = null,
                 isMe = false,
                 personKey = "name:bruno",
@@ -445,10 +445,10 @@ class RegisterPaymentViewModelTest {
         // Then
         assertEquals(
             PaymentPerson(
-                DIEGO,
-                "Diego",
-                "D",
-                AvatarColor.SAND,
+                id = DIEGO,
+                name = "Diego",
+                initials = "D",
+                avatarColor = AvatarColor.SAND,
                 photoUrl = null,
                 isMe = false,
                 personKey = "name:diego",
@@ -457,10 +457,10 @@ class RegisterPaymentViewModelTest {
         )
         assertEquals(
             PaymentPerson(
-                BRUNO,
-                "Bruno",
-                "B",
-                AvatarColor.GREEN,
+                id = BRUNO,
+                name = "Bruno",
+                initials = "B",
+                avatarColor = AvatarColor.GREEN,
                 photoUrl = null,
                 isMe = false,
                 personKey = "name:bruno",
@@ -479,10 +479,10 @@ class RegisterPaymentViewModelTest {
         // When
         expenses.expenses.update {
             it + bill(
-                "drinks",
+                id = "drinks",
                 payer = PIERRE,
                 debtor = ANA,
-                1_000L,
+                amountMinor = 1_000L,
             )
         }
 
@@ -516,7 +516,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -536,10 +536,10 @@ class RegisterPaymentViewModelTest {
         // When
         expenses.expenses.update {
             it + bill(
-                "drinks",
+                id = "drinks",
                 payer = PIERRE,
                 debtor = ANA,
-                1_000L,
+                amountMinor = 1_000L,
             )
         }
 
@@ -575,10 +575,10 @@ class RegisterPaymentViewModelTest {
             typeAmount("50")
             expenses.expenses.update {
                 it + bill(
-                    "drinks",
+                    id = "drinks",
                     payer = PIERRE,
                     debtor = ANA,
-                    1_000L,
+                    amountMinor = 1_000L,
                 )
             }
 
@@ -600,10 +600,10 @@ class RegisterPaymentViewModelTest {
             // When
             expenses.expenses.update {
                 it + bill(
-                    "drinks",
+                    id = "drinks",
                     payer = PIERRE,
                     debtor = ANA,
-                    1_000L,
+                    amountMinor = 1_000L,
                 )
             }
 
@@ -768,7 +768,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1032,7 +1032,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1058,7 +1058,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1101,7 +1101,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1121,10 +1121,10 @@ class RegisterPaymentViewModelTest {
             // When
             expenses.expenses.update {
                 it + bill(
-                    "drinks",
+                    id = "drinks",
                     payer = PIERRE,
                     debtor = ANA,
-                    1_000L,
+                    amountMinor = 1_000L,
                 )
             }
 
@@ -1156,7 +1156,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1185,7 +1185,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1247,7 +1247,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1275,7 +1275,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1311,7 +1311,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1349,7 +1349,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1567,7 +1567,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1597,7 +1597,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1615,10 +1615,10 @@ class RegisterPaymentViewModelTest {
         // When
         expenses.expenses.update {
             it + bill(
-                "lunch",
+                id = "lunch",
                 payer = ANA,
                 debtor = PIERRE,
-                20_000L,
+                amountMinor = 20_000L,
             )
         }
 
@@ -1627,7 +1627,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1651,7 +1651,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1680,7 +1680,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1705,7 +1705,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1722,9 +1722,9 @@ class RegisterPaymentViewModelTest {
             prepareScenario()
             navigator.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             )
@@ -1743,16 +1743,16 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
                     route,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                 ),
@@ -1767,9 +1767,9 @@ class RegisterPaymentViewModelTest {
             prepareScenario()
             navigator.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             )
@@ -1789,7 +1789,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -1805,9 +1805,9 @@ class RegisterPaymentViewModelTest {
         prepareScenario()
         navigator.navigate(
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
-                GroupTab.MEMBERS,
+                tab = GroupTab.MEMBERS,
                 isOverBill = false,
             ),
         )
@@ -1820,7 +1820,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1844,7 +1844,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1871,7 +1871,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1886,7 +1886,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1902,9 +1902,9 @@ class RegisterPaymentViewModelTest {
         prepareScenario()
         navigator.navigate(
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
-                GroupTab.MEMBERS,
+                tab = GroupTab.MEMBERS,
                 isOverBill = false,
             ),
         )
@@ -1917,16 +1917,16 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
                 route,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -1961,7 +1961,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -1987,7 +1987,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2016,7 +2016,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2042,7 +2042,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2068,7 +2068,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2093,7 +2093,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2117,7 +2117,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2142,7 +2142,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2159,9 +2159,9 @@ class RegisterPaymentViewModelTest {
         prepareScenario()
         navigator.navigate(
             Route.GroupDetail(
-                GROUP_ID,
+                groupId = GROUP_ID,
                 joinedAs = null,
-                GroupTab.MEMBERS,
+                tab = GroupTab.MEMBERS,
                 isOverBill = false,
             ),
         )
@@ -2174,16 +2174,16 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
                 route,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -2220,7 +2220,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2247,7 +2247,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2274,7 +2274,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2301,7 +2301,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2327,7 +2327,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2354,7 +2354,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2381,7 +2381,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2408,7 +2408,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2433,7 +2433,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2459,7 +2459,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2486,7 +2486,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2516,7 +2516,7 @@ class RegisterPaymentViewModelTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -2545,7 +2545,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -2950,7 +2950,7 @@ class RegisterPaymentViewModelTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -3018,10 +3018,10 @@ class RegisterPaymentViewModelTest {
                 to = BRUNO,
                 storedGroup = trip.copy(simplifiesDebts = true),
                 storedExpenses = defaultBills + dollarDinner + bill(
-                    "dollar-taxi",
+                    id = "dollar-taxi",
                     payer = BRUNO,
                     debtor = PIERRE,
-                    2_000L,
+                    amountMinor = 2_000L,
                     currency = GroupCurrency.USD,
                 ),
                 routeCurrency = GroupCurrency.USD,
@@ -3140,10 +3140,10 @@ class RegisterPaymentViewModelTest {
     // Why: a getter, since bill() reads properties declared below, which the JS target has not set yet here.
     private val dollarDinner: Expense
         get() = bill(
-            "dollar-dinner",
+            id = "dollar-dinner",
             payer = PIERRE,
             debtor = ANA,
-            2_000L,
+            amountMinor = 2_000L,
             currency = GroupCurrency.USD,
         )
 
@@ -3182,10 +3182,27 @@ class RegisterPaymentViewModelTest {
     // Why: 22:00 of the 29th in São Paulo, while UTC is already on the 30th.
     private val lateEveningInSaoPaulo = Instant.parse("2026-10-30T01:00:00Z").toEpochMilliseconds()
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH)
-    private val pierre = member(PIERRE, "Pierre Vieira", AvatarColor.BLUE, isMe = true)
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val diego = member(DIEGO, "Diego", AvatarColor.SAND)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+    )
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre Vieira",
+        color = AvatarColor.BLUE,
+        isMe = true,
+    )
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val diego = member(
+        id = DIEGO,
+        name = "Diego",
+        color = AvatarColor.SAND,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -3213,22 +3230,22 @@ class RegisterPaymentViewModelTest {
     // Why: Ana owes Pierre 162,30, Pierre owes Bruno 50,00 and Diego owes Bruno 80,00; Ana and Bruno owe nothing.
     private val defaultBills = listOf(
         bill(
-            "dinner",
+            id = "dinner",
             payer = PIERRE,
             debtor = ANA,
-            16_230L,
+            amountMinor = 16_230L,
         ),
         bill(
-            "taxi",
+            id = "taxi",
             payer = BRUNO,
             debtor = PIERRE,
-            5_000L,
+            amountMinor = 5_000L,
         ),
         bill(
-            "hotel",
+            id = "hotel",
             payer = BRUNO,
             debtor = DIEGO,
-            8_000L,
+            amountMinor = 8_000L,
         ),
     )
 
@@ -3268,7 +3285,13 @@ class RegisterPaymentViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.AMOUNT,
         payers = listOf(ExpensePayer(payer, amountMinor)),
-        shares = listOf(ExpenseShare(debtor, amountMinor, weight = amountMinor)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = debtor,
+                amountMinor = amountMinor,
+                weight = amountMinor,
+            ),
+        ),
         items = null,
         categoryId = null,
         spentAt = nowMillis - HOUR,
@@ -3320,7 +3343,7 @@ class RegisterPaymentViewModelTest {
         showsPix.value = pixRuleOn
         clockMillis = nowMillis
         route = Route.RegisterPayment(
-            GROUP_ID,
+            groupId = GROUP_ID,
             fromMemberId = from,
             toMemberId = to,
             currency = routeCurrency,
@@ -3346,7 +3369,7 @@ class RegisterPaymentViewModelTest {
         navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
@@ -3375,7 +3398,11 @@ class RegisterPaymentViewModelTest {
             encodeQrCode = EncodeQrCodeUseCase(),
             observeGroup = if (isGroupRead) ObserveGroupUseCase(groups) else ObserveGroup { groupNeverAnswers },
             observeGroupBalances = if (areBalancesRead) {
-                ObserveGroupBalancesUseCase(expenses, settlements, groups)
+                ObserveGroupBalancesUseCase(
+                    expenseRepository = expenses,
+                    settlementRepository = settlements,
+                    groupRepository = groups,
+                )
             } else {
                 ObserveGroupBalances { balancesNeverAnswer }
             },

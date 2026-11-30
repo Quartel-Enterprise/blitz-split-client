@@ -35,7 +35,16 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tiles = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false)
+        val tiles =
+            tilesOf(
+                attachments = attachments,
+                imageUrls = emptyMap(),
+                localImages = emptyMap(),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+                isOnline = false,
+            )
 
         // Then
         assertEquals(listOf("receipt", "photo-a", "photo-b"), tiles.map { it.id })
@@ -52,7 +61,16 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tiles = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false)
+        val tiles =
+            tilesOf(
+                attachments = attachments,
+                imageUrls = emptyMap(),
+                localImages = emptyMap(),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+                isOnline = false,
+            )
 
         // Then
         assertEquals(listOf("photo-a", "photo-b"), tiles.map { it.id })
@@ -71,7 +89,16 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tiles = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false)
+        val tiles =
+            tilesOf(
+                attachments = attachments,
+                imageUrls = emptyMap(),
+                localImages = emptyMap(),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+                isOnline = false,
+            )
 
         // Then
         assertFalse(tiles[0].canRemove)
@@ -92,12 +119,12 @@ class BillAttachmentsTest {
 
         // When
         val tile = tilesOf(
-            attachments,
-            emptyMap(),
-            mapOf("photo-a" to jpeg),
-            group,
-            now,
-            TimeZone.UTC,
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = mapOf("photo-a" to jpeg),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
             isOnline = false,
         ).single()
 
@@ -114,7 +141,15 @@ class BillAttachmentsTest {
         val imageUrls = mapOf("photo-a" to "https://bucket/photo-a.jpg")
 
         // When
-        val tile = tilesOf(attachments, imageUrls, emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = imageUrls,
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertEquals("https://bucket/photo-a.jpg", tile.imageUrl)
@@ -128,7 +163,15 @@ class BillAttachmentsTest {
         val imageUrls = mapOf("photo-b" to "https://bucket/photo-b.jpg")
 
         // When
-        val tile = tilesOf(attachments, imageUrls, emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = imageUrls,
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertNull(tile.imageUrl)
@@ -140,7 +183,15 @@ class BillAttachmentsTest {
         val attachments = listOf(attachment(id = "photo-a"))
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = true).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = true,
+        ).single()
 
         // Then
         assertTrue(tile.isImageLoading)
@@ -157,7 +208,15 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = true).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = true,
+        ).single()
 
         // Then
         assertTrue(tile.isImageLoading)
@@ -169,7 +228,15 @@ class BillAttachmentsTest {
         val attachments = listOf(attachment(id = "photo-a"))
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertFalse(tile.isImageLoading)
@@ -182,7 +249,15 @@ class BillAttachmentsTest {
         val imageUrls = mapOf("photo-a" to "https://bucket/photo-a.jpg")
 
         // When
-        val tile = tilesOf(attachments, imageUrls, emptyMap(), group, now, TimeZone.UTC, isOnline = true).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = imageUrls,
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = true,
+        ).single()
 
         // Then
         assertFalse(tile.isImageLoading)
@@ -198,7 +273,16 @@ class BillAttachmentsTest {
         val imageUrls = mapOf("photo-b" to "https://bucket/photo-b.jpg")
 
         // When
-        val tiles = tilesOf(attachments, imageUrls, emptyMap(), group, now, TimeZone.UTC, isOnline = true)
+        val tiles =
+            tilesOf(
+                attachments = attachments,
+                imageUrls = imageUrls,
+                localImages = emptyMap(),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+                isOnline = true,
+            )
 
         // Then
         assertEquals(listOf(true, false), tiles.map { it.isImageLoading })
@@ -217,7 +301,15 @@ class BillAttachmentsTest {
         val localImages = mapOf("photo-a" to byteArrayOf(1, 2, 3))
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), localImages, group, now, TimeZone.UTC, isOnline = true).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = localImages,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = true,
+        ).single()
 
         // Then
         assertFalse(tile.isImageLoading)
@@ -230,7 +322,15 @@ class BillAttachmentsTest {
         val localImages = mapOf("photo-a" to byteArrayOf(1, 2, 3))
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), localImages, group, now, TimeZone.UTC, isOnline = true).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = localImages,
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = true,
+        ).single()
 
         // Then
         assertFalse(tile.isImageLoading)
@@ -248,7 +348,15 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = true).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = true,
+        ).single()
 
         // Then
         assertFalse(tile.isImageLoading)
@@ -268,7 +376,15 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertEquals(1200, tile.width)
@@ -282,7 +398,15 @@ class BillAttachmentsTest {
         val attachments = listOf(attachment(addedByMemberId = ANA))
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertEquals("Ana", tile.adderName)
@@ -295,7 +419,15 @@ class BillAttachmentsTest {
         val attachments = listOf(attachment(addedByMemberId = PIERRE))
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertEquals("Pierre", tile.adderName)
@@ -309,7 +441,15 @@ class BillAttachmentsTest {
         val renamed = group.copy(members = listOf(ana.copy(name = "Ana Paula"), pierre))
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), renamed, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = renamed,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertEquals("Ana Paula", tile.adderName)
@@ -321,7 +461,15 @@ class BillAttachmentsTest {
         val attachments = listOf(attachment(addedByMemberId = FORMER))
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertNull(tile.adderName)
@@ -334,7 +482,15 @@ class BillAttachmentsTest {
         val attachments = listOf(attachment(addedByMemberId = null))
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertNull(tile.adderName)
@@ -360,7 +516,16 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tiles = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false)
+        val tiles =
+            tilesOf(
+                attachments = attachments,
+                imageUrls = emptyMap(),
+                localImages = emptyMap(),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+                isOnline = false,
+            )
 
         // Then
         assertEquals(listOf(RelativeDay.TODAY, RelativeDay.YESTERDAY, RelativeDay.OTHER), tiles.map { it.addedDay })
@@ -373,7 +538,15 @@ class BillAttachmentsTest {
         val brasilia = UtcOffset(hours = -3).asTimeZone()
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, brasilia, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = brasilia,
+            isOnline = false,
+        ).single()
 
         // Then
         assertEquals(RelativeDay.YESTERDAY, tile.addedDay)
@@ -390,7 +563,15 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertEquals(tallFrame.toPlacement(1600, 1200), tile.thumbnailPlacement)
@@ -407,7 +588,15 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertNull(tile.thumbnailPlacement)
@@ -425,7 +614,15 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertNull(tile.thumbnailPlacement)
@@ -443,7 +640,15 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tile = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false).single()
+        val tile = tilesOf(
+            attachments = attachments,
+            imageUrls = emptyMap(),
+            localImages = emptyMap(),
+            group = group,
+            nowMillis = now,
+            timeZone = TimeZone.UTC,
+            isOnline = false,
+        ).single()
 
         // Then
         assertNull(tile.thumbnailPlacement)
@@ -464,7 +669,16 @@ class BillAttachmentsTest {
         )
 
         // When
-        val tiles = tilesOf(attachments, emptyMap(), emptyMap(), group, now, TimeZone.UTC, isOnline = false)
+        val tiles =
+            tilesOf(
+                attachments = attachments,
+                imageUrls = emptyMap(),
+                localImages = emptyMap(),
+                group = group,
+                nowMillis = now,
+                timeZone = TimeZone.UTC,
+                isOnline = false,
+            )
 
         // Then
         assertEquals(listOf(tallFrame.toPlacement(1600, 1200), null), tiles.map { it.thumbnailPlacement })
@@ -481,7 +695,11 @@ class BillAttachmentsTest {
     private val now = Instant.parse("2026-10-30T15:00:00Z").toEpochMilliseconds()
 
     private val ana = member(ANA, "Ana")
-    private val pierre = member(PIERRE, "Pierre", isMe = true)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        isMe = true,
+    )
 
     private val group = Group(
         id = GROUP_ID,

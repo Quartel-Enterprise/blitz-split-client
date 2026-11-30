@@ -25,10 +25,19 @@ class SimplifiedPairNotesTest {
     fun `GIVEN the switch off WHEN reading the note of a pair THEN there is none`() {
         // Given
         val group = group(simplifiesDebts = false)
-        val balances = GroupBalances.of(group, grownBills, emptyList(), currency = group.currency)
+        val balances = GroupBalances.of(
+            group = group,
+            expenses = grownBills,
+            settlements = emptyList(),
+            currency = group.currency,
+        )
 
         // When
-        val note = simplifiedPairNoteOrNull(pair(DIEGO, BRUNO), group, balances)
+        val note = simplifiedPairNoteOrNull(
+            route = pair(DIEGO, BRUNO),
+            group = group,
+            balances = balances,
+        )
 
         // Then
         assertNull(note)
@@ -38,10 +47,19 @@ class SimplifiedPairNotesTest {
     fun `GIVEN the switch on and a pair no bill made WHEN reading its note THEN it is new naming the old creditor`() {
         // Given
         val group = group()
-        val balances = GroupBalances.of(group, simplifiedBills, emptyList(), currency = group.currency)
+        val balances = GroupBalances.of(
+            group = group,
+            expenses = simplifiedBills,
+            settlements = emptyList(),
+            currency = group.currency,
+        )
 
         // When
-        val note = simplifiedPairNoteOrNull(pair(DIEGO, PIERRE), group, balances)
+        val note = simplifiedPairNoteOrNull(
+            route = pair(DIEGO, PIERRE),
+            group = group,
+            balances = balances,
+        )
 
         // Then
         assertEquals(
@@ -62,10 +80,19 @@ class SimplifiedPairNotesTest {
     fun `GIVEN the switch on and a pair as the bills made it WHEN reading its note THEN there is none`() {
         // Given
         val group = group()
-        val balances = GroupBalances.of(group, simplifiedBills, emptyList(), currency = group.currency)
+        val balances = GroupBalances.of(
+            group = group,
+            expenses = simplifiedBills,
+            settlements = emptyList(),
+            currency = group.currency,
+        )
 
         // When
-        val note = simplifiedPairNoteOrNull(pair(ANA, PIERRE), group, balances)
+        val note = simplifiedPairNoteOrNull(
+            route = pair(ANA, PIERRE),
+            group = group,
+            balances = balances,
+        )
 
         // Then
         assertNull(note)
@@ -77,22 +104,31 @@ class SimplifiedPairNotesTest {
         val group = group()
         val bills = grownBills + listOf(
             bill(
-                "bar",
+                id = "bar",
                 payer = ANA,
                 debtor = DIEGO,
-                2_000L,
+                amountMinor = 2_000L,
             ),
             bill(
-                "ferry",
+                id = "ferry",
                 payer = BRUNO,
                 debtor = ANA,
-                2_000L,
+                amountMinor = 2_000L,
             ),
         )
-        val balances = GroupBalances.of(group, bills, emptyList(), currency = group.currency)
+        val balances = GroupBalances.of(
+            group = group,
+            expenses = bills,
+            settlements = emptyList(),
+            currency = group.currency,
+        )
 
         // When
-        val note = simplifiedPairNoteOrNull(pair(DIEGO, BRUNO), group, balances)
+        val note = simplifiedPairNoteOrNull(
+            route = pair(DIEGO, BRUNO),
+            group = group,
+            balances = balances,
+        )
 
         // Then
         assertEquals(
@@ -119,28 +155,37 @@ class SimplifiedPairNotesTest {
         val group = group(members = listOf(pierre, bruno, diego))
         val bills = listOf(
             bill(
-                "hotel",
+                id = "hotel",
                 payer = BRUNO,
                 debtor = DIEGO,
-                5_000L,
+                amountMinor = 5_000L,
             ),
             bill(
-                "dinner",
+                id = "dinner",
                 payer = ANA,
                 debtor = DIEGO,
-                3_000L,
+                amountMinor = 3_000L,
             ),
             bill(
-                "taxi",
+                id = "taxi",
                 payer = BRUNO,
                 debtor = ANA,
-                3_000L,
+                amountMinor = 3_000L,
             ),
         )
-        val balances = GroupBalances.of(group, bills, emptyList(), currency = group.currency)
+        val balances = GroupBalances.of(
+            group = group,
+            expenses = bills,
+            settlements = emptyList(),
+            currency = group.currency,
+        )
 
         // When
-        val note = simplifiedPairNoteOrNull(pair(DIEGO, BRUNO), group, balances)
+        val note = simplifiedPairNoteOrNull(
+            route = pair(DIEGO, BRUNO),
+            group = group,
+            balances = balances,
+        )
 
         // Then
         assertEquals(
@@ -164,28 +209,37 @@ class SimplifiedPairNotesTest {
         // Why: Ana owes Bruno 100,00, Bruno owes Diego 30,00 and Diego owes Ana 30,00; simplified, Ana pays Bruno 70.
         val bills = listOf(
             bill(
-                "hotel",
+                id = "hotel",
                 payer = BRUNO,
                 debtor = ANA,
-                10_000L,
+                amountMinor = 10_000L,
             ),
             bill(
-                "dinner",
+                id = "dinner",
                 payer = DIEGO,
                 debtor = BRUNO,
-                3_000L,
+                amountMinor = 3_000L,
             ),
             bill(
-                "taxi",
+                id = "taxi",
                 payer = ANA,
                 debtor = DIEGO,
-                3_000L,
+                amountMinor = 3_000L,
             ),
         )
-        val balances = GroupBalances.of(group, bills, emptyList(), currency = group.currency)
+        val balances = GroupBalances.of(
+            group = group,
+            expenses = bills,
+            settlements = emptyList(),
+            currency = group.currency,
+        )
 
         // When
-        val note = simplifiedPairNoteOrNull(pair(ANA, BRUNO), group, balances)
+        val note = simplifiedPairNoteOrNull(
+            route = pair(ANA, BRUNO),
+            group = group,
+            balances = balances,
+        )
 
         // Then
         assertEquals(7_000L, balances.debtOf(ANA, BRUNO))
@@ -193,51 +247,55 @@ class SimplifiedPairNotesTest {
     }
 
     private val ana = member(ANA, "Ana")
-    private val pierre = member(PIERRE, "Pierre Vieira", isMe = true)
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre Vieira",
+        isMe = true,
+    )
     private val bruno = member(BRUNO, "Bruno")
     private val diego = member(DIEGO, "Diego")
 
     // Why: Diego owes Bruno 50,00 and you 30,00, and you owe Bruno 30,00; simplified, Diego pays Bruno 80,00.
     private val grownBills = listOf(
         bill(
-            "hotel",
+            id = "hotel",
             payer = BRUNO,
             debtor = DIEGO,
-            5_000L,
+            amountMinor = 5_000L,
         ),
         bill(
-            "dinner",
+            id = "dinner",
             payer = PIERRE,
             debtor = DIEGO,
-            3_000L,
+            amountMinor = 3_000L,
         ),
         bill(
-            "taxi",
+            id = "taxi",
             payer = BRUNO,
             debtor = PIERRE,
-            3_000L,
+            amountMinor = 3_000L,
         ),
     )
 
     // Why: Ana owes you 100,00, Diego owes Bruno 80,00 and Bruno owes you 80,00; simplified, Diego pays you instead.
     private val simplifiedBills = listOf(
         bill(
-            "market",
+            id = "market",
             payer = PIERRE,
             debtor = ANA,
-            10_000L,
+            amountMinor = 10_000L,
         ),
         bill(
-            "hotel",
+            id = "hotel",
             payer = BRUNO,
             debtor = DIEGO,
-            8_000L,
+            amountMinor = 8_000L,
         ),
         bill(
-            "boat",
+            id = "boat",
             payer = PIERRE,
             debtor = BRUNO,
-            8_000L,
+            amountMinor = 8_000L,
         ),
     )
 
@@ -245,7 +303,7 @@ class SimplifiedPairNotesTest {
         from: String,
         to: String,
     ): Route.RegisterPayment = Route.RegisterPayment(
-        GROUP_ID,
+        groupId = GROUP_ID,
         fromMemberId = from,
         toMemberId = to,
         currency = GroupCurrency.BRL,
@@ -307,7 +365,13 @@ class SimplifiedPairNotesTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.AMOUNT,
         payers = listOf(ExpensePayer(payer, amountMinor)),
-        shares = listOf(ExpenseShare(debtor, amountMinor, weight = amountMinor)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = debtor,
+                amountMinor = amountMinor,
+                weight = amountMinor,
+            ),
+        ),
         items = null,
         categoryId = null,
         spentAt = 0L,

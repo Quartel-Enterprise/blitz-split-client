@@ -317,16 +317,29 @@ fun toSecondPerson(
         }
     }
 
-    TURKISH -> toVerbLastSecondPerson(verb, turkicPast, "n")
+    TURKISH -> toVerbLastSecondPerson(
+        verb = verb,
+        past = turkicPast,
+        ending = "n",
+    )
 
-    PERSIAN -> toVerbLastSecondPerson(verb, persianPast, PERSIAN_SECOND_PERSON_ENDING)
+    PERSIAN -> toVerbLastSecondPerson(
+        verb = verb,
+        past = persianPast,
+        ending = PERSIAN_SECOND_PERSON_ENDING,
+    )
 
-    TAMIL -> toVerbLastSecondPerson(verb, tamilPast, TAMIL_SECOND_PERSON_PAST, dropped = TAMIL_THIRD_PERSON_PAST)
+    TAMIL -> toVerbLastSecondPerson(
+        verb = verb,
+        past = tamilPast,
+        ending = TAMIL_SECOND_PERSON_PAST,
+        dropped = TAMIL_THIRD_PERSON_PAST,
+    )
 
     KANNADA -> toVerbLastSecondPerson(
-        verb,
-        kannadaPast,
-        KANNADA_SECOND_PERSON_PAST,
+        verb = verb,
+        past = kannadaPast,
+        ending = KANNADA_SECOND_PERSON_PAST,
         dropped = KANNADA_THIRD_PERSON_PAST,
     )
 
@@ -338,7 +351,11 @@ fun toSecondPerson(
 
     KYRGYZ -> toVerbLastSecondPerson(verb, kyrgyzPast) { clause -> kyrgyzSecondPersonEndings.getValue(clause.last()) }
 
-    ARMENIAN -> toVerbLastSecondPerson(verb, armenianPast, ARMENIAN_SECOND_PERSON_ENDING)
+    ARMENIAN -> toVerbLastSecondPerson(
+        verb = verb,
+        past = armenianPast,
+        ending = ARMENIAN_SECOND_PERSON_ENDING,
+    )
 
     BELARUSIAN -> belarusianPast.replace(verb) { match ->
         val (stem, reflexive) = match.destructured
@@ -412,7 +429,11 @@ private fun toVerbLastSecondPerson(
     past: Regex,
     ending: String,
     dropped: String = "",
-): String = toVerbLastSecondPerson(verb, past, dropped) { ending }
+): String = toVerbLastSecondPerson(
+    verb = verb,
+    past = past,
+    dropped = dropped,
+) { ending }
 
 /*
  * Why: Azerbaijani's, Kazakh's and Kyrgyz's ending follows the last vowel of the past it goes after ("böldü" → "böldünüz",

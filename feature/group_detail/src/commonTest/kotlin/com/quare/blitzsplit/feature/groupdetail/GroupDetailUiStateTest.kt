@@ -516,7 +516,13 @@ class GroupDetailUiStateTest {
             groupPhotoUrl = null,
             currency = GroupCurrency.BRL,
             currencies = listOf(GroupCurrency.USD),
-            faces = List(faceCount) { GroupFace("A", AvatarColor.PEACH, photoUrl = null) },
+            faces = List(faceCount) {
+                GroupFace(
+                    initials = "A",
+                    color = AvatarColor.PEACH,
+                    photoUrl = null,
+                )
+            },
             memberCount = memberCount,
             notJoinedCount = 0,
             myBalance = null,

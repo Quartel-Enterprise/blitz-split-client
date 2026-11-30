@@ -388,7 +388,16 @@ class RequestReviewIfNeededUseCaseTest {
             // Given
             val oneCurrencyOpen = listOf(
                 balancesIn(GroupCurrency.BRL),
-                balancesIn(GroupCurrency.USD, debts = listOf(Debt("bruno", "ana", 1_500))),
+                balancesIn(
+                    GroupCurrency.USD,
+                    debts = listOf(
+                        Debt(
+                            fromMemberId = "bruno",
+                            toMemberId = "ana",
+                            amountMinor = 1_500,
+                        ),
+                    ),
+                ),
             )
             prepareScenario(
                 stored = pastGrace,
@@ -681,7 +690,19 @@ class RequestReviewIfNeededUseCaseTest {
 
     private val settled = listOf(balancesIn(GroupCurrency.BRL))
 
-    private val owing = listOf(balancesIn(GroupCurrency.BRL, debts = listOf(Debt("bruno", "ana", 4_200))))
+    private val owing =
+        listOf(
+            balancesIn(
+                GroupCurrency.BRL,
+                debts = listOf(
+                    Debt(
+                        fromMemberId = "bruno",
+                        toMemberId = "ana",
+                        amountMinor = 4_200,
+                    ),
+                ),
+            ),
+        )
 
     private fun state(
         billsCreated: Int = 0,

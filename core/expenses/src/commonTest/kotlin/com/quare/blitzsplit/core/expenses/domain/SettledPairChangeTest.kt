@@ -26,10 +26,16 @@ class SettledPairChangeTest {
     @Test
     fun `GIVEN Elisa settled with Bruno after the bill WHEN her part grows THEN she owes him the difference again`() {
         // Given
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(elisaPaidBruno))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertEquals(
@@ -51,10 +57,16 @@ class SettledPairChangeTest {
     fun `GIVEN a BRL payment and a USD bill WHEN the bill changes THEN says nothing`() {
         // Given
         val usdBill = jantar.copy(currency = GroupCurrency.USD)
-        val changed = usdBill.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = usdBill.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(usdBill, changed, group, listOf(usdBill), listOf(elisaPaidBruno))
+        val change = SettledPairChange.findOrNull(
+            saved = usdBill,
+            changed = changed,
+            group = group,
+            expenses = listOf(usdBill),
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertNull(change)
@@ -69,7 +81,13 @@ class SettledPairChangeTest {
         )
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, null, group, listOf(jantar, usdBill), listOf(elisaPaidBruno))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = null,
+            group = group,
+            expenses = listOf(jantar, usdBill),
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertEquals(10_000L, change?.amountMinor)
@@ -81,7 +99,13 @@ class SettledPairChangeTest {
         val expenses = listOf(jantar)
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, null, group, expenses, listOf(elisaPaidBruno))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = null,
+            group = group,
+            expenses = expenses,
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.OWES, change?.outcome)
@@ -93,10 +117,16 @@ class SettledPairChangeTest {
     @Test
     fun `GIVEN Elisa settled with Bruno WHEN the change only moves the part of Pierre THEN says nothing`() {
         // Given
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 10_000L, PIERRE to 12_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 10_000L, PIERRE to 12_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(elisaPaidBruno))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertNull(change)
@@ -106,10 +136,16 @@ class SettledPairChangeTest {
     fun `GIVEN a payment dated before the bill WHEN the bill changes THEN says nothing`() {
         // Given
         val earlier = elisaPaidBruno.copy(paidAt = BILL_AT - 1L)
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(earlier))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(earlier),
+        )
 
         // Then
         assertNull(change)
@@ -119,10 +155,16 @@ class SettledPairChangeTest {
     fun `GIVEN a payment at the same time as the bill WHEN the bill changes THEN counts it as after the bill`() {
         // Given
         val sameTime = elisaPaidBruno.copy(paidAt = BILL_AT)
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(sameTime))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(sameTime),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.OWES_AGAIN, change?.outcome)
@@ -134,7 +176,13 @@ class SettledPairChangeTest {
         val changed = jantar.copy(description = "Jantar no Ostradamus")
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(elisaPaidBruno))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertNull(change)
@@ -144,10 +192,16 @@ class SettledPairChangeTest {
     fun `GIVEN Elisa paid half of her part WHEN her part becomes that half THEN they are even`() {
         // Given
         val half = elisaPaidBruno.copy(amountMinor = 5_000L)
-        val changed = jantar.withShares(BRUNO to 15_000L, ELISA to 5_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 15_000L, ELISA to 5_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(half))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(half),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.EVEN, change?.outcome)
@@ -159,10 +213,16 @@ class SettledPairChangeTest {
     fun `GIVEN Elisa paid half of her part WHEN her part grows THEN she owes more rather than again`() {
         // Given
         val half = elisaPaidBruno.copy(amountMinor = 5_000L)
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(half))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(half),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.OWES, change?.outcome)
@@ -174,10 +234,16 @@ class SettledPairChangeTest {
     fun `GIVEN Elisa paid half of her part WHEN her part shrinks THEN she is left owing less`() {
         // Given
         val half = elisaPaidBruno.copy(amountMinor = 5_000L)
-        val changed = jantar.withShares(BRUNO to 12_000L, ELISA to 8_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 12_000L, ELISA to 8_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(half))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(half),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.OWES_LESS, change?.outcome)
@@ -189,10 +255,16 @@ class SettledPairChangeTest {
     fun `GIVEN Elisa paid more than her part WHEN her part grows THEN Bruno is left owing her less`() {
         // Given
         val more = elisaPaidBruno.copy(amountMinor = 15_000L)
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(more))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(more),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.OWES_LESS, change?.outcome)
@@ -204,10 +276,16 @@ class SettledPairChangeTest {
     fun `GIVEN Elisa paid half of her part WHEN her part drops below it THEN Bruno comes to owe her`() {
         // Given
         val half = elisaPaidBruno.copy(amountMinor = 5_000L)
-        val changed = jantar.withShares(BRUNO to 18_000L, ELISA to 2_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 18_000L, ELISA to 2_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(half))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(half),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.OWES, change?.outcome)
@@ -219,11 +297,17 @@ class SettledPairChangeTest {
     fun `GIVEN a payment after the bill WHEN Quando moves past it THEN says nothing`() {
         // Given
         val changed = jantar
-            .withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+            .withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
             .copy(spentAt = PAID_AT + 1L)
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(elisaPaidBruno))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertNull(change)
@@ -234,11 +318,17 @@ class SettledPairChangeTest {
         // Given
         val earlier = elisaPaidBruno.copy(paidAt = BILL_AT - 1L)
         val changed = jantar
-            .withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+            .withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
             .copy(spentAt = BILL_AT - 2L)
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(earlier))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(earlier),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.OWES_AGAIN, change?.outcome)
@@ -278,15 +368,15 @@ class SettledPairChangeTest {
             fromMemberId = PIERRE,
             paidAt = PAID_AT + 1L,
         )
-        val changed = jantar.withShares(BRUNO to 6_000L, ELISA to 12_000L, PIERRE to 12_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 6_000L, ELISA to 12_000L, PIERRE to 12_000L))
 
         // When
         val change = SettledPairChange.findOrNull(
-            jantar,
-            changed,
-            group,
-            listOf(jantar),
-            listOf(iPaidBruno, elisaPaidBruno),
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(iPaidBruno, elisaPaidBruno),
         )
 
         // Then
@@ -304,11 +394,17 @@ class SettledPairChangeTest {
             payerId = ELISA,
             shares = listOf(share(ELISA, 1_000L), share(BRUNO, 1_000L)),
         )
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
         val payment = elisaPaidBruno.copy(amountMinor = 9_000L)
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(cafe, jantar), listOf(payment))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(cafe, jantar),
+            settlements = listOf(payment),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.OWES_AGAIN, change?.outcome)
@@ -319,15 +415,15 @@ class SettledPairChangeTest {
     fun `GIVEN the payer left the group WHEN the bill changes THEN names them as nobody`() {
         // Given
         val withoutElisa = group.copy(members = group.members.filter { it.id != ELISA })
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
         val change = SettledPairChange.findOrNull(
-            jantar,
-            changed,
-            withoutElisa,
-            listOf(jantar),
-            listOf(elisaPaidBruno),
+            saved = jantar,
+            changed = changed,
+            group = withoutElisa,
+            expenses = listOf(jantar),
+            settlements = listOf(elisaPaidBruno),
         )
 
         // Then
@@ -341,7 +437,12 @@ class SettledPairChangeTest {
         val expenses = listOf(jantar)
 
         // When
-        val change = SettledPairChange.findDeletionOrNull(JANTAR, group, expenses, listOf(elisaPaidBruno))
+        val change = SettledPairChange.findDeletionOrNull(
+            expenseId = JANTAR,
+            group = group,
+            expenses = expenses,
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertEquals(SettledPairOutcome.OWES, change?.outcome)
@@ -354,7 +455,12 @@ class SettledPairChangeTest {
         val expenses = emptyList<Expense>()
 
         // When
-        val change = SettledPairChange.findDeletionOrNull(JANTAR, group, expenses, listOf(elisaPaidBruno))
+        val change = SettledPairChange.findDeletionOrNull(
+            expenseId = JANTAR,
+            group = group,
+            expenses = expenses,
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertNull(change)
@@ -366,7 +472,12 @@ class SettledPairChangeTest {
         val noGroup: Group? = null
 
         // When
-        val change = SettledPairChange.findDeletionOrNull(JANTAR, noGroup, listOf(jantar), listOf(elisaPaidBruno))
+        val change = SettledPairChange.findDeletionOrNull(
+            expenseId = JANTAR,
+            group = noGroup,
+            expenses = listOf(jantar),
+            settlements = listOf(elisaPaidBruno),
+        )
 
         // Then
         assertNull(change)
@@ -376,10 +487,16 @@ class SettledPairChangeTest {
     fun `GIVEN a payment in dollars WHEN a bill in reais changes THEN says nothing as it is another currency`() {
         // Given
         val paidInDollars = elisaPaidBruno.copy(currency = GroupCurrency.USD)
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(paidInDollars))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(paidInDollars),
+        )
 
         // Then
         assertNull(change)
@@ -390,15 +507,15 @@ class SettledPairChangeTest {
         // Given
         val jantarInDollars = jantar.copy(currency = GroupCurrency.USD)
         val paidInDollars = elisaPaidBruno.copy(currency = GroupCurrency.USD)
-        val changed = jantarInDollars.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantarInDollars.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
         val change = SettledPairChange.findOrNull(
-            jantarInDollars,
-            changed,
-            group,
-            listOf(jantarInDollars),
-            listOf(paidInDollars),
+            saved = jantarInDollars,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantarInDollars),
+            settlements = listOf(paidInDollars),
         )
 
         // Then
@@ -414,10 +531,10 @@ class SettledPairChangeTest {
 
         // When
         val change = SettledPairChange.findDeletionOrNull(
-            JANTAR,
-            group,
-            listOf(jantarInDollars),
-            listOf(elisaPaidBruno),
+            expenseId = JANTAR,
+            group = group,
+            expenses = listOf(jantarInDollars),
+            settlements = listOf(elisaPaidBruno),
         )
 
         // Then
@@ -431,7 +548,12 @@ class SettledPairChangeTest {
         val paidInDollars = elisaPaidBruno.copy(currency = GroupCurrency.USD)
 
         // When
-        val change = SettledPairChange.findDeletionOrNull(JANTAR, group, listOf(jantarInDollars), listOf(paidInDollars))
+        val change = SettledPairChange.findDeletionOrNull(
+            expenseId = JANTAR,
+            group = group,
+            expenses = listOf(jantarInDollars),
+            settlements = listOf(paidInDollars),
+        )
 
         // Then
         assertEquals(GroupCurrency.USD, change?.currency)
@@ -447,15 +569,15 @@ class SettledPairChangeTest {
             payerId = ELISA,
             shares = listOf(share(ELISA, 1_000L), share(BRUNO, 1_000L)),
         ).copy(currency = GroupCurrency.USD)
-        val changed = jantar.withShares(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L)
+        val changed = jantar.withShares(parts = arrayOf(BRUNO to 8_000L, ELISA to 12_000L, PIERRE to 10_000L))
 
         // When
         val change = SettledPairChange.findOrNull(
-            jantar,
-            changed,
-            group,
-            listOf(cafeInDollars, jantar),
-            listOf(elisaPaidBruno),
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(cafeInDollars, jantar),
+            settlements = listOf(elisaPaidBruno),
         )
 
         // Then
@@ -471,7 +593,13 @@ class SettledPairChangeTest {
         val changed = jantar.copy(currency = GroupCurrency.USD)
 
         // When
-        val change = SettledPairChange.findOrNull(jantar, changed, group, listOf(jantar), listOf(paidInDollars))
+        val change = SettledPairChange.findOrNull(
+            saved = jantar,
+            changed = changed,
+            group = group,
+            expenses = listOf(jantar),
+            settlements = listOf(paidInDollars),
+        )
 
         // Then
         assertNull(change)
@@ -486,7 +614,11 @@ class SettledPairChangeTest {
         photo = null,
         currency = GroupCurrency.BRL,
         members = listOf(
-            member(PIERRE, "Pierre", isMe = true),
+            member(
+                id = PIERRE,
+                name = "Pierre",
+                isMe = true,
+            ),
             member(BRUNO, "Bruno"),
             member(ELISA, "Elisa"),
         ),

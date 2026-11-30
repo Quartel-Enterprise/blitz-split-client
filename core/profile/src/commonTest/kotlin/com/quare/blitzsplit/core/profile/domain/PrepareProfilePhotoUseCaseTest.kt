@@ -40,9 +40,21 @@ class PrepareProfilePhotoUseCaseTest {
             val (source, transform) = encoded.single()
             assertContentEquals(photo.jpeg, source)
             // The centered square: 600 px fill the 512, the 300 px on each side left out
-            assertEquals(512.0 / 600, transform.scaleX, TOLERANCE)
-            assertEquals(-300 * 512.0 / 600, transform.translateX, TOLERANCE)
-            assertEquals(0.0, transform.translateY, TOLERANCE)
+            assertEquals(
+                expected = 512.0 / 600,
+                actual = transform.scaleX,
+                absoluteTolerance = TOLERANCE,
+            )
+            assertEquals(
+                expected = -300 * 512.0 / 600,
+                actual = transform.translateX,
+                absoluteTolerance = TOLERANCE,
+            )
+            assertEquals(
+                expected = 0.0,
+                actual = transform.translateY,
+                absoluteTolerance = TOLERANCE,
+            )
         }
 
     @Test

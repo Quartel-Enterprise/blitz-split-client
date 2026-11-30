@@ -528,7 +528,14 @@ private fun toJsHomeBill(bill: HomeBill): JsHomeBill = JsHomeBill(
     currency = bill.currency.code,
     fractionDigits = bill.currency.fractionDigits,
     payers = bill.payers.map { JsSearchBillPayer(it.name, it.isMe) }.toTypedArray(),
-    payerFaces = bill.payerFaces.map { JsMemberFace(it.initial, it.color.code, it.photoUrl) }.toTypedArray(),
+    payerFaces = bill.payerFaces
+        .map {
+            JsMemberFace(
+                initial = it.initial,
+                color = it.color.code,
+                photoUrl = it.photoUrl,
+            )
+        }.toTypedArray(),
     extraPayerCount = bill.extraPayerCount,
     myBalanceMinor = bill.myBalanceMinor.toDouble(),
     category = toJsCategory(bill.category),

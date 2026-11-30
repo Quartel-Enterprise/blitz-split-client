@@ -29,6 +29,7 @@ private const val STORE_VIDEO_TAG = "StoreVideo"
  * starts on it when files/store-video holds a language tag (written with `adb shell run-as`), in a Room of its own so
  * the developer's data outlives a run. Returns false, starting nothing, when the flag isn't there.
  */
+@Suppress("ktlint:quare:named-arguments-required")
 fun startBlitzSplitForStoreVideoIfAsked(
     context: Context,
     configure: KoinApplication.() -> Unit,

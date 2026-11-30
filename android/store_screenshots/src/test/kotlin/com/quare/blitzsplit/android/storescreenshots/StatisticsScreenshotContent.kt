@@ -65,8 +65,20 @@ private fun SampleTrip.groupStatsState(): GroupStatsUiState {
         periodEndMillis = end,
         periodRangeStyle = StatsRangeStyle.DAYS,
         periodOptions = listOf(
-            StatsPeriodOption(StatsPeriod.ALL, start, end, StatsRangeStyle.DAYS, bills.size),
-            StatsPeriodOption(StatsPeriod.CUSTOM, null, null, StatsRangeStyle.DAYS, 0),
+            StatsPeriodOption(
+                period = StatsPeriod.ALL,
+                startMillis = start,
+                endMillis = end,
+                rangeStyle = StatsRangeStyle.DAYS,
+                expenseCount = bills.size,
+            ),
+            StatsPeriodOption(
+                period = StatsPeriod.CUSTOM,
+                startMillis = null,
+                endMillis = null,
+                rangeStyle = StatsRangeStyle.DAYS,
+                expenseCount = 0,
+            ),
         ),
         allStartMillis = start,
         allEndMillis = end,

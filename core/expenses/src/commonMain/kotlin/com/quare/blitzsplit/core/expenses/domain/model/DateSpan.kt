@@ -52,9 +52,20 @@ data class DateSpan(
             grain: StatsGrain,
         ): LocalDate = when (grain) {
             StatsGrain.DAY -> date
+
             StatsGrain.WEEK -> weekStartOf(date)
-            StatsGrain.MONTH -> LocalDate(date.year, date.month, 1)
-            StatsGrain.YEAR -> LocalDate(date.year, 1, 1)
+
+            StatsGrain.MONTH -> LocalDate(
+                year = date.year,
+                month = date.month,
+                day = 1,
+            )
+
+            StatsGrain.YEAR -> LocalDate(
+                year = date.year,
+                month = 1,
+                day = 1,
+            )
         }
 
         private fun stepOf(grain: StatsGrain): DatePeriod = when (grain) {

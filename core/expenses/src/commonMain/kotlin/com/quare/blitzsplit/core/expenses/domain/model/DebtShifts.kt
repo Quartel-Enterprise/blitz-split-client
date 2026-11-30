@@ -17,8 +17,13 @@ object DebtShifts {
         val rank = memberOrder.withIndex().associate { it.value to it.index }
         val memberIds = (before + after).flatMap { listOf(it.fromMemberId, it.toMemberId) }.distinct()
         return memberIds
-            .mapNotNull { memberId -> shiftOrNull(memberId, before, after) }
-            .sortedWith(
+            .mapNotNull { memberId ->
+                shiftOrNull(
+                    memberId = memberId,
+                    before = before,
+                    after = after,
+                )
+            }.sortedWith(
                 compareByDescending<DebtShift> { it.memberId == meId }
                     .thenBy { rank[it.memberId] ?: Int.MAX_VALUE }
                     .thenBy { it.memberId },
@@ -38,8 +43,13 @@ object DebtShifts {
         val was = netsOf(before, memberId)
         val now = netsOf(after, memberId)
         return (was.keys + now.keys)
-            .map { CounterpartShift(it, was[it] ?: 0L, now[it] ?: 0L) }
-            .filter { it.beforeMinor != it.afterMinor }
+            .map {
+                CounterpartShift(
+                    memberId = it,
+                    beforeMinor = was[it] ?: 0L,
+                    afterMinor = now[it] ?: 0L,
+                )
+            }.filter { it.beforeMinor != it.afterMinor }
             .sortedWith(
                 compareByDescending<CounterpartShift> { abs(it.afterMinor - it.beforeMinor) }
                     .thenByDescending { it.beforeMinor == 0L }

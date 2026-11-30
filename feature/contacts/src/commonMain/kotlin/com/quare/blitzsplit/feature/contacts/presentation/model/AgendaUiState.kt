@@ -35,7 +35,13 @@ data class AgendaUiState(
         val folded = Search.toFolded(query.trim())
         contacts.valueOrNull().orEmpty().mapNotNull { contact ->
             val match = if (folded.isEmpty()) NameMatch(0, 0) else Search.matchOrNull(contact.name, folded)
-            match?.let { AgendaMatch(contact, Search.initialsOf(contact.name), it) }
+            match?.let {
+                AgendaMatch(
+                    contact = contact,
+                    initials = Search.initialsOf(contact.name),
+                    match = it,
+                )
+            }
         }
     }
 

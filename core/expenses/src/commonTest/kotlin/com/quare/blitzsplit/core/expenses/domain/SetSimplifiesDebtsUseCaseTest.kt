@@ -34,7 +34,20 @@ class SetSimplifiesDebtsUseCaseTest {
             // Given
             prepareScenario(
                 simplifiesDebts = false,
-                storedExpenses = listOf(owes(ANA, BRUNO, 100L, id = "1"), owes(BRUNO, CARLA, 100L, id = "2")),
+                storedExpenses = listOf(
+                    owes(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                        id = "1",
+                    ),
+                    owes(
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 100L,
+                        id = "2",
+                    ),
+                ),
                 now = 42_000L,
             )
 
@@ -46,11 +59,28 @@ class SetSimplifiesDebtsUseCaseTest {
             assertEquals(
                 listOf(
                     Triple(
-                        GROUP_ID,
-                        true,
-                        SimplifyDebtsChange(
-                            before = listOf(pair(ANA, BRUNO, 100L), pair(BRUNO, CARLA, 100L)),
-                            after = listOf(pair(ANA, CARLA, 100L)),
+                        first = GROUP_ID,
+                        second = true,
+                        third = SimplifyDebtsChange(
+                            before = listOf(
+                                pair(
+                                    fromMemberId = ANA,
+                                    toMemberId = BRUNO,
+                                    amountMinor = 100L,
+                                ),
+                                pair(
+                                    fromMemberId = BRUNO,
+                                    toMemberId = CARLA,
+                                    amountMinor = 100L,
+                                ),
+                            ),
+                            after = listOf(
+                                pair(
+                                    fromMemberId = ANA,
+                                    toMemberId = CARLA,
+                                    amountMinor = 100L,
+                                ),
+                            ),
                         ),
                     ),
                 ),
@@ -70,7 +100,20 @@ class SetSimplifiesDebtsUseCaseTest {
             // Given
             prepareScenario(
                 simplifiesDebts = true,
-                storedExpenses = listOf(owes(ANA, BRUNO, 100L, id = "1"), owes(BRUNO, CARLA, 100L, id = "2")),
+                storedExpenses = listOf(
+                    owes(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                        id = "1",
+                    ),
+                    owes(
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 100L,
+                        id = "2",
+                    ),
+                ),
             )
 
             // When
@@ -80,8 +123,25 @@ class SetSimplifiesDebtsUseCaseTest {
             assertTrue(result.isSuccess)
             assertEquals(
                 SimplifyDebtsChange(
-                    before = listOf(pair(ANA, CARLA, 100L)),
-                    after = listOf(pair(ANA, BRUNO, 100L), pair(BRUNO, CARLA, 100L)),
+                    before = listOf(
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = CARLA,
+                            amountMinor = 100L,
+                        ),
+                    ),
+                    after = listOf(
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = BRUNO,
+                            amountMinor = 100L,
+                        ),
+                        pair(
+                            fromMemberId = BRUNO,
+                            toMemberId = CARLA,
+                            amountMinor = 100L,
+                        ),
+                    ),
                 ),
                 groups.simplifyDebtsChanges.single().third,
             )
@@ -94,11 +154,32 @@ class SetSimplifiesDebtsUseCaseTest {
         prepareScenario(
             simplifiesDebts = false,
             storedExpenses = listOf(
-                owes(ANA, BRUNO, 100L, id = "1"),
-                owes(BRUNO, CARLA, 100L, id = "2"),
-                owes(CARLA, DIEGO, 100L, id = "3"),
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 100L,
+                    id = "1",
+                ),
+                owes(
+                    fromMemberId = BRUNO,
+                    toMemberId = CARLA,
+                    amountMinor = 100L,
+                    id = "2",
+                ),
+                owes(
+                    fromMemberId = CARLA,
+                    toMemberId = DIEGO,
+                    amountMinor = 100L,
+                    id = "3",
+                ),
             ),
-            storedSettlements = listOf(pendingPayment(ANA, BRUNO, 40L)),
+            storedSettlements = listOf(
+                pendingPayment(
+                    fromMemberId = ANA,
+                    toMemberId = BRUNO,
+                    amountMinor = 40L,
+                ),
+            ),
         )
 
         // When
@@ -107,8 +188,35 @@ class SetSimplifiesDebtsUseCaseTest {
         // Then
         assertEquals(
             SimplifyDebtsChange(
-                before = listOf(pair(BRUNO, CARLA, 100L), pair(CARLA, DIEGO, 100L), pair(ANA, BRUNO, 60L)),
-                after = listOf(pair(ANA, DIEGO, 60L), pair(BRUNO, DIEGO, 40L)),
+                before = listOf(
+                    pair(
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 100L,
+                    ),
+                    pair(
+                        fromMemberId = CARLA,
+                        toMemberId = DIEGO,
+                        amountMinor = 100L,
+                    ),
+                    pair(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 60L,
+                    ),
+                ),
+                after = listOf(
+                    pair(
+                        fromMemberId = ANA,
+                        toMemberId = DIEGO,
+                        amountMinor = 60L,
+                    ),
+                    pair(
+                        fromMemberId = BRUNO,
+                        toMemberId = DIEGO,
+                        amountMinor = 40L,
+                    ),
+                ),
             ),
             groups.simplifyDebtsChanges.single().third,
         )
@@ -121,10 +229,30 @@ class SetSimplifiesDebtsUseCaseTest {
             simplifiesDebts = false,
             memberIds = listOf(DIEGO, ANA, CARLA, BRUNO),
             storedExpenses = listOf(
-                owes(ANA, CARLA, 50L, id = "1"),
-                owes(ANA, DIEGO, 50L, id = "2"),
-                owes(BRUNO, CARLA, 50L, id = "3"),
-                owes(BRUNO, DIEGO, 50L, id = "4"),
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = CARLA,
+                    amountMinor = 50L,
+                    id = "1",
+                ),
+                owes(
+                    fromMemberId = ANA,
+                    toMemberId = DIEGO,
+                    amountMinor = 50L,
+                    id = "2",
+                ),
+                owes(
+                    fromMemberId = BRUNO,
+                    toMemberId = CARLA,
+                    amountMinor = 50L,
+                    id = "3",
+                ),
+                owes(
+                    fromMemberId = BRUNO,
+                    toMemberId = DIEGO,
+                    amountMinor = 50L,
+                    id = "4",
+                ),
             ),
         )
 
@@ -133,7 +261,18 @@ class SetSimplifiesDebtsUseCaseTest {
 
         // Then
         assertEquals(
-            listOf(pair(ANA, DIEGO, 100L), pair(BRUNO, CARLA, 100L)),
+            listOf(
+                pair(
+                    fromMemberId = ANA,
+                    toMemberId = DIEGO,
+                    amountMinor = 100L,
+                ),
+                pair(
+                    fromMemberId = BRUNO,
+                    toMemberId = CARLA,
+                    amountMinor = 100L,
+                ),
+            ),
             groups.simplifyDebtsChanges
                 .single()
                 .third.after,
@@ -147,19 +286,29 @@ class SetSimplifiesDebtsUseCaseTest {
             prepareScenario(
                 simplifiesDebts = false,
                 storedExpenses = listOf(
-                    owes(ANA, BRUNO, 100L, id = "1"),
-                    owes(BRUNO, CARLA, 100L, id = "2"),
                     owes(
-                        ANA,
-                        BRUNO,
-                        50L,
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                        id = "1",
+                    ),
+                    owes(
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 100L,
+                        id = "2",
+                    ),
+                    owes(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 50L,
                         id = "3",
                         currency = GroupCurrency.USD,
                     ),
                     owes(
-                        BRUNO,
-                        CARLA,
-                        50L,
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 50L,
                         id = "4",
                         currency = GroupCurrency.USD,
                     ),
@@ -173,12 +322,39 @@ class SetSimplifiesDebtsUseCaseTest {
             assertEquals(
                 SimplifyDebtsChange(
                     before = listOf(
-                        pair(ANA, BRUNO, 100L),
-                        pair(BRUNO, CARLA, 100L),
-                        pair(ANA, BRUNO, 50L),
-                        pair(BRUNO, CARLA, 50L),
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = BRUNO,
+                            amountMinor = 100L,
+                        ),
+                        pair(
+                            fromMemberId = BRUNO,
+                            toMemberId = CARLA,
+                            amountMinor = 100L,
+                        ),
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = BRUNO,
+                            amountMinor = 50L,
+                        ),
+                        pair(
+                            fromMemberId = BRUNO,
+                            toMemberId = CARLA,
+                            amountMinor = 50L,
+                        ),
                     ),
-                    after = listOf(pair(ANA, CARLA, 100L), pair(ANA, CARLA, 50L)),
+                    after = listOf(
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = CARLA,
+                            amountMinor = 100L,
+                        ),
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = CARLA,
+                            amountMinor = 50L,
+                        ),
+                    ),
                 ),
                 groups.simplifyDebtsChanges.single().third,
             )
@@ -191,11 +367,16 @@ class SetSimplifiesDebtsUseCaseTest {
             prepareScenario(
                 simplifiesDebts = false,
                 storedExpenses = listOf(
-                    owes(ANA, BRUNO, 100L, id = "1"),
                     owes(
-                        BRUNO,
-                        CARLA,
-                        100L,
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                        id = "1",
+                    ),
+                    owes(
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 100L,
                         id = "2",
                         currency = GroupCurrency.USD,
                     ),
@@ -208,8 +389,30 @@ class SetSimplifiesDebtsUseCaseTest {
             // Then
             assertEquals(
                 SimplifyDebtsChange(
-                    before = listOf(pair(ANA, BRUNO, 100L), pair(BRUNO, CARLA, 100L)),
-                    after = listOf(pair(ANA, BRUNO, 100L), pair(BRUNO, CARLA, 100L)),
+                    before = listOf(
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = BRUNO,
+                            amountMinor = 100L,
+                        ),
+                        pair(
+                            fromMemberId = BRUNO,
+                            toMemberId = CARLA,
+                            amountMinor = 100L,
+                        ),
+                    ),
+                    after = listOf(
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = BRUNO,
+                            amountMinor = 100L,
+                        ),
+                        pair(
+                            fromMemberId = BRUNO,
+                            toMemberId = CARLA,
+                            amountMinor = 100L,
+                        ),
+                    ),
                 ),
                 groups.simplifyDebtsChanges.single().third,
             )
@@ -223,11 +426,16 @@ class SetSimplifiesDebtsUseCaseTest {
                 simplifiesDebts = false,
                 groupCurrency = GroupCurrency.USD,
                 storedExpenses = listOf(
-                    owes(ANA, BRUNO, 100L, id = "1"),
                     owes(
-                        CARLA,
-                        DIEGO,
-                        50L,
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                        id = "1",
+                    ),
+                    owes(
+                        fromMemberId = CARLA,
+                        toMemberId = DIEGO,
+                        amountMinor = 50L,
                         id = "2",
                         currency = GroupCurrency.USD,
                     ),
@@ -239,7 +447,18 @@ class SetSimplifiesDebtsUseCaseTest {
 
             // Then
             assertEquals(
-                listOf(pair(CARLA, DIEGO, 50L), pair(ANA, BRUNO, 100L)),
+                listOf(
+                    pair(
+                        fromMemberId = CARLA,
+                        toMemberId = DIEGO,
+                        amountMinor = 50L,
+                    ),
+                    pair(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                    ),
+                ),
                 groups.simplifyDebtsChanges
                     .single()
                     .third.before,
@@ -252,8 +471,27 @@ class SetSimplifiesDebtsUseCaseTest {
             // Given
             prepareScenario(
                 simplifiesDebts = false,
-                storedExpenses = listOf(owes(ANA, BRUNO, 100L, id = "1"), owes(BRUNO, CARLA, 100L, id = "2")),
-                storedSettlements = listOf(pendingPayment(ANA, BRUNO, 40L).copy(currency = GroupCurrency.USD)),
+                storedExpenses = listOf(
+                    owes(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                        id = "1",
+                    ),
+                    owes(
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 100L,
+                        id = "2",
+                    ),
+                ),
+                storedSettlements = listOf(
+                    pendingPayment(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 40L,
+                    ).copy(currency = GroupCurrency.USD),
+                ),
             )
 
             // When
@@ -261,8 +499,41 @@ class SetSimplifiesDebtsUseCaseTest {
 
             // Then
             val change = groups.simplifyDebtsChanges.single().third
-            assertEquals(listOf(pair(ANA, BRUNO, 100L), pair(BRUNO, CARLA, 100L), pair(BRUNO, ANA, 40L)), change.before)
-            assertEquals(listOf(pair(ANA, CARLA, 100L), pair(BRUNO, ANA, 40L)), change.after)
+            assertEquals(
+                listOf(
+                    pair(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                    ),
+                    pair(
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 100L,
+                    ),
+                    pair(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 40L,
+                    ),
+                ),
+                change.before,
+            )
+            assertEquals(
+                listOf(
+                    pair(
+                        fromMemberId = ANA,
+                        toMemberId = CARLA,
+                        amountMinor = 100L,
+                    ),
+                    pair(
+                        fromMemberId = BRUNO,
+                        toMemberId = ANA,
+                        amountMinor = 40L,
+                    ),
+                ),
+                change.after,
+            )
         }
 
     @Test
@@ -272,19 +543,29 @@ class SetSimplifiesDebtsUseCaseTest {
             prepareScenario(
                 simplifiesDebts = true,
                 storedExpenses = listOf(
-                    owes(ANA, BRUNO, 100L, id = "1"),
-                    owes(BRUNO, CARLA, 100L, id = "2"),
                     owes(
-                        ANA,
-                        BRUNO,
-                        50L,
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 100L,
+                        id = "1",
+                    ),
+                    owes(
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 100L,
+                        id = "2",
+                    ),
+                    owes(
+                        fromMemberId = ANA,
+                        toMemberId = BRUNO,
+                        amountMinor = 50L,
                         id = "3",
                         currency = GroupCurrency.USD,
                     ),
                     owes(
-                        BRUNO,
-                        CARLA,
-                        50L,
+                        fromMemberId = BRUNO,
+                        toMemberId = CARLA,
+                        amountMinor = 50L,
                         id = "4",
                         currency = GroupCurrency.USD,
                     ),
@@ -297,12 +578,39 @@ class SetSimplifiesDebtsUseCaseTest {
             // Then
             assertEquals(
                 SimplifyDebtsChange(
-                    before = listOf(pair(ANA, CARLA, 100L), pair(ANA, CARLA, 50L)),
+                    before = listOf(
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = CARLA,
+                            amountMinor = 100L,
+                        ),
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = CARLA,
+                            amountMinor = 50L,
+                        ),
+                    ),
                     after = listOf(
-                        pair(ANA, BRUNO, 100L),
-                        pair(BRUNO, CARLA, 100L),
-                        pair(ANA, BRUNO, 50L),
-                        pair(BRUNO, CARLA, 50L),
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = BRUNO,
+                            amountMinor = 100L,
+                        ),
+                        pair(
+                            fromMemberId = BRUNO,
+                            toMemberId = CARLA,
+                            amountMinor = 100L,
+                        ),
+                        pair(
+                            fromMemberId = ANA,
+                            toMemberId = BRUNO,
+                            amountMinor = 50L,
+                        ),
+                        pair(
+                            fromMemberId = BRUNO,
+                            toMemberId = CARLA,
+                            amountMinor = 50L,
+                        ),
                     ),
                 ),
                 groups.simplifyDebtsChanges.single().third,
@@ -396,7 +704,13 @@ class SetSimplifiesDebtsUseCaseTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.AMOUNT,
         payers = listOf(ExpensePayer(toMemberId, amountMinor)),
-        shares = listOf(ExpenseShare(fromMemberId, amountMinor, weight = amountMinor)),
+        shares = listOf(
+            ExpenseShare(
+                memberId = fromMemberId,
+                amountMinor = amountMinor,
+                weight = amountMinor,
+            ),
+        ),
         items = null,
         categoryId = null,
         spentAt = 1_000L,
@@ -426,7 +740,12 @@ class SetSimplifiesDebtsUseCaseTest {
         fromMemberId: String,
         toMemberId: String,
         amountMinor: Long,
-    ): SimplifyDebtsPair = SimplifyDebtsPair(fromMemberId, toMemberId, amountMinor, null)
+    ): SimplifyDebtsPair = SimplifyDebtsPair(
+        fromMemberId = fromMemberId,
+        toMemberId = toMemberId,
+        amountMinor = amountMinor,
+        currency = null,
+    )
 
     private fun prepareScenario(
         simplifiesDebts: Boolean,
@@ -437,9 +756,18 @@ class SetSimplifiesDebtsUseCaseTest {
         simplifyDebtsError: Throwable? = null,
         now: Long = 1_000L,
     ) {
-        groups = FakeGroupRepository(initialGroups = listOf(group(simplifiesDebts, memberIds, groupCurrency))).also {
-            it.simplifyDebtsError = simplifyDebtsError
-        }
+        groups =
+            FakeGroupRepository(
+                initialGroups = listOf(
+                    group(
+                        simplifiesDebts = simplifiesDebts,
+                        memberIds = memberIds,
+                        currency = groupCurrency,
+                    ),
+                ),
+            ).also {
+                it.simplifyDebtsError = simplifyDebtsError
+            }
         useCase = SetSimplifiesDebtsUseCase(
             groupRepository = groups,
             expenseRepository = FakeExpenseRepository(initialExpenses = storedExpenses),

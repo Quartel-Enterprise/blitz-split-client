@@ -370,7 +370,7 @@ class GroupDetailPaymentsViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "dinner",
+                        id = "dinner",
                         spentAt = thisMorning,
                         amountMinor = 12_000,
                     ),
@@ -398,7 +398,7 @@ class GroupDetailPaymentsViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "dinner",
+                        id = "dinner",
                         spentAt = thisMorning,
                         amountMinor = 12_000,
                     ),
@@ -432,7 +432,7 @@ class GroupDetailPaymentsViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "dinner",
+                        id = "dinner",
                         spentAt = thisMorning,
                         amountMinor = 12_000,
                     ),
@@ -468,7 +468,7 @@ class GroupDetailPaymentsViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "dinner",
+                        id = "dinner",
                         spentAt = thisMorning,
                         amountMinor = 12_000,
                     ),
@@ -557,7 +557,7 @@ class GroupDetailPaymentsViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "dinner",
+                        id = "dinner",
                         spentAt = thisMorning,
                         amountMinor = 12_000,
                     ),
@@ -884,9 +884,9 @@ class GroupDetailPaymentsViewModelTest {
                     Route.Groups,
                     route,
                     Route.RegisterPayment(
-                        GROUP_ID,
-                        PIERRE,
-                        BRUNO,
+                        groupId = GROUP_ID,
+                        fromMemberId = PIERRE,
+                        toMemberId = BRUNO,
                         currency = GroupCurrency.USD,
                         offersReceiverKeys = true,
                     ),
@@ -922,9 +922,9 @@ class GroupDetailPaymentsViewModelTest {
                     Route.Groups,
                     route,
                     Route.RegisterPayment(
-                        GROUP_ID,
-                        PIERRE,
-                        ANA,
+                        groupId = GROUP_ID,
+                        fromMemberId = PIERRE,
+                        toMemberId = ANA,
                         currency = GroupCurrency.USD,
                         offersReceiverKeys = true,
                     ),
@@ -1020,9 +1020,9 @@ class GroupDetailPaymentsViewModelTest {
             prepareScenario()
             navigator.navigate(
                 Route.RegisterPayment(
-                    GROUP_ID,
-                    ANA,
-                    PIERRE,
+                    groupId = GROUP_ID,
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
                     currency = GroupCurrency.USD,
                     offersReceiverKeys = true,
                 ),
@@ -1055,9 +1055,9 @@ class GroupDetailPaymentsViewModelTest {
             prepareScenario()
             navigator.navigate(
                 Route.RegisterPayment(
-                    GROUP_ID,
-                    PIERRE,
-                    BRUNO,
+                    groupId = GROUP_ID,
+                    fromMemberId = PIERRE,
+                    toMemberId = BRUNO,
                     currency = GroupCurrency.USD,
                     offersReceiverKeys = true,
                 ),
@@ -1089,9 +1089,9 @@ class GroupDetailPaymentsViewModelTest {
             prepareScenario()
             navigator.navigate(
                 Route.RegisterPayment(
-                    GROUP_ID,
-                    ANA,
-                    PIERRE,
+                    groupId = GROUP_ID,
+                    fromMemberId = ANA,
+                    toMemberId = PIERRE,
                     currency = GroupCurrency.USD,
                     offersReceiverKeys = true,
                 ),
@@ -1318,7 +1318,7 @@ class GroupDetailPaymentsViewModelTest {
     ).getOrThrow()
 
     private val route = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -1332,16 +1332,29 @@ class GroupDetailPaymentsViewModelTest {
     private val yesterdayNoon = Instant.parse("2026-10-29T12:00:00Z").toEpochMilliseconds()
     private val yesterdayEvening = Instant.parse("2026-10-29T20:00:00Z").toEpochMilliseconds()
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH, hasJoined = true)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+        hasJoined = true,
+    )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -1370,7 +1383,7 @@ class GroupDetailPaymentsViewModelTest {
     private val owingAnaAndMoreToBruno
         get() = listOf(
             expense(
-                "dinner",
+                id = "dinner",
                 spentAt = thisMorning,
                 amountMinor = 12_000,
             ),
@@ -1483,8 +1496,16 @@ class GroupDetailPaymentsViewModelTest {
             buildReminderCalendarEvent = BuildReminderCalendarEventUseCase(currentTimeMillis = { 1_000L }),
             billMenuUseCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
-                deleteExpense = DeleteExpenseUseCase(expenses, deletedBills, currentTimeMillis = { nowMillis }),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
+                deleteExpense = DeleteExpenseUseCase(
+                    repository = expenses,
+                    deletedBills = deletedBills,
+                    currentTimeMillis = { nowMillis },
+                ),
             ),
             observeDeletedBillNotice = ObserveDeletedBillNoticeUseCase(deletedBills),
             observeAddPersonRequest = ObserveAddPersonRequest { flowOf(null) },

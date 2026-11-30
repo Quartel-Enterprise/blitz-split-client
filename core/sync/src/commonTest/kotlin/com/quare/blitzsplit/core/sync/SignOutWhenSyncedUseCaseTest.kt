@@ -72,7 +72,11 @@ class SignOutWhenSyncedUseCaseTest {
         assertEquals(pierre, profile.profile.value)
     }
 
-    private val pierre = UserProfile("Pierre", AvatarColor.BLUE, photo = null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.BLUE,
+        photo = null,
+    )
 
     private fun TestScope.prepareScenario() {
         account = FakeAccountRepository(

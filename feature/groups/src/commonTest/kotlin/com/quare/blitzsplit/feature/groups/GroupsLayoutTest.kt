@@ -510,7 +510,13 @@ class GroupsLayoutTest {
         viewModel = GroupsViewModel(
             trackEvent = { name, params -> trackedEvents += name to params },
             observeProfile = ObserveProfileUseCase(
-                FakeProfileRepository(UserProfile("Pierre", AvatarColor.GREEN, null)),
+                FakeProfileRepository(
+                    UserProfile(
+                        displayName = "Pierre",
+                        avatarColor = AvatarColor.GREEN,
+                        photo = null,
+                    ),
+                ),
             ),
             observeAccount = ObserveAccountUseCase(FakeAccountRepository()),
             observeSyncState = ObserveSyncState { MutableStateFlow(SyncState.SYNCED) },

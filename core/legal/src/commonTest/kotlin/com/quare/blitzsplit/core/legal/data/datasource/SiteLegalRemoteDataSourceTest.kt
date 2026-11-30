@@ -29,7 +29,11 @@ class SiteLegalRemoteDataSourceTest {
             )
 
             // When
-            val answer = dataSource.fetchMarkdown(LegalPage.PRIVACY_POLICY, "pt", etag = null)
+            val answer = dataSource.fetchMarkdown(
+                page = LegalPage.PRIVACY_POLICY,
+                language = "pt",
+                etag = null,
+            )
 
             // Then
             assertEquals(
@@ -51,7 +55,11 @@ class SiteLegalRemoteDataSourceTest {
         )
 
         // When
-        val answer = dataSource.fetchMarkdown(LegalPage.TERMS_OF_USE, "en", etag = null)
+        val answer = dataSource.fetchMarkdown(
+            page = LegalPage.TERMS_OF_USE,
+            language = "en",
+            etag = null,
+        )
 
         // Then
         assertEquals(
@@ -74,7 +82,11 @@ class SiteLegalRemoteDataSourceTest {
         )
 
         // When
-        val answer = dataSource.fetchMarkdown(LegalPage.TERMS_OF_USE, "en", etag = null)
+        val answer = dataSource.fetchMarkdown(
+            page = LegalPage.TERMS_OF_USE,
+            language = "en",
+            etag = null,
+        )
 
         // Then
         assertEquals(
@@ -95,7 +107,11 @@ class SiteLegalRemoteDataSourceTest {
         )
 
         // When
-        dataSource.fetchMarkdown(LegalPage.TERMS_OF_USE, "en", etag = null)
+        dataSource.fetchMarkdown(
+            page = LegalPage.TERMS_OF_USE,
+            language = "en",
+            etag = null,
+        )
 
         // Then
         assertEquals(listOf<String?>(null), sentEtags)
@@ -110,7 +126,11 @@ class SiteLegalRemoteDataSourceTest {
         )
 
         // When
-        dataSource.fetchMarkdown(LegalPage.PRIVACY_POLICY, "pt", etag = "\"abc\"")
+        dataSource.fetchMarkdown(
+            page = LegalPage.PRIVACY_POLICY,
+            language = "pt",
+            etag = "\"abc\"",
+        )
 
         // Then
         assertEquals(listOf<String?>("\"abc\""), sentEtags)
@@ -125,7 +145,11 @@ class SiteLegalRemoteDataSourceTest {
         )
 
         // When
-        val answer = dataSource.fetchMarkdown(LegalPage.PRIVACY_POLICY, "pt", etag = "\"abc\"")
+        val answer = dataSource.fetchMarkdown(
+            page = LegalPage.PRIVACY_POLICY,
+            language = "pt",
+            etag = "\"abc\"",
+        )
 
         // Then
         assertEquals(LegalRemoteAnswer.Unchanged, answer)
@@ -140,7 +164,11 @@ class SiteLegalRemoteDataSourceTest {
         )
 
         // When
-        val answer = dataSource.fetchMarkdown(LegalPage.PRIVACY_POLICY, "tr", etag = null)
+        val answer = dataSource.fetchMarkdown(
+            page = LegalPage.PRIVACY_POLICY,
+            language = "tr",
+            etag = null,
+        )
 
         // Then
         assertEquals(LegalRemoteAnswer.Missing, answer)
@@ -156,7 +184,11 @@ class SiteLegalRemoteDataSourceTest {
 
         // When
         val failure = assertFailsWith<IllegalStateException> {
-            dataSource.fetchMarkdown(LegalPage.PRIVACY_POLICY, "pt", etag = null)
+            dataSource.fetchMarkdown(
+                page = LegalPage.PRIVACY_POLICY,
+                language = "pt",
+                etag = null,
+            )
         }
 
         // Then
@@ -173,7 +205,11 @@ class SiteLegalRemoteDataSourceTest {
 
         // When
         val failure = assertFailsWith<IllegalStateException> {
-            dataSource.fetchMarkdown(LegalPage.TERMS_OF_USE, "pt", etag = null)
+            dataSource.fetchMarkdown(
+                page = LegalPage.TERMS_OF_USE,
+                language = "pt",
+                etag = null,
+            )
         }
 
         // Then
@@ -189,7 +225,11 @@ class SiteLegalRemoteDataSourceTest {
         )
 
         // When
-        val answer = dataSource.fetchMarkdown(LegalPage.TERMS_OF_USE, "en", etag = null)
+        val answer = dataSource.fetchMarkdown(
+            page = LegalPage.TERMS_OF_USE,
+            language = "en",
+            etag = null,
+        )
 
         // Then
         assertNull((answer as LegalRemoteAnswer.Text).etag)

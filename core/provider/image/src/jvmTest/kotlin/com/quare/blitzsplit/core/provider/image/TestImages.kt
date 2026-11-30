@@ -5,6 +5,7 @@ import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import javax.imageio.ImageIO
 
+@Suppress("ktlint:quare:named-arguments-required")
 internal fun png(
     width: Int,
     height: Int,

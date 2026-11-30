@@ -31,8 +31,16 @@ class FakeNotificationPreferencesRepository(
         channel: NotificationChannel,
         isEnabled: Boolean,
     ) {
-        updates += Triple(type, channel, isEnabled)
-        preferences.value = preferences.value.with(type, channel, isEnabled)
+        updates += Triple(
+            first = type,
+            second = channel,
+            third = isEnabled,
+        )
+        preferences.value = preferences.value.with(
+            type = type,
+            channel = channel,
+            isEnabled = isEnabled,
+        )
         hasPendingChanges.value = true
     }
 

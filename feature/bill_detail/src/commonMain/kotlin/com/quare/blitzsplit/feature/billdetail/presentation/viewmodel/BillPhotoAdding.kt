@@ -56,7 +56,11 @@ internal class BillPhotoAdding(
                     val editor = PhotoCropEditor(
                         photo = photo,
                         // Why: a long receipt zooms out until it fits whole in the square (feedback of 2026-11-25).
-                        crop = PhotoCrop.of(photo.width, photo.height, canFit = true),
+                        crop = PhotoCrop.of(
+                            photoWidth = photo.width,
+                            photoHeight = photo.height,
+                            canFit = true,
+                        ),
                     )
                     // Why: a bill whose deletion started while the photo was read takes no photo; no editor opens.
                     uiState.update { state ->
@@ -112,7 +116,11 @@ internal class BillPhotoAdding(
             )
         }
         attachScope.launch {
-            val error = prepareBillPhoto(editor.photo, editor.crop, keepsWholePhoto).fold(
+            val error = prepareBillPhoto(
+                photo = editor.photo,
+                crop = editor.crop,
+                keepsWholePhoto = keepsWholePhoto,
+            ).fold(
                 onSuccess = { prepared ->
                     attachBillImage(
                         expenseId = route.expenseId,

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -55,7 +54,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import com.quare.blitzsplit.android.designsystem.format.MoneyFormatter
 import com.quare.blitzsplit.core.model.StatsChartType
@@ -71,7 +69,6 @@ private val gridWidth = 1.dp
 private val averageWidth = 1.5.dp
 private val gutterGap = 8.dp
 private val calloutGap = 6.dp
-private val labelGap = 6.dp // Why: the least room between two labels under the chart.
 private const val AREA_ALPHA = 0.55f
 private const val DIMMED_ALPHA = 0.35f
 private const val GRID_ALPHA = 0.7f
@@ -144,7 +141,9 @@ private fun LeftToRightChartImage(
     // Why: one state for the chart's whole life, so the pointer handlers, kept across compositions, always write to it.
     val selectedState = remember { mutableStateOf<Int?>(null) }
     // Why: the same keys as iOS and the web, so a sync that moves one amount keeps the callout open on every platform.
-    LaunchedEffect(state.grain, state.periodStartMillis, state.periodEndMillis, state.chartType, bars.size) {
+    LaunchedEffect(
+        keys = arrayOf<Any?>(state.grain, state.periodStartMillis, state.periodEndMillis, state.chartType, bars.size),
+    ) {
         selectedState.value = null
     }
     val selected = selectedState.value?.takeIf { it in bars.indices }
@@ -155,7 +154,7 @@ private fun LeftToRightChartImage(
         selectedState.value = index
     }
     val growth = remember { Animatable(0f) }
-    LaunchedEffect(state.grain, state.periodStartMillis, state.periodEndMillis, state.chartType) {
+    LaunchedEffect(keys = arrayOf<Any?>(state.grain, state.periodStartMillis, state.periodEndMillis, state.chartType)) {
         growth.snapTo(0f)
         growth.animateTo(1f, tween(GROW_MILLIS))
     }
@@ -191,7 +190,12 @@ private fun LeftToRightChartImage(
                     }.pointerInput(bars.size, gutterWidth) {
                         // Why: the width is read on each event, so a fold, a rotation or a resized window picks right.
                         detectPickTaps { offset, isMouse ->
-                            val index = findIndexAt(offset.x, size.width - gutterWidth.toPx(), bars.size)
+                            val index =
+                                findIndexAt(
+                                    x = offset.x,
+                                    plotWidth = size.width - gutterWidth.toPx(),
+                                    count = bars.size,
+                                )
                             if (index != null) {
                                 pick(if (!isMouse && index == selectedState.value) null else index, !isMouse)
                             }
@@ -199,19 +203,27 @@ private fun LeftToRightChartImage(
                     }.pointerInput(bars.size, gutterWidth) {
                         detectHorizontalDragGestures(
                             onDragStart = { start ->
-                                findIndexAt(start.x, size.width - gutterWidth.toPx(), bars.size)?.let { pick(it, true) }
+                                findIndexAt(
+                                    x = start.x,
+                                    plotWidth = size.width - gutterWidth.toPx(),
+                                    count = bars.size,
+                                )?.let { pick(it, true) }
                             },
                         ) { change, _ ->
                             findIndexAt(
-                                change.position.x,
-                                size.width - gutterWidth.toPx(),
-                                bars.size,
+                                x = change.position.x,
+                                plotWidth = size.width - gutterWidth.toPx(),
+                                count = bars.size,
                             )?.let { pick(it, true) }
                         }
                     }.onMouseHover(
                         key = bars.size to gutterWidth,
                         onMove = { position ->
-                            findIndexAt(position.x, size.width - gutterWidth.toPx(), bars.size)?.let { pick(it, false) }
+                            findIndexAt(
+                                x = position.x,
+                                plotWidth = size.width - gutterWidth.toPx(),
+                                count = bars.size,
+                            )?.let { pick(it, false) }
                         },
                         onExit = { pick(null, false) },
                     ),
@@ -282,18 +294,22 @@ private fun LeftToRightChartImage(
                         right = -spill + (plotWidth + spill * 2) * growth.value,
                         bottom = size.height + spill,
                     ) {
-                        drawLineSeries(points, area, primary)
+                        drawLineSeries(
+                            points = points,
+                            area = area,
+                            primary = primary,
+                        )
                         bars.forEachIndexed { index, bar ->
                             val isSelected = index == current
                             if (bar.showsDot || isSelected) {
                                 val outer = if (isSelected) selectedDotRadius else dotRadius
                                 drawCircle(
-                                    card,
+                                    color = card,
                                     radius = outer.toPx(),
                                     center = points[index],
                                 )
                                 drawCircle(
-                                    primary,
+                                    color = primary,
                                     radius = (outer - dotBorder).toPx(),
                                     center = points[index],
                                 )
@@ -354,14 +370,19 @@ private fun DrawScope.drawGrid(
     yOf: (Long) -> Float,
     color: Color,
 ) {
-    drawLine(color, Offset(0f, size.height), Offset(plotWidth, size.height), strokeWidth = gridWidth.toPx())
+    drawLine(
+        color = color,
+        start = Offset(0f, size.height),
+        end = Offset(plotWidth, size.height),
+        strokeWidth = gridWidth.toPx(),
+    )
     val dashes = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 3.dp.toPx()))
     ticks.forEachIndexed { index, tick ->
         val y = yOf(tick)
         drawLine(
-            color,
-            Offset(0f, y),
-            Offset(plotWidth, y),
+            color = color,
+            start = Offset(0f, y),
+            end = Offset(plotWidth, y),
             strokeWidth = gridWidth.toPx(),
             pathEffect = dashes,
         )
@@ -465,18 +486,18 @@ private fun StatsChartCalloutBubble(
                         ),
                 ) {
                     Text(
-                        name,
+                        text = name,
                         style = MaterialTheme.typography.labelSmall,
                         color = textColor,
                     )
                     Text(
-                        amount,
+                        text = amount,
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = textColor,
                     )
                     Text(
-                        countText,
+                        text = countText,
                         style = MaterialTheme.typography.labelSmall,
                         color = textColor,
                     )
@@ -501,73 +522,11 @@ private fun StatsChartCalloutBubble(
         val anchor = constraints.maxHeight - anchorFraction * plotHeight
         val y = (anchor - calloutGap.roundToPx() - placeable.height).toInt()
         layout(constraints.maxWidth, constraints.maxHeight) {
-            placeable.place(x, y, zIndex = 1f)
-        }
-    }
-}
-
-/*
- * Why: each label centered under its bar, so a few labels of many bars still line up with them. A label that would
- * touch the one after it is left out, from the end, so the last (the newest, in bold) always shows and no two ever
- * overlap, whatever the width and the language (beta feedback of 2026-11-14).
- */
-@Composable
-private fun StatsChartLabelsRow(
-    bars: List<StatsBar>,
-    boldsLast: Boolean,
-    labelOf: (StatsBar) -> String,
-    modifier: Modifier = Modifier,
-) {
-    val labeled = bars.withIndex().filter { it.value.showsLabel }
-    val colors = MaterialTheme.colorScheme
-    Layout(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 20.dp),
-        content = {
-            labeled.forEach { (index, bar) ->
-                val isLast = boldsLast && index == bars.lastIndex
-                Text(
-                    text = labelOf(bar),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = if (isLast) FontWeight.SemiBold else null,
-                    color = if (isLast) colors.onSurface else colors.onSurfaceVariant,
-                    maxLines = 1,
-                    softWrap = false,
-                )
-            }
-        },
-    ) { measurables, constraints ->
-        val placeables = measurables.map {
-            it.measure(
-                constraints.copy(
-                    minWidth = 0,
-                    minHeight = 0,
-                ),
+            placeable.place(
+                x = x,
+                y = y,
+                zIndex = 1f,
             )
-        }
-        val slot = constraints.maxWidth.toFloat() / bars.size.coerceAtLeast(1)
-        val xs = placeables.mapIndexed { position, placeable ->
-            val center = (labeled[position].index + 0.5f) * slot
-            (center - placeable.width / 2f).toInt().coerceIn(
-                0,
-                (constraints.maxWidth - placeable.width).coerceAtLeast(0),
-            )
-        }
-        val gap = labelGap.roundToPx()
-        var nextStart = Int.MAX_VALUE
-        val shown = mutableListOf<Int>()
-        for (position in placeables.indices.reversed()) {
-            if (xs[position] + placeables[position].width + gap <= nextStart) {
-                shown += position
-                nextStart = xs[position]
-            }
-        }
-        // Why: as tall as its tallest label, so a large font never clips them.
-        val top = 2.dp.roundToPx()
-        val height = (placeables.maxOfOrNull { it.height } ?: 0) + top
-        layout(constraints.maxWidth, constraints.constrainHeight(height)) {
-            shown.forEach { position -> placeables[position].place(xs[position], top) }
         }
     }
 }

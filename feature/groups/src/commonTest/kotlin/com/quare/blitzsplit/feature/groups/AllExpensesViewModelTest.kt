@@ -117,13 +117,13 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("h1", spentAt = hoursAgo(2)),
                     bill(
-                        "t1",
+                        id = "t1",
                         groupId = "trip",
                         spentAt = hoursAgo(3),
                     ),
                     bill("h2", spentAt = hoursAgo(20)),
                     bill(
-                        "t2",
+                        id = "t2",
                         groupId = "trip",
                         spentAt = daysAgo(4),
                     ),
@@ -180,7 +180,7 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("mine", spentAt = hoursAgo(1)),
                     bill(
-                        "others",
+                        id = "others",
                         paidBy = "Ana",
                         splitOver = listOf("Ana", "Bruno"),
                         spentAt = hoursAgo(2),
@@ -205,7 +205,7 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("mine", spentAt = hoursAgo(1)),
                     bill(
-                        "others",
+                        id = "others",
                         paidBy = "Ana",
                         splitOver = listOf("Ana", "Bruno"),
                         spentAt = hoursAgo(2),
@@ -229,7 +229,7 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("mine", spentAt = hoursAgo(1)),
                     bill(
-                        "orphan",
+                        id = "orphan",
                         groupId = "gone",
                         spentAt = hoursAgo(2),
                     ),
@@ -615,7 +615,11 @@ class AllExpensesViewModelTest {
                 listOf(
                     Route.Home,
                     Route.AllExpenses.create(groupId = null),
-                    Route.BillDetail("trio", "dinner", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "trio",
+                        expenseId = "dinner",
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -639,7 +643,11 @@ class AllExpensesViewModelTest {
                 listOf(
                     Route.Home,
                     Route.AllExpenses.create(groupId = null),
-                    Route.BillDetail("trio", "lunch", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "trio",
+                        expenseId = "lunch",
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -991,7 +999,7 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("market", spentAt = hoursAgo(1)),
                     bill(
-                        "taxi",
+                        id = "taxi",
                         spentAt = hoursAgo(2),
                         description = "Táxi do aeroporto",
                     ),
@@ -1017,7 +1025,7 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("market", spentAt = hoursAgo(1)),
                     bill(
-                        "dinner",
+                        id = "dinner",
                         spentAt = hoursAgo(2),
                         description = "Dinner",
                     ),
@@ -1040,12 +1048,12 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "dinner",
+                        id = "dinner",
                         spentAt = hoursAgo(1),
                         description = "Dinner",
                     ),
                     bill(
-                        "diner",
+                        id = "diner",
                         spentAt = hoursAgo(2),
                         description = "Diner da esquina",
                     ),
@@ -1107,12 +1115,12 @@ class AllExpensesViewModelTest {
             storedExpenses = listOf(
                 bill("h1", spentAt = hoursAgo(1)),
                 bill(
-                    "t1",
+                    id = "t1",
                     groupId = "trip",
                     spentAt = hoursAgo(2),
                 ),
                 bill(
-                    "w1",
+                    id = "w1",
                     groupId = "work",
                     spentAt = hoursAgo(3),
                 ),
@@ -1137,12 +1145,12 @@ class AllExpensesViewModelTest {
             storedExpenses = listOf(
                 bill("h1", spentAt = hoursAgo(1)),
                 bill(
-                    "t1",
+                    id = "t1",
                     groupId = "trip",
                     spentAt = hoursAgo(2),
                 ),
                 bill(
-                    "w1",
+                    id = "w1",
                     groupId = "work",
                     spentAt = hoursAgo(3),
                 ),
@@ -1167,7 +1175,7 @@ class AllExpensesViewModelTest {
             storedExpenses = listOf(
                 bill("h1", spentAt = hoursAgo(1)),
                 bill(
-                    "t1",
+                    id = "t1",
                     groupId = "trip",
                     spentAt = hoursAgo(2),
                 ),
@@ -1196,22 +1204,22 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "market",
+                        id = "market",
                         spentAt = hoursAgo(1),
                         categoryId = AppCategory.FOOD_MARKET.key,
                     ),
                     bill(
-                        "restaurant",
+                        id = "restaurant",
                         spentAt = hoursAgo(2),
                         categoryId = AppCategory.FOOD_RESTAURANT.key,
                     ),
                     bill(
-                        "food",
+                        id = "food",
                         spentAt = hoursAgo(3),
                         categoryId = AppCategory.FOOD.key,
                     ),
                     bill(
-                        "fuel",
+                        id = "fuel",
                         spentAt = hoursAgo(4),
                         categoryId = AppCategory.TRANSPORT_FUEL.key,
                     ),
@@ -1235,12 +1243,12 @@ class AllExpensesViewModelTest {
             storedGroups = listOf(trio(), trio(id = "trip")),
             storedExpenses = listOf(
                 bill(
-                    "acai",
+                    id = "acai",
                     spentAt = hoursAgo(1),
                     categoryId = "acai",
                 ),
                 bill(
-                    "fuel",
+                    id = "fuel",
                     groupId = "trip",
                     spentAt = hoursAgo(2),
                     categoryId = AppCategory.TRANSPORT_FUEL.key,
@@ -1268,23 +1276,23 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio(), trio(id = "trip")),
                 storedExpenses = listOf(
                     bill(
-                        "bbq",
+                        id = "bbq",
                         spentAt = hoursAgo(1),
                         categoryId = "bbq",
                     ),
                     bill(
-                        "steak",
+                        id = "steak",
                         spentAt = hoursAgo(2),
                         categoryId = "steak",
                     ),
                     bill(
-                        "boat",
+                        id = "boat",
                         groupId = "trip",
                         spentAt = hoursAgo(3),
                         categoryId = "boat",
                     ),
                     bill(
-                        "market",
+                        id = "market",
                         spentAt = hoursAgo(4),
                         categoryId = AppCategory.FOOD_MARKET.key,
                     ),
@@ -1377,12 +1385,12 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("lent", spentAt = hoursAgo(1)),
                     bill(
-                        "owe",
+                        id = "owe",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
                     ),
                     bill(
-                        "even",
+                        id = "even",
                         splitOver = listOf("Pierre"),
                         spentAt = hoursAgo(3),
                     ),
@@ -1407,12 +1415,12 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("lent", spentAt = hoursAgo(1)),
                     bill(
-                        "owe",
+                        id = "owe",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
                     ),
                     bill(
-                        "even",
+                        id = "even",
                         splitOver = listOf("Pierre"),
                         spentAt = hoursAgo(3),
                     ),
@@ -1435,7 +1443,7 @@ class AllExpensesViewModelTest {
             storedExpenses = listOf(
                 bill("lent", spentAt = hoursAgo(1)),
                 bill(
-                    "owe",
+                    id = "owe",
                     paidBy = "Ana",
                     spentAt = hoursAgo(2),
                 ),
@@ -1461,12 +1469,12 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("alone", spentAt = hoursAgo(1)),
                     bill(
-                        "together",
+                        id = "together",
                         spentAt = hoursAgo(2),
                         payers = listOf("Pierre" to 4_500L, "Ana" to 4_500L),
                     ),
                     bill(
-                        "ana",
+                        id = "ana",
                         paidBy = "Ana",
                         spentAt = hoursAgo(3),
                     ),
@@ -1491,12 +1499,12 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("alone", spentAt = hoursAgo(1)),
                     bill(
-                        "together",
+                        id = "together",
                         spentAt = hoursAgo(2),
                         payers = listOf("Pierre" to 4_500L, "Ana" to 4_500L),
                     ),
                     bill(
-                        "ana",
+                        id = "ana",
                         paidBy = "Ana",
                         spentAt = hoursAgo(3),
                     ),
@@ -1522,7 +1530,7 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("mine", spentAt = hoursAgo(1)),
                     bill(
-                        "ana",
+                        id = "ana",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
                     ),
@@ -1581,22 +1589,22 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "small",
+                        id = "small",
                         amountMinor = 800L,
                         spentAt = hoursAgo(1),
                     ),
                     bill(
-                        "mid-new",
+                        id = "mid-new",
                         amountMinor = 5_000L,
                         spentAt = hoursAgo(2),
                     ),
                     bill(
-                        "mid-old",
+                        id = "mid-old",
                         amountMinor = 5_000L,
                         spentAt = daysAgo(3),
                     ),
                     bill(
-                        "big",
+                        id = "big",
                         amountMinor = 12_000L,
                         spentAt = daysAgo(2),
                     ),
@@ -1623,22 +1631,22 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "small",
+                        id = "small",
                         amountMinor = 800L,
                         spentAt = hoursAgo(1),
                     ),
                     bill(
-                        "mid-new",
+                        id = "mid-new",
                         amountMinor = 5_000L,
                         spentAt = hoursAgo(2),
                     ),
                     bill(
-                        "mid-old",
+                        id = "mid-old",
                         amountMinor = 5_000L,
                         spentAt = daysAgo(3),
                     ),
                     bill(
-                        "big",
+                        id = "big",
                         amountMinor = 12_000L,
                         spentAt = daysAgo(2),
                     ),
@@ -1701,12 +1709,12 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("lent", spentAt = hoursAgo(1)),
                     bill(
-                        "owe",
+                        id = "owe",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         groupId = "trip",
                         spentAt = hoursAgo(3),
                         description = "Barco",
@@ -1874,7 +1882,7 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = (0 until 70).map { index ->
                     bill(
-                        "bill-$index",
+                        id = "bill-$index",
                         amountMinor = 100L * (index + 1),
                         spentAt = now - (index + 1) * 60_000L,
                     )
@@ -2102,7 +2110,7 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = (0 until 70).map { index ->
                     bill(
-                        "bill-$index",
+                        id = "bill-$index",
                         amountMinor = 100L * (index + 1),
                         spentAt = now - (index + 1) * 60_000L,
                     )
@@ -2292,17 +2300,17 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("h1", spentAt = hoursAgo(1)),
                     bill(
-                        "t1",
+                        id = "t1",
                         groupId = "trip",
                         spentAt = hoursAgo(2),
                     ),
                     bill(
-                        "w1",
+                        id = "w1",
                         groupId = "work",
                         spentAt = hoursAgo(3),
                     ),
                     bill(
-                        "t2",
+                        id = "t2",
                         groupId = "trip",
                         spentAt = hoursAgo(4),
                     ),
@@ -2326,7 +2334,7 @@ class AllExpensesViewModelTest {
             prepareScenario(
                 storedGroups = listOf(trio(), trio(id = "trip")),
                 storedExpenses = manyBills(31) + bill(
-                    "t1",
+                    id = "t1",
                     groupId = "trip",
                     spentAt = daysAgo(30),
                 ),
@@ -2351,7 +2359,7 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("h1", spentAt = hoursAgo(1)),
                     bill(
-                        "t1",
+                        id = "t1",
                         groupId = "trip",
                         spentAt = hoursAgo(2),
                     ),
@@ -2382,7 +2390,7 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("h1", spentAt = hoursAgo(1)),
                     bill(
-                        "t1",
+                        id = "t1",
                         groupId = "trip",
                         spentAt = hoursAgo(2),
                     ),
@@ -2481,7 +2489,11 @@ class AllExpensesViewModelTest {
                     Route.Home,
                     groupScreen("trip"),
                     Route.AllExpenses.create(groupId = "trip"),
-                    Route.BillDetail("trip", "dinner", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "trip",
+                        expenseId = "dinner",
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -2885,17 +2897,17 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "food-october",
+                        id = "food-october",
                         spentAt = inBrasilia("2026-10-20T10:00"),
                         categoryId = AppCategory.FOOD_MARKET.key,
                     ),
                     bill(
-                        "fuel-october",
+                        id = "fuel-october",
                         spentAt = inBrasilia("2026-10-19T10:00"),
                         categoryId = AppCategory.TRANSPORT_FUEL.key,
                     ),
                     bill(
-                        "food-september",
+                        id = "food-september",
                         spentAt = inBrasilia("2026-09-20T10:00"),
                         categoryId = AppCategory.FOOD.key,
                     ),
@@ -2921,12 +2933,12 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("trio-september", spentAt = inBrasilia("2026-09-21T10:00")),
                     bill(
-                        "trip-october",
+                        id = "trip-october",
                         groupId = "trip",
                         spentAt = inBrasilia("2026-10-20T10:00"),
                     ),
                     bill(
-                        "trip-september",
+                        id = "trip-september",
                         groupId = "trip",
                         spentAt = inBrasilia("2026-09-20T10:00"),
                     ),
@@ -2951,17 +2963,17 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "small",
+                        id = "small",
                         amountMinor = 800L,
                         spentAt = inBrasilia("2026-10-25T10:00"),
                     ),
                     bill(
-                        "big",
+                        id = "big",
                         amountMinor = 12_000L,
                         spentAt = inBrasilia("2026-10-05T10:00"),
                     ),
                     bill(
-                        "huge-september",
+                        id = "huge-september",
                         amountMinor = 90_000L,
                         spentAt = inBrasilia("2026-09-30T23:30"),
                     ),
@@ -3073,13 +3085,13 @@ class AllExpensesViewModelTest {
         runTest(testDispatcher) {
             // Given
             val others = bill(
-                "others",
+                id = "others",
                 paidBy = "Ana",
                 splitOver = listOf("Ana", "Bruno"),
                 categoryId = AppCategory.FOOD.key,
             )
             val mine = bill(
-                "mine",
+                id = "mine",
                 spentAt = daysAgo(6),
                 categoryId = AppCategory.FOOD.key,
             )
@@ -3103,13 +3115,13 @@ class AllExpensesViewModelTest {
         runTest(testDispatcher) {
             // Given
             val others = bill(
-                "others",
+                id = "others",
                 paidBy = "Ana",
                 splitOver = listOf("Ana", "Bruno"),
                 categoryId = AppCategory.FOOD.key,
             )
             val mine = bill(
-                "mine",
+                id = "mine",
                 spentAt = daysAgo(6),
                 categoryId = AppCategory.FOOD.key,
             )
@@ -3149,7 +3161,7 @@ class AllExpensesViewModelTest {
         runTest(testDispatcher) {
             // Given
             val others = bill(
-                "others",
+                id = "others",
                 paidBy = "Ana",
                 splitOver = listOf("Ana", "Bruno"),
             )
@@ -3195,22 +3207,22 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio(), trio(id = "trip")),
                 storedExpenses = listOf(
                     bill(
-                        "counted",
+                        id = "counted",
                         spentAt = inBrasilia("2026-10-20T10:00"),
                         categoryId = AppCategory.FOOD_RESTAURANT.key,
                     ),
                     bill(
-                        "september",
+                        id = "september",
                         spentAt = inBrasilia("2026-09-30T23:30"),
                         categoryId = AppCategory.FOOD.key,
                     ),
                     bill(
-                        "fuel",
+                        id = "fuel",
                         spentAt = inBrasilia("2026-10-19T10:00"),
                         categoryId = AppCategory.TRANSPORT_FUEL.key,
                     ),
                     bill(
-                        "other-group",
+                        id = "other-group",
                         groupId = "trip",
                         spentAt = inBrasilia("2026-10-18T10:00"),
                         categoryId = AppCategory.FOOD.key,
@@ -3399,12 +3411,12 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("pierre", spentAt = hoursAgo(1)),
                     bill(
-                        "ana",
+                        id = "ana",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
                     ),
                     bill(
-                        "bruno",
+                        id = "bruno",
                         paidBy = "Bruno",
                         spentAt = hoursAgo(3),
                     ),
@@ -3430,7 +3442,7 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("pierre", spentAt = hoursAgo(1)),
                     bill(
-                        "ana",
+                        id = "ana",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
                     ),
@@ -3457,12 +3469,12 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "zero",
+                        id = "zero",
                         spentAt = hoursAgo(1),
                         payers = listOf("Pierre" to 9_000L, "Ana" to 0L),
                     ),
                     bill(
-                        "ana",
+                        id = "ana",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
                     ),
@@ -3485,12 +3497,12 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(trio(), trio(id = "trip").copy(members = listOf(me, member("Carla")))),
                 storedExpenses = listOf(
                     bill(
-                        "gone",
+                        id = "gone",
                         paidBy = "Carla",
                         spentAt = hoursAgo(1),
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         groupId = "trip",
                         paidBy = "Carla",
                         spentAt = hoursAgo(2),
@@ -3539,18 +3551,18 @@ class AllExpensesViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "synced",
+                        id = "synced",
                         spentAt = hoursAgo(1),
                         splitOver = listOf("Pierre", "Ana"),
                     ),
                     bill(
-                        "local",
+                        id = "local",
                         groupId = "trip",
                         spentAt = hoursAgo(2),
                         splitOver = listOf("Pierre", "Ana"),
                     ),
                     bill(
-                        "ana",
+                        id = "ana",
                         groupId = "trip",
                         paidBy = "Ana",
                         spentAt = hoursAgo(3),
@@ -3589,12 +3601,12 @@ class AllExpensesViewModelTest {
                 storedGroups = anaUnderTwoNames(),
                 storedExpenses = listOf(
                     bill(
-                        "apartment",
+                        id = "apartment",
                         paidBy = "Ana",
                         spentAt = hoursAgo(1),
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         groupId = "trip",
                         paidBy = "Aninha",
                         spentAt = hoursAgo(2),
@@ -3623,12 +3635,12 @@ class AllExpensesViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "apartment",
+                        id = "apartment",
                         paidBy = "Ana",
                         spentAt = hoursAgo(1),
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         groupId = "trip",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
@@ -3668,12 +3680,12 @@ class AllExpensesViewModelTest {
                 storedGroups = twoAnas(),
                 storedExpenses = listOf(
                     bill(
-                        "apartment",
+                        id = "apartment",
                         paidBy = "Ana",
                         spentAt = hoursAgo(1),
                     ),
                     bill(
-                        "trip",
+                        id = "trip",
                         groupId = "trip",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
@@ -3835,12 +3847,12 @@ class AllExpensesViewModelTest {
                 storedExpenses = listOf(
                     bill("pierre", spentAt = hoursAgo(1)),
                     bill(
-                        "ana",
+                        id = "ana",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
                     ),
                     bill(
-                        "bruno",
+                        id = "bruno",
                         paidBy = "Bruno",
                         spentAt = hoursAgo(3),
                     ),
@@ -3911,7 +3923,7 @@ class AllExpensesViewModelTest {
             prepareScenario(
                 storedGroups = listOf(trio()),
                 storedExpenses = manyBills(40) + bill(
-                    "ana",
+                    id = "ana",
                     paidBy = "Ana",
                     spentAt = daysAgo(3),
                 ),
@@ -3935,12 +3947,12 @@ class AllExpensesViewModelTest {
                 storedGroups = listOf(syncing),
                 storedExpenses = listOf(
                     bill(
-                        "pierre",
+                        id = "pierre",
                         spentAt = hoursAgo(1),
                         categoryId = AppCategory.FOOD.key,
                     ),
                     bill(
-                        "ana",
+                        id = "ana",
                         paidBy = "Ana",
                         spentAt = hoursAgo(2),
                         categoryId = AppCategory.FOOD.key,
@@ -3991,7 +4003,7 @@ class AllExpensesViewModelTest {
         groupId: String = "trio",
     ): List<Expense> = (0 until count).map { index ->
         bill(
-            "$groupId-$index",
+            id = "$groupId-$index",
             groupId = groupId,
             spentAt = now - (index + 1) * 60_000L,
         )
@@ -4081,7 +4093,13 @@ class AllExpensesViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.EQUAL,
         payers = payers.map { (name, paid) -> ExpensePayer("member-$name", paid) },
-        shares = splitOver.map { ExpenseShare("member-$it", amountMinor / splitOver.size, 1L) },
+        shares = splitOver.map {
+            ExpenseShare(
+                memberId = "member-$it",
+                amountMinor = amountMinor / splitOver.size,
+                weight = 1L,
+            )
+        },
         spentAt = spentAt,
         isPending = false,
         updatedAt = spentAt,
@@ -4106,22 +4124,22 @@ class AllExpensesViewModelTest {
     // Why: a bill just before, at the very start of, at the very end of and just after 10 to 12 October in UTC-3.
     private fun customRangeBills(categoryId: String? = null): List<Expense> = listOf(
         bill(
-            "after",
+            id = "after",
             spentAt = inBrasilia("2026-10-13T00:10"),
             categoryId = categoryId,
         ),
         bill(
-            "last-day",
+            id = "last-day",
             spentAt = inBrasilia("2026-10-12T23:50"),
             categoryId = categoryId,
         ),
         bill(
-            "first-day",
+            id = "first-day",
             spentAt = inBrasilia("2026-10-10T00:10"),
             categoryId = categoryId,
         ),
         bill(
-            "before",
+            id = "before",
             spentAt = inBrasilia("2026-10-09T23:30"),
             categoryId = categoryId,
         ),
@@ -4222,7 +4240,11 @@ class AllExpensesViewModelTest {
             minuteTicks = MinuteTicks { minutes.map { } },
             billMenuUseCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
                 deleteExpense = DeleteExpenseUseCase(expenses, InMemoryDeletedBillRepository()) { clockMillis },
             ),
             trackEvent = { name, params -> trackedEvents += name to params },

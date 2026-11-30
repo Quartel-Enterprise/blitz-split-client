@@ -30,7 +30,13 @@ internal fun SpentAtPickerDialog(
             latestMillis = state.latestSpentAt,
             onPicked = { date ->
                 onClose()
-                onEvent(SplitBillUiEvent.OnSpentDayPicked(date.year, date.monthValue, date.dayOfMonth))
+                onEvent(
+                    SplitBillUiEvent.OnSpentDayPicked(
+                        year = date.year,
+                        month = date.monthValue,
+                        day = date.dayOfMonth,
+                    ),
+                )
             },
             onDismiss = onClose,
         )

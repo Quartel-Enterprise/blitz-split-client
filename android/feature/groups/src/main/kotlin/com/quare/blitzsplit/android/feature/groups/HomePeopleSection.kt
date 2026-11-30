@@ -407,8 +407,11 @@ private fun GuestBadge(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .size(22.dp)
-            .border(2.dp, MaterialTheme.colorScheme.surface, CircleShape)
-            .padding(2.dp)
+            .border(
+                width = 2.dp,
+                color = MaterialTheme.colorScheme.surface,
+                shape = CircleShape,
+            ).padding(2.dp)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
         contentAlignment = Alignment.Center,
     ) {

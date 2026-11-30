@@ -83,7 +83,7 @@ class ActivityUiStateTest {
             days = listOf(
                 day(
                     item(
-                        "edited",
+                        id = "edited",
                         kind = ActivityKind.BILL_EDITED,
                         targetId = "jantar",
                     ),
@@ -108,12 +108,12 @@ class ActivityUiStateTest {
             days = listOf(
                 day(
                     item(
-                        "payment",
+                        id = "payment",
                         kind = ActivityKind.PAYMENT_RECORDED,
                         targetId = "settlement",
                     ),
                     item(
-                        "payment-undone",
+                        id = "payment-undone",
                         kind = ActivityKind.PAYMENT_UNDONE,
                         targetId = "settlement",
                     ),
@@ -424,7 +424,7 @@ class ActivityUiStateTest {
     fun `GIVEN a bill edit with three changes WHEN reading the item THEN shows the first and two more`() {
         // Given
         val item = item(
-            "edit",
+            id = "edit",
             kind = ActivityKind.BILL_EDITED,
             changes = 3,
         )
@@ -441,7 +441,7 @@ class ActivityUiStateTest {
     fun `GIVEN a bill edit with no changes WHEN reading the item THEN has nothing more nor changes to show`() {
         // Given
         val item = item(
-            "edit",
+            id = "edit",
             kind = ActivityKind.BILL_EDITED,
             changes = 0,
         )
@@ -458,7 +458,7 @@ class ActivityUiStateTest {
     fun `GIVEN a group edit with changes WHEN reading the item THEN has no changes to show`() {
         // Given
         val item = item(
-            "edit",
+            id = "edit",
             kind = ActivityKind.GROUP_EDITED,
             changes = 2,
         )
@@ -538,7 +538,11 @@ class ActivityUiStateTest {
                 hasFormerMember = false,
                 category = null,
             )
-            ActivityChangeRow(ActivityField.AMOUNT, value, value)
+            ActivityChangeRow(
+                field = ActivityField.AMOUNT,
+                before = value,
+                after = value,
+            )
         },
         body = null,
         isPending = false,
@@ -568,7 +572,16 @@ class ActivityUiStateTest {
         filter = filter,
         filterDraft = filterDraft,
         draftResultCount = 0,
-        groups = listOf(ActivityGroupOption("ape", "Apê 302", "A3", AvatarColor.PEACH, null, GroupType.HOME)),
+        groups = listOf(
+            ActivityGroupOption(
+                id = "ape",
+                name = "Apê 302",
+                initials = "A3",
+                color = AvatarColor.PEACH,
+                photoUrl = null,
+                type = GroupType.HOME,
+            ),
+        ),
         personName = null,
         expandedItemId = null,
         pickedItemId = pickedItemId,

@@ -213,7 +213,11 @@ class CustomColorControllerTest {
         // Given
         prepareScenario()
         controller.onEvent(CustomColorEvent.OnAddClicked(CategoryColor.TEAL.tint, null))
-        val event = CustomColorEvent.OnHsvChanged(240.0, 1.0, 1.0)
+        val event = CustomColorEvent.OnHsvChanged(
+            hue = 240.0,
+            saturation = 1.0,
+            value = 1.0,
+        )
 
         // When
         controller.onEvent(event)
@@ -258,7 +262,7 @@ class CustomColorControllerTest {
             // Then
             assertEquals(
                 CustomColorDeletion(
-                    blue,
+                    color = blue,
                     usedBy = null,
                     isDeleting = false,
                 ),
@@ -335,7 +339,7 @@ class CustomColorControllerTest {
             assertTrue(repository.deletedAt.isEmpty())
             assertEquals(
                 CustomColorDeletion(
-                    blue,
+                    color = blue,
                     usedBy = CustomColorUser.OfCategory(food),
                     isDeleting = false,
                 ),
@@ -399,7 +403,7 @@ class CustomColorControllerTest {
             // Then
             assertEquals(
                 CustomColorDeletion(
-                    blue,
+                    color = blue,
                     usedBy = null,
                     isDeleting = true,
                 ),
@@ -662,7 +666,7 @@ class CustomColorControllerTest {
             assertTrue(repository.deletedAt.isEmpty())
             assertEquals(
                 CustomColorDeletion(
-                    blue,
+                    color = blue,
                     usedBy = CustomColorUser.OfPayingMethod(nubank),
                     isDeleting = false,
                 ),

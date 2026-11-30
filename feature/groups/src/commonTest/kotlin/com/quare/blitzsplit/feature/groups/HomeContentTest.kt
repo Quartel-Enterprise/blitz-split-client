@@ -47,10 +47,12 @@ class HomeContentTest {
     fun `GIVEN people you owe and who owe you WHEN listing the faces THEN whom you owe come first the largest first`() {
         // Given
         val balances = peopleBalances(
-            person("name:ana", netMinor = 4500L),
-            person("name:diego", netMinor = -1500L),
-            person("name:bruno", netMinor = 500L),
-            person("name:carla", netMinor = -300L),
+            people = arrayOf(
+                person("name:ana", netMinor = 4500L),
+                person("name:diego", netMinor = -1500L),
+                person("name:bruno", netMinor = 500L),
+                person("name:carla", netMinor = -300L),
+            ),
         )
 
         // When
@@ -64,10 +66,12 @@ class HomeContentTest {
     fun `GIVEN two people owed the same amount WHEN listing the faces THEN keeps the order Saldos lists them in`() {
         // Given
         val balances = peopleBalances(
-            person("name:bruno", netMinor = 3000L),
-            person("name:ana", netMinor = 3000L),
-            person("name:diego", netMinor = -700L),
-            person("name:carla", netMinor = -700L),
+            people = arrayOf(
+                person("name:bruno", netMinor = 3000L),
+                person("name:ana", netMinor = 3000L),
+                person("name:diego", netMinor = -700L),
+                person("name:carla", netMinor = -700L),
+            ),
         )
 
         // When
@@ -82,7 +86,7 @@ class HomeContentTest {
         // Given
         val balances = peopleBalances(
             person(
-                "name:ana paula",
+                key = "name:ana paula",
                 netMinor = 3200L,
                 name = "Ana Paula",
                 color = AvatarColor.PEACH,
@@ -117,7 +121,7 @@ class HomeContentTest {
         // Given
         val balances = peopleBalances(
             person(
-                "gone:trio:member-Ana",
+                key = "gone:trio:member-Ana",
                 netMinor = -900L,
                 name = null,
             ),
@@ -138,12 +142,12 @@ class HomeContentTest {
         // Given
         val balances = peopleBalances(
             person(
-                "name:ana",
+                key = "name:ana",
                 netMinor = -3000L,
                 currency = GroupCurrency.BRL,
             ),
             person(
-                "name:ana",
+                key = "name:ana",
                 netMinor = -200L,
                 currency = GroupCurrency.USD,
             ),
@@ -235,50 +239,58 @@ class HomeContentTest {
         // Given
         val groups = listOf(
             withMoney(
-                trio("home"),
-                bill(
-                    "h1",
-                    groupId = "home",
-                    spentAt = hoursAgo(1),
-                ),
-                bill(
-                    "h2",
-                    groupId = "home",
-                    spentAt = hoursAgo(5),
-                ),
-                bill(
-                    "h3",
-                    groupId = "home",
-                    spentAt = hoursAgo(30),
-                ),
-                bill(
-                    "h4",
-                    groupId = "home",
-                    spentAt = hoursAgo(80),
+                group = trio("home"),
+                expenses = arrayOf(
+                    bill(
+                        id = "h1",
+                        groupId = "home",
+                        spentAt = hoursAgo(1),
+                    ),
+                    bill(
+                        id = "h2",
+                        groupId = "home",
+                        spentAt = hoursAgo(5),
+                    ),
+                    bill(
+                        id = "h3",
+                        groupId = "home",
+                        spentAt = hoursAgo(30),
+                    ),
+                    bill(
+                        id = "h4",
+                        groupId = "home",
+                        spentAt = hoursAgo(80),
+                    ),
                 ),
             ),
             withMoney(
-                trio("trip"),
-                bill(
-                    "t1",
-                    groupId = "trip",
-                    spentAt = hoursAgo(2),
-                ),
-                bill(
-                    "t2",
-                    groupId = "trip",
-                    spentAt = hoursAgo(40),
-                ),
-                bill(
-                    "t3",
-                    groupId = "trip",
-                    spentAt = hoursAgo(100),
+                group = trio("trip"),
+                expenses = arrayOf(
+                    bill(
+                        id = "t1",
+                        groupId = "trip",
+                        spentAt = hoursAgo(2),
+                    ),
+                    bill(
+                        id = "t2",
+                        groupId = "trip",
+                        spentAt = hoursAgo(40),
+                    ),
+                    bill(
+                        id = "t3",
+                        groupId = "trip",
+                        spentAt = hoursAgo(100),
+                    ),
                 ),
             ),
         )
 
         // When
-        val days = homeBillDaysOf(groups, CategoryTree.appOnly, clock)
+        val days = homeBillDaysOf(
+            groups = groups,
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        )
 
         // Then
         assertEquals(listOf("h1", "t1", "h2", "h3", "t2"), days.flatMap { day -> day.bills.map { it.id } })
@@ -289,19 +301,25 @@ class HomeContentTest {
         // Given
         val groups = listOf(
             withMoney(
-                trio(),
-                bill(
-                    "others",
-                    paidBy = "Ana",
-                    splitOver = listOf("Ana", "Bruno"),
-                    spentAt = hoursAgo(1),
+                group = trio(),
+                expenses = arrayOf(
+                    bill(
+                        id = "others",
+                        paidBy = "Ana",
+                        splitOver = listOf("Ana", "Bruno"),
+                        spentAt = hoursAgo(1),
+                    ),
+                    bill("mine", spentAt = hoursAgo(3)),
                 ),
-                bill("mine", spentAt = hoursAgo(3)),
             ),
         )
 
         // When
-        val days = homeBillDaysOf(groups, CategoryTree.appOnly, clock)
+        val days = homeBillDaysOf(
+            groups = groups,
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        )
 
         // Then
         assertEquals(listOf("mine"), days.flatMap { day -> day.bills.map { it.id } })
@@ -314,7 +332,7 @@ class HomeContentTest {
             withMoney(
                 trio(),
                 bill(
-                    "gift",
+                    id = "gift",
                     paidBy = "Pierre",
                     amountMinor = 6000L,
                     splitOver = listOf("Ana", "Bruno"),
@@ -324,7 +342,11 @@ class HomeContentTest {
         )
 
         // When
-        val bill = homeBillDaysOf(groups, CategoryTree.appOnly, clock).single().bills.single()
+        val bill = homeBillDaysOf(
+            groups = groups,
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        ).single().bills.single()
 
         // Then
         assertEquals(6000L, bill.myBalanceMinor)
@@ -340,7 +362,7 @@ class HomeContentTest {
                     members = listOf(member("Ana"), member("Bruno")),
                 ),
                 bill(
-                    "theirs-bill",
+                    id = "theirs-bill",
                     groupId = "theirs",
                     paidBy = "Ana",
                     splitOver = listOf("Ana", "Bruno"),
@@ -350,7 +372,11 @@ class HomeContentTest {
         )
 
         // When
-        val days = homeBillDaysOf(groups, CategoryTree.appOnly, clock)
+        val days = homeBillDaysOf(
+            groups = groups,
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        )
 
         // Then
         assertTrue(days.isEmpty())
@@ -361,16 +387,22 @@ class HomeContentTest {
         // Given
         val groups = listOf(
             withMoney(
-                trio(),
-                bill("today-late", spentAt = hoursAgo(1)),
-                bill("today-early", spentAt = hoursAgo(10)),
-                bill("yesterday", spentAt = hoursAgo(20)),
-                bill("last-week", spentAt = now - 7.days.inWholeMilliseconds),
+                group = trio(),
+                expenses = arrayOf(
+                    bill("today-late", spentAt = hoursAgo(1)),
+                    bill("today-early", spentAt = hoursAgo(10)),
+                    bill("yesterday", spentAt = hoursAgo(20)),
+                    bill("last-week", spentAt = now - 7.days.inWholeMilliseconds),
+                ),
             ),
         )
 
         // When
-        val days = homeBillDaysOf(groups, CategoryTree.appOnly, clock)
+        val days = homeBillDaysOf(
+            groups = groups,
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        )
 
         // Then
         assertEquals(
@@ -409,7 +441,13 @@ class HomeContentTest {
                     amountMinor = 9000L,
                     splitMode = SplitMode.EQUAL,
                     payers = listOf(ExpensePayer("member-Ana", 3000L), ExpensePayer("member-Pierre", 6000L)),
-                    shares = everyone.map { ExpenseShare("member-$it", 3000L, 1L) },
+                    shares = everyone.map {
+                        ExpenseShare(
+                            memberId = "member-$it",
+                            amountMinor = 3000L,
+                            weight = 1L,
+                        )
+                    },
                     spentAt = hoursAgo(1),
                     isPending = true,
                     updatedAt = hoursAgo(1),
@@ -421,7 +459,11 @@ class HomeContentTest {
         )
 
         // When
-        val bill = homeBillDaysOf(groups, CategoryTree.appOnly, clock).single().bills.single()
+        val bill = homeBillDaysOf(
+            groups = groups,
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        ).single().bills.single()
 
         // Then
         assertEquals(
@@ -474,7 +516,7 @@ class HomeContentTest {
             members = listOf("Pierre", "Ana", "Bruno", "Carla").map { member(it, isMe = it == "Pierre") },
         )
         val paidByAll = bill(
-            "dinner",
+            id = "dinner",
             groupId = "trip",
             spentAt = hoursAgo(1),
         ).copy(
@@ -482,8 +524,11 @@ class HomeContentTest {
         )
 
         // When
-        val bill = homeBillDaysOf(listOf(withMoney(group, paidByAll)), CategoryTree.appOnly, clock)
-            .single()
+        val bill = homeBillDaysOf(
+            groups = listOf(withMoney(group, paidByAll)),
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        ).single()
             .bills
             .single()
 
@@ -500,7 +545,7 @@ class HomeContentTest {
             members = listOf("Pierre", "Ana", "Bruno").map { member(it, isMe = it == "Pierre") },
         )
         val paidByAll = bill(
-            "dinner",
+            id = "dinner",
             groupId = "trip",
             spentAt = hoursAgo(1),
         ).copy(
@@ -508,8 +553,11 @@ class HomeContentTest {
         )
 
         // When
-        val bill = homeBillDaysOf(listOf(withMoney(group, paidByAll)), CategoryTree.appOnly, clock)
-            .single()
+        val bill = homeBillDaysOf(
+            groups = listOf(withMoney(group, paidByAll)),
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        ).single()
             .bills
             .single()
 
@@ -522,14 +570,17 @@ class HomeContentTest {
     fun `GIVEN a bill paid by someone no longer in the group WHEN listing the latest bills THEN their face is blank`() {
         // Given
         val gone = bill(
-            "gas",
+            id = "gas",
             paidBy = "Diego",
             spentAt = hoursAgo(1),
         )
 
         // When
-        val bill = homeBillDaysOf(listOf(withMoney(trio(), gone)), CategoryTree.appOnly, clock)
-            .single()
+        val bill = homeBillDaysOf(
+            groups = listOf(withMoney(trio(), gone)),
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        ).single()
             .bills
             .single()
 
@@ -562,7 +613,7 @@ class HomeContentTest {
             withMoney(
                 trio(),
                 bill(
-                    "gas",
+                    id = "gas",
                     paidBy = "Ana",
                     amountMinor = 9000L,
                     spentAt = hoursAgo(1),
@@ -571,7 +622,11 @@ class HomeContentTest {
         )
 
         // When
-        val bill = homeBillDaysOf(groups, CategoryTree.appOnly, clock).single().bills.single()
+        val bill = homeBillDaysOf(
+            groups = groups,
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        ).single().bills.single()
 
         // Then
         assertEquals(-3000L, bill.myBalanceMinor)
@@ -583,18 +638,24 @@ class HomeContentTest {
         // Given
         val groups = listOf(
             withMoney(
-                trio(),
-                bill(
-                    "market",
-                    spentAt = hoursAgo(1),
-                    categoryId = AppCategory.FOOD_MARKET.key,
+                group = trio(),
+                expenses = arrayOf(
+                    bill(
+                        id = "market",
+                        spentAt = hoursAgo(1),
+                        categoryId = AppCategory.FOOD_MARKET.key,
+                    ),
+                    bill("other", spentAt = hoursAgo(2)),
                 ),
-                bill("other", spentAt = hoursAgo(2)),
             ),
         )
 
         // When
-        val bills = homeBillDaysOf(groups, CategoryTree.appOnly, clock).single().bills
+        val bills = homeBillDaysOf(
+            groups = groups,
+            categories = CategoryTree.appOnly,
+            clock = clock,
+        ).single().bills
 
         // Then
         assertEquals(listOf(AppCategory.FOOD_MARKET, AppCategory.OTHER), bills.map { it.category.app })
@@ -620,7 +681,7 @@ class HomeContentTest {
             withMoney(
                 trio(),
                 bill(
-                    "meat",
+                    id = "meat",
                     spentAt = hoursAgo(1),
                     categoryId = "barbecue",
                 ),
@@ -632,7 +693,7 @@ class HomeContentTest {
                     currency = GroupCurrency.BRL,
                 ),
                 bill(
-                    "umbrella",
+                    id = "umbrella",
                     groupId = "trip",
                     spentAt = hoursAgo(2),
                     categoryId = "beach",
@@ -641,7 +702,11 @@ class HomeContentTest {
         )
 
         // When
-        val bills = homeBillDaysOf(groups, categories, clock).single().bills
+        val bills = homeBillDaysOf(
+            groups = groups,
+            categories = categories,
+            clock = clock,
+        ).single().bills
 
         // Then
         assertEquals(listOf("Churrasco", "Praia"), bills.map { it.category.name })
@@ -669,7 +734,7 @@ class HomeContentTest {
             withMoney(
                 trio(),
                 bill(
-                    "meat",
+                    id = "meat",
                     spentAt = hoursAgo(1),
                     categoryId = "barbecue",
                 ),
@@ -677,7 +742,11 @@ class HomeContentTest {
         )
 
         // When
-        val bill = homeBillDaysOf(groups, CategoryTree.ofGroups(listOf(barbecue)), clock).single().bills.single()
+        val bill = homeBillDaysOf(
+            groups = groups,
+            categories = CategoryTree.ofGroups(listOf(barbecue)),
+            clock = clock,
+        ).single().bills.single()
 
         // Then
         assertEquals(AppCategory.FOOD, bill.category.app)
@@ -714,7 +783,13 @@ class HomeContentTest {
     ): PersonBalance = PersonBalance(
         key = key,
         name = name,
-        face = name?.let { GroupFace(it.take(1).uppercase(), color, photoUrl = null) },
+        face = name?.let {
+            GroupFace(
+                initials = it.take(1).uppercase(),
+                color = color,
+                photoUrl = null,
+            )
+        },
         currency = currency,
         netMinor = netMinor,
         groups = emptyList(),
@@ -743,7 +818,11 @@ class HomeContentTest {
         netMinor = 0L,
         receivesMinor = 0L,
         owesMinor = 0L,
-        lastActivity = LastActivity(0L, ActivityAge.TODAY, 0),
+        lastActivity = LastActivity(
+            epochMillis = 0L,
+            age = ActivityAge.TODAY,
+            count = 0,
+        ),
     )
 
     private fun withMoney(
@@ -834,7 +913,13 @@ class HomeContentTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer("member-$paidBy", amountMinor)),
-        shares = splitOver.map { ExpenseShare("member-$it", amountMinor / splitOver.size, 1L) },
+        shares = splitOver.map {
+            ExpenseShare(
+                memberId = "member-$it",
+                amountMinor = amountMinor / splitOver.size,
+                weight = 1L,
+            )
+        },
         spentAt = spentAt,
         isPending = false,
         updatedAt = spentAt,

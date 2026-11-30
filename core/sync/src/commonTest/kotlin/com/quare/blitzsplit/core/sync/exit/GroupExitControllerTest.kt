@@ -329,7 +329,24 @@ class GroupExitControllerTest {
     fun `GIVEN debts only between other people in two currencies WHEN asking to leave THEN asks to confirm`() =
         runTest {
             // Given
-            prepareScenario(byCurrency = listOf(reais(Debt("ana", "bruno", 100L)), dollars(Debt("bruno", "ana", 50L))))
+            prepareScenario(
+                byCurrency = listOf(
+                    reais(
+                        Debt(
+                            fromMemberId = "ana",
+                            toMemberId = "bruno",
+                            amountMinor = 100L,
+                        ),
+                    ),
+                    dollars(
+                        Debt(
+                            fromMemberId = "bruno",
+                            toMemberId = "ana",
+                            amountMinor = 50L,
+                        ),
+                    ),
+                ),
+            )
 
             // When
             controller.askToLeave()
@@ -359,7 +376,18 @@ class GroupExitControllerTest {
     fun `GIVEN I owe in reais and in dollars WHEN tapping Acertar THEN opens the payment in the first currency`() =
         runTest {
             // Given
-            prepareScenario(byCurrency = listOf(reais(meOwesAna), dollars(Debt("me", "ana", 700L))))
+            prepareScenario(
+                byCurrency = listOf(
+                    reais(meOwesAna),
+                    dollars(
+                        Debt(
+                            fromMemberId = "me",
+                            toMemberId = "ana",
+                            amountMinor = 700L,
+                        ),
+                    ),
+                ),
+            )
             controller.askToLeave()
 
             // When
@@ -373,7 +401,18 @@ class GroupExitControllerTest {
     fun `GIVEN I am owed in reais and owe in dollars WHEN tapping Acertar THEN opens the payment in dollars`() =
         runTest {
             // Given
-            prepareScenario(byCurrency = listOf(reais(anaOwesMe), dollars(Debt("me", "ana", 700L))))
+            prepareScenario(
+                byCurrency = listOf(
+                    reais(anaOwesMe),
+                    dollars(
+                        Debt(
+                            fromMemberId = "me",
+                            toMemberId = "ana",
+                            amountMinor = 700L,
+                        ),
+                    ),
+                ),
+            )
             controller.askToLeave()
 
             // When
@@ -389,7 +428,18 @@ class GroupExitControllerTest {
         runTest {
             // Given
             val unknown = currencyBalances(GroupCurrency.fromCode("XYZ"), listOf(meOwesAna))
-            prepareScenario(byCurrency = listOf(unknown, dollars(Debt("me", "ana", 700L))))
+            prepareScenario(
+                byCurrency = listOf(
+                    unknown,
+                    dollars(
+                        Debt(
+                            fromMemberId = "me",
+                            toMemberId = "ana",
+                            amountMinor = 700L,
+                        ),
+                    ),
+                ),
+            )
             controller.askToLeave()
 
             // When

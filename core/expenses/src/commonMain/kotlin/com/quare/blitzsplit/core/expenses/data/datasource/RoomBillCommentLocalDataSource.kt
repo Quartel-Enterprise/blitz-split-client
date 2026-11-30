@@ -38,7 +38,11 @@ class RoomBillCommentLocalDataSource(
         id: String,
         body: String,
         editedAt: Long,
-    ): Boolean = dao.editComment(id, body, editedAt) > 0
+    ): Boolean = dao.editComment(
+        id = id,
+        body = body,
+        editedAt = editedAt,
+    ) > 0
 
     override suspend fun deleteComment(id: String): Boolean = dao.deleteComment(id) > 0
 

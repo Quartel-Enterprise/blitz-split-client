@@ -415,7 +415,7 @@ class EditGroupDiscardTest {
     private val defaultSplit = Route.DefaultSplit(GROUP_ID)
 
     private val groupDetail = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -454,9 +454,21 @@ class EditGroupDiscardTest {
     private val threePeople = trip.copy(members = trip.members + member(BRUNO, "Bruno"))
 
     // Why: Ana owes Bruno R$ 30, and with pierrePaidForBruno Bruno owes Pierre R$ 30: one payment, Ana to Pierre.
-    private val brunoPaidForAna = bill("expense-1", BRUNO, mapOf(ANA to 3_000L, BRUNO to 3_000L))
+    private val brunoPaidForAna =
+        bill(
+            id = "expense-1",
+            payerId = BRUNO,
+            shares = mapOf(ANA to 3_000L, BRUNO to 3_000L),
+        )
 
-    private val pierrePaidForBruno = bill("expense-2", PIERRE, mapOf(PIERRE to 3_000L, BRUNO to 3_000L))
+    private val pierrePaidForBruno = bill(
+        id = "expense-2",
+        payerId = PIERRE,
+        shares = mapOf(
+            PIERRE to 3_000L,
+            BRUNO to 3_000L,
+        ),
+    )
 
     private fun member(
         id: String,
@@ -522,7 +534,11 @@ class EditGroupDiscardTest {
             navigator = navigator,
             updateGroup = UpdateGroupUseCase(groups) { 1_000L },
             buildReminderCalendarEvent = BuildReminderCalendarEventUseCase(currentTimeMillis = { 1_000L }),
-            setSimplifiesDebts = SetSimplifiesDebtsUseCase(groups, expenses, settlements) { 1_000L },
+            setSimplifiesDebts = SetSimplifiesDebtsUseCase(
+                groupRepository = groups,
+                expenseRepository = expenses,
+                settlementRepository = settlements,
+            ) { 1_000L },
             consumeSimplifyDebtsConflict = ConsumeSimplifyDebtsConflictUseCase(groups),
             observeGroup = if (isRoomRead) ObserveGroupUseCase(groups) else ObserveGroup { roomNeverAnswers },
             observeExpenses = ObserveExpensesUseCase(expenses),

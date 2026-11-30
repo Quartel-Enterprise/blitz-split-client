@@ -321,7 +321,13 @@ private fun PhotoCropPane(
              */
             if (crop.canFit && bitmap != null) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
-                    drawFrame(frame, sidePx, Color.White, Fill, BlendMode.SrcOver)
+                    drawFrame(
+                        frame = frame,
+                        side = sidePx,
+                        color = Color.White,
+                        style = Fill,
+                        blendMode = BlendMode.SrcOver,
+                    )
                 }
             }
             if (bitmap != null) {
@@ -348,8 +354,20 @@ private fun PhotoCropPane(
                     .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen),
             ) {
                 drawRect(color = scrim)
-                drawFrame(frame, sidePx, Color.Black, Fill, BlendMode.Clear)
-                drawFrame(frame, sidePx, frameBorder, Stroke(width = 2.dp.toPx()), BlendMode.SrcOver)
+                drawFrame(
+                    frame = frame,
+                    side = sidePx,
+                    color = Color.Black,
+                    style = Fill,
+                    blendMode = BlendMode.Clear,
+                )
+                drawFrame(
+                    frame = frame,
+                    side = sidePx,
+                    color = frameBorder,
+                    style = Stroke(width = 2.dp.toPx()),
+                    blendMode = BlendMode.SrcOver,
+                )
             }
         }
     }
@@ -382,6 +400,7 @@ private fun DrawScope.drawFrame(
 }
 
 // Why: the editor's photo is at most 1600 px, decoded once off the main thread.
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 private fun rememberCropBitmap(photo: CropPhoto): ImageBitmap? {
     val bitmap by produceState<ImageBitmap?>(initialValue = null, photo) {

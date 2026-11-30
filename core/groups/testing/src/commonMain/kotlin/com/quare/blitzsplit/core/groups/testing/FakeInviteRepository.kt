@@ -45,7 +45,11 @@ class FakeInviteRepository(
         avatarColor: AvatarColor,
     ): Result<JoinOutcome> {
         joinGate?.await()
-        joins += Join(code, choice, avatarColor)
+        joins += Join(
+            code = code,
+            choice = choice,
+            avatarColor = avatarColor,
+        )
         joinError?.let { return Result.failure(it) }
         return Result.success(joinOutcome)
     }

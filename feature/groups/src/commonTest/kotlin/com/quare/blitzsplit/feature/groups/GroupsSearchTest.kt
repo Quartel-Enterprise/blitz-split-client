@@ -402,9 +402,9 @@ class GroupsSearchTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    "ape",
+                    groupId = "ape",
                     joinedAs = null,
-                    GroupTab.MEMBERS,
+                    tab = GroupTab.MEMBERS,
                     isOverBill = false,
                 ),
             ),
@@ -426,12 +426,16 @@ class GroupsSearchTest {
             listOf(
                 Route.Groups,
                 Route.GroupDetail(
-                    "churrasco",
+                    groupId = "churrasco",
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
-                Route.BillDetail("churrasco", "carne", focusCommentId = null),
+                Route.BillDetail(
+                    groupId = "churrasco",
+                    expenseId = "carne",
+                    focusCommentId = null,
+                ),
             ),
             navigator.backStack.value,
         )
@@ -563,7 +567,7 @@ class GroupsSearchTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        churrasco.id,
+                        groupId = churrasco.id,
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -783,7 +787,7 @@ class GroupsSearchTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        "churrasco",
+                        groupId = "churrasco",
                         joinedAs = null,
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -856,7 +860,7 @@ class GroupsSearchTest {
         runTest(testDispatcher) {
             // Given
             val group = Route.GroupDetail(
-                "churrasco",
+                groupId = "churrasco",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -889,7 +893,7 @@ class GroupsSearchTest {
         runTest(testDispatcher) {
             // Given
             val group = Route.GroupDetail(
-                "churrasco",
+                groupId = "churrasco",
                 joinedAs = null,
                 tab = GroupTab.EXPENSES,
                 isOverBill = false,
@@ -1087,9 +1091,9 @@ class GroupsSearchTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "aniversario",
+                        groupId = "aniversario",
                         joinedAs = null,
-                        GroupTab.MEMBERS,
+                        tab = GroupTab.MEMBERS,
                         isOverBill = false,
                     ),
                     Route.ContactProfile("name:carla"),
@@ -1115,12 +1119,16 @@ class GroupsSearchTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "churrasco",
+                        groupId = "churrasco",
                         joinedAs = null,
-                        GroupTab.EXPENSES,
+                        tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
-                    Route.BillDetail("churrasco", "carne", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "churrasco",
+                        expenseId = "carne",
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -1164,12 +1172,16 @@ class GroupsSearchTest {
                 listOf(
                     Route.Groups,
                     Route.GroupDetail(
-                        "churrasco",
+                        groupId = "churrasco",
                         joinedAs = null,
-                        GroupTab.EXPENSES,
+                        tab = GroupTab.EXPENSES,
                         isOverBill = false,
                     ),
-                    Route.BillDetail("churrasco", "carne", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "churrasco",
+                        expenseId = "carne",
+                        focusCommentId = null,
+                    ),
                 ),
                 navigator.backStack.value,
             )
@@ -1284,7 +1296,13 @@ class GroupsSearchTest {
         amountMinor = 600L,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer("$groupId-$paidBy", 600L)),
-        shares = splitOver.map { ExpenseShare("$groupId-$it", 600L / splitOver.size, 1L) },
+        shares = splitOver.map {
+            ExpenseShare(
+                memberId = "$groupId-$it",
+                amountMinor = 600L / splitOver.size,
+                weight = 1L,
+            )
+        },
         items = null,
         categoryId = null,
         spentAt = updatedAt,
@@ -1307,7 +1325,13 @@ class GroupsSearchTest {
         viewModel = GroupsViewModel(
             trackEvent = { name, params -> trackedEvents += name to params },
             observeProfile = ObserveProfileUseCase(
-                FakeProfileRepository(UserProfile("Pierre", AvatarColor.GREEN, null)),
+                FakeProfileRepository(
+                    UserProfile(
+                        displayName = "Pierre",
+                        avatarColor = AvatarColor.GREEN,
+                        photo = null,
+                    ),
+                ),
             ),
             observeAccount = ObserveAccountUseCase(FakeAccountRepository()),
             observeSyncState = ObserveSyncState { MutableStateFlow(SyncState.SYNCED) },

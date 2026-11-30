@@ -16,7 +16,7 @@ class PayerAmountsTest {
     @Test
     fun `GIVEN amounts typed for some WHEN reading who paid THEN lists only those with an amount in row order`() {
         // Given
-        val amounts = amounts(ANA to "200,00", PIERRE to "", BRUNO to "0", CARLA to "112,00")
+        val amounts = amounts(typed = arrayOf(ANA to "200,00", PIERRE to "", BRUNO to "0", CARLA to "112,00"))
 
         // When
         val payers = amounts.payers
@@ -127,8 +127,10 @@ class PayerAmountsTest {
     fun `GIVEN a group in yen WHEN reading the amounts THEN reads them without decimals`() {
         // Given
         val amounts = amounts(
-            ANA to "2000",
-            PIERRE to "1.120",
+            typed = arrayOf(
+                ANA to "2000",
+                PIERRE to "1.120",
+            ),
             totalMinor = 3_120L,
             currency = GroupCurrency.JPY,
         )
@@ -146,9 +148,13 @@ class PayerAmountsTest {
         // Given
         val amounts = PayerAmounts(
             rows = listOf(
-                PayerAmountRow(ANA, person(ANA), "200,00"),
                 PayerAmountRow(
-                    FORMER,
+                    memberId = ANA,
+                    person = person(ANA),
+                    amountText = "200,00",
+                ),
+                PayerAmountRow(
+                    memberId = FORMER,
                     person = null,
                     amountText = "112,00",
                 ),
@@ -170,8 +176,10 @@ class PayerAmountsTest {
     fun `GIVEN a bitcoin bill in sats WHEN reading who paid THEN reads each amount as whole sats`() {
         // Given
         val amounts = amounts(
-            ANA to "12.000",
-            PIERRE to "345",
+            typed = arrayOf(
+                ANA to "12.000",
+                PIERRE to "345",
+            ),
             totalMinor = 12_345L,
             currency = GroupCurrency.BTC,
             showsSats = true,
@@ -189,8 +197,10 @@ class PayerAmountsTest {
     fun `GIVEN a bitcoin bill not in sats WHEN reading who paid THEN reads each amount with 8 decimals`() {
         // Given
         val amounts = amounts(
-            ANA to "0,00012",
-            PIERRE to "0,00000345",
+            typed = arrayOf(
+                ANA to "0,00012",
+                PIERRE to "0,00000345",
+            ),
             totalMinor = 12_345L,
             currency = GroupCurrency.BTC,
         )
@@ -206,7 +216,10 @@ class PayerAmountsTest {
     @Test
     fun `GIVEN a bill in reais with sats on WHEN reading who paid THEN still reads cents`() {
         // Given
-        val amounts = amounts(ANA to "200,00", PIERRE to "112,00", showsSats = true)
+        val amounts = amounts(
+            typed = arrayOf(ANA to "200,00", PIERRE to "112,00"),
+            showsSats = true,
+        )
 
         // When
         val payers = amounts.payers
@@ -233,7 +246,13 @@ class PayerAmountsTest {
         currency: GroupCurrency = GroupCurrency.BRL,
         showsSats: Boolean = false,
     ): PayerAmounts = PayerAmounts(
-        rows = typed.map { (memberId, text) -> PayerAmountRow(memberId, person(memberId), text) },
+        rows = typed.map { (memberId, text) ->
+            PayerAmountRow(
+                memberId = memberId,
+                person = person(memberId),
+                amountText = text,
+            )
+        },
         totalMinor = totalMinor,
         currency = currency,
         showsSats = showsSats,

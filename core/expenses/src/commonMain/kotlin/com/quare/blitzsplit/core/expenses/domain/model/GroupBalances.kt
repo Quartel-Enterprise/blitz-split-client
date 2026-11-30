@@ -77,7 +77,11 @@ data class GroupBalances(
             val debtor = owed.entries.minWith(largestFirst)
             val creditor = credits.entries.minWith(largestFirst)
             val paid = minOf(debtor.value, creditor.value)
-            payments += Debt(debtor.key, creditor.key, paid)
+            payments += Debt(
+                fromMemberId = debtor.key,
+                toMemberId = creditor.key,
+                amountMinor = paid,
+            )
             owed.reduce(debtor.key, debtor.value - paid)
             credits.reduce(creditor.key, creditor.value - paid)
         }
@@ -155,8 +159,20 @@ data class GroupBalances(
             group: Group,
             expenses: List<Expense>,
             settlements: List<Settlement>,
-        ): List<CurrencyBalances> = currenciesOf(group, expenses, settlements).map { currency ->
-            CurrencyBalances(currency, of(group, expenses, settlements, currency))
+        ): List<CurrencyBalances> = currenciesOf(
+            group = group,
+            expenses = expenses,
+            settlements = settlements,
+        ).map { currency ->
+            CurrencyBalances(
+                currency,
+                of(
+                    group = group,
+                    expenses = expenses,
+                    settlements = settlements,
+                    currency = currency,
+                ),
+            )
         }
 
         /*
@@ -171,7 +187,16 @@ data class GroupBalances(
             return (expenses.map { it.currency } + settlements.map { it.currency })
                 .distinct()
                 .sortedWith(compareByDescending<GroupCurrency> { billCount[it] ?: 0 }.thenBy { it.code })
-                .map { CurrencyBalances(it, createUnsimplified(expenses, settlements, it)) }
+                .map {
+                    CurrencyBalances(
+                        it,
+                        createUnsimplified(
+                            expenses = expenses,
+                            settlements = settlements,
+                            currency = it,
+                        ),
+                    )
+                }
         }
 
         // Why: the currencies a group's money is in, in the order getByCurrency lists them.
@@ -207,17 +232,39 @@ data class GroupBalances(
             settlements: List<Settlement>,
         ): GroupBalances {
             val owed = mutableMapOf<Pair<String, String>, Long>()
-            expenses.flatMap(::findDebtsWithin).forEach { owed.add(it.fromMemberId, it.toMemberId, it.amountMinor) }
+            expenses.flatMap(::findDebtsWithin).forEach {
+                owed.add(
+                    fromMemberId = it.fromMemberId,
+                    toMemberId = it.toMemberId,
+                    amountMinor = it.amountMinor,
+                )
+            }
             // Why: a payment from Ana to Bruno cancels that much of what Ana owes him, or makes him owe her past it.
-            settlements.forEach { owed.add(it.toMemberId, it.fromMemberId, it.amountMinor) }
+            settlements.forEach {
+                owed.add(
+                    fromMemberId = it.toMemberId,
+                    toMemberId = it.fromMemberId,
+                    amountMinor = it.amountMinor,
+                )
+            }
             val debts = owed.keys
                 .map { (from, to) -> if (from < to) from to to else to to from }
                 .distinct()
                 .mapNotNull { (first, second) ->
                     val net = owed.getOrElse(first to second) { 0L } - owed.getOrElse(second to first) { 0L }
                     when {
-                        net > 0 -> Debt(first, second, net)
-                        net < 0 -> Debt(second, first, -net)
+                        net > 0 -> Debt(
+                            fromMemberId = first,
+                            toMemberId = second,
+                            amountMinor = net,
+                        )
+
+                        net < 0 -> Debt(
+                            fromMemberId = second,
+                            toMemberId = first,
+                            amountMinor = -net,
+                        )
+
                         else -> null
                     }
                 }
@@ -251,7 +298,11 @@ data class GroupBalances(
                 while (left > 0 && creditorIndex < creditors.size) {
                     val (creditorId, credit) = creditors[creditorIndex]
                     val paid = minOf(left, credit)
-                    debts += Debt(debtorId, creditorId, paid)
+                    debts += Debt(
+                        fromMemberId = debtorId,
+                        toMemberId = creditorId,
+                        amountMinor = paid,
+                    )
                     left -= paid
                     creditors[creditorIndex] = creditorId to credit - paid
                     if (credit == paid) creditorIndex++

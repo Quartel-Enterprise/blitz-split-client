@@ -205,7 +205,13 @@ class GroupDetailBillMenuViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(storedExpenses = listOf(dinner, expense("taxi")))
-            navigator.navigate(Route.BillDetail(GROUP_ID, "taxi", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "taxi",
+                    focusCommentId = null,
+                ),
+            )
             val event = GroupDetailUiEvent.OnExpenseEditClicked("dinner")
 
             // When
@@ -316,7 +322,13 @@ class GroupDetailBillMenuViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(storedExpenses = listOf(dinner))
-            navigator.navigate(Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
             val event = GroupDetailUiEvent.OnExpenseShareClicked("dinner")
 
             // When
@@ -863,7 +875,7 @@ class GroupDetailBillMenuViewModelTest {
     private val fromGroupDetail = mapOf<String, Any>("source" to "group_detail")
 
     private val route = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -883,9 +895,22 @@ class GroupDetailBillMenuViewModelTest {
     private val thisMorning = Instant.parse("2026-10-30T09:00:00Z").toEpochMilliseconds()
     private val thisAfternoon = Instant.parse("2026-10-30T13:00:00Z").toEpochMilliseconds()
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH)
-    private val pierre = member(PIERRE, "Pierre", AvatarColor.BLUE, isMe = true)
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+    )
+    private val pierre = member(
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
+        isMe = true,
+    )
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -1013,8 +1038,16 @@ class GroupDetailBillMenuViewModelTest {
             buildReminderCalendarEvent = BuildReminderCalendarEventUseCase(currentTimeMillis = { 1_000L }),
             billMenuUseCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
-                deleteExpense = DeleteExpenseUseCase(expenses, deletedBills, currentTimeMillis = { nowMillis }),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
+                deleteExpense = DeleteExpenseUseCase(
+                    repository = expenses,
+                    deletedBills = deletedBills,
+                    currentTimeMillis = { nowMillis },
+                ),
             ),
             observeDeletedBillNotice = ObserveDeletedBillNoticeUseCase(deletedBills),
             observeAddPersonRequest = ObserveAddPersonRequest { flowOf(null) },

@@ -89,7 +89,11 @@ internal fun ActivityDetailPane(
                         photoUrl = item.groupPhotoUrl,
                     )
                     Text(
-                        text = whenTextOf(item, dates, nowMillis),
+                        text = whenTextOf(
+                            item = item,
+                            dates = dates,
+                            nowMillis = nowMillis,
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -164,7 +168,11 @@ internal fun ActivityDetailPane(
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
-                                text = whenTextOf(other, dates, nowMillis),
+                                text = whenTextOf(
+                                    item = other,
+                                    dates = dates,
+                                    nowMillis = nowMillis,
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -188,7 +196,11 @@ private fun whenTextOf(
     } else {
         relativeDateTimeTextOf(
             epochMillis = item.occurredAt,
-            day = SpentDay.relativeDayOf(item.occurredAt, nowMillis, TimeZone.currentSystemDefault()),
+            day = SpentDay.relativeDayOf(
+                epochMillis = item.occurredAt,
+                nowMillis = nowMillis,
+                timeZone = TimeZone.currentSystemDefault(),
+            ),
             dates = dates,
         )
     }

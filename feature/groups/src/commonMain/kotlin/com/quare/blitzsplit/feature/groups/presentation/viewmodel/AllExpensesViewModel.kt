@@ -157,14 +157,25 @@ class AllExpensesViewModel(
                         } else {
                             observeMyExpensesIn(windowGroupIds, size + 1)
                         }
-                        window.map { DeviceBills(size, windowGroupIds, it) }
+                        window.map {
+                            DeviceBills(
+                                windowSize = size,
+                                groupIds = windowGroupIds,
+                                expenses = it,
+                            )
+                        }
                     }
                 }
             }
         val read = combine(source, observeGroups(), observeMapCategories(), ::ReadBills)
         // Why: the days again each minute, so "Hoje" turns into "Ontem" at midnight with no change to the bills.
-        combine(read, filters, limit, minuteTicks()) { bills, picked, requested, _ -> show(bills, picked, requested) }
-            .launchIn(viewModelScope)
+        combine(read, filters, limit, minuteTicks()) { bills, picked, requested, _ ->
+            show(
+                bills = bills,
+                picked = picked,
+                requested = requested,
+            )
+        }.launchIn(viewModelScope)
         observeFirstDownload()
             .onEach { download -> uiState.update { it.copy(isFirstDownload = download != null) } }
             .launchIn(viewModelScope)
@@ -177,7 +188,11 @@ class AllExpensesViewModel(
             // Why: straight over Todas as despesas, as from Início, so back comes back here (Pierre's call).
             is AllExpensesUiEvent.OnBillClicked -> navigator.openBillFrom(
                 from = route,
-                bill = Route.BillDetail(event.groupId, event.expenseId, focusCommentId = null),
+                bill = Route.BillDetail(
+                    groupId = event.groupId,
+                    expenseId = event.expenseId,
+                    focusCommentId = null,
+                ),
             )
 
             AllExpensesUiEvent.OnEndReached -> loadMore()
@@ -294,11 +309,21 @@ class AllExpensesViewModel(
                 return
             }
         }
-        val mine = myExpensesOf(bills.device.expenses, bills.groups, wholeGroupIdOf(picked))
+        val mine =
+            myExpensesOf(
+                expenses = bills.device.expenses,
+                groups = bills.groups,
+                everyBillGroupId = wholeGroupIdOf(picked),
+            )
         val narrowed = if (window != null) {
             mine.take(window)
         } else {
-            narrowedOf(mine, picked, bills.categories, picked.periodSpanOrNull(clock.nowMillis, clock.timeZone))
+            narrowedOf(
+                bills = mine,
+                filters = picked,
+                categories = bills.categories,
+                period = picked.periodSpanOrNull(clock.nowMillis, clock.timeZone),
+            )
         }
         val shown = if (window != null) narrowed else narrowed.take(requested)
         val dated = homeBillsOf(shown, bills.categories)

@@ -41,6 +41,7 @@ private const val CLOCK_TICK_MILLIS = 30_000L
  * Why: "Ana mudou esta conta há 2 minutos. Vale a última edição salva: ...", over the form while editing a bill
  * someone else saved meanwhile.
  */
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 internal fun BillConflictBanner(
     conflict: BillConflict,

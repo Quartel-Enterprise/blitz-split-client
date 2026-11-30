@@ -367,7 +367,12 @@ class AnalyticsHubTest {
         failsOnUserId: Boolean = false,
     ) {
         hub = AnalyticsHub()
-        service = RecordingService(failingEvents, failsOnCollection, failsOnUserId)
+        service =
+            RecordingService(
+                failingEvents = failingEvents,
+                failsOnCollection = failsOnCollection,
+                failsOnUserId = failsOnUserId,
+            )
         trackEvent = TrackEventUseCase(hub)
     }
 

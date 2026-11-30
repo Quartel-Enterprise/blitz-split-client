@@ -101,7 +101,11 @@ internal class HomeBarsHost {
         entryKey: Any,
         bars: HomeBars,
     ) {
-        val registration = HomeBarsRegistration(owner, entryKey, bars)
+        val registration = HomeBarsRegistration(
+            owner = owner,
+            entryKey = entryKey,
+            bars = bars,
+        )
         val index = registered.indexOfFirst { it.owner === owner }
         if (index == -1) registered.add(registration) else registered[index] = registration
     }
@@ -211,12 +215,22 @@ fun HomeBarsScaffold(
     val key = LocalHomeBarsEntryKey.current
     if (bars != null) {
         if (host == null || key == null) {
-            InlineHomeBarsScaffold(bars, modifier, content)
+            InlineHomeBarsScaffold(
+                bars = bars,
+                modifier = modifier,
+                content = content,
+            )
             return
         }
         val owner = remember { Any() }
         DisposableEffect(host, owner) { onDispose { host.remove(owner) } }
-        SideEffect { host.put(owner, key, bars) }
+        SideEffect {
+            host.put(
+                owner = owner,
+                entryKey = key,
+                bars = bars,
+            )
+        }
     }
     val kind = bars?.kind
     // Why: until the bar is first measured (the first frame after a cold start), M3's size and the system bar under it.
@@ -233,8 +247,8 @@ fun HomeBarsScaffold(
     val padding = remember(host, kind) {
         if (host != null && kind != null) {
             HomeBarsPadding(
-                host,
-                kind,
+                host = host,
+                kind = kind,
                 estimate = { estimate },
                 collapsedFraction = { collapsedFraction() },
             )

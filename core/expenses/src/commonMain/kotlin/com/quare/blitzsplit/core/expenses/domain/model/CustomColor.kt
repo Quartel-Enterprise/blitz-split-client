@@ -99,12 +99,41 @@ data class CustomColor(
             val x = chroma * (1 - abs((h / HUE_SECTOR).mod(2.0) - 1))
             val m = v - chroma
             val (r, g, b) = when ((h / HUE_SECTOR).toInt()) {
-                0 -> Triple(chroma, x, 0.0)
-                1 -> Triple(x, chroma, 0.0)
-                2 -> Triple(0.0, chroma, x)
-                3 -> Triple(0.0, x, chroma)
-                4 -> Triple(x, 0.0, chroma)
-                else -> Triple(chroma, 0.0, x)
+                0 -> Triple(
+                    first = chroma,
+                    second = x,
+                    third = 0.0,
+                )
+
+                1 -> Triple(
+                    first = x,
+                    second = chroma,
+                    third = 0.0,
+                )
+
+                2 -> Triple(
+                    first = 0.0,
+                    second = chroma,
+                    third = x,
+                )
+
+                3 -> Triple(
+                    first = 0.0,
+                    second = x,
+                    third = chroma,
+                )
+
+                4 -> Triple(
+                    first = x,
+                    second = 0.0,
+                    third = chroma,
+                )
+
+                else -> Triple(
+                    first = chroma,
+                    second = 0.0,
+                    third = x,
+                )
             }
             return CustomColor(
                 (channelOf(r + m) shl 16) or (channelOf(g + m) shl 8) or channelOf(b + m),

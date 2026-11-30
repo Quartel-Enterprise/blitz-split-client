@@ -336,7 +336,14 @@ class GroupDetailViewModelTest {
             val state = viewModel.uiState.value
 
             // Then
-            assertEquals(GroupFace("A", AvatarColor.PEACH, photoUrl = null), state.header.faces.first())
+            assertEquals(
+                GroupFace(
+                    initials = "A",
+                    color = AvatarColor.PEACH,
+                    photoUrl = null,
+                ),
+                state.header.faces.first(),
+            )
             assertEquals(listOf("A", "P", "B", "C"), state.header.faces.map { it.initials })
             assertEquals(0, state.header.extraMemberCount)
         }
@@ -361,14 +368,27 @@ class GroupDetailViewModelTest {
     fun `GIVEN a member whose name starts with a space WHEN the screen opens THEN the face shows the first letter`() =
         runTest(testDispatcher) {
             // Given
-            val spaced = member("member-9", "  eva", AvatarColor.SAND)
+            val spaced = member(
+                id = "member-9",
+                name = "  eva",
+                color = AvatarColor.SAND,
+            )
             prepareScenario(storedGroup = trip.copy(members = listOf(spaced)))
 
             // When
             val state = viewModel.uiState.value
 
             // Then
-            assertEquals(listOf(GroupFace("E", AvatarColor.SAND, photoUrl = null)), state.header.faces)
+            assertEquals(
+                listOf(
+                    GroupFace(
+                        initials = "E",
+                        color = AvatarColor.SAND,
+                        photoUrl = null,
+                    ),
+                ),
+                state.header.faces,
+            )
         }
 
     @Test
@@ -408,17 +428,17 @@ class GroupDetailViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "expense-1",
+                        id = "expense-1",
                         spentAt = thisMorning,
                         amountMinor = 64_200,
                     ),
                     expense(
-                        "expense-2",
+                        id = "expense-2",
                         spentAt = yesterdayEvening,
                         amountMinor = 12_345,
                     ),
                     expense(
-                        "expense-3",
+                        id = "expense-3",
                         spentAt = thisMorning,
                         amountMinor = 99_999,
                         groupId = "group-2",
@@ -862,14 +882,14 @@ class GroupDetailViewModelTest {
             prepareScenario(
                 storedExpenses = listOf(
                     expense(
-                        "breakfast",
+                        id = "breakfast",
                         spentAt = thisMorning,
                         amountMinor = 3_000,
                     ),
                 ),
             )
             val lunch = expense(
-                "lunch",
+                id = "lunch",
                 spentAt = thisAfternoon,
                 amountMinor = 5_000,
             )
@@ -967,7 +987,7 @@ class GroupDetailViewModelTest {
                     Route.Groups,
                     route,
                     Route.SplitBill(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         expenseId = null,
                         picksGroupFirst = false,
                         scansReceipt = false,
@@ -1094,7 +1114,7 @@ class GroupDetailViewModelTest {
                 Route.Groups,
                 route,
                 Route.SplitBill(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     expenseId = null,
                     picksGroupFirst = false,
                     scansReceipt = false,
@@ -1188,7 +1208,13 @@ class GroupDetailViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(storedExpenses = listOf(expense("dinner", spentAt = thisMorning)))
-            navigator.navigate(Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
 
             // When
             viewModel.onEvent(GroupDetailUiEvent.OnSeeAllBillsClicked)
@@ -1300,7 +1326,7 @@ class GroupDetailViewModelTest {
                     Route.Groups,
                     route,
                     Route.SplitBill(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         expenseId = null,
                         picksGroupFirst = false,
                         scansReceipt = false,
@@ -1500,7 +1526,13 @@ class GroupDetailViewModelTest {
     fun `GIVEN a bill over the group WHEN a late Buscar arrives THEN nothing changes`() = runTest(testDispatcher) {
         // Given
         prepareScenario()
-        navigator.navigate(Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null))
+        navigator.navigate(
+            Route.BillDetail(
+                groupId = GROUP_ID,
+                expenseId = "dinner",
+                focusCommentId = null,
+            ),
+        )
         val stack = navigator.backStack.value
 
         // When
@@ -1515,7 +1547,13 @@ class GroupDetailViewModelTest {
     fun `GIVEN a bill over the group WHEN its rail is tapped THEN nothing changes`() = runTest(testDispatcher) {
         // Given
         prepareScenario()
-        navigator.navigate(Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null))
+        navigator.navigate(
+            Route.BillDetail(
+                groupId = GROUP_ID,
+                expenseId = "dinner",
+                focusCommentId = null,
+            ),
+        )
         val event = GroupDetailUiEvent.OnRailTabClicked(HomeTab.GROUPS)
 
         // When
@@ -1523,7 +1561,16 @@ class GroupDetailViewModelTest {
 
         // Then
         assertEquals(
-            listOf(Route.Home, Route.Groups, route, Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null)),
+            listOf(
+                Route.Home,
+                Route.Groups,
+                route,
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            ),
             navigator.backStack.value,
         )
     }
@@ -1564,7 +1611,16 @@ class GroupDetailViewModelTest {
         // Then
         assertTrue(actions.isEmpty())
         assertEquals(
-            listOf(Route.Home, Route.Groups, route, Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null)),
+            listOf(
+                Route.Home,
+                Route.Groups,
+                route,
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            ),
             navigator.backStack.value,
         )
     }
@@ -1579,14 +1635,29 @@ class GroupDetailViewModelTest {
                     expense("taxi", spentAt = thisMorning),
                 ),
             )
-            navigator.navigate(Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
 
             // When
             viewModel.onEvent(GroupDetailUiEvent.OnExpenseClicked("taxi"))
 
             // Then
             assertEquals(
-                listOf(Route.Home, Route.Groups, route, Route.BillDetail(GROUP_ID, "taxi", focusCommentId = null)),
+                listOf(
+                    Route.Home,
+                    Route.Groups,
+                    route,
+                    Route.BillDetail(
+                        groupId = GROUP_ID,
+                        expenseId = "taxi",
+                        focusCommentId = null,
+                    ),
+                ),
                 navigator.backStack.value,
             )
         }
@@ -1596,7 +1667,13 @@ class GroupDetailViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(storedExpenses = listOf(expense("dinner", spentAt = thisMorning)))
-            navigator.navigate(Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
 
             // When
             viewModel.onEvent(GroupDetailUiEvent.OnStatsClicked)
@@ -1613,7 +1690,13 @@ class GroupDetailViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(storedExpenses = listOf(expense("dinner", spentAt = thisMorning)))
-            navigator.navigate(Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
 
             // When
             viewModel.onEvent(GroupDetailUiEvent.OnProtectAccessClicked)
@@ -1624,7 +1707,11 @@ class GroupDetailViewModelTest {
                     Route.Home,
                     Route.Groups,
                     route,
-                    Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = GROUP_ID,
+                        expenseId = "dinner",
+                        focusCommentId = null,
+                    ),
                     Route.Profile,
                 ),
                 navigator.backStack.value,
@@ -1667,7 +1754,13 @@ class GroupDetailViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario(storedExpenses = listOf(expense("dinner", spentAt = thisMorning)))
-            navigator.navigate(Route.BillDetail(GROUP_ID, "dinner", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "dinner",
+                    focusCommentId = null,
+                ),
+            )
             deletedBills.postNotice(GROUP_ID)
 
             // When
@@ -1736,7 +1829,7 @@ class GroupDetailViewModelTest {
                     Route.Groups,
                     route,
                     Route.SplitBill(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         expenseId = null,
                         picksGroupFirst = false,
                         scansReceipt = false,
@@ -1972,9 +2065,9 @@ class GroupDetailViewModelTest {
                     Route.Groups,
                     route,
                     Route.RegisterPayment(
-                        GROUP_ID,
-                        PIERRE,
-                        ANA,
+                        groupId = GROUP_ID,
+                        fromMemberId = PIERRE,
+                        toMemberId = ANA,
                         currency = GroupCurrency.USD,
                         offersReceiverKeys = true,
                     ),
@@ -2150,7 +2243,13 @@ class GroupDetailViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario()
-            navigator.navigate(Route.BillDetail(GROUP_ID, "bill-1", focusCommentId = null))
+            navigator.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = "bill-1",
+                    focusCommentId = null,
+                ),
+            )
             deletions.post(
                 GroupDeletion(
                     groupId = GROUP_ID,
@@ -2250,7 +2349,16 @@ class GroupDetailViewModelTest {
             viewModel.onEvent(event)
 
             // Then
-            assertEquals(listOf(Triple(GROUP_ID, true, nowMillis)), pins.pinUpdates)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = GROUP_ID,
+                        second = true,
+                        third = nowMillis,
+                    ),
+                ),
+                pins.pinUpdates,
+            )
             assertTrue(viewModel.uiState.value.header.isPinned)
         }
 
@@ -2265,7 +2373,16 @@ class GroupDetailViewModelTest {
             viewModel.onEvent(event)
 
             // Then
-            assertEquals(listOf(Triple(GROUP_ID, false, nowMillis)), pins.pinUpdates)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = GROUP_ID,
+                        second = false,
+                        third = nowMillis,
+                    ),
+                ),
+                pins.pinUpdates,
+            )
             assertEquals(setOf("group-2"), pins.pinnedGroupIds.value)
             assertFalse(viewModel.uiState.value.header.isPinned)
         }
@@ -2339,7 +2456,16 @@ class GroupDetailViewModelTest {
             viewModel.onEvent(GroupDetailUiEvent.OnPinToggled)
 
             // Then
-            assertEquals(listOf(Triple(GROUP_ID, true, nowMillis)), pins.pinUpdates)
+            assertEquals(
+                listOf(
+                    Triple(
+                        first = GROUP_ID,
+                        second = true,
+                        third = nowMillis,
+                    ),
+                ),
+                pins.pinUpdates,
+            )
             assertFalse(viewModel.uiState.value.header.isPinned)
         }
 
@@ -3278,7 +3404,7 @@ class GroupDetailViewModelTest {
     private fun ExpenseDay.ids(): List<String> = entries.map { it.id }
 
     private var route = Route.GroupDetail(
-        GROUP_ID,
+        groupId = GROUP_ID,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -3299,18 +3425,39 @@ class GroupDetailViewModelTest {
     // Why: 09:00 of the 30th in São Paulo, the same UTC day as the late dinner.
     private val thisMorningInSaoPaulo = Instant.parse("2026-10-30T12:00:00Z").toEpochMilliseconds()
 
-    private val ana = member(ANA, "Ana", AvatarColor.PEACH, hasJoined = true)
+    private val ana = member(
+        id = ANA,
+        name = "Ana",
+        color = AvatarColor.PEACH,
+        hasJoined = true,
+    )
     private val pierre = member(
-        PIERRE,
-        "Pierre",
-        AvatarColor.BLUE,
+        id = PIERRE,
+        name = "Pierre",
+        color = AvatarColor.BLUE,
         isMe = true,
         hasJoined = true,
     )
-    private val bruno = member(BRUNO, "Bruno", AvatarColor.GREEN)
-    private val carla = member(CARLA, "Carla", AvatarColor.LILAC)
-    private val diego = member(DIEGO, "Diego", AvatarColor.SAND)
-    private val elisa = member(ELISA, "Elisa", AvatarColor.PEACH)
+    private val bruno = member(
+        id = BRUNO,
+        name = "Bruno",
+        color = AvatarColor.GREEN,
+    )
+    private val carla = member(
+        id = CARLA,
+        name = "Carla",
+        color = AvatarColor.LILAC,
+    )
+    private val diego = member(
+        id = DIEGO,
+        name = "Diego",
+        color = AvatarColor.SAND,
+    )
+    private val elisa = member(
+        id = ELISA,
+        name = "Elisa",
+        color = AvatarColor.PEACH,
+    )
 
     private val trip = Group(
         id = GROUP_ID,
@@ -3515,7 +3662,7 @@ class GroupDetailViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Bruno",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -3542,7 +3689,7 @@ class GroupDetailViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        GROUP_ID,
+                        groupId = GROUP_ID,
                         joinedAs = "Bruno",
                         tab = GroupTab.EXPENSES,
                         isOverBill = false,
@@ -3865,7 +4012,7 @@ class GroupDetailViewModelTest {
         exportGate: CompletableDeferred<Unit>? = null,
     ) {
         route = Route.GroupDetail(
-            GROUP_ID,
+            groupId = GROUP_ID,
             joinedAs = joinedAs,
             tab = GroupTab.EXPENSES,
             isOverBill = isOverBill,
@@ -3897,8 +4044,16 @@ class GroupDetailViewModelTest {
             buildReminderCalendarEvent = BuildReminderCalendarEventUseCase(currentTimeMillis = { 1_000L }),
             billMenuUseCases = BillMenuUseCases(
                 observeExpense = ObserveExpenseUseCase(expenses),
-                observeBillDeletion = ObserveBillDeletionUseCase(groups, expenses, settlements),
-                deleteExpense = DeleteExpenseUseCase(expenses, deletedBills, currentTimeMillis = { nowMillis }),
+                observeBillDeletion = ObserveBillDeletionUseCase(
+                    groups = groups,
+                    expenses = expenses,
+                    settlements = settlements,
+                ),
+                deleteExpense = DeleteExpenseUseCase(
+                    repository = expenses,
+                    deletedBills = deletedBills,
+                    currentTimeMillis = { nowMillis },
+                ),
             ),
             observeDeletedBillNotice = ObserveDeletedBillNoticeUseCase(deletedBills),
             observeAddPersonRequest = ObserveAddPersonRequest { addPersonAsk },
@@ -3947,7 +4102,11 @@ class GroupDetailViewModelTest {
                     )
                     ExportGroup { groupId, format, words ->
                         exportGate?.await()
-                        export(groupId, format, words)
+                        export(
+                            groupId = groupId,
+                            format = format,
+                            words = words,
+                        )
                     }
                 },
             ),

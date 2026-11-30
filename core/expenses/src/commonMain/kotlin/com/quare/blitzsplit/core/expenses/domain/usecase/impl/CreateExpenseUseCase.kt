@@ -28,7 +28,14 @@ class CreateExpenseUseCase(
         categoryId: String?,
         spentAt: Long,
     ): Result<String> {
-        if (!ExpenseRules.isSplitValid(amountMinor, splitMode, payers, shares, items)) {
+        if (!ExpenseRules.isSplitValid(
+                amountMinor = amountMinor,
+                splitMode = splitMode,
+                payers = payers,
+                shares = shares,
+                items = items,
+            )
+        ) {
             return Result.failure(IllegalArgumentException("The payers or the shares don't add up to the total"))
         }
         val id = Uuid.random().toString()

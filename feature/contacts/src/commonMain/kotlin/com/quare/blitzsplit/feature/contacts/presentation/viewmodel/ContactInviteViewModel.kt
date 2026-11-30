@@ -116,7 +116,12 @@ class ContactInviteViewModel(
         val personKey = route.personKey
         val links: List<Pair<InviteGroupOption, String?>> = if (personKey == null) {
             snapshot.groups.map { group ->
-                InviteGroupOption(group.id, group.name, Initials.of(group.name), group.color) to
+                InviteGroupOption(
+                    groupId = group.id,
+                    name = group.name,
+                    initials = Initials.of(group.name),
+                    color = group.color,
+                ) to
                     group.inviteCode?.let(InviteLink::of)
             }
         } else {
@@ -125,11 +130,21 @@ class ContactInviteViewModel(
             // Why: one option per group, though a group with bills in two currencies is a part in each.
             contact.groups.distinctBy { it.groupId }.map { group ->
                 val link = if (group.groupInviteCode != null && group.memberInviteCode != null) {
-                    InviteLink.personalOf(group.groupInviteCode!!, group.memberInviteCode!!, group.meInviteCode)
+                    InviteLink.personalOf(
+                        inviteCode = group.groupInviteCode!!,
+                        memberCode = group.memberInviteCode!!,
+                        inviterCode = group.meInviteCode,
+                    )
                 } else {
                     null
                 }
-                InviteGroupOption(group.groupId, group.groupName, group.groupInitials, group.groupColor) to link
+                InviteGroupOption(
+                    groupId = group.groupId,
+                    name = group.groupName,
+                    initials = group.groupInitials,
+                    color = group.groupColor,
+                ) to
+                    link
             }
         }
         val current = uiState.value

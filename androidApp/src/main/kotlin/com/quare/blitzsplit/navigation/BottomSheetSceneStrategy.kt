@@ -59,9 +59,11 @@ private fun <T : Any> Sheet(
         ),
     ) {
         CompositionLocalProvider(
-            LocalSheetDismissLock provides lock,
-            LocalSheetBlockedDismiss provides blockedDismiss,
-            LocalInOverlayScene provides true,
+            values = arrayOf(
+                LocalSheetDismissLock provides lock,
+                LocalSheetBlockedDismiss provides blockedDismiss,
+                LocalInOverlayScene provides true,
+            ),
         ) {
             entry.Content()
         }

@@ -62,7 +62,11 @@ internal fun PaymentDetailsSheet(
             )
             Text(
                 text = listOfNotNull(
-                    relativeDateTimeTextOf(payment.paidAt, payment.paidDay, dates),
+                    relativeDateTimeTextOf(
+                        epochMillis = payment.paidAt,
+                        day = payment.paidDay,
+                        dates = dates,
+                    ),
                     stringResource(R.string.group_detail_queued).takeIf { payment.isPending },
                     stringResource(R.string.group_detail_payment_meta),
                     stringResource(payment.method.labelRes),

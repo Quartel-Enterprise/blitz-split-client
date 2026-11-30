@@ -104,7 +104,11 @@ internal fun GroupTopBar(
             if (isExpanded) {
                 GroupTitle(
                     header = header,
-                    badgeSize = lerp(expandedBadgeSize, foldingBadgeSize, scrollBehavior.state.collapsedFraction),
+                    badgeSize = lerp(
+                        start = expandedBadgeSize,
+                        stop = foldingBadgeSize,
+                        fraction = scrollBehavior.state.collapsedFraction,
+                    ),
                     onAction = onAction,
                     sharedGroupId = sharedGroupId.takeIf { isMostlyOpen },
                     modifier = Modifier.padding(bottom = expandedTitleBottomPadding),

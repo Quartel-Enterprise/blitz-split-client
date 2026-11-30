@@ -111,6 +111,7 @@ private fun rememberShimmerProgress(isAnimated: Boolean): State<Float>? {
 }
 
 // Why: Android's "Remove animations" sets the animator scale to 0; the placeholder then stays still.
+@Suppress("ktlint:quare:named-arguments-required")
 @Composable
 private fun rememberIsReducedMotion(): Boolean {
     val context = LocalContext.current

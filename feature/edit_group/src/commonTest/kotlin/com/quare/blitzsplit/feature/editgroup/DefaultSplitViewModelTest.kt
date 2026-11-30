@@ -163,7 +163,12 @@ class DefaultSplitViewModelTest {
 
             // Then
             assertEquals(
-                GROUP_ID to GroupDefaultSplit(DefaultSplitMode.INCOME, mapOf(PIERRE to 75L, ANA to 25L), emptyList()),
+                GROUP_ID to
+                    GroupDefaultSplit(
+                        mode = DefaultSplitMode.INCOME,
+                        weights = mapOf(PIERRE to 75L, ANA to 25L),
+                        exceptions = emptyList(),
+                    ),
                 groups.savedDefaultSplits.single(),
             )
             assertEquals(
@@ -440,7 +445,11 @@ class DefaultSplitViewModelTest {
 
         // Then
         assertEquals(
-            GroupDefaultSplit(DefaultSplitMode.EQUAL, mapOf(PIERRE to 1L, ANA to 0L), emptyList()),
+            GroupDefaultSplit(
+                mode = DefaultSplitMode.EQUAL,
+                weights = mapOf(PIERRE to 1L, ANA to 0L),
+                exceptions = emptyList(),
+            ),
             groups.savedDefaultSplits.single().second,
         )
     }
@@ -653,7 +662,11 @@ class DefaultSplitViewModelTest {
             assertFalse(opened.canSaveException)
             assertEquals(
                 listOf(
-                    CategorySplit(AppCategory.FOOD_MARKET.key, DefaultSplitMode.EQUAL, mapOf(PIERRE to 1L, ANA to 1L)),
+                    CategorySplit(
+                        categoryId = AppCategory.FOOD_MARKET.key,
+                        mode = DefaultSplitMode.EQUAL,
+                        weights = mapOf(PIERRE to 1L, ANA to 1L),
+                    ),
                 ),
                 added.exceptions,
             )
@@ -1029,9 +1042,9 @@ class DefaultSplitViewModelTest {
     }
 
     private val market = CategorySplit(
-        AppCategory.FOOD_MARKET.key,
-        DefaultSplitMode.EQUAL,
-        mapOf(
+        categoryId = AppCategory.FOOD_MARKET.key,
+        mode = DefaultSplitMode.EQUAL,
+        weights = mapOf(
             PIERRE to 1L,
             ANA to 1L,
         ),
@@ -1052,7 +1065,7 @@ class DefaultSplitViewModelTest {
         navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,

@@ -26,7 +26,12 @@ object TypedText {
         val amountMinor = if (isKeystroke(previous, typed)) {
             typedAmountOf(typed, currency)
         } else {
-            pastedAmountOf(previous, typed, currency, showsSats)
+            pastedAmountOf(
+                previous = previous,
+                typed = typed,
+                currency = currency,
+                showsSats = showsSats,
+            )
         } ?: return previous
         if (amountMinor == 0L) return ""
         return AmountInput.format(amountMinor, currency, showsSats, amountSeparatorOf(decimalSeparator))
@@ -46,7 +51,11 @@ object TypedText {
         decimalSeparator: Char,
     ): String {
         if (from == to) return text
-        val amountMinor = AmountInput.parse(text, from, showsSats) ?: return ""
+        val amountMinor = AmountInput.parse(
+            text = text,
+            currency = from,
+            showsSats = showsSats,
+        ) ?: return ""
         val fromDigits = from.getTypedFractionDigits(showsSats)
         val toDigits = to.getTypedFractionDigits(showsSats)
         val converted = if (toDigits >= fromDigits) {
@@ -76,7 +85,11 @@ object TypedText {
         decimalSeparator: Char,
     ): String {
         if (currency.getTypedFractionDigits(showedSats) == currency.getTypedFractionDigits(showsSats)) return text
-        val amountMinor = AmountInput.parse(text, currency, showedSats) ?: return ""
+        val amountMinor = AmountInput.parse(
+            text = text,
+            currency = currency,
+            showsSats = showedSats,
+        ) ?: return ""
         return if (amountMinor == 0L) {
             ""
         } else {
@@ -95,7 +108,13 @@ object TypedText {
         showsSats: Boolean,
         decimalSeparator: Char,
     ): String = if (mode == SplitMode.AMOUNT || mode == SplitMode.INCOME) {
-        toAmountText(previous, typed, currency, showsSats, decimalSeparator)
+        toAmountText(
+            previous = previous,
+            typed = typed,
+            currency = currency,
+            showsSats = showsSats,
+            decimalSeparator = decimalSeparator,
+        )
     } else {
         toPercentText(typed)
     }
@@ -153,8 +172,11 @@ object TypedText {
     ): Long? {
         val pasted = if (previous.isNotEmpty() && typed.startsWith(previous)) typed.drop(previous.length) else typed
         return AmountInput
-            .parse(pasted.filter { it.isDigit() || it in amountSeparators }, currency, showsSats)
-            ?.takeIf { it.toString().length <= maxDigitsOf(currency) }
+            .parse(
+                text = pasted.filter { it.isDigit() || it in amountSeparators },
+                currency = currency,
+                showsSats = showsSats,
+            )?.takeIf { it.toString().length <= maxDigitsOf(currency) }
     }
 
     private fun getPowerOfTen(exponent: Int): Long = (1..exponent).fold(1L) { power, _ -> power * 10 }

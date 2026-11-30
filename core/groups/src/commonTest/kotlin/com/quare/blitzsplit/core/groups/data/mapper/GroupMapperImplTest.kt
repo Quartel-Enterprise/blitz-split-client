@@ -53,8 +53,8 @@ class GroupMapperImplTest {
 
         // When
         val mapped = mapper.toDomain(
-            groups,
-            members,
+            groups = groups,
+            members = members,
             photos = emptyList(),
             myPhotoUrl = null,
         )
@@ -78,8 +78,8 @@ class GroupMapperImplTest {
 
         // When
         val mapped = mapper.toDomain(
-            groups,
-            members,
+            groups = groups,
+            members = members,
             photos = emptyList(),
             myPhotoUrl = null,
         )
@@ -103,8 +103,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -129,8 +129,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -152,8 +152,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -175,8 +175,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -199,8 +199,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -224,8 +224,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -261,8 +261,8 @@ class GroupMapperImplTest {
         // When
         val member = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -289,8 +289,8 @@ class GroupMapperImplTest {
         // When
         val member = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -317,8 +317,8 @@ class GroupMapperImplTest {
         // When
         val member = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -342,8 +342,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -371,8 +371,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -400,8 +400,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -570,7 +570,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -589,7 +589,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -612,7 +612,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -816,8 +816,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -834,8 +834,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -886,7 +886,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -924,7 +924,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -945,7 +945,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -966,7 +966,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -1008,8 +1008,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1042,8 +1042,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1139,8 +1139,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1158,8 +1158,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1238,8 +1238,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1263,8 +1263,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1287,8 +1287,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1311,8 +1311,8 @@ class GroupMapperImplTest {
         // When
         val mapped = mapper
             .toDomain(
-                groups,
-                emptyList(),
+                groups = groups,
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1461,8 +1461,18 @@ class GroupMapperImplTest {
     @Test
     fun `GIVEN exceptions by category WHEN they go to Room and back THEN the group has them unknown modes left out`() {
         // Given
-        val market = CategorySplit("food.market", DefaultSplitMode.EQUAL, mapOf("m-1" to 1L, "m-2" to 1L))
-        val split = GroupDefaultSplit(DefaultSplitMode.SHARES, mapOf("m-1" to 3L, "m-2" to 1L), listOf(market))
+        val market =
+            CategorySplit(
+                categoryId = "food.market",
+                mode = DefaultSplitMode.EQUAL,
+                weights = mapOf("m-1" to 1L, "m-2" to 1L),
+            )
+        val split =
+            GroupDefaultSplit(
+                mode = DefaultSplitMode.SHARES,
+                weights = mapOf("m-1" to 3L, "m-2" to 1L),
+                exceptions = listOf(market),
+            )
         val encoded = mapper.encode(split, over = null).replace(
             "]}]}",
             "]},{\"category_id\":\"home\",\"mode\":\"income\",\"weights\":[]}]}",
@@ -1472,8 +1482,8 @@ class GroupMapperImplTest {
         // When
         val group = mapper
             .toDomain(
-                listOf(stored),
-                emptyList(),
+                groups = listOf(stored),
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1485,14 +1495,19 @@ class GroupMapperImplTest {
     @Test
     fun `GIVEN a default split WHEN it goes to Room and back THEN the group has it as saved`() {
         // Given
-        val split = GroupDefaultSplit(DefaultSplitMode.SHARES, mapOf("m-1" to 3L, "m-2" to 1L), emptyList())
+        val split =
+            GroupDefaultSplit(
+                mode = DefaultSplitMode.SHARES,
+                weights = mapOf("m-1" to 3L, "m-2" to 1L),
+                exceptions = emptyList(),
+            )
         val stored = groupEntity(id = "group-1").copy(defaultSplit = mapper.encode(split, over = null))
 
         // When
         val group = mapper
             .toDomain(
-                listOf(stored),
-                emptyList(),
+                groups = listOf(stored),
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1509,8 +1524,8 @@ class GroupMapperImplTest {
         // When
         val group = mapper
             .toDomain(
-                listOf(stored),
-                emptyList(),
+                groups = listOf(stored),
+                members = emptyList(),
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -1530,7 +1545,7 @@ class GroupMapperImplTest {
 
         // When
         val pushed = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -1544,7 +1559,12 @@ class GroupMapperImplTest {
     fun `GIVEN a stored split with a key this version lacks WHEN encoding one over it THEN it keeps it`() {
         // Given
         val stored = """{"mode":"shares","weights":[{"member_id":"m-1","weight":2}],"rounding":[1]}"""
-        val split = GroupDefaultSplit(DefaultSplitMode.EQUAL, mapOf("m-1" to 0L), emptyList())
+        val split =
+            GroupDefaultSplit(
+                mode = DefaultSplitMode.EQUAL,
+                weights = mapOf("m-1" to 0L),
+                exceptions = emptyList(),
+            )
 
         // When
         val text = mapper.encode(split, over = stored)
@@ -1559,8 +1579,8 @@ class GroupMapperImplTest {
             split,
             mapper
                 .toDomain(
-                    listOf(back),
-                    emptyList(),
+                    groups = listOf(back),
+                    members = emptyList(),
                     photos = emptyList(),
                     myPhotoUrl = null,
                 ).single()
@@ -1585,7 +1605,12 @@ class GroupMapperImplTest {
         )
 
         // When
-        val mapped = mapper.toDomain(listOf(groupEntity(id = "group-1")), members, photos, myPhotoUrl = null)
+        val mapped = mapper.toDomain(
+            groups = listOf(groupEntity(id = "group-1")),
+            members = members,
+            photos = photos,
+            myPhotoUrl = null,
+        )
 
         // Then
         assertEquals(
@@ -1615,7 +1640,12 @@ class GroupMapperImplTest {
         )
 
         // When
-        val mapped = mapper.toDomain(listOf(groupEntity(id = "group-1")), members, photos, myPhotoUrl = null)
+        val mapped = mapper.toDomain(
+            groups = listOf(groupEntity(id = "group-1")),
+            members = members,
+            photos = photos,
+            myPhotoUrl = null,
+        )
 
         // Then
         assertNull(
@@ -1644,7 +1674,12 @@ class GroupMapperImplTest {
         )
 
         // When
-        val mapped = mapper.toDomain(listOf(groupEntity(id = "group-1")), members, photos, myPhotoUrl = null)
+        val mapped = mapper.toDomain(
+            groups = listOf(groupEntity(id = "group-1")),
+            members = members,
+            photos = photos,
+            myPhotoUrl = null,
+        )
 
         // Then
         assertNull(
@@ -1710,7 +1745,12 @@ class GroupMapperImplTest {
         )
 
         // When
-        val mapped = mapper.toDomain(listOf(groupEntity(id = "group-1")), members, photos, myPhotoUrl = null)
+        val mapped = mapper.toDomain(
+            groups = listOf(groupEntity(id = "group-1")),
+            members = members,
+            photos = photos,
+            myPhotoUrl = null,
+        )
 
         // Then
         assertNull(
@@ -1776,7 +1816,12 @@ class GroupMapperImplTest {
         )
 
         // When
-        val mapped = mapper.toDomain(groups, members, photos, myPhotoUrl = null)
+        val mapped = mapper.toDomain(
+            groups = groups,
+            members = members,
+            photos = photos,
+            myPhotoUrl = null,
+        )
 
         // Then
         assertEquals(
@@ -2006,7 +2051,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -2027,7 +2072,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = nextUrl,
         )
@@ -2166,7 +2211,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -2191,7 +2236,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -2470,7 +2515,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -2497,8 +2542,8 @@ class GroupMapperImplTest {
         // When
         val group = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -2532,8 +2577,8 @@ class GroupMapperImplTest {
         // When
         val group = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -2557,8 +2602,8 @@ class GroupMapperImplTest {
         // When
         val group = mapper
             .toDomain(
-                groups,
-                members,
+                groups = groups,
+                members = members,
                 photos = emptyList(),
                 myPhotoUrl = null,
             ).single()
@@ -2603,8 +2648,8 @@ class GroupMapperImplTest {
 
         // When
         val mapped = mapper.toDomain(
-            groups,
-            members,
+            groups = groups,
+            members = members,
             photos = emptyList(),
             myPhotoUrl = null,
         )
@@ -2636,7 +2681,7 @@ class GroupMapperImplTest {
 
         // When
         val dto = mapper.toDto(
-            entity,
+            entity = entity,
             userId = "user-1",
             photoUrl = null,
         )
@@ -2683,7 +2728,7 @@ class GroupMapperImplTest {
 
     private fun toDomain(groups: List<GroupEntity>): Group = mapper
         .toDomain(
-            groups,
+            groups = groups,
             members = emptyList(),
             photos = emptyList(),
             myPhotoUrl = null,

@@ -63,10 +63,30 @@ class GroupCurrencyTest {
         val cryptos = listOf(GroupCurrency.BTC, GroupCurrency.ETH)
 
         // When
-        val units = cryptos.map { Triple(it.fractionDigits, it.minorPerMajor, it.isCrypto) }
+        val units = cryptos.map {
+            Triple(
+                first = it.fractionDigits,
+                second = it.minorPerMajor,
+                third = it.isCrypto,
+            )
+        }
 
         // Then
-        assertEquals(listOf(Triple(8, 100_000_000L, true), Triple(8, 100_000_000L, true)), units)
+        assertEquals(
+            listOf(
+                Triple(
+                    first = 8,
+                    second = 100_000_000L,
+                    third = true,
+                ),
+                Triple(
+                    first = 8,
+                    second = 100_000_000L,
+                    third = true,
+                ),
+            ),
+            units,
+        )
     }
 
     @Test

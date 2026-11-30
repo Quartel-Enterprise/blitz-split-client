@@ -293,7 +293,12 @@ class GroupReminderTest {
     fun `GIVEN a reminder turned off WHEN asking when it last fired THEN there is none`() {
         // Given
         val reminder = weeklyMonday.copy(isEnabled = false)
-        val now = millisAt(2026, 11, 18, 12)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 18,
+            hour = 12,
+        )
 
         // When
         val last = reminder.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
@@ -305,31 +310,63 @@ class GroupReminderTest {
     @Test
     fun `GIVEN a weekly Monday reminder WHEN it is Wednesday THEN it last fired on Monday at 10 00`() {
         // Given
-        val now = millisAt(2026, 11, 18, 12)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 18,
+            hour = 12,
+        )
 
         // When
         val last = weeklyMonday.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 11, 16, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 16,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a weekly Monday reminder WHEN it is Monday before 10 00 THEN it last fired the Monday before`() {
         // Given
-        val now = millisAt(2026, 11, 16, 9, 59)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 16,
+            hour = 9,
+            minute = 59,
+        )
 
         // When
         val last = weeklyMonday.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 11, 9, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 9,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a weekly Monday reminder WHEN it is exactly Monday at 10 00 THEN that is the occurrence`() {
         // Given
-        val now = millisAt(2026, 11, 16, 10)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 16,
+            hour = 10,
+        )
 
         // When
         val last = weeklyMonday.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
@@ -341,56 +378,115 @@ class GroupReminderTest {
     @Test
     fun `GIVEN a weekly Monday reminder WHEN it is Monday after 10 00 THEN it fired today`() {
         // Given
-        val now = millisAt(2026, 11, 16, 10, 1)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 16,
+            hour = 10,
+            minute = 1,
+        )
 
         // When
         val last = weeklyMonday.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 11, 16, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 16,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a weekly Sunday reminder WHEN it is Monday THEN it last fired the day before`() {
         // Given
         val reminder = weeklyMonday.copy(day = 7)
-        val now = millisAt(2026, 11, 16, 8)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 16,
+            hour = 8,
+        )
 
         // When
         val last = reminder.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 11, 15, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 15,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a monthly reminder on the 15th WHEN it is the 17th THEN it fired on the 15th`() {
         // Given
-        val now = millisAt(2026, 11, 17, 8)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 17,
+            hour = 8,
+        )
 
         // When
         val last = monthly15.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 11, 15, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 15,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a monthly reminder on the 15th WHEN it is the 15th before 10 00 THEN it fired last month`() {
         // Given
-        val now = millisAt(2026, 11, 15, 9, 30)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 15,
+            hour = 9,
+            minute = 30,
+        )
 
         // When
         val last = monthly15.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 10, 15, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 10,
+                day = 15,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a monthly reminder on the 15th WHEN it is exactly the 15th at 10 00 THEN that is the occurrence`() {
         // Given
-        val now = millisAt(2026, 11, 15, 10)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 15,
+            hour = 10,
+        )
 
         // When
         val last = monthly15.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
@@ -402,125 +498,274 @@ class GroupReminderTest {
     @Test
     fun `GIVEN a monthly reminder on the 15th WHEN it is January the 10th THEN it fired in December`() {
         // Given
-        val now = millisAt(2027, 1, 10, 12)
+        val now = millisAt(
+            year = 2027,
+            month = 1,
+            day = 10,
+            hour = 12,
+        )
 
         // When
         val last = monthly15.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 12, 15, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 12,
+                day = 15,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a monthly reminder on the 31st WHEN it is April the 30th after 10 00 THEN it fired today`() {
         // Given
-        val now = millisAt(2026, 4, 30, 12)
+        val now = millisAt(
+            year = 2026,
+            month = 4,
+            day = 30,
+            hour = 12,
+        )
 
         // When
         val last = monthly31.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 4, 30, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 4,
+                day = 30,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a monthly 31st reminder WHEN it is April the 30th before 10 00 THEN it fired on March the 31st`() {
         // Given
-        val now = millisAt(2026, 4, 30, 9)
+        val now = millisAt(
+            year = 2026,
+            month = 4,
+            day = 30,
+            hour = 9,
+        )
 
         // When
         val last = monthly31.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 3, 31, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 3,
+                day = 31,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a monthly reminder on the 31st WHEN it is May the 1st THEN it fired on April the 30th`() {
         // Given
-        val now = millisAt(2026, 5, 1, 0, 30)
+        val now = millisAt(
+            year = 2026,
+            month = 5,
+            day = 1,
+            hour = 0,
+            minute = 30,
+        )
 
         // When
         val last = monthly31.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 4, 30, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 4,
+                day = 30,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a monthly reminder on the 30th WHEN it is February the 28th of a common year THEN it fired today`() {
         // Given
-        val now = millisAt(2027, 2, 28, 11)
+        val now = millisAt(
+            year = 2027,
+            month = 2,
+            day = 28,
+            hour = 11,
+        )
 
         // When
         val last = monthly30.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2027, 2, 28, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2027,
+                month = 2,
+                day = 28,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a monthly reminder on the 30th WHEN it is February the 28th of a leap year THEN it has not fired yet`() {
         // Given
-        val now = millisAt(2028, 2, 28, 11)
+        val now = millisAt(
+            year = 2028,
+            month = 2,
+            day = 28,
+            hour = 11,
+        )
 
         // When
         val last = monthly30.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2028, 1, 30, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2028,
+                month = 1,
+                day = 30,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a monthly reminder on the 30th WHEN it is February the 29th of a leap year THEN it fired today`() {
         // Given
-        val now = millisAt(2028, 2, 29, 11)
+        val now = millisAt(
+            year = 2028,
+            month = 2,
+            day = 29,
+            hour = 11,
+        )
 
         // When
         val last = monthly30.findLastOccurrenceAtOrBefore(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2028, 2, 29, 10), last)
+        assertEquals(
+            millisAt(
+                year = 2028,
+                month = 2,
+                day = 29,
+                hour = 10,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a Monday 00 30 reminder WHEN it is Monday in Tokyo but Sunday in UTC THEN reads the Tokyo Monday`() {
         // Given
         val reminder = weeklyMonday.copy(minute = 30)
-        val now = millisAt(2026, 11, 15, 20)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 15,
+            hour = 20,
+        )
 
         // When
         val last = reminder.findLastOccurrenceAtOrBefore(now, tokyo)
 
         // Then
-        assertEquals(millisAt(2026, 11, 16, 0, 30, tokyo), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 16,
+                hour = 0,
+                minute = 30,
+                timeZone = tokyo,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN a Monday 22 00 reminder WHEN it is Tuesday in UTC but Monday in Sao Paulo THEN reads that Monday`() {
         // Given
         val reminder = weeklyMonday.copy(minute = 22 * 60)
-        val now = millisAt(2026, 11, 17, 2)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 17,
+            hour = 2,
+        )
 
         // When
         val last = reminder.findLastOccurrenceAtOrBefore(now, saoPaulo)
 
         // Then
-        assertEquals(millisAt(2026, 11, 16, 22, 0, saoPaulo), last)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 16,
+                hour = 22,
+                minute = 0,
+                timeZone = saoPaulo,
+            ),
+            last,
+        )
     }
 
     @Test
     fun `GIVEN the same moment WHEN two members read it on their own clocks THEN each gets their own occurrence`() {
         // Given
-        val now = millisAt(2026, 11, 16, 10, 30, tokyo)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 16,
+            hour = 10,
+            minute = 30,
+            timeZone = tokyo,
+        )
 
         // When
         val inTokyo = weeklyMonday.findLastOccurrenceAtOrBefore(now, tokyo)
         val inSaoPaulo = weeklyMonday.findLastOccurrenceAtOrBefore(now, saoPaulo)
 
         // Then
-        assertEquals(millisAt(2026, 11, 16, 10, 0, tokyo), inTokyo)
-        assertEquals(millisAt(2026, 11, 9, 10, 0, saoPaulo), inSaoPaulo)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 16,
+                hour = 10,
+                minute = 0,
+                timeZone = tokyo,
+            ),
+            inTokyo,
+        )
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 9,
+                hour = 10,
+                minute = 0,
+                timeZone = saoPaulo,
+            ),
+            inSaoPaulo,
+        )
     }
 
     @Test
@@ -529,7 +774,15 @@ class GroupReminderTest {
         val reminder = weeklyMonday.copy(isEnabled = false)
 
         // When
-        val next = reminder.findNextOccurrenceAfter(millisAt(2026, 11, 18, 12), TimeZone.UTC)
+        val next = reminder.findNextOccurrenceAfter(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 18,
+                hour = 12,
+            ),
+            TimeZone.UTC,
+        )
 
         // Then
         assertNull(next)
@@ -538,96 +791,202 @@ class GroupReminderTest {
     @Test
     fun `GIVEN a weekly Monday reminder WHEN it is Wednesday THEN the next one is the coming Monday`() {
         // Given
-        val now = millisAt(2026, 11, 18, 12)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 18,
+            hour = 12,
+        )
 
         // When
         val next = weeklyMonday.findNextOccurrenceAfter(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 11, 23, 10), next)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 23,
+                hour = 10,
+            ),
+            next,
+        )
     }
 
     @Test
     fun `GIVEN a weekly Monday reminder WHEN it is Monday before 10 00 THEN the next one is today`() {
         // Given
-        val now = millisAt(2026, 11, 16, 9)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 16,
+            hour = 9,
+        )
 
         // When
         val next = weeklyMonday.findNextOccurrenceAfter(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 11, 16, 10), next)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 16,
+                hour = 10,
+            ),
+            next,
+        )
     }
 
     @Test
     fun `GIVEN a weekly Monday reminder WHEN it is exactly Monday at 10 00 THEN the next one is a week later`() {
         // Given
-        val now = millisAt(2026, 11, 16, 10)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 16,
+            hour = 10,
+        )
 
         // When
         val next = weeklyMonday.findNextOccurrenceAfter(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 11, 23, 10), next)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 23,
+                hour = 10,
+            ),
+            next,
+        )
     }
 
     @Test
     fun `GIVEN a monthly reminder on the 15th WHEN it is December the 20th THEN the next one is in January`() {
         // Given
-        val now = millisAt(2026, 12, 20, 12)
+        val now = millisAt(
+            year = 2026,
+            month = 12,
+            day = 20,
+            hour = 12,
+        )
 
         // When
         val next = monthly15.findNextOccurrenceAfter(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2027, 1, 15, 10), next)
+        assertEquals(
+            millisAt(
+                year = 2027,
+                month = 1,
+                day = 15,
+                hour = 10,
+            ),
+            next,
+        )
     }
 
     @Test
     fun `GIVEN a monthly 31st reminder WHEN it is April the 30th after 10 00 THEN the next one is May the 31st`() {
         // Given
-        val now = millisAt(2026, 4, 30, 12)
+        val now = millisAt(
+            year = 2026,
+            month = 4,
+            day = 30,
+            hour = 12,
+        )
 
         // When
         val next = monthly31.findNextOccurrenceAfter(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2026, 5, 31, 10), next)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 5,
+                day = 31,
+                hour = 10,
+            ),
+            next,
+        )
     }
 
     @Test
     fun `GIVEN a monthly 31st reminder WHEN it is January the 31st at noon THEN the next one is February the 28th`() {
         // Given
-        val now = millisAt(2027, 1, 31, 11)
+        val now = millisAt(
+            year = 2027,
+            month = 1,
+            day = 31,
+            hour = 11,
+        )
 
         // When
         val next = monthly31.findNextOccurrenceAfter(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2027, 2, 28, 10), next)
+        assertEquals(
+            millisAt(
+                year = 2027,
+                month = 2,
+                day = 28,
+                hour = 10,
+            ),
+            next,
+        )
     }
 
     @Test
     fun `GIVEN a monthly 30th reminder WHEN it is January 31st of a leap year THEN the next is February 29th`() {
         // Given
-        val now = millisAt(2028, 1, 31, 11)
+        val now = millisAt(
+            year = 2028,
+            month = 1,
+            day = 31,
+            hour = 11,
+        )
 
         // When
         val next = monthly30.findNextOccurrenceAfter(now, TimeZone.UTC)
 
         // Then
-        assertEquals(millisAt(2028, 2, 29, 10), next)
+        assertEquals(
+            millisAt(
+                year = 2028,
+                month = 2,
+                day = 29,
+                hour = 10,
+            ),
+            next,
+        )
     }
 
     @Test
     fun `GIVEN a Monday reminder WHEN it is Monday 05 00 in Tokyo THEN the next one is that Monday at 10 00`() {
         // Given
-        val now = millisAt(2026, 11, 15, 20)
+        val now = millisAt(
+            year = 2026,
+            month = 11,
+            day = 15,
+            hour = 20,
+        )
 
         // When
         val next = weeklyMonday.findNextOccurrenceAfter(now, tokyo)
 
         // Then
-        assertEquals(millisAt(2026, 11, 16, 10, 0, tokyo), next)
+        assertEquals(
+            millisAt(
+                year = 2026,
+                month = 11,
+                day = 16,
+                hour = 10,
+                minute = 0,
+                timeZone = tokyo,
+            ),
+            next,
+        )
     }
 }

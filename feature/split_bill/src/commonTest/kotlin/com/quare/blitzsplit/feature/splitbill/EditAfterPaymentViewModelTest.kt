@@ -248,8 +248,8 @@ class EditAfterPaymentViewModelTest {
         }
 
     private val route = Route.SplitBill(
-        GROUP_ID,
-        EXPENSE_ID,
+        groupId = GROUP_ID,
+        expenseId = EXPENSE_ID,
         picksGroupFirst = false,
         scansReceipt = false,
         duplicatesExpenseId = null,
@@ -274,9 +274,21 @@ class EditAfterPaymentViewModelTest {
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer(ANA, 31_200L)),
         shares = listOf(
-            ExpenseShare(ANA, 10_400L, weight = 1L),
-            ExpenseShare(PIERRE, 10_400L, weight = 1L),
-            ExpenseShare(BRUNO, 10_400L, weight = 1L),
+            ExpenseShare(
+                memberId = ANA,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = PIERRE,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
+            ExpenseShare(
+                memberId = BRUNO,
+                amountMinor = 10_400L,
+                weight = 1L,
+            ),
         ),
         items = null,
         categoryId = null,
@@ -309,9 +321,21 @@ class EditAfterPaymentViewModelTest {
         photo = null,
         currency = GroupCurrency.BRL,
         members = listOf(
-            member(ANA, "Ana", isMe = false),
-            member(PIERRE, "Pierre", isMe = true),
-            member(BRUNO, "Bruno", isMe = false),
+            member(
+                id = ANA,
+                name = "Ana",
+                isMe = false,
+            ),
+            member(
+                id = PIERRE,
+                name = "Pierre",
+                isMe = true,
+            ),
+            member(
+                id = BRUNO,
+                name = "Bruno",
+                isMe = false,
+            ),
         ),
         isPending = false,
         inviteCode = null,
@@ -350,13 +374,19 @@ class EditAfterPaymentViewModelTest {
         val navigator = BackStackNavigator(startRoute = Route.Groups).also {
             it.navigate(
                 Route.GroupDetail(
-                    GROUP_ID,
+                    groupId = GROUP_ID,
                     joinedAs = null,
                     tab = GroupTab.EXPENSES,
                     isOverBill = false,
                 ),
             )
-            it.navigate(Route.BillDetail(GROUP_ID, EXPENSE_ID, focusCommentId = null))
+            it.navigate(
+                Route.BillDetail(
+                    groupId = GROUP_ID,
+                    expenseId = EXPENSE_ID,
+                    focusCommentId = null,
+                ),
+            )
             it.navigate(route)
         }
         viewModel = SplitBillViewModel(

@@ -23,12 +23,14 @@ data class AppVersion(
         get() = beta?.let { "$name$BETA_SEPARATOR$it" } ?: name
 
     override fun compareTo(other: AppVersion): Int = compareValuesBy(
-        this,
-        other,
-        AppVersion::major,
-        AppVersion::minor,
-        AppVersion::patch,
-        { version -> version.beta ?: Int.MAX_VALUE },
+        a = this,
+        b = other,
+        selectors = arrayOf(
+            AppVersion::major,
+            AppVersion::minor,
+            AppVersion::patch,
+            { version -> version.beta ?: Int.MAX_VALUE },
+        ),
     )
 
     companion object {

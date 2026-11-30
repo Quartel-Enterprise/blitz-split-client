@@ -40,7 +40,15 @@ internal fun simplifyConfirmationOf(
             memberOrder = order,
             meId = meId,
         )
-        Triple(SimplifyCurrencyChange(currency, before.size, after.size), currency, shifts)
+        Triple(
+            first = SimplifyCurrencyChange(
+                currency = currency,
+                paymentsBefore = before.size,
+                paymentsAfter = after.size,
+            ),
+            second = currency,
+            third = shifts,
+        )
     }
     val shown = perCurrency.flatMap { (_, currency, shifts) ->
         (if (isTurningOn) shifts else shifts.filter { it.memberId == meId }).map { currency to it }
@@ -49,7 +57,13 @@ internal fun simplifyConfirmationOf(
         isTurningOn = isTurningOn,
         groupName = group.name,
         currencies = perCurrency.map { it.first },
-        people = shown.map { (currency, shift) -> toPersonChange(shift, currency, group) },
+        people = shown.map { (currency, shift) ->
+            toPersonChange(
+                shift = shift,
+                currency = currency,
+                group = group,
+            )
+        },
         othersChangingCount = if (isTurningOn) {
             0
         } else {

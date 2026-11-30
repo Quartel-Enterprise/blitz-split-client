@@ -489,7 +489,7 @@ private fun SavedLocallyLabel(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.Outlined.PhoneAndroid,
+            imageVector = Icons.Outlined.PhoneAndroid,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
         )

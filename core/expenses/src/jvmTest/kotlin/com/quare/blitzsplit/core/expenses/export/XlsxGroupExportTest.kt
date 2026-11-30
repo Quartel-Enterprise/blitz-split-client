@@ -70,9 +70,21 @@ class XlsxGroupExportTest {
             generateSequence { stream.nextEntry }.forEach { entry ->
                 // Why: ZipInputStream itself fails on a stored entry whose CRC-32 doesn't match its bytes.
                 val data = stream.readBytes()
-                assertEquals(ZipEntry.STORED, entry.method, entry.name)
-                assertEquals(CRC32().apply { update(data) }.value, entry.crc, entry.name)
-                assertEquals(data.size.toLong(), entry.size, entry.name)
+                assertEquals(
+                    expected = ZipEntry.STORED,
+                    actual = entry.method,
+                    message = entry.name,
+                )
+                assertEquals(
+                    expected = CRC32().apply { update(data) }.value,
+                    actual = entry.crc,
+                    message = entry.name,
+                )
+                assertEquals(
+                    expected = data.size.toLong(),
+                    actual = entry.size,
+                    message = entry.name,
+                )
             }
         }
     }
@@ -162,7 +174,11 @@ class XlsxGroupExportTest {
 
         // Then
         val names = sheetNamesOf(parts)
-        assertEquals(3, names.map { it.lowercase() }.toSet().size, "$names")
+        assertEquals(
+            expected = 3,
+            actual = names.map { it.lowercase() }.toSet().size,
+            message = "$names",
+        )
         assertEquals("Money", names.first())
         assertTrue(names.all { it.length <= 31 })
     }
@@ -182,7 +198,11 @@ class XlsxGroupExportTest {
 
         // Then
         val names = sheetNamesOf(parts)
-        assertEquals(3, names.map { it.lowercase() }.toSet().size, "$names")
+        assertEquals(
+            expected = 3,
+            actual = names.map { it.lowercase() }.toSet().size,
+            message = "$names",
+        )
         assertTrue(names.all { it.length <= 31 }, "$names")
     }
 
@@ -213,7 +233,7 @@ class XlsxGroupExportTest {
 
         // Then
         val header = rowOf(
-            parts,
+            parts = parts,
             sheet = 1,
             row = 1,
         )
@@ -249,7 +269,7 @@ class XlsxGroupExportTest {
 
         // Then
         val date = rowOf(
-            parts,
+            parts = parts,
             sheet = 1,
             row = 2,
         ).getValue("A2")
@@ -282,7 +302,7 @@ class XlsxGroupExportTest {
 
         // Then
         val amount = rowOf(
-            parts,
+            parts = parts,
             sheet = 1,
             row = 2,
         ).getValue("D2")
@@ -332,7 +352,7 @@ class XlsxGroupExportTest {
 
         // Then
         val description = rowOf(
-            parts,
+            parts = parts,
             sheet = 1,
             row = 2,
         ).getValue("B2")
@@ -357,13 +377,13 @@ class XlsxGroupExportTest {
 
         // Then
         val header = rowOf(
-            parts,
+            parts = parts,
             sheet = 1,
             row = 1,
         ).mapValues { (_, cell) -> textOf(cell) }
         val bruno = header.filterValues { it == "Paid · Bruno" || it == "Share · Bruno" }.keys
         val row = rowOf(
-            parts,
+            parts = parts,
             sheet = 1,
             row = 2,
         )

@@ -57,6 +57,7 @@ internal class ReadmeHeroScreens {
         fileName = "android-light.png",
     )
 
+    @Suppress("ktlint:quare:named-arguments-required")
     private fun capture(
         isDark: Boolean,
         fileName: String,

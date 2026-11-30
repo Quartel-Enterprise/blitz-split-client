@@ -125,7 +125,13 @@ class HomeSidebarViewModelTest {
     fun `GIVEN a name with spaces around it WHEN the sidebar opens THEN shows it trimmed with its initial`() =
         runTest(testDispatcher) {
             // Given
-            prepareScenario(profile = UserProfile("  pierre Vieira  ", AvatarColor.GREEN, photo = null))
+            prepareScenario(
+                profile = UserProfile(
+                    displayName = "  pierre Vieira  ",
+                    avatarColor = AvatarColor.GREEN,
+                    photo = null,
+                ),
+            )
 
             // When
             val state = viewModel.uiState.value
@@ -141,7 +147,11 @@ class HomeSidebarViewModelTest {
     fun `GIVEN a profile with a photo WHEN the sidebar opens THEN shows the photo address`() = runTest(testDispatcher) {
         // Given
         prepareScenario(
-            profile = UserProfile("Pierre", AvatarColor.GREEN, ProfilePhoto.Remote("https://photos/pierre.jpg")),
+            profile = UserProfile(
+                displayName = "Pierre",
+                avatarColor = AvatarColor.GREEN,
+                photo = ProfilePhoto.Remote("https://photos/pierre.jpg"),
+            ),
         )
 
         // When
@@ -156,7 +166,11 @@ class HomeSidebarViewModelTest {
         runTest(testDispatcher) {
             // Given
             prepareScenario()
-            val renamed = UserProfile("Ana", AvatarColor.LILAC, photo = null)
+            val renamed = UserProfile(
+                displayName = "Ana",
+                avatarColor = AvatarColor.LILAC,
+                photo = null,
+            )
 
             // When
             profiles.profile.value = renamed
@@ -239,7 +253,7 @@ class HomeSidebarViewModelTest {
                 ),
                 storedExpenses = listOf(
                     bill(
-                        "b1",
+                        id = "b1",
                         groupId = "billed",
                         updatedAt = daysAgo(1),
                     ),
@@ -263,14 +277,14 @@ class HomeSidebarViewModelTest {
                 storedExpenses = listOf(bill("b1", groupId = "settled")),
                 storedSettlements = listOf(
                     payment(
-                        "p1",
+                        id = "p1",
                         groupId = "settled",
                         from = "Ana",
                         to = "Pierre",
                         amountMinor = 3000L,
                     ),
                     payment(
-                        "p2",
+                        id = "p2",
                         groupId = "settled",
                         from = "Bruno",
                         to = "Pierre",
@@ -295,7 +309,7 @@ class HomeSidebarViewModelTest {
                 storedGroups = listOf(trio()),
                 storedExpenses = listOf(
                     bill(
-                        "b1",
+                        id = "b1",
                         paidBy = "Ana",
                         splitOver = listOf("Ana", "Bruno"),
                     ),
@@ -319,7 +333,7 @@ class HomeSidebarViewModelTest {
                 storedExpenses = listOf(bill("b1")),
                 storedSettlements = listOf(
                     payment(
-                        "p1",
+                        id = "p1",
                         from = "Ana",
                         to = "Pierre",
                         amountMinor = 3000L,
@@ -327,7 +341,7 @@ class HomeSidebarViewModelTest {
                 ),
             )
             val lastPayment = payment(
-                "p2",
+                id = "p2",
                 from = "Bruno",
                 to = "Pierre",
                 amountMinor = 3000L,
@@ -426,7 +440,7 @@ class HomeSidebarViewModelTest {
                     Route.Home,
                     Route.Groups,
                     Route.GroupDetail(
-                        "other",
+                        groupId = "other",
                         joinedAs = null,
                         tab = GroupTab.BALANCES,
                         isOverBill = false,
@@ -447,7 +461,7 @@ class HomeSidebarViewModelTest {
         runTest(testDispatcher) {
             // Given
             val members = Route.GroupDetail(
-                "trio",
+                groupId = "trio",
                 joinedAs = null,
                 tab = GroupTab.MEMBERS,
                 isOverBill = false,
@@ -482,7 +496,11 @@ class HomeSidebarViewModelTest {
                 stack = listOf(
                     Route.Home,
                     Route.Activity.all,
-                    Route.BillDetail("other", "b1", focusCommentId = null),
+                    Route.BillDetail(
+                        groupId = "other",
+                        expenseId = "b1",
+                        focusCommentId = null,
+                    ),
                 ),
             )
 
@@ -497,7 +515,7 @@ class HomeSidebarViewModelTest {
     fun `GIVEN the same group opened from Inicio WHEN tapping it THEN stays on it`() = runTest(testDispatcher) {
         // Given
         val members = Route.GroupDetail(
-            "trio",
+            groupId = "trio",
             joinedAs = null,
             tab = GroupTab.MEMBERS,
             isOverBill = false,
@@ -724,7 +742,11 @@ class HomeSidebarViewModelTest {
     // Why: Saturday, 31 October 2026, 15:00 in UTC, the time zone the tests count days in.
     private val now = Instant.parse("2026-10-31T15:00:00Z").toEpochMilliseconds()
 
-    private val pierre = UserProfile("Pierre", AvatarColor.GREEN, photo = null)
+    private val pierre = UserProfile(
+        displayName = "Pierre",
+        avatarColor = AvatarColor.GREEN,
+        photo = null,
+    )
 
     private val everyone = listOf("Pierre", "Ana", "Bruno")
 
@@ -733,7 +755,7 @@ class HomeSidebarViewModelTest {
     private fun daysAgo(days: Int): Long = now - days.days.inWholeMilliseconds
 
     private fun expensesOf(groupId: String): Route.GroupDetail = Route.GroupDetail(
-        groupId,
+        groupId = groupId,
         joinedAs = null,
         tab = GroupTab.EXPENSES,
         isOverBill = false,
@@ -793,7 +815,13 @@ class HomeSidebarViewModelTest {
         amountMinor = amountMinor,
         splitMode = SplitMode.EQUAL,
         payers = listOf(ExpensePayer("member-$paidBy", amountMinor)),
-        shares = splitOver.map { ExpenseShare("member-$it", amountMinor / splitOver.size, 1L) },
+        shares = splitOver.map {
+            ExpenseShare(
+                memberId = "member-$it",
+                amountMinor = amountMinor / splitOver.size,
+                weight = 1L,
+            )
+        },
         spentAt = updatedAt,
         isPending = false,
         updatedAt = updatedAt,

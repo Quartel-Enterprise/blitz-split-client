@@ -49,7 +49,7 @@ fun MessageScreen(
                     ButtonDefaults.filledTonalButtonColors()
                 },
                 modifier = Modifier.scrollable(
-                    listState,
+                    state = listState,
                     orientation = Orientation.Vertical,
                     reverseDirection = true,
                     overscrollEffect = rememberOverscrollEffect(),

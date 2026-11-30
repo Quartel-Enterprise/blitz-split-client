@@ -39,19 +39,43 @@ internal object CustomColorTones {
                 lightness = LIGHT_CONTAINER_LIGHTNESS,
             ).toRgb()
         // Why: the content darkens until it reads on its badge; dark content on a light tint always gets there.
-        val lightContent = findLightest(hsl.hue, hsl.saturation, 0.0, LIGHT_CONTENT_LIGHTNESS) {
-            getContrast(it, lightContainer) >= CONTENT_CONTRAST
-        }
+        val lightContent =
+            findLightest(
+                hue = hsl.hue,
+                saturation = hsl.saturation,
+                low = 0.0,
+                high = LIGHT_CONTENT_LIGHTNESS,
+            ) {
+                getContrast(it, lightContainer) >= CONTENT_CONTRAST
+            }
         // Why: dark's content is light's container, as for the named colors, so the badge darkens until it reads under it.
-        val darkContainer = findLightest(hsl.hue, containerSaturation, 0.0, DARK_CONTAINER_LIGHTNESS) {
-            getContrast(it, lightContainer) >= CONTENT_CONTRAST
-        }
-        val lightData = findLightest(hsl.hue, hsl.saturation, 0.0, minOf(hsl.lightness, 0.6)) {
-            getContrast(it, LIGHT_CARD) >= LIGHT_DATA_CONTRAST
-        }
-        val darkData = findDarkest(hsl.hue, hsl.saturation, maxOf(hsl.lightness, 0.4), 1.0) {
-            getContrast(it, DARK_CARD) >= DARK_DATA_CONTRAST
-        }
+        val darkContainer =
+            findLightest(
+                hue = hsl.hue,
+                saturation = containerSaturation,
+                low = 0.0,
+                high = DARK_CONTAINER_LIGHTNESS,
+            ) {
+                getContrast(it, lightContainer) >= CONTENT_CONTRAST
+            }
+        val lightData =
+            findLightest(
+                hue = hsl.hue,
+                saturation = hsl.saturation,
+                low = 0.0,
+                high = minOf(hsl.lightness, 0.6),
+            ) {
+                getContrast(it, LIGHT_CARD) >= LIGHT_DATA_CONTRAST
+            }
+        val darkData =
+            findDarkest(
+                hue = hsl.hue,
+                saturation = hsl.saturation,
+                low = maxOf(hsl.lightness, 0.4),
+                high = 1.0,
+            ) {
+                getContrast(it, DARK_CARD) >= DARK_DATA_CONTRAST
+            }
         return CategoryTones(
             lightContainer = lightContainer,
             lightContent = lightContent,
@@ -80,15 +104,34 @@ internal object CustomColorTones {
         high: Double,
         passes: (Int) -> Boolean,
     ): Int {
-        val top = Hsl(hue, saturation, high).toRgb()
+        val top = Hsl(
+            hue = hue,
+            saturation = saturation,
+            lightness = high,
+        ).toRgb()
         if (passes(top)) return top
         var lo = low
         var hi = high
         repeat(SEARCH_STEPS) {
             val mid = (lo + hi) / 2
-            if (passes(Hsl(hue, saturation, mid).toRgb())) lo = mid else hi = mid
+            if (passes(
+                    Hsl(
+                        hue = hue,
+                        saturation = saturation,
+                        lightness = mid,
+                    ).toRgb(),
+                )
+            ) {
+                lo = mid
+            } else {
+                hi = mid
+            }
         }
-        return Hsl(hue, saturation, lo).toRgb()
+        return Hsl(
+            hue = hue,
+            saturation = saturation,
+            lightness = lo,
+        ).toRgb()
     }
 
     private fun findDarkest(
@@ -98,15 +141,34 @@ internal object CustomColorTones {
         high: Double,
         passes: (Int) -> Boolean,
     ): Int {
-        val bottom = Hsl(hue, saturation, low).toRgb()
+        val bottom = Hsl(
+            hue = hue,
+            saturation = saturation,
+            lightness = low,
+        ).toRgb()
         if (passes(bottom)) return bottom
         var lo = low
         var hi = high
         repeat(SEARCH_STEPS) {
             val mid = (lo + hi) / 2
-            if (passes(Hsl(hue, saturation, mid).toRgb())) hi = mid else lo = mid
+            if (passes(
+                    Hsl(
+                        hue = hue,
+                        saturation = saturation,
+                        lightness = mid,
+                    ).toRgb(),
+                )
+            ) {
+                hi = mid
+            } else {
+                lo = mid
+            }
         }
-        return Hsl(hue, saturation, hi).toRgb()
+        return Hsl(
+            hue = hue,
+            saturation = saturation,
+            lightness = hi,
+        ).toRgb()
     }
 
     private fun getLuminance(rgb: Int): Double {
@@ -127,7 +189,12 @@ internal object CustomColorTones {
             val chroma = (1 - abs(2 * lightness - 1)) * saturation
             val v = lightness + chroma / 2
             val hsvSaturation = if (v == 0.0) 0.0 else 2 * (1 - lightness / v)
-            return CustomColor.fromHsv(hue, hsvSaturation, v).rgb
+            return CustomColor
+                .fromHsv(
+                    hue = hue,
+                    saturation = hsvSaturation,
+                    value = v,
+                ).rgb
         }
 
         companion object {
@@ -139,7 +206,11 @@ internal object CustomColorTones {
                 } else {
                     (hsv.value - lightness) / minOf(lightness, 1 - lightness)
                 }
-                return Hsl(hsv.hue, saturation, lightness)
+                return Hsl(
+                    hue = hsv.hue,
+                    saturation = saturation,
+                    lightness = lightness,
+                )
             }
         }
     }

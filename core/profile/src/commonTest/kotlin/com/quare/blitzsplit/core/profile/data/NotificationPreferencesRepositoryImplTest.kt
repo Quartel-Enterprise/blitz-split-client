@@ -1347,7 +1347,12 @@ class NotificationPreferencesRepositoryImplTest {
         fetchError: Throwable? = null,
     ) {
         local = FakeNotificationPreferencesLocalDataSource(stored)
-        remote = FakeNotificationPreferencesRemoteDataSource(remotePreferences, upsertError, fetchError)
+        remote =
+            FakeNotificationPreferencesRemoteDataSource(
+                preferences = remotePreferences,
+                upsertError = upsertError,
+                fetchError = fetchError,
+            )
         repository = NotificationPreferencesRepositoryImpl(
             local = local,
             remote = remote,

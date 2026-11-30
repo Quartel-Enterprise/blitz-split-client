@@ -83,7 +83,11 @@ class BalanceTileService : TileService() {
                             WatchGlance.Settled -> buildSettledContent()
 
                             is WatchGlance.Open -> buildBalanceContent(
-                                GlanceBalance.of(this@BalanceTileService, glance.total, showsSats),
+                                GlanceBalance.of(
+                                    context = this@BalanceTileService,
+                                    total = glance.total,
+                                    showsSats = showsSats,
+                                ),
                             )
                         }
                     },
@@ -133,13 +137,13 @@ class BalanceTileService : TileService() {
             .Builder()
             .addContent(
                 text(
-                    balance.netText.layoutString,
+                    text = balance.netText.layoutString,
                     typography = Typography.NUMERAL_SMALL,
                     color = color,
                 ),
             ).addContent(
                 text(
-                    getString(label).layoutString,
+                    text = getString(label).layoutString,
                     typography = Typography.LABEL_SMALL,
                     color = color,
                 ),
@@ -163,7 +167,7 @@ class BalanceTileService : TileService() {
         .build()
 
     private fun MaterialScope.buildConnectContent(): LayoutElementBuilders.LayoutElement = text(
-        getString(R.string.pair_welcome_body).layoutString,
+        text = getString(R.string.pair_welcome_body).layoutString,
         typography = Typography.BODY_SMALL,
         maxLines = CONNECT_MAX_LINES,
     )

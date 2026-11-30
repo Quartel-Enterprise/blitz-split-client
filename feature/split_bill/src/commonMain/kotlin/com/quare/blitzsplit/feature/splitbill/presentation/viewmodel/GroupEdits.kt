@@ -119,7 +119,13 @@ internal fun SplitBillUiState.withShowsSats(
     if (showsSats == this.showsSats) return this
     val showedSats = this.showsSats
     val inUnit = { text: String, currency: GroupCurrency ->
-        TypedText.toUnit(text, currency, showedSats, showsSats, decimalSeparator)
+        TypedText.toUnit(
+            text = text,
+            currency = currency,
+            showedSats = showedSats,
+            showsSats = showsSats,
+            decimalSeparator = decimalSeparator,
+        )
     }
     return copy(
         showsSats = showsSats,
@@ -206,7 +212,11 @@ internal fun SplitBillUiState.withBillTotal(
 ): SplitBillUiState {
     val total = amountMinor?.takeIf { isAmountValid } ?: 0L
     return copy(
-        split = split.withTotal(total, amountAnchor, decimalSeparator),
+        split = split.withTotal(
+            totalMinor = total,
+            anchor = amountAnchor,
+            decimalSeparator = decimalSeparator,
+        ),
         severalPayers = severalPayers?.copy(totalMinor = total),
         payerAmounts = payerAmounts?.copy(totalMinor = total),
     )
@@ -299,8 +309,13 @@ internal fun SplitBillUiState.withGroupShown(
     // Why: the bill's own currency rules, the group's only until one is picked.
     val billCurrency = pickedCurrency ?: group.currency
     val severalPayers = severalPayers
-        ?.withPeople(people, billCurrency, showsSats, keepsFormer = isEditing, decimalSeparator)
-        ?.takeIf { it.payers.isNotEmpty() }
+        ?.withPeople(
+            people = people,
+            currency = billCurrency,
+            showsSats = showsSats,
+            keepsFormer = isEditing,
+            decimalSeparator = decimalSeparator,
+        )?.takeIf { it.payers.isNotEmpty() }
     val payerId = if (severalPayers != null) {
         ""
     } else {
@@ -316,7 +331,13 @@ internal fun SplitBillUiState.withGroupShown(
         groupPhotoUrl = group.photo?.toImageUrl(),
         currency = billCurrency,
         // Why: moved to another currency, the bill keeps the number typed, not its digits.
-        amountText = TypedText.toCurrency(amountText, currency, billCurrency, showsSats, decimalSeparator),
+        amountText = TypedText.toCurrency(
+            text = amountText,
+            from = currency,
+            to = billCurrency,
+            showsSats = showsSats,
+            decimalSeparator = decimalSeparator,
+        ),
         people = people,
         payerId = payerId,
         severalPayers = severalPayers,
@@ -325,11 +346,11 @@ internal fun SplitBillUiState.withGroupShown(
             selection.memberId.let { id -> id == null || id == payerId || people.any { it.id == id } }
         },
         payerAmounts = payerAmounts?.withPeople(
-            people,
-            billCurrency,
-            showsSats,
+            people = people,
+            currency = billCurrency,
+            showsSats = showsSats,
             keepsFormer = isEditing,
-            decimalSeparator,
+            decimalSeparator = decimalSeparator,
         ),
         isLoaded = true,
     )
