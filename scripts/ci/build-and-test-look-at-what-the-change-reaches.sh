@@ -9,7 +9,7 @@ build='^(build-logic/|gradle/|[^/]+\.gradle\.kts$|gradle\.properties$|version\.p
 build="$build|^\.github/actions/gradle/|^\.github/workflows/(build-and-test|review-gate)\.yml$|^scripts/ci/build-and-test-"
 # AnalyticsCatalogTest, a jvmTest, reads the analytics catalog and every main source set's Kotlin.
 catalog='^docs/analytics/README\.md$|^(core|feature)/.*/src/[A-Za-z0-9]*Main/.*\.kt$'
-none='\.md$|^docs/|^\.claude/|^iosApp/|^release-notes/|^store-listing/|^fastlane/|^\.github/'
+none='\.md$|^docs/|^\.agents/|^\.claude/|^iosApp/|^release-notes/|^store-listing/|^fastlane/|^\.github/'
 none="$none|^scripts/ci/|^scripts/(release|store-screenshots|store-video|readme-hero)/|^scripts/(cpd|ktlint)\.sh$"
 none="$none|^scripts/heavy-check\.|^scripts/check-android-strings\.py$|^\.jscpd|^\.editorconfig$"
 if ! files=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD) || [ -z "$files" ]; then

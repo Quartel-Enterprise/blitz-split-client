@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Weekly dependency bumps of every platform, including the Swift packages of iosApp/project.yml (Renovate's xcodegen manager). The pins and the stability rule are those of .claude/skills/bump-versions/SKILL.md; docs/ci.md explains the setup.",
+  "description": "Weekly dependency bumps of every platform, including the Swift packages of iosApp/project.yml (Renovate's xcodegen manager). The pins and the stability rule are those of .agents/skills/bump-versions/SKILL.md; docs/ci.md explains the setup.",
   "extends": [
     "config:recommended",
     ":disableDependencyDashboard"
