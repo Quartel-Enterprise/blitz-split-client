@@ -6,7 +6,7 @@ description: "Start a new task branched fresh from origin/main, either in an iso
 # Start Task
 
 This skill starts a new task from a fresh `origin/main`, either in an isolated git worktree under
-`.claude/worktrees/` or in-place in the current checkout. A worktree keeps the task fully separate
+`.worktrees/` or in-place in the current checkout. A worktree keeps the task fully separate
 from the main checkout and any other in-progress task, at the cost of an extra setup step (copying
 git-ignored local config into the new worktree, and generating the Xcode project or installing the
 web dependencies when the task needs them). In-place is faster to start but ties up the current
@@ -49,7 +49,7 @@ Check for collisions first:
 ```bash
 git worktree list
 git branch --list <type>/<short-description>
-ls .claude/worktrees/<short-description>
+ls .worktrees/<short-description>
 ```
 
 If the branch already exists, the worktree path is already registered, or the directory already
@@ -57,7 +57,7 @@ exists on disk (even unregistered, e.g. a leftover from a worktree removed witho
 `git worktree remove`), stop and tell the user instead of overwriting anything.
 
 ```bash
-git worktree add -b <type>/<short-description> .claude/worktrees/<short-description> origin/main
+git worktree add -b <type>/<short-description> .worktrees/<short-description> origin/main
 ```
 
 This creates the branch and checks it out in the new worktree in one step, based on the latest
@@ -67,17 +67,17 @@ Then copy the git-ignored local config into the new worktree, since a fresh work
 tracked files. Copy each one that exists in the main checkout:
 
 ```bash
-WT=.claude/worktrees/<short-description>
+WT=.worktrees/<short-description>
 cp local.properties "$WT/local.properties"
-mkdir -p "$WT/.claude" && cp .claude/settings.local.json "$WT/.claude/settings.local.json"
+if [ -f .claude/settings.local.json ]; then mkdir -p "$WT/.claude" && cp .claude/settings.local.json "$WT/.claude/settings.local.json"; fi
 cp androidApp/google-services.json "$WT/androidApp/google-services.json"
 cp iosApp/Resources/GoogleService-Info.plist "$WT/iosApp/Resources/GoogleService-Info.plist"
 ```
 
 - `local.properties` has `sdk.dir`; without it Gradle can't find the Android SDK and every build
   fails.
-- `.claude/settings.local.json` gives the worktree's Claude Code session the same permission
-  settings instead of re-prompting for everything.
+- `.claude/settings.local.json` (optional, Claude Code only) gives a Claude Code session in the
+  worktree the same permission settings instead of re-prompting for everything.
 - `google-services.json` and `GoogleService-Info.plist` are the Firebase config (push notifications and
   Crashlytics). The builds run without them, with Firebase off, so a worktree without them builds too.
 
@@ -105,7 +105,7 @@ than copied. Do each one now if the task touches that area, or the first time th
 
 Do **not** copy git-ignored build outputs, caches or generated files from the main checkout
 (`.gradle/`, `**/build/`, `.kotlin/`, `.idea/`, `kotlin-js-store/`, `iosApp/BoraRachar.xcodeproj`,
-`iosApp/Generated/`, `webApp/node_modules`, `webApp/dist`, `.claude/memory/`, `.claude/worktrees/`).
+`iosApp/Generated/`, `webApp/node_modules`, `webApp/dist`, `.worktrees/`, `.claude/memory/`, `.claude/worktrees/`).
 They are regenerated fresh per worktree; copying them carries over stale state, such as an Xcode
 project generated from an older `project.yml`.
 
@@ -202,13 +202,13 @@ short status report from step 6.
 
 - Worktree mode: keep working in this same session; do not wait for a new session to be opened
   in the worktree. Point every file tool (Read/Edit/Write/Bash/etc.) at paths inside the new
-  worktree directory (`.claude/worktrees/<short-description>/...`) instead of the main checkout,
+  worktree directory (`.worktrees/<short-description>/...`) instead of the main checkout,
   since tools work with any path regardless of the session's current working directory. A `cd`
   doesn't persist between Bash calls, so a bare `./gradlew`, `git`, `npm --prefix webApp` or
   `xcodebuild -project iosApp/...` builds and inspects the main checkout: always use
-  `./gradlew -p .claude/worktrees/<short-description>`, `git -C .claude/worktrees/<short-description>`,
-  `npm --prefix .claude/worktrees/<short-description>/webApp` and
-  `xcodebuild -project .claude/worktrees/<short-description>/iosApp/BoraRachar.xcodeproj`.
+  `./gradlew -p .worktrees/<short-description>`, `git -C .worktrees/<short-description>`,
+  `npm --prefix .worktrees/<short-description>/webApp` and
+  `xcodebuild -project .worktrees/<short-description>/iosApp/BoraRachar.xcodeproj`.
 - In-place mode: the current checkout is already on the new branch, so just continue normally.
 
 A change that adds or changes a `UiState`, `UiEvent` or `UiAction` in `feature/*` usually has to
@@ -414,7 +414,7 @@ look that checks the finished change is `run dev`'s.
 - If `git worktree add` fails because the branch or path already exists, stop; don't force or
   pick a different name silently. Ask the user how they want to resolve it.
 - Never run worktree mode from inside another worktree; it should always target
-  `.claude/worktrees/<short-description>` relative to the main repo root.
+  `.worktrees/<short-description>` relative to the main repo root.
 - In in-place mode, if `git checkout -b` fails because the branch name already exists, stop and ask
   the user how they want to resolve it.
 - If the task's emulator or simulator already exists (an AVD of that name or its `.avd` directory,

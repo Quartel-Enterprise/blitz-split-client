@@ -10,6 +10,9 @@ disallowed-tools: Edit Write NotebookEdit
 
 # Review conventions
 
+Run this skill in an isolated, read-only subagent (fresh context, no file edits) when your agent
+supports subagents.
+
 You are reviewing someone else's change. You don't see the conversation that produced it: judge it
 from the diff, the repository and the intent below, nothing else. Don't edit any file. Your output is
 a list of findings for the author to decide on.

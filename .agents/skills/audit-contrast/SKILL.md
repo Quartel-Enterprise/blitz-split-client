@@ -16,9 +16,9 @@ A ratio is computed, never judged by eye: `scripts/contrast.py` takes a foregrou
 that is a tint, the surface under the tint, and composites the alphas first.
 
 ```bash
-.claude/skills/audit-contrast/scripts/contrast.py '#266489' '#FFFFFF'                    # 6.43
-.claude/skills/audit-contrast/scripts/contrast.py '#3C3C43@0.6' '#266489@0.12' '#FFFFFF' # text on a tint over white
-.claude/skills/audit-contrast/scripts/contrast.py --min 4.5 pairs.txt                    # "label | fg | bg [| base]" per line
+.agents/skills/audit-contrast/scripts/contrast.py '#266489' '#FFFFFF'                    # 6.43
+.agents/skills/audit-contrast/scripts/contrast.py '#3C3C43@0.6' '#266489@0.12' '#FFFFFF' # text on a tint over white
+.agents/skills/audit-contrast/scripts/contrast.py --min 4.5 pairs.txt                    # "label | fg | bg [| base]" per line
 ```
 
 ## 1. Scope

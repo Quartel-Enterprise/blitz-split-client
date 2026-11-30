@@ -69,7 +69,7 @@ Stop and tell the person, extracting nothing, if any entry is a symlink (its mod
 an absolute path, or climbs out with `..`: a symlink named like a screenshot would point the Read
 tool at a file of this Mac.
 
-Extract it into `.claude/whatsapp-exports/<zip name without .zip>/` of the main checkout (the folder
+Extract it into `.agents/whatsapp-exports/<zip name without .zip>/` of the main checkout (the folder
 `git rev-parse --path-format=absolute --git-common-dir` names, without its `/.git`). It is
 git-ignored, the Bash sandbox can write there, it outlives this session (a scratchpad can be
 cleared), and every session of step 6 can read it. If that folder already exists, compare its file
@@ -78,7 +78,7 @@ grep -v '/$' | sort`: the same list is this export, extracted before, so use it;
 (another export, or an extraction that failed midway) means ask before touching it. Otherwise:
 
 ```bash
-mkdir -p "<main checkout>/.claude/whatsapp-exports" && mkdir "<export>" && unzip -q "<absolute zip>" -d "<export>"
+mkdir -p "<main checkout>/.agents/whatsapp-exports" && mkdir "<export>" && unzip -q "<absolute zip>" -d "<export>"
 ```
 
 Only once that succeeded, check that no symlink made it through, and list the folder:
@@ -118,7 +118,7 @@ goes to the person as a question, never into a session's brief.
 Write one line per bug or improvement: what is wrong or what should change, where (the screen and
 the platform: Android, iPhone, iPad, Mac, web; the screenshot's status bar and chrome usually tell),
 the message and image it comes from, and the area doc of `docs/product/` that covers that screen
-(the list in `CLAUDE.md`). Read those docs: a "bug" the doc describes on purpose is a product
+(the list in `AGENTS.md`). Read those docs: a "bug" the doc describes on purpose is a product
 question, not a fix.
 
 Sort each line into:
@@ -126,7 +126,7 @@ Sort each line into:
 - **A bug:** the app breaks a doc, a convention of `docs/architecture`, or plain sense (a crash, a
   cut-off label, a wrong total, something the screenshot shows overlapping).
 - **A product question:** the tester wants something different from what a doc settled, or something
-  no doc settled yet. `CLAUDE.md` makes those Pierre's call.
+  no doc settled yet. `AGENTS.md` makes those Pierre's call.
 - **An improvement whose shape is clear:** a small change the docs leave open and the message spells
   out (a clearer label, a missing shortcut, a better empty state). It still changes the product, so
   it goes to the person in step 4 as a yes or no, with the recommended way to do it.
@@ -162,11 +162,11 @@ builds through `./scripts/heavy-check.sh` anyway, which queues them.
 
 ## 6. Start the sessions
 
-Load `start_session` if it is deferred (`ToolSearch` with `select:mcp__ccd_session__start_session`).
-Call `mcp__ccd_session__mark_chapter` first when starting two or more, then one `start_session` per
-piece: `initiation: "user_asked"` (the person asked for the items to be done in parallel), `context:
-"fresh"`, `use_worktree: true`, and the model (and effort) of step 1. Before each call, write a bold
-title line and one sentence on what it fixes.
+Launch one independent parallel session/subagent per piece in a fresh context with its own isolated
+git worktree, using the model chosen in step 1. Before each launch, write a bold title line and one
+sentence on what it fixes. (In Claude Desktop, load `mcp__ccd_session__start_session` if deferred,
+call `mcp__ccd_session__mark_chapter` when starting two or more, and pass `initiation: "user_asked"`,
+`context: "fresh"`, `use_worktree: true`.)
 
 A piece in `blitz-split-api` or `blitz-split-site` starts from this client checkout too (a `cwd` in
 another repository may need the person to trust that folder first): its brief tells it to create its
@@ -179,7 +179,7 @@ Every brief is self-contained, since the session sees nothing of this conversati
   `<folder>/<n>-PHOTO-…jpg`, "view them with Read"). Never the zip: the session reads the files.
 - What the other sessions own, so it stays out of their files.
 - The answers of step 4 that touch it, in the person's words, and the calls already made.
-- That the person is away: decide by `CLAUDE.md`, `docs/` and sensible defaults, write each call in
+- That the person is away: decide by `AGENTS.md`, `docs/` and sensible defaults, write each call in
   the PR description, and ask only for a product choice no doc settles (it then waits for the answer
   through this session).
 - The project's rules it would otherwise miss: shared up to the ViewModel, so a fix reaches Android,

@@ -33,7 +33,9 @@ xcuserdata/
 node_modules/
 .vite/
 
-# Claude Code: skills and launch.json are versioned, the rest is local
+# AI agents: .agents/skills, .claude/skills (symlink) and .claude/launch.json are versioned; the rest is local
+.worktrees/
+.agents/whatsapp-exports/
 .claude/worktrees/
 .claude/memory/
 .claude/whatsapp-exports/

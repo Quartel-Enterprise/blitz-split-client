@@ -11,7 +11,7 @@ newest release allowed by the stability rule of the bump-versions skill:
 
 It also checks the Gradle wrapper and the foojay toolchain resolver of settings.gradle.kts.
 
-Usage: python3 .claude/skills/bump-versions/check_gradle_versions.py [repo root]
+Usage: python3 .agents/skills/bump-versions/check_gradle_versions.py [repo root]
 """
 
 import http.client

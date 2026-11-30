@@ -7,7 +7,7 @@ description: "Tear down a finished task once its PR has merged: remove its workt
 
 This skill cleans up after `start-task`, in either mode it can create a task in:
 
-- **Worktree mode**: removes the worktree under `.claude/worktrees/` and deletes its branch.
+- **Worktree mode**: removes the worktree (under `.worktrees/`, or legacy `.claude/worktrees/`) and deletes its branch.
 - **In-place mode**: switches the main checkout back to `main` and deletes the branch that was
   checked out there.
 
@@ -34,10 +34,10 @@ git worktree list
 git branch --show-current
 ```
 
-- If the user named a task that matches a path under `.claude/worktrees/`, or the current working
-  directory is inside one, that's **worktree mode**. Get its branch:
+- If the user named a task that matches a worktree path from `git worktree list` (under `.worktrees/`
+  or legacy `.claude/worktrees/`), or the current working directory is inside one, that's **worktree mode**. Get its branch:
   ```bash
-  git -C .claude/worktrees/<name> branch --show-current
+  git -C <worktree-path> branch --show-current
   ```
 - Otherwise, if the main checkout is currently on a branch other than `main`, that's **in-place
   mode**: the branch to clean up is that current branch.
@@ -111,7 +111,7 @@ deletes a tagged account after one day without use anyway.
 **Worktree mode:**
 
 ```bash
-git worktree remove .claude/worktrees/<name>
+git worktree remove <worktree-path>
 git branch -D <branch>
 ```
 

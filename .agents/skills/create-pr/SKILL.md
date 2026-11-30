@@ -197,7 +197,7 @@ changing it: a finding that turns out wrong (the code already handles the case, 
 contradict a doc under `docs/` or a product decision of `docs/product/`) stays unfixed. A finding that
 is a bug gets its regression test, as the "Who writes the unit tests" section of
 [docs/ai_agents.md](../../../docs/ai_agents.md) says. Ask the user only when a fix needs a product
-choice nobody wrote down yet (`CLAUDE.md` makes those Pierre's call), and fix the others meanwhile.
+choice nobody wrote down yet (`AGENTS.md` makes those Pierre's call), and fix the others meanwhile.
 
 After fixing, run step 2 again if a Kotlin file changed, and update the description from step 6 if
 what the branch does changed. Don't run the reviews again unless the user asks. Then show the user,

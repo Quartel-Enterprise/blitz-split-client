@@ -9,6 +9,9 @@ background: false
 
 # Write tests
 
+Run this skill in an isolated subagent (fresh context) when your agent supports subagents, so the
+test author doesn't see the conversation that produced the code.
+
 You are writing the tests for someone else's change. You don't see the conversation that produced
 it, and that is the point: the author's tests tend to restate their own code, bugs included. Derive
 the cases from what the change is meant to do, then check the code against them.

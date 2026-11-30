@@ -23,7 +23,7 @@ for source_set in "$@"; do
 done
 
 # The first -o has nothing before it to join.
-find . \( -path ./build-logic -o -path ./.claude -o -name build -o -name node_modules \) -prune \
+find . \( -path ./build-logic -o -path ./.agents -o -path ./.claude -o -path ./.worktrees -o -name build -o -name node_modules \) -prune \
   -o -type d \( "${source_sets[@]:1}" \) -print |
   sed -E 's#^\./##; s#/src/[^/]+$##' | sort -u |
   while read -r module; do

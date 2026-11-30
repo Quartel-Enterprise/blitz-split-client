@@ -23,7 +23,7 @@ so put the literal branch name and pull request number that step 1 printed into 
 ## 1. Find the pull request
 
 The pull request is the one of the current task's branch: the branch checked out in this session's
-working directory (a worktree under `.claude/worktrees/`, or the main checkout in in-place mode).
+working directory (a worktree under `.worktrees/` or legacy `.claude/worktrees/`, or the main checkout in in-place mode).
 
 ```bash
 git branch --show-current

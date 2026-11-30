@@ -44,7 +44,7 @@ Run the catalog check from the repository root (or pass the worktree path). It r
 3.9 that ships with macOS and needs no packages:
 
 ```bash
-python3 .claude/skills/bump-versions/check_gradle_versions.py .
+python3 .agents/skills/bump-versions/check_gradle_versions.py .
 ```
 
 It prints one line per `[versions]` entry with the newest allowed release, `BUMP` in front of the
@@ -99,7 +99,7 @@ Use the `start-task` skill with the `chore` type (`chore/bump-libraries`, or
 
 Run, in parallel:
 
-- `python3 .claude/skills/bump-versions/check_gradle_versions.py .`
+- `python3 .agents/skills/bump-versions/check_gradle_versions.py .`
 - the npm check of `webApp/package.json`, which works without `node_modules`:
 
   ```bash

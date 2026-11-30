@@ -18,6 +18,7 @@ on:
       - '**'
       - '!**/*.md'
       - '!docs/**'
+      - '!.agents/**'
       - '!.claude/**'
       - '!iosApp/**'
       # The last match wins: the Python scripts of the skills and of iosApp are analyzed too.
@@ -29,6 +30,7 @@ on:
       - '**'
       - '!**/*.md'
       - '!docs/**'
+      - '!.agents/**'
       - '!.claude/**'
       - '!iosApp/**'
       # The last match wins: the Python scripts of the skills and of iosApp are analyzed too.
