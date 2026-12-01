@@ -689,10 +689,10 @@ profile for the widget and the iOS beta fails (`No matching provisioning profile
 
 ### The Apple Watch app
 
-The iPhone app's archive carries the Apple Watch app (`BoraRachar-watchOS`, in its `Watch/` folder) and the watch app
-carries its complications (`BalanceWidget-watchOS`): App Store Connect ships them together, and the watch's App Store
-installs the watch app on its own too (`WKRunsIndependentlyOfCompanionApp`). So before the first iOS beta that has
-them, once, on developer.apple.com › Certificates, Identifiers & Profiles (nothing else changes on the account):
+Embedded, the iPhone app's archive carries the Apple Watch app (`BoraRachar-watchOS`, in its `Watch/` folder) and the
+watch app carries its complications (`BalanceWidget-watchOS`): App Store Connect ships them together, and the watch's
+App Store installs the watch app on its own too (`WKRunsIndependentlyOfCompanionApp`). The releases leave it out for
+now (below), but the signing lane still signs the watch's targets, so before the first iOS beta that has them, once, on developer.apple.com › Certificates, Identifiers & Profiles (nothing else changes on the account):
 
 1. Register the App ID `com.quare.blitzsplit.watchkitapp` (an iOS App ID; App Store Connect has no watchOS platform of
    its own) with **App Groups** (`group.com.quare.blitzsplit`) and **Push Notifications**: the watch gets its own pushes
@@ -711,12 +711,14 @@ leaves the macOS profile valid. The balance widget's setup and this one were bot
 A local build signs automatically, so Xcode registers the two ids itself on the team the first time it builds the
 watch app for a device. A project generated on a Mac leaves the watch app out of the iPhone app
 (`./iosApp/generate-project.sh --watch` embeds it), and an archive of one stops as it starts ("Build the Shared
-framework"): every release is built on CI, where the watch app is always embedded.
-
-The Shared framework has no `arm64` watchOS slice yet, only `arm64_32` (docs/architecture/stack.md#watchos), and the
-watch app's Release build leaves `arm64` out (`ARCHS[sdk=watchos*]`). Before the first watch release, check in App
-Store Connect that the upload is accepted: if Apple asks for the 64-bit slice, the watch app waits for
-`watchosDeviceArm64` (lifecycle-viewmodel and supabase-kt) or ships in a later version.
+framework"). Every release is built on CI, and **CI's release builds leave the watch app out** (`--no-watch` in
+`.github/actions/apple-build/generate-the-xcode-project.sh`; the release sets `BLITZSPLIT_SHIPS_WITHOUT_WATCH=YES`, which the build phase's guard accepts):
+App Store Connect refuses the iPhone app with `ITMS-90733 Missing architecture`, because the Shared framework has no
+`arm64` watchOS slice yet, only `arm64_32` (docs/architecture/stack.md#watchos), and the watch app's Release build
+leaves `arm64` out (`ARCHS[sdk=watchos*]`). 3.2.0 and 3.3.0 failed their iOS upload that way, and "Re-run failed jobs"
+doesn't help. Pull request builds still embed the watch app, so it keeps compiling. The watch app ships again, by
+removing `--no-watch`, once `watchosDeviceArm64` is published by lifecycle-viewmodel and supabase-kt and the plugin
+adds the target.
 
 ## iOS on Firebase App Distribution
 
@@ -725,6 +727,8 @@ com.quare.blitzsplit` and `ios-distribute` sends that IPA to the Firebase App Di
 build installs only on the iPhones the profile lists, so the group holds only testers whose iPhone is registered on the
 team; the Android testers of `beta` stay out of it. The group has to exist before the first beta, or `ios-distribute`
 fails: `firebase appdistribution:groups:create "iOS beta" ios-beta --project blitz-split`.
+
+The ad hoc IPA is exported from the same archive, so while releases leave the watch app out (the Apple Watch app section above), the beta testers' iPhones get it without the watch app too.
 
 To add a tester's iPhone:
 

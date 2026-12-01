@@ -2,8 +2,8 @@
 # ./iosApp/generate-project.sh, which reads the app version from ../version.properties.
 name: BoraRachar
 
-# The Apple Watch app inside the iPhone app: on CI and with --watch, never in a project generated for a simulator
-# run on this Mac (generate-project.sh says why)
+# The Apple Watch app inside the iPhone app: on CI's pull request builds and with --watch, never in a project generated
+# for a simulator run on this Mac nor in a release for now (generate-project.sh says why)
 include:
   - path: watch-embed.yml
     enable: ${BLITZSPLIT_EMBED_WATCH}
@@ -78,10 +78,11 @@ targetTemplates:
       - name: Build the Shared framework
         basedOnDependencyAnalysis: false
         # A project generated without the watch app (watch-embed.yml) builds an iPhone app that would ship alone:
-        # an archive of it stops here, before Gradle links a release framework for minutes. Any other build goes
+        # an archive of it stops here, before Gradle links a release framework for minutes, unless
+        # BLITZSPLIT_SHIPS_WITHOUT_WATCH=YES (the release sets it on purpose, see generate-the-xcode-project.sh). Any other build goes
         # on, a Release one too, as Instruments' Profile runs
         script: |
-          if [ "$ACTION" = "install" ] && [ "$PLATFORM_NAME" = "iphoneos" ] && [ "$BLITZSPLIT_EMBEDS_WATCH" != "YES" ]; then
+          if [ "$ACTION" = "install" ] && [ "$PLATFORM_NAME" = "iphoneos" ] && [ "$BLITZSPLIT_EMBEDS_WATCH" != "YES" ] && [ "$BLITZSPLIT_SHIPS_WITHOUT_WATCH" != "YES" ]; then
             echo "error: this project was generated without the Apple Watch app, which an archive ships inside the iPhone app. Generate it again: ./iosApp/generate-project.sh --watch"
             exit 1
           fi

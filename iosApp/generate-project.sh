@@ -3,8 +3,9 @@
 # Generates BoraRachar.xcodeproj from project.yml. The app version comes from ../version.properties,
 # the same file Gradle reads, so every platform ships the same versionName and versionCode.
 #   ./iosApp/generate-project.sh             # on this Mac, the iPhone app without the Apple Watch app
-#   ./iosApp/generate-project.sh --watch     # the iPhone app with the Apple Watch app inside, as CI and a release build it
-#   ./iosApp/generate-project.sh --no-watch  # without it, on CI too
+#   ./iosApp/generate-project.sh --watch     # the iPhone app with the Apple Watch app inside, as CI's pull requests build it
+#   ./iosApp/generate-project.sh --no-watch  # without it, on CI too, as the releases build it for now
+#                                            # (docs/release-process.md#the-apple-watch-app)
 # The choice stays: with no flag, a project that had the watch app embedded keeps it, so a script that only means to
 # bring the project up to date (the store screenshots' captures) doesn't take it out of a project made with --watch.
 #
@@ -12,8 +13,8 @@
 # framework for it. Kotlin/Native keeps no compiler cache for the watchOS simulator, so that link takes about 50
 # seconds after any Kotlin change, where the iPhone's takes 30 (an M4 Max, November 2026), for an app a simulator
 # run of the iPhone app never opens. CI still builds it with every pull request, the iPhone app can't be archived
-# without it (the first lines of its "Build the Shared framework" phase), and the BoraRachar-watchOS scheme builds and
-# runs it alone either way.
+# without it unless BLITZSPLIT_SHIPS_WITHOUT_WATCH=YES (the first lines of its "Build the Shared framework" phase), and the BoraRachar-watchOS scheme
+# builds and runs it alone either way.
 
 set -e
 
@@ -24,7 +25,7 @@ EMBED_WATCH=""
 if grep -s 'BLITZSPLIT_EMBEDS_WATCH = YES;' "$DIR/BoraRachar.xcodeproj/project.pbxproj" > /dev/null; then
     EMBED_WATCH=true
 fi
-# CI sets CI=true: its builds are the ones that check the watch app still builds and the ones that ship it.
+# CI sets CI=true: its builds are the ones that check the watch app still builds. Its releases pass --no-watch for now.
 case "${CI:-}" in true | 1) EMBED_WATCH=true ;; esac
 for argument in "$@"; do
     case "$argument" in

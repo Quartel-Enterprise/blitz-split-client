@@ -122,3 +122,6 @@ brings a fresh token, so a sign in that fails polls again for the next (the serv
   - Its release note waits (Pierre's call, November 2026): it goes in a pull request of its own once the Play Console
     has the Wear OS form factor and the watch passed Play's Wear OS review, so no release tells of a watch app Play
     doesn't offer yet.
+  - The Apple Watch app is not in the App Store releases yet (Pierre's call, December 2026): App Store Connect refuses
+    the iPhone app while the watch app lacks the arm64 slice (ITMS-90733), so the iPhone app ships without it until
+    `watchosDeviceArm64` is published ([release-process.md](../release-process.md)).
