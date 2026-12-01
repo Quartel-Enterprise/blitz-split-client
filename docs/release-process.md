@@ -640,6 +640,12 @@ Once, for `PLAY_STORE_SERVICE_ACCOUNT_JSON`:
 
 The same file serves a local `fastlane screenshots`, as `PLAY_STORE_JSON_KEY_PATH`.
 
+**Never delete the Google Cloud project `blitz-split`** (number 791706056713). Despite its age it is the app's live
+one: it holds Firebase (push, Analytics, Crashlytics, App Distribution) and the OAuth clients of Google sign in. An
+upload that fails with `Project #791706056713 has been deleted` means the project is waiting to be purged: one of its
+Owners restores it, within 30 days of the deletion, with `gcloud projects undelete blitz-split`, then **Re-run failed
+jobs** sends the bundles again.
+
 ## Apple signing
 
 The iOS and macOS betas sign with the team's **Apple Distribution** certificate and an App Store profile for
