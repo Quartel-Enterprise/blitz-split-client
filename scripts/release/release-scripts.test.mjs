@@ -1,6 +1,6 @@
 // The tests of the release workflows' shell scripts, suggest-version.sh, merge-back.sh,
 // staged-screenshot-locales.sh, app-store-capture-slots.sh, app-store-screenshots-plan.sh, release-production.sh and
-// dispatch-release.sh, and of what holds the two workflows that send Google Play's screenshots together:
+// dispatch-release.sh, of the fastlane action's check-fastlane.sh, and of what holds the two workflows that send Google Play's screenshots together:
 // node --test scripts/release/release-scripts.test.mjs
 //
 // Each runs a copy of the scripts inside a repository made for the test, with a remote of its own, since they read
@@ -553,5 +553,74 @@ describe("the two ways Google Play's screenshots go up", () => {
     assert.match(alone, /"\$REF" != refs\/heads\/main/);
     assert.match(upload, /environment: Production\n/);
     for (const workflow of [alone, upload]) assert.match(workflow, /uses: \.\/\.github\/actions\/release-admin\n/);
+  });
+});
+
+describe("the fastlane of the release jobs", () => {
+  const SCRIPT = join(HERE, "../../.github/actions/fastlane/check-fastlane.sh");
+  const [, WANTED] = readFileSync(join(HERE, "../../.github/actions/fastlane/action.yml"), "utf8").match(/FASTLANE_VERSION: '([\d.]+)'/);
+  const NEWER = "2.242.0";
+  const executable = (path, lines) => {
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, ["#!/usr/bin/env bash", ...lines, ""].join("\n"));
+    chmodSync(path, 0o755);
+  };
+  /** A fastlane that prints one version, followed by more output than a pipe holds when `noisy`. */
+  const fastlaneOf = (version, noisy = false) => [
+    'echo "fastlane installation at path:"',
+    `echo "fastlane ${version}"`,
+    ...(noisy ? ["for _ in $(seq 1 20000); do echo ------------------------------; done"] : []),
+  ];
+  // The image's fastlane comes first on the PATH, whatever `gem install` adds. The gems' own binstub starts the
+  // highest version installed unless its first argument names one (_X.Y.Z_).
+  const check = ({ onPath, noisy = false }) => {
+    executable(join(root, "image/fastlane"), fastlaneOf(onPath, noisy));
+    const binstub = join(root, "binstub");
+    executable(binstub, [
+      `version=${NEWER}`,
+      'if [[ "$1" =~ ^_(.+)_$ ]]; then version="${BASH_REMATCH[1]}"; shift; fi',
+      'echo "fastlane $version"',
+      `printf '[%s]' "$@"`,
+    ]);
+    // Leaves its binstub where --bindir, the last argument, says
+    executable(join(root, "image/gem"), [
+      `echo "$*" >> "${join(root, "gem.log")}"`,
+      'mkdir -p "${@: -1}"',
+      `cp "${binstub}" "\${@: -1}/fastlane"`,
+    ]);
+    mkdirSync(join(root, "runner temp"));
+    writeFileSync(join(root, "github-path"), "");
+    const path = `${join(root, "image")}:${process.env.PATH}`;
+    const result = spawnSync(SCRIPT, [], {
+      encoding: "utf8",
+      env: { ...process.env, PATH: path, FASTLANE_VERSION: WANTED, RUNNER_TEMP: join(root, "runner temp"), GITHUB_PATH: join(root, "github-path") },
+    });
+    const added = readFileSync(join(root, "github-path"), "utf8").trim();
+    /** What a later step of the job gets when it calls fastlane: GITHUB_PATH's directories go first. */
+    const later = (...args) => execFileSync("fastlane", args, { encoding: "utf8", env: { ...process.env, PATH: added ? `${added}:${path}` : path } });
+    const installs = existsSync(join(root, "gem.log")) ? readFileSync(join(root, "gem.log"), "utf8").trim().split("\n") : [];
+    return { ...result, added, later, installs };
+  };
+
+  test("the image's is kept when it is the version", () => {
+    const { status, added, installs } = check({ onPath: WANTED, noisy: true });
+    assert.equal(status, 0);
+    assert.deepEqual(installs, []);
+    assert.equal(added, "");
+  });
+
+  test("a version that only starts with the one wanted, or an update notice naming it, is not it", () => {
+    for (const onPath of [`${WANTED}0`, `${NEWER}\n# fastlane ${WANTED} is available. You are on ${NEWER}.`]) {
+      rmSync(join(root, "runner temp"), { recursive: true, force: true });
+      rmSync(join(root, "gem.log"), { force: true });
+      assert.equal(check({ onPath }).installs.length, 1, onPath);
+    }
+  });
+
+  test("a newer one ahead on the PATH gives way to the version, in the later steps too", () => {
+    const { status, stdout, later, installs } = check({ onPath: NEWER });
+    assert.equal(status, 0, stdout);
+    assert.deepEqual(installs, [`install fastlane -v ${WANTED} --no-document --bindir ${join(root, "runner temp", "fastlane-gem-bin")}`]);
+    assert.equal(later("ios", "a lane", "name:two words"), `fastlane ${WANTED}\n[ios][a lane][name:two words]`);
   });
 });

@@ -1,7 +1,7 @@
 name: 'Set up fastlane'
 description: >-
   Puts the fastlane the lanes of fastlane/Fastfile were checked with on the PATH: the one the xcode-27 image ships
-  when it is that version, installed otherwise. A Linux runner gets a Ruby of its own first.
+  when it is that version, installed and put ahead of the image's otherwise. A Linux runner gets a Ruby of its own first.
 
 runs:
   using: composite
