@@ -558,7 +558,7 @@ describe("the two ways Google Play's screenshots go up", () => {
 
 describe("the fastlane of the release jobs", () => {
   const SCRIPT = join(HERE, "../../.github/actions/fastlane/check-fastlane.sh");
-  const WANTED = "2.241.2";
+  const [, WANTED] = readFileSync(join(HERE, "../../.github/actions/fastlane/action.yml"), "utf8").match(/FASTLANE_VERSION: '([\d.]+)'/);
   const NEWER = "2.242.0";
   const executable = (path, lines) => {
     mkdirSync(dirname(path), { recursive: true });
@@ -575,13 +575,18 @@ describe("the fastlane of the release jobs", () => {
   // highest version installed unless its first argument names one (_X.Y.Z_).
   const check = ({ onPath, noisy = false }) => {
     executable(join(root, "image/fastlane"), fastlaneOf(onPath, noisy));
-    executable(join(root, "image/gem"), [`echo "$*" >> "${join(root, "gem.log")}"`]);
-    executable(join(root, "image/ruby"), [`echo "${join(root, "gems/bin")}"`]);
-    executable(join(root, "gems/bin/fastlane"), [
+    const binstub = join(root, "binstub");
+    executable(binstub, [
       `version=${NEWER}`,
       'if [[ "$1" =~ ^_(.+)_$ ]]; then version="${BASH_REMATCH[1]}"; shift; fi',
       'echo "fastlane $version"',
       `printf '[%s]' "$@"`,
+    ]);
+    // Leaves its binstub where --bindir, the last argument, says
+    executable(join(root, "image/gem"), [
+      `echo "$*" >> "${join(root, "gem.log")}"`,
+      'mkdir -p "${@: -1}"',
+      `cp "${binstub}" "\${@: -1}/fastlane"`,
     ]);
     mkdirSync(join(root, "runner temp"));
     writeFileSync(join(root, "github-path"), "");
@@ -615,7 +620,7 @@ describe("the fastlane of the release jobs", () => {
   test("a newer one ahead on the PATH gives way to the version, in the later steps too", () => {
     const { status, stdout, later, installs } = check({ onPath: NEWER });
     assert.equal(status, 0, stdout);
-    assert.deepEqual(installs, [`install fastlane -v ${WANTED} --no-document`]);
+    assert.deepEqual(installs, [`install fastlane -v ${WANTED} --no-document --bindir ${join(root, "runner temp", "fastlane-gem-bin")}`]);
     assert.equal(later("ios", "a lane", "name:two words"), `fastlane ${WANTED}\n[ios][a lane][name:two words]`);
   });
 });
