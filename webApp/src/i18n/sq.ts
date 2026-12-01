@@ -42,6 +42,8 @@ export const sq: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split është i hapur në një skedë tjetër',
   otherTab_body: 'Mbylleni atë skedë ose vazhdoni ta përdorni. Kjo hapet vetë sapo të mbyllet tjetra.',
+  startFailed_title: "Të dhënat tuaja nuk u hapën dot",
+  startFailed_body: "Kontrolloni lidhjen dhe provoni përsëri. Nëse vazhdon, rifreskoni faqen ose provoni një shfletues tjetër.",
 
   welcome_title: 'Ndani faturën, pa telashe',
   welcome_subtitle: 'Identifikohuni me një llogari që të mos humbni asgjë kur ndërroni pajisje, ose përdoreni pa llogari.',

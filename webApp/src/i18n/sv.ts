@@ -46,6 +46,8 @@ export const sv: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split är öppet i en annan flik',
   otherTab_body: 'Stäng den fliken eller fortsätt använda den. Den här öppnas av sig själv så fort den andra stängs.',
+  startFailed_title: "Det gick inte att öppna dina data",
+  startFailed_body: "Kontrollera din anslutning och försök igen. Om det fortsätter, ladda om sidan eller prova en annan webbläsare.",
 
   welcome_title: 'Dela notan, helt utan krångel',
   welcome_subtitle: 'Logga in med ett konto så att du inte förlorar något när du byter enhet, eller använd appen utan konto.',

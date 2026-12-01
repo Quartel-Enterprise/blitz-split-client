@@ -43,6 +43,8 @@ export const et: Record<MessageKey, string> = {
   camera_retry: 'Proovi uuesti',
   otherTab_title: 'Blitz Split on avatud teisel vahelehel',
   otherTab_body: 'Sulge see vaheleht või jätka selle kasutamist. See avaneb ise kohe, kui teine sulgub.',
+  startFailed_title: "Sinu andmeid ei õnnestunud avada",
+  startFailed_body: "Kontrolli ühendust ja proovi uuesti. Kui probleem jätkub, laadi leht uuesti või proovi teist brauserit.",
   welcome_title: 'Jaga arvet ilma vaevata',
   welcome_subtitle: 'Logi sisse kontoga, et seadet vahetades midagi ei kaoks, või kasuta ilma kontota.',
   welcome_offlineTitle: 'Töötab võrguühenduseta',

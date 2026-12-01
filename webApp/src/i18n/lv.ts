@@ -43,6 +43,8 @@ export const lv: Record<MessageKey, string> = {
   camera_retry: 'Mēģināt vēlreiz',
   otherTab_title: 'Lietotne Blitz Split ir atvērta citā cilnē',
   otherTab_body: 'Aizver to cilni vai turpini to izmantot. Šī atvērsies pati, tiklīdz otra tiks aizvērta.',
+  startFailed_title: "Neizdevās atvērt jūsu datus",
+  startFailed_body: "Pārbaudiet savienojumu un mēģiniet vēlreiz. Ja tas atkārtojas, pārlādējiet lapu vai izmēģiniet citu pārlūku.",
   welcome_title: 'Sadali rēķinu bez raizēm',
   welcome_subtitle: 'Pieraksties ar kontu, lai neko nezaudētu, mainot ierīci, vai izmanto lietotni bez konta.',
   welcome_offlineTitle: 'Darbojas bezsaistē',

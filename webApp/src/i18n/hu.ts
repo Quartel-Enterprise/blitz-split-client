@@ -43,6 +43,8 @@ export const hu: Record<MessageKey, string> = {
   camera_retry: 'Próbáld újra',
   otherTab_title: 'A Blitz Split egy másik lapon is meg van nyitva',
   otherTab_body: 'Zárd be azt a lapot, vagy használd tovább. Ez a lap magától megnyílik, amint a másikat bezárod.',
+  startFailed_title: "Nem sikerült megnyitni az adataidat",
+  startFailed_body: "Ellenőrizd a kapcsolatot, és próbáld újra. Ha továbbra is előfordul, töltsd újra az oldalt, vagy használj másik böngészőt.",
   welcome_title: 'Oszd fel a számlát, gond nélkül',
   welcome_subtitle: 'Jelentkezz be egy fiókkal, hogy semmit se veszíts el, ha eszközt váltasz, vagy használd fiók nélkül.',
   welcome_offlineTitle: 'Offline is működik',

@@ -42,6 +42,8 @@ export const eu: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split beste fitxa batean dago irekita',
   otherTab_body: 'Itxi fitxa hori, edo jarraitu hura erabiltzen. Beste hori ixten denean, hau berez irekiko da.',
+  startFailed_title: "Ezin izan dira zure datuak ireki",
+  startFailed_body: "Egiaztatu konexioa eta saiatu berriro. Jarraitzen badu, birkargatu orria edo probatu beste nabigatzaile bat.",
 
   welcome_title: 'Banatu faktura, buruhausterik gabe',
   welcome_subtitle: 'Hasi saioa kontu batekin gailuz aldatzean ezer ez galtzeko, edo erabili konturik gabe.',

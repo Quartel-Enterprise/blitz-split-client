@@ -44,6 +44,8 @@ export const en = {
 
   otherTab_title: 'Blitz Split is open in another tab',
   otherTab_body: 'Close that tab, or keep using it. This one opens on its own as soon as the other closes.',
+  startFailed_title: "Couldn't open your data",
+  startFailed_body: "Check your connection and try again. If it keeps happening, reload the page or try another browser.",
 
   welcome_title: 'Split the bill, no hassle',
   welcome_subtitle: "Sign in with an account so you don't lose anything when you switch devices, or use it without one.",

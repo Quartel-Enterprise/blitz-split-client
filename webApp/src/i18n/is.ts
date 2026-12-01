@@ -42,6 +42,8 @@ export const is: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split er opið í öðrum flipa',
   otherTab_body: 'Lokaðu þeim flipa eða haltu áfram að nota hann. Þessi opnast sjálfkrafa um leið og hinum er lokað.',
+  startFailed_title: "Ekki tókst að opna gögnin þín",
+  startFailed_body: "Athugaðu tenginguna og reyndu aftur. Ef þetta heldur áfram skaltu endurhlaða síðuna eða prófa annan vafra.",
 
   welcome_title: 'Skiptu reikningnum, án vesens',
   welcome_subtitle: 'Skráðu þig inn með aðgangi svo ekkert glatist þegar þú skiptir um tæki, eða notaðu appið án aðgangs.',

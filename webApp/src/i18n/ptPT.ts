@@ -20,6 +20,8 @@ export const ptPT: Partial<Record<MessageKey, string>> = {
   camera_failed: 'Não foi possível abrir a câmara. Tenta de novo ou escolhe um ficheiro.',
   otherTab_title: 'O Blitz Split está aberto noutro separador',
   otherTab_body: 'Fecha esse separador ou continua a usá-lo. Este abre sozinho assim que o outro fechar.',
+  startFailed_title: 'Não foi possível abrir os teus dados',
+  startFailed_body: 'Verifica a ligação e tenta de novo. Se continuar, recarrega a página ou usa outro navegador.',
   welcome_title: 'Divide a conta sem complicações',
   welcome_subtitle: 'Inicia sessão com uma conta para não perderes nada ao mudares de dispositivo, ou usa sem conta.',
   welcome_optionalBody: 'Google ou Apple só servem para não perderes nada ao mudares de dispositivo.',

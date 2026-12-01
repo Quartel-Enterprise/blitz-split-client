@@ -42,6 +42,8 @@ export const az: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split başqa tabda açıqdır',
   otherTab_body: 'Həmin tabı bağlayın və ya ondan istifadəyə davam edin. Digəri bağlanan kimi bu tab özü açılacaq.',
+  startFailed_title: "Məlumatlarınızı açmaq mümkün olmadı",
+  startFailed_body: "Bağlantınızı yoxlayıb yenidən cəhd edin. Davam edərsə, səhifəni yeniləyin və ya başqa brauzer sınayın.",
 
   welcome_title: 'Çeki rahatca bölün',
   welcome_subtitle: 'Cihazı dəyişəndə heç nə itirməmək üçün hesabla daxil olun və ya hesabsız istifadə edin.',

@@ -42,6 +42,8 @@ export const am: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split በሌላ ትር ላይ ክፍት ነው',
   otherTab_body: 'ያንን ትር ይዝጉ፣ ወይም እዚያው መጠቀምዎን ይቀጥሉ። ሌላኛው እንደተዘጋ ይህ በራሱ ይከፈታል።',
+  startFailed_title: "መረጃዎን መክፈት አልተቻለም",
+  startFailed_body: "ግንኙነትዎን ይፈትሹ እና እንደገና ይሞክሩ። ከቀጠለ ገጹን እንደገና ይጫኑ ወይም ሌላ አሳሽ ይሞክሩ።",
 
   welcome_title: 'ሂሳቡን ያለ ችግር ይከፋፍሉ',
   welcome_subtitle: 'መሣሪያ ሲቀይሩ ምንም እንዳያጡ በመለያ ይግቡ፣ ወይም ያለ መለያ ይጠቀሙ።',

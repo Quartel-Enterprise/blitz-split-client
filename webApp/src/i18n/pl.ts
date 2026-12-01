@@ -49,6 +49,8 @@ export const pl: Record<MessageKey, string> = {
 
   otherTab_title: 'Aplikacja Blitz Split jest otwarta w innej karcie',
   otherTab_body: 'Zamknij tamtą kartę albo dalej z niej korzystaj. Ta otworzy się sama, gdy tylko tamta zostanie zamknięta.',
+  startFailed_title: "Nie udało się otworzyć Twoich danych",
+  startFailed_body: "Sprawdź połączenie i spróbuj ponownie. Jeśli problem się powtarza, odśwież stronę lub użyj innej przeglądarki.",
 
   welcome_title: 'Podziel rachunek bez kłopotu',
   welcome_subtitle: 'Zaloguj się na konto, żeby nic nie stracić przy zmianie urządzenia, albo korzystaj bez konta.',

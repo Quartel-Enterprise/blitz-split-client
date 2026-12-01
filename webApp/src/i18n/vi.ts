@@ -45,6 +45,8 @@ export const vi: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split đang mở ở một thẻ khác',
   otherTab_body: 'Hãy đóng thẻ đó, hoặc tiếp tục dùng nó. Thẻ này sẽ tự mở ngay khi thẻ kia đóng.',
+  startFailed_title: "Không mở được dữ liệu của bạn",
+  startFailed_body: "Hãy kiểm tra kết nối và thử lại. Nếu vẫn lỗi, hãy tải lại trang hoặc dùng trình duyệt khác.",
 
   welcome_title: 'Chia tiền, không rắc rối',
   welcome_subtitle: 'Đăng nhập bằng tài khoản để không mất gì khi đổi thiết bị, hoặc dùng không cần tài khoản.',

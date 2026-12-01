@@ -47,6 +47,8 @@ export const sw: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split iko wazi kwenye kichupo kingine',
   otherTab_body: 'Funga kichupo hicho, au endelea kukitumia. Hiki kitafunguka chenyewe mara kile kingine kitakapofungwa.',
+  startFailed_title: "Imeshindwa kufungua data yako",
+  startFailed_body: "Angalia muunganisho wako na ujaribu tena. Ikiendelea, pakia upya ukurasa au jaribu kivinjari kingine.",
 
   welcome_title: 'Gawanya bili, bila usumbufu',
   welcome_subtitle: 'Ingia kwa akaunti ili usipoteze chochote unapobadilisha kifaa, au tumia bila akaunti.',

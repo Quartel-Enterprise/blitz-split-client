@@ -46,6 +46,8 @@ export const nb: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split er åpen i en annen fane',
   otherTab_body: 'Lukk den fanen, eller fortsett å bruke den. Denne åpnes av seg selv så snart den andre lukkes.',
+  startFailed_title: "Kunne ikke åpne dataene dine",
+  startFailed_body: "Sjekk tilkoblingen og prøv igjen. Hvis det fortsetter, last siden på nytt eller prøv en annen nettleser.",
 
   welcome_title: 'Del utgiftene uten styr',
   welcome_subtitle: 'Logg inn med en konto, så mister du ingenting når du bytter enhet, eller bruk appen uten konto.',

@@ -47,6 +47,8 @@ export const nl: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split is open in een ander tabblad',
   otherTab_body: 'Sluit dat tabblad of blijf het gebruiken. Dit tabblad opent vanzelf zodra het andere sluit.',
+  startFailed_title: "Je gegevens konden niet worden geopend",
+  startFailed_body: "Controleer je verbinding en probeer het opnieuw. Blijft het gebeuren, laad de pagina opnieuw of probeer een andere browser.",
 
   welcome_title: 'Verdeel de rekening, zonder gedoe',
   welcome_subtitle: 'Log in met een account zodat je niets kwijtraakt als je van apparaat wisselt, of gebruik het zonder.',

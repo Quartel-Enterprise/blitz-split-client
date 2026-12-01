@@ -49,6 +49,8 @@ export const sl: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split je odprt v drugem zavihku',
   otherTab_body: 'Zapri tisti zavihek ali ga uporabljaj naprej. Ta se odpre sam, takoj ko se drugi zapre.',
+  startFailed_title: "Vaših podatkov ni bilo mogoče odpreti",
+  startFailed_body: "Preverite povezavo in poskusite znova. Če se ponavlja, osvežite stran ali poskusite z drugim brskalnikom.",
 
   welcome_title: 'Razdeli strošek, brez sitnosti',
   welcome_subtitle: 'Prijavi se z računom, da ob menjavi naprave ne izgubiš ničesar, ali pa aplikacijo uporabljaj brez njega.',

@@ -42,6 +42,8 @@ export const rm: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split è avert en in auter tab',
   otherTab_body: 'Serrai quel tab u cuntinuai ad al utilisar. Quest qua s\'avra sez uschespert che l\'auter è serrà.',
+  startFailed_title: "Ils datas n'han betg pudì vegnir avertas",
+  startFailed_body: "Controllai la connexiun e empruvai danovamain. Sch'i cuntinuescha, chargiai la pagina danovamain u empruvai in auter navigatur.",
 
   welcome_title: 'Partir il quint, senza fadia',
   welcome_subtitle: "S'annunziai cun in conto per che Vus na perdias nagut cun midar l'apparat, u utilisai l'app senza conto.",

@@ -42,6 +42,8 @@ export const zu: Record<MessageKey, string> = {
 
   otherTab_title: 'I-Blitz Split ivuliwe kwenye ithebhu',
   otherTab_body: 'Vala leyo thebhu, noma uqhubeke uyisebenzisa. Le ithebhu izivulela yona ngokwayo ngokushesha uma enye ivaliwe.',
+  startFailed_title: "Ayikwazanga ukuvula idatha yakho",
+  startFailed_body: "Hlola uxhumo lwakho bese uyazama futhi. Uma kuqhubeka, layisha kabusha ikhasi noma uzame esinye isiphequluli.",
 
   welcome_title: 'Hlukanisa ibhili, ngaphandle kwenkathazo',
   welcome_subtitle: 'Ngena ngemvume nge-akhawunti ukuze ungalahlekelwa yilutho uma ushintsha idivayisi, noma uyisebenzise ngaphandle kwe-akhawunti.',

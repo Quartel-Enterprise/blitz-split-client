@@ -48,6 +48,8 @@ export const ko: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split이 다른 탭에서 열려 있어요',
   otherTab_body: '그 탭을 닫거나 계속 사용하세요. 다른 탭이 닫히면 이 탭이 바로 열려요.',
+  startFailed_title: "데이터를 열 수 없어요",
+  startFailed_body: "연결을 확인하고 다시 시도해 주세요. 계속되면 페이지를 새로고침하거나 다른 브라우저를 사용해 보세요.",
 
   welcome_title: '지출 나누기, 간편하게',
   welcome_subtitle: '기기를 바꿔도 아무것도 잃지 않도록 계정으로 로그인하거나, 계정 없이 사용하세요.',

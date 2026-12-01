@@ -42,6 +42,8 @@ export const af: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split is in \'n ander oortjie oop',
   otherTab_body: 'Maak daardie oortjie toe, of hou aan om dit te gebruik. Hierdie een maak vanself oop sodra die ander toegaan.',
+  startFailed_title: "Kon nie jou data oopmaak nie",
+  startFailed_body: "Kyk jou verbinding na en probeer weer. As dit aanhou gebeur, laai die bladsy weer of probeer 'n ander blaaier.",
 
   welcome_title: 'Verdeel die rekening, sonder gesukkel',
   welcome_subtitle: 'Meld aan met \'n rekening sodat jy niks verloor wanneer jy van toestel wissel nie, of gebruik dit sonder een.',

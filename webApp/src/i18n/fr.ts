@@ -46,6 +46,8 @@ export const fr: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split est ouvert dans un autre onglet',
   otherTab_body: 'Ferme cet onglet, ou continue à l’utiliser. Celui-ci s’ouvre tout seul dès que l’autre se ferme.',
+  startFailed_title: "Impossible d'ouvrir vos données",
+  startFailed_body: "Vérifiez votre connexion et réessayez. Si le problème persiste, rechargez la page ou essayez un autre navigateur.",
 
   welcome_title: 'Partage les dépenses, sans prise de tête',
   welcome_subtitle: 'Connecte-toi avec un compte pour ne rien perdre quand tu changes d’appareil, ou utilise l’appli sans compte.',

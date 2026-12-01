@@ -46,6 +46,8 @@ export const zh: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split已在另一个标签页中打开',
   otherTab_body: '关闭那个标签页，或继续在那里使用。那个标签页一关闭，这里就会自动打开。',
+  startFailed_title: "无法打开你的数据",
+  startFailed_body: "请检查网络连接后重试。如果问题仍然存在，请刷新页面或换一个浏览器。",
 
   welcome_title: '轻松分摊账单',
   welcome_subtitle: '登录账号，换设备时数据不会丢失；也可以不登录直接使用。',

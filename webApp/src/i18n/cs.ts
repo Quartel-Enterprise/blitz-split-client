@@ -48,6 +48,8 @@ export const cs: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split je otevřený v jiné kartě',
   otherTab_body: 'Zavři tu kartu, nebo pokračuj v ní. Tahle se otevře sama, jakmile se ta druhá zavře.',
+  startFailed_title: "Vaše data se nepodařilo otevřít",
+  startFailed_body: "Zkontrolujte připojení a zkuste to znovu. Pokud to přetrvává, obnovte stránku nebo zkuste jiný prohlížeč.",
 
   welcome_title: 'Rozděl útratu bez starostí',
   welcome_subtitle: 'Přihlas se účtem, ať o nic nepřijdeš, když změníš zařízení, nebo aplikaci používej bez něj.',
