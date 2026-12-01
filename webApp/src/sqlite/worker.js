@@ -7,7 +7,6 @@ import sqlite3InitModule from '@sqlite.org/sqlite-wasm';
 
 let sqlite3 = null;
 let sahPool = null;
-let sahPoolError = null;
 
 const SAH_POOL_NAME = 'borarachar-sahpool';
 const SAH_POOL_ATTEMPTS = 50;
@@ -24,7 +23,7 @@ let nextStatementId = 0;
 function openRequest(id, requestData) {
     try {
         if (!sahPool) {
-            postMessage({'id': id, error: 'The database is unavailable: ' + sahPoolError});
+            postMessage({'id': id, error: 'The database is unavailable.'});
             return;
         }
         const newDatabaseId = nextDatabaseId++;
@@ -196,16 +195,31 @@ function isHandleBusy(error) {
     return error?.name === 'NoModificationAllowedError' || error?.name === 'InvalidStateError';
 }
 
-// sqlite3 is only published once the pool is installed (or given up on), so no request is handled before it.
-sqlite3InitModule().then(async instance => {
-    try {
-        sahPool = await installSahPool(instance);
-    } catch (error) {
-        sahPoolError = error.message;
-        console.error('opfs-sahpool unavailable: ' + error.message);
-    }
-    sqlite3 = instance;
-    while (messageQueue.length > 0) {
-        handleMessage(messageQueue.shift());
-    }
-});
+function formatError(error) {
+    if (!(error instanceof Error)) return String(error);
+    return error.message ? `${error.name}: ${error.message}` : error.name;
+}
+
+// sqlite3 is only published once the pool is installed, so no request is handled before it.
+// Why the ready / init-error message: bridge/shared.ts waits for it before handing this worker to Room, so a
+// failed script or WASM fetch or unavailable OPFS never turns into an uncaught WebWorkerException in Kotlin.
+sqlite3InitModule().then(
+    async instance => {
+        try {
+            sahPool = await installSahPool(instance);
+        } catch (error) {
+            console.error('opfs-sahpool unavailable: ' + formatError(error));
+            postMessage({ type: 'init-error', retryable: false });
+            return;
+        }
+        sqlite3 = instance;
+        postMessage({ type: 'ready' });
+        while (messageQueue.length > 0) {
+            handleMessage(messageQueue.shift());
+        }
+    },
+    error => {
+        console.error('sqlite-wasm failed to initialize: ' + formatError(error));
+        postMessage({ type: 'init-error', retryable: true });
+    },
+);

@@ -48,6 +48,8 @@ export const ca: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split és obert en una altra pestanya',
   otherTab_body: 'Tanca aquella pestanya o continua utilitzant-la. Aquesta s’obrirà sola tan bon punt es tanqui l’altra.',
+  startFailed_title: "No s'han pogut obrir les teves dades",
+  startFailed_body: "Comprova la connexió i torna-ho a provar. Si continua passant, recarrega la pàgina o prova un altre navegador.",
 
   welcome_title: 'Divideix les despeses, sense complicacions',
   welcome_subtitle: 'Inicia la sessió amb un compte per no perdre res quan canviïs de dispositiu, o fes-la servir sense compte.',

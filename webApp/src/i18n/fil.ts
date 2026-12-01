@@ -47,6 +47,8 @@ export const fil: Record<MessageKey, string> = {
 
   otherTab_title: 'Nakabukas ang Blitz Split sa ibang tab',
   otherTab_body: 'Isara ang tab na iyon, o ituloy lang ang paggamit doon. Kusang magbubukas ang isang ito kapag nagsara na ang isa.',
+  startFailed_title: "Hindi mabuksan ang iyong data",
+  startFailed_body: "Suriin ang iyong koneksyon at subukan ulit. Kung patuloy itong mangyari, i-reload ang page o sumubok ng ibang browser.",
 
   welcome_title: 'Hatiin ang bill, walang abala',
   welcome_subtitle: 'Mag-sign in gamit ang account para walang mawala kapag nagpalit ka ng device, o gamitin ito nang walang account.',

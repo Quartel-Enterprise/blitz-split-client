@@ -46,6 +46,8 @@ export const tr: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split başka bir sekmede açık',
   otherTab_body: 'O sekmeyi kapat ya da onu kullanmaya devam et. Diğeri kapanır kapanmaz bu sekme kendiliğinden açılır.',
+  startFailed_title: "Verilerin açılamadı",
+  startFailed_body: "Bağlantını kontrol edip tekrar dene. Sorun sürerse sayfayı yenile veya başka bir tarayıcı dene.",
 
   welcome_title: 'Hesabı zahmetsizce böl',
   welcome_subtitle: 'Cihaz değiştirdiğinde hiçbir şey kaybetmemek için bir hesapla giriş yap ya da hesapsız kullan.',

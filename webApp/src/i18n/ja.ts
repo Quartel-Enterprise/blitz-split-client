@@ -46,6 +46,8 @@ export const ja: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Splitは別のタブで開いています',
   otherTab_body: 'そのタブを閉じるか、そのまま使ってください。もう一方を閉じると、このタブが自動で開きます。',
+  startFailed_title: "データを開けませんでした",
+  startFailed_body: "接続を確認して、もう一度お試しください。それでも解決しない場合は、ページを再読み込みするか、別のブラウザをお試しください。",
 
   welcome_title: '割り勘を、手間なく',
   welcome_subtitle: 'デバイスを替えても何も失わないようにアカウントでログインするか、アカウントなしで使えます。',

@@ -46,6 +46,8 @@ export const it: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split è aperto in un’altra scheda',
   otherTab_body: 'Chiudi quella scheda o continua a usarla. Questa si apre da sola appena l’altra si chiude.',
+  startFailed_title: "Impossibile aprire i tuoi dati",
+  startFailed_body: "Controlla la connessione e riprova. Se succede ancora, ricarica la pagina o prova un altro browser.",
 
   welcome_title: 'Dividi il conto, senza pensieri',
   welcome_subtitle: 'Accedi con un account per non perdere nulla quando cambi dispositivo, oppure usala senza.',

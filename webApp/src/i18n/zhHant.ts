@@ -47,6 +47,8 @@ export const zhHant: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split已在另一個分頁中開啟',
   otherTab_body: '關閉那個分頁，或繼續在那裡使用。那個分頁一關閉，這裡就會自動開啟。',
+  startFailed_title: "無法開啟你的資料",
+  startFailed_body: "請檢查網路連線後再試一次。如果問題持續，請重新載入頁面或改用其他瀏覽器。",
 
   welcome_title: '輕鬆分攤帳單',
   welcome_subtitle: '登入帳號，換裝置時資料不會遺失；也可以不登入直接使用。',

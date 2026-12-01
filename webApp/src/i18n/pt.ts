@@ -45,6 +45,8 @@ export const pt: Record<MessageKey, string> = {
 
   otherTab_title: 'O Bora Rachar está aberto em outra aba',
   otherTab_body: 'Feche aquela aba ou continue usando ela. Esta abre sozinha assim que a outra fechar.',
+  startFailed_title: "Não deu para abrir seus dados",
+  startFailed_body: "Confira a conexão e tente de novo. Se continuar, recarregue a página ou use outro navegador.",
 
   welcome_title: 'Rache a conta sem complicação',
   welcome_subtitle: 'Entre com uma conta para não perder nada ao trocar de aparelho, ou use sem conta.',

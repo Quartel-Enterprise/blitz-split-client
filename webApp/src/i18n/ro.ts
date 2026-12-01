@@ -48,6 +48,8 @@ export const ro: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split este deschis în altă filă',
   otherTab_body: 'Închide fila aceea sau continuă să o folosești. Aceasta se deschide singură imediat ce cealaltă se închide.',
+  startFailed_title: "Nu s-au putut deschide datele tale",
+  startFailed_body: "Verifică conexiunea și încearcă din nou. Dacă se repetă, reîncarcă pagina sau încearcă alt browser.",
 
   welcome_title: 'Împarte nota, fără bătăi de cap',
   welcome_subtitle: 'Conectează-te cu un cont ca să nu pierzi nimic când schimbi dispozitivul sau folosește aplicația fără cont.',

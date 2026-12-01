@@ -44,6 +44,8 @@ export const lt: Record<MessageKey, string> = {
   camera_retry: 'Bandyti dar kartą',
   otherTab_title: 'Blitz Split atidaryta kitame skirtuke',
   otherTab_body: 'Uždaryk tą skirtuką arba toliau naudokis juo. Šis atsidarys pats, kai tik kitas bus uždarytas.',
+  startFailed_title: "Nepavyko atidaryti jūsų duomenų",
+  startFailed_body: "Patikrinkite ryšį ir bandykite dar kartą. Jei kartojasi, iš naujo įkelkite puslapį arba išbandykite kitą naršyklę.",
   welcome_title: 'Padalyk išlaidas be vargo',
   welcome_subtitle: 'Prisijunk su paskyra, kad nieko neprarastum, kai pakeisi įrenginį, arba naudokis be jos.',
   welcome_offlineTitle: 'Veikia be interneto',

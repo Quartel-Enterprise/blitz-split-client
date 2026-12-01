@@ -6,6 +6,7 @@ import { startAnalytics } from '@/analytics/firebaseAnalytics'
 import { startCrashReporting } from '@/crash/sentry'
 import { AppSkeleton } from '@/components/PageSkeletons'
 import { OpenInAnotherTabScreen } from '@/app/OpenInAnotherTabScreen'
+import { StartFailedScreen } from '@/app/StartFailedScreen'
 import { startShared } from '@/bridge/shared'
 import { applyDocumentLocale, direction } from '@/i18n'
 import { applyTheme, lastTheme } from '@/lib/theme'
@@ -23,7 +24,14 @@ const directed = (node: ReactNode) => <Direction.Provider dir={direction}>{node}
 const root = createRoot(document.getElementById('root')!)
 // Why: opening the browser's database takes a moment; the page is never blank meanwhile.
 root.render(<AppSkeleton />)
-void startShared(() => root.render(directed(<OpenInAnotherTabScreen />))).then(() => {
+void startShared(
+  () => root.render(directed(<OpenInAnotherTabScreen />)),
+  () => root.render(<AppSkeleton />),
+).then((started) => {
+  if (!started) {
+    root.render(directed(<StartFailedScreen onRetry={() => window.location.reload()} />))
+    return
+  }
   root.render(<StrictMode>{directed(<App />)}</StrictMode>)
   listenToNotificationTaps()
   void startWebPush()

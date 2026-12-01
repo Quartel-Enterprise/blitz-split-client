@@ -42,6 +42,8 @@ export const gl: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split está aberto noutra lapela',
   otherTab_body: 'Peche esa lapela ou siga usándoa. Esta ábrese soa en canto se peche a outra.',
+  startFailed_title: "Non se puideron abrir os teus datos",
+  startFailed_body: "Comproba a conexión e téntao de novo. Se segue pasando, recarga a páxina ou proba outro navegador.",
 
   welcome_title: 'Divida a conta sen complicacións',
   welcome_subtitle: 'Inicie sesión cunha conta para non perder nada ao cambiar de dispositivo, ou úsea sen conta.',

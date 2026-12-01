@@ -49,6 +49,8 @@ export const hr: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split je otvoren u drugoj kartici',
   otherTab_body: 'Zatvori tu karticu ili nastavi koristiti nju. Ova se otvara sama čim se druga zatvori.',
+  startFailed_title: "Vaše podatke nije moguće otvoriti",
+  startFailed_body: "Provjerite vezu i pokušajte ponovno. Ako se ponavlja, osvježite stranicu ili probajte drugi preglednik.",
 
   welcome_title: 'Podijeli trošak, bez muke',
   welcome_subtitle: 'Prijavi se računom da ništa ne izgubiš kad promijeniš uređaj ili koristi aplikaciju bez računa.',

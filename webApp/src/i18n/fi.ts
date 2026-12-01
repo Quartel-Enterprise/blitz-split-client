@@ -48,6 +48,8 @@ export const fi: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split on auki toisessa välilehdessä',
   otherTab_body: 'Sulje se välilehti tai jatka sen käyttöä. Tämä avautuu itsestään heti, kun toinen suljetaan.',
+  startFailed_title: "Tietojasi ei voitu avata",
+  startFailed_body: "Tarkista yhteytesi ja yritä uudelleen. Jos ongelma jatkuu, lataa sivu uudelleen tai kokeile toista selainta.",
 
   welcome_title: 'Jaa lasku vaivatta',
   welcome_subtitle: 'Kirjaudu tilillä, niin et menetä mitään vaihtaessasi laitetta, tai käytä sovellusta ilman tiliä.',

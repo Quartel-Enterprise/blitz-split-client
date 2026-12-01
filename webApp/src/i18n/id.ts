@@ -45,6 +45,8 @@ export const id: Record<MessageKey, string> = {
 
   otherTab_title: 'Blitz Split terbuka di tab lain',
   otherTab_body: 'Tutup tab itu, atau tetap pakai tab itu. Tab ini terbuka sendiri begitu tab lainnya ditutup.',
+  startFailed_title: "Data Anda tidak dapat dibuka",
+  startFailed_body: "Periksa koneksi Anda lalu coba lagi. Jika terus terjadi, muat ulang halaman atau coba peramban lain.",
 
   welcome_title: 'Bagi tagihan, tanpa ribet',
   welcome_subtitle: 'Masuk dengan akun agar tidak ada yang hilang saat kamu ganti perangkat, atau pakai tanpa akun.',
