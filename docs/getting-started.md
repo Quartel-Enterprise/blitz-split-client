@@ -110,12 +110,14 @@ pre-build phase runs `./gradlew :shared:embedAndSignAppleFrameworkForXcode`, so 
 Kotlin framework and takes a while. Rerun `generate-project.sh` after adding or removing Swift files, or after
 changing `iosApp/project.yml` or `version.properties`.
 
-The iPhone app ships with the Apple Watch app inside, but the project generated on a Mac leaves it out: embedded,
-every build of the iPhone app builds the watch app too and links a second `Shared` framework for it, about 50 seconds
-after any Kotlin change, for an app the iPhone's simulator never opens. Run the `BoraRachar-watchOS` scheme to work on
-the watch app, or generate the project with `./iosApp/generate-project.sh --watch` to have the iPhone app carry it, as
-CI's pull request builds do (the releases leave it out for now, [release-process.md](release-process.md#the-apple-watch-app)). The choice stays until `--no-watch`: with no flag, a project that had the watch app
-keeps it. An archive of a project without it stops at its first phase on a Mac, so none ships the iPhone app alone by mistake.
+The iPhone app is meant to ship with the Apple Watch app inside (the releases leave it out for now,
+[release-process.md](release-process.md#the-apple-watch-app)), but the project generated on a Mac leaves it out:
+embedded, every build of the iPhone app builds the watch app too and links a second `Shared` framework for it, about
+50 seconds after any Kotlin change, for an app the iPhone's simulator never opens. Run the `BoraRachar-watchOS` scheme
+to work on the watch app, or generate the project with `./iosApp/generate-project.sh --watch` to have the iPhone app
+carry it, as CI's pull request builds do. The choice stays until `--no-watch`: with no flag, a project that had the
+watch app keeps it. An archive of a project without it stops at its first phase outside CI, so none ships the iPhone
+app alone by mistake.
 
 The project signs automatically with the team in `project.yml`; Sign in with Apple and the `webcredentials`
 associated domain need a team that holds those capabilities for `com.quare.blitzsplit`.

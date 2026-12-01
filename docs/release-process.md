@@ -689,10 +689,10 @@ profile for the widget and the iOS beta fails (`No matching provisioning profile
 
 ### The Apple Watch app
 
-The iPhone app's archive carries the Apple Watch app (`BoraRachar-watchOS`, in its `Watch/` folder) and the watch app
-carries its complications (`BalanceWidget-watchOS`): App Store Connect ships them together, and the watch's App Store
-installs the watch app on its own too (`WKRunsIndependentlyOfCompanionApp`). So before the first iOS beta that has
-them, once, on developer.apple.com › Certificates, Identifiers & Profiles (nothing else changes on the account):
+Embedded, the iPhone app's archive carries the Apple Watch app (`BoraRachar-watchOS`, in its `Watch/` folder) and the
+watch app carries its complications (`BalanceWidget-watchOS`): App Store Connect ships them together, and the watch's
+App Store installs the watch app on its own too (`WKRunsIndependentlyOfCompanionApp`). The releases leave it out for
+now (below), but the signing lane still signs the watch's targets, so before the first iOS beta that has them, once, on developer.apple.com › Certificates, Identifiers & Profiles (nothing else changes on the account):
 
 1. Register the App ID `com.quare.blitzsplit.watchkitapp` (an iOS App ID; App Store Connect has no watchOS platform of
    its own) with **App Groups** (`group.com.quare.blitzsplit`) and **Push Notifications**: the watch gets its own pushes

@@ -2,8 +2,8 @@
 # ./iosApp/generate-project.sh, which reads the app version from ../version.properties.
 name: BoraRachar
 
-# The Apple Watch app inside the iPhone app: on CI and with --watch, never in a project generated for a simulator
-# run on this Mac (generate-project.sh says why)
+# The Apple Watch app inside the iPhone app: on CI's pull request builds and with --watch, never in a project generated
+# for a simulator run on this Mac nor in a release for now (generate-project.sh says why)
 include:
   - path: watch-embed.yml
     enable: ${BLITZSPLIT_EMBED_WATCH}
