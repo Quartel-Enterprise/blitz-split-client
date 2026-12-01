@@ -711,12 +711,14 @@ leaves the macOS profile valid. The balance widget's setup and this one were bot
 A local build signs automatically, so Xcode registers the two ids itself on the team the first time it builds the
 watch app for a device. A project generated on a Mac leaves the watch app out of the iPhone app
 (`./iosApp/generate-project.sh --watch` embeds it), and an archive of one stops as it starts ("Build the Shared
-framework"): every release is built on CI, where the watch app is always embedded.
-
-The Shared framework has no `arm64` watchOS slice yet, only `arm64_32` (docs/architecture/stack.md#watchos), and the
-watch app's Release build leaves `arm64` out (`ARCHS[sdk=watchos*]`). Before the first watch release, check in App
-Store Connect that the upload is accepted: if Apple asks for the 64-bit slice, the watch app waits for
-`watchosDeviceArm64` (lifecycle-viewmodel and supabase-kt) or ships in a later version.
+framework"). Every release is built on CI, and **CI's release builds leave the watch app out** (`--no-watch` in
+`.github/actions/apple-build/generate-the-xcode-project.sh`; the build phase's guard lets a CI archive through):
+App Store Connect refuses the iPhone app with `ITMS-90733 Missing architecture`, because the Shared framework has no
+`arm64` watchOS slice yet, only `arm64_32` (docs/architecture/stack.md#watchos), and the watch app's Release build
+leaves `arm64` out (`ARCHS[sdk=watchos*]`). 3.2.0 and 3.3.0 failed their iOS upload that way, and "Re-run failed jobs"
+doesn't help. Pull request builds still embed the watch app, so it keeps compiling. The watch app ships again, by
+removing `--no-watch`, once `watchosDeviceArm64` is published by lifecycle-viewmodel and supabase-kt and the plugin
+adds the target.
 
 ## iOS on Firebase App Distribution
 

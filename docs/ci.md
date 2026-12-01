@@ -159,7 +159,7 @@ binary but not the link of a framework, so each scheme links `Shared` again, clo
 every module's compilation restored. A change to a core module restores none: Kotlin/Native compiles a module again when
 a module it depends on changed at all, so each job then compiles every module for its target. `apple-app (iOS)` builds
 the Apple Watch app with the iPhone app that embeds it, linking the watchOS `Shared` for the simulator: on CI
-`generate-project.sh` embeds the watch app, which a project generated on a Mac leaves out
+`generate-project.sh` embeds the watch app (the release builds pass `--no-watch`, see release-process.md), which a project generated on a Mac leaves out
 ([getting-started.md](getting-started.md#build-and-run-the-apple-app)).
 
 `apple-app (macOS)` then compiles the device targets, which no scheme builds on a pull request: `compileKotlinIosArm64`,

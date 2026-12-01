@@ -78,10 +78,11 @@ targetTemplates:
       - name: Build the Shared framework
         basedOnDependencyAnalysis: false
         # A project generated without the watch app (watch-embed.yml) builds an iPhone app that would ship alone:
-        # an archive of it stops here, before Gradle links a release framework for minutes. Any other build goes
+        # an archive of it on a Mac stops here, before Gradle links a release framework for minutes (CI's release builds
+        # leave the watch app out on purpose, see generate-the-xcode-project.sh). Any other build goes
         # on, a Release one too, as Instruments' Profile runs
         script: |
-          if [ "$ACTION" = "install" ] && [ "$PLATFORM_NAME" = "iphoneos" ] && [ "$BLITZSPLIT_EMBEDS_WATCH" != "YES" ]; then
+          if [ "$ACTION" = "install" ] && [ "$PLATFORM_NAME" = "iphoneos" ] && [ "$BLITZSPLIT_EMBEDS_WATCH" != "YES" ] && [ "$CI" != "true" ]; then
             echo "error: this project was generated without the Apple Watch app, which an archive ships inside the iPhone app. Generate it again: ./iosApp/generate-project.sh --watch"
             exit 1
           fi

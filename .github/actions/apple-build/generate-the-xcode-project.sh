@@ -4,7 +4,10 @@
 #
 set -eo pipefail
 
-./iosApp/generate-project.sh
+# Without the Apple Watch app: App Store Connect refuses an iPhone app whose watch app lacks the arm64 slice (ITMS-90733,
+# on 3.2.0 and 3.3.0), and the Shared framework has none until lifecycle-viewmodel and supabase-kt publish
+# watchosDeviceArm64 (docs/architecture/stack.md#watchos). Pull request builds (apple.yml) still embed it.
+./iosApp/generate-project.sh --no-watch
 if ! grep -q 'GoogleService-Info.plist in Resources' iosApp/BoraRachar.xcodeproj/project.pbxproj; then
   echo "::error::The generated project does not bundle GoogleService-Info.plist."
   exit 1
