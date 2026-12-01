@@ -57,4 +57,8 @@ BISA OFFLINE
 • Tambahkan tagihan dan pembayaran tanpa koneksi: semuanya tersinkron saat kamu kembali online
 • Aktivitas menunjukkan apa yang berubah di tiap grup
 
+DI JAM TANGANMU
+• Cek saldo per grup dan tandai pembayaran langsung dari pergelangan tangan, bahkan saat offline
+• Lihat saldo keseluruhan sekilas lewat kartu (tile) Saldo dan komplikasi di tampilan jam
+
 Gratis dan tanpa iklan. Tersedia dalam mode terang dan gelap.

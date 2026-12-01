@@ -1,6 +1,11 @@
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
+    // Why: :shared pulls the Crashlytics SDK, whose FirebaseInitProvider crashes on startup without the build ID this
+    // plugin generates whenever google-services.json is present.
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 /*
@@ -89,6 +94,9 @@ android {
             } else {
                 signingConfigs.getByName("debug")
             }
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = hasFirebaseConfig
+            }
         }
     }
 }
@@ -103,6 +111,7 @@ dependencies {
     implementation(project(":core:settings"))
     implementation(project(":core:watch"))
     implementation(project(":core:sync"))
+    implementation(project(":core:provider:crashlytics"))
     implementation(project(":feature:watch_pairing"))
     implementation(project(":feature:watch_balances"))
     // Why: its MoneyFormatter writes the amounts as the phone does, in the app's language and the group's currency.

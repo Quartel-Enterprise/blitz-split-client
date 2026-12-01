@@ -57,4 +57,8 @@ FUNZIONA OFFLINE
 • Aggiungi conti e pagamenti senza connessione: tutto si sincronizza quando torni online
 • L'attività mostra cosa è cambiato in ogni gruppo
 
+SULL'OROLOGIO
+• Controlla i saldi per gruppo e segna ciò che hai pagato direttamente dal polso, anche offline
+• Tieni d'occhio il saldo complessivo con il riquadro Saldi e una complicazione sul quadrante
+
 Gratis e senza pubblicità. In modalità chiara e scura.

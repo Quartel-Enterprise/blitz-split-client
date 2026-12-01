@@ -57,4 +57,8 @@ DELUJE BREZ POVEZAVE
 • Dodajaj stroške in plačila brez povezave: vse se sinhronizira, ko si spet na spletu
 • Vir dejavnosti pokaže, kaj se je spremenilo v vsaki skupini
 
+NA URI
+• Preverjaj stanja po skupinah in označi plačila neposredno z zapestja, tudi brez povezave
+• Spremljaj skupno stanje na prvi pogled s ploščico Stanja in zapletom (komplikacijo) na številčnici
+
 Brezplačno in brez oglasov. V svetlem in temnem načinu.

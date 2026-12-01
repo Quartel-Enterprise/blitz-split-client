@@ -57,4 +57,8 @@ MERGE OFFLINE
 • Adaugă cheltuieli și plăți fără conexiune: totul se sincronizează când revii online
 • Fluxul de activitate arată ce s-a schimbat în fiecare grup
 
+PE CEAS
+• Verifică soldurile pe grup și marchează ce ai plătit direct de la încheietură, chiar și offline
+• Vezi soldul total dintr-o privire cu cardul (tile) Solduri și o complicație pe cadranul ceasului
+
 Gratuită, fără reclame. În modul luminos și întunecat.

@@ -61,4 +61,8 @@ FUNCIONA SIN CONEXIÓN
 • Agrega cuentas y pagos sin internet: todo se sincroniza cuando vuelvas a tener conexión
 • La actividad muestra qué cambió en cada grupo
 
+EN TU RELOJ
+• Consulta tus saldos por grupo y marca lo que pagaste directo desde tu muñeca, incluso sin conexión
+• Mira tu saldo general de un vistazo con la tarjeta de Saldos y una complicación en la esfera del reloj
+
 Gratis y sin anuncios. En modo claro y oscuro.

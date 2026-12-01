@@ -57,4 +57,8 @@ SANİYELER İÇİNDE BAŞLA
 • Bağlantı olmadan hesap ve ödeme ekle: tekrar çevrimiçi olduğunda her şey eşitlenir
 • Etkinlik akışı her grupta neyin değiştiğini gösterir
 
+SAATİNDE
+• Grup bazında bakiyelerini kontrol et ve ödediklerini bileğinden işaretle, çevrimdışıyken bile
+• Bakiyeler kutucuğu ve saat kadranı komplikasyonu ile genel bakiyeni tek bakışta gör
+
 Ücretsiz ve reklamsız. Açık ve koyu modda kullanılabilir.

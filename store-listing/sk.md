@@ -57,4 +57,8 @@ FUNGUJE OFFLINE
 • Pridávaj výdavky a platby aj bez pripojenia: všetko sa zosynchronizuje, hneď ako budeš zase online
 • Prehľad aktivity ukazuje, čo sa v každej skupine zmenilo
 
+NA HODINKÁCH
+• Kontroluj zostatky podľa skupín a označuj platby priamo zo zápästia, aj bez internetu
+• Maj celkový zostatok na očiach vďaka dlaždici Zostatky a komplikácii na ciferníku
+
 Zadarmo, bez reklám, so svetlým aj tmavým vzhľadom.

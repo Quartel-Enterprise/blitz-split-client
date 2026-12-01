@@ -57,4 +57,8 @@ FUNGERAR OFFLINE
 • Lägg till utgifter och betalningar utan anslutning: allt synkroniseras när du är online igen
 • Ett aktivitetsflöde visar vad som har ändrats i varje grupp
 
+PÅ KLOCKAN
+• Se dina saldon per grupp och markera vad du har betalat direkt från handleden, även offline
+• Få en snabb överblick över ditt totala saldo med saldorutan (tile) och en komplikation på urtavlan
+
 Gratis, utan annonser. I ljust och mörkt läge.

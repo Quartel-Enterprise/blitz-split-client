@@ -57,4 +57,8 @@ GUMAGANA KAHIT OFFLINE
 • Magdagdag ng mga bill at bayad kahit walang internet: magsi-sync ang lahat pagbalik mo sa online
 • Ipinapakita ng activity feed kung ano ang nagbago sa bawat grupo
 
+SA IYONG RELO
+• Tingnan ang mga balanse mo bawat grupo at markahan ang binayaran mo mula mismo sa pulso mo, kahit offline
+• Makita agad ang kabuuang balanse gamit ang Balances tile at complication sa watch face
+
 Libre, walang ads. Sa light at dark mode.

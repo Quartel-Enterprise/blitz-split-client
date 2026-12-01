@@ -57,4 +57,8 @@ FUNCIONA OFFLINE
 • Adiciona contas e pagamentos sem ligação: tudo sincroniza quando voltares a estar online
 • O separador de atividade mostra o que mudou em cada grupo
 
+NO RELÓGIO
+• Vê os teus saldos por grupo e marca o que pagaste diretamente do pulso, mesmo offline
+• Acompanha o teu saldo geral num relance com o mosaico de Saldos e uma complicação no mostrador do relógio
+
 Gratuito e sem anúncios. Nos modos claro e escuro.

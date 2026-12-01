@@ -57,4 +57,8 @@ FUNGERER UTEN NETT
 • Legg til utgifter og betalinger uten tilkobling: alt synkroniseres når du er på nett igjen
 • En aktivitetsoversikt viser hva som har endret seg i hver gruppe
 
+PÅ KLOKKEN
+• Sjekk saldoene dine per gruppe og merk det du har betalt rett fra håndleddet, også uten nett
+• Se totalsaldoen med ett blikk med Saldo-flisen og en komplikasjon på urskiven
+
 Gratis og uten reklame. I lyst og mørkt modus.

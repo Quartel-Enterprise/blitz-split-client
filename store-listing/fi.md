@@ -57,4 +57,8 @@ TOIMII ILMAN NETTIÄ
 • Lisää kuluja ja maksuja ilman yhteyttä: kaikki synkronoituu, kun olet taas verkossa
 • Toimintasyöte näyttää, mitä kussakin ryhmässä on muuttunut
 
+KELLOSSASI
+• Tarkista ryhmien saldot ja merkitse maksamasi suoraan ranteesta, myös ilman yhteyttä
+• Näe kokonaissaldosi yhdellä silmäyksellä Saldot-ruudusta (tile) ja kellotaulun komplikaatiosta
+
 Ilmainen, ei mainoksia. Vaalea ja tumma tila.

@@ -62,4 +62,8 @@ FUNCIONA OFFLINE
 • Adicione contas e pagamentos sem internet: tudo sincroniza quando a conexão voltar
 • A aba de atividade mostra o que mudou em cada grupo
 
+NO RELÓGIO
+• Veja seus saldos por grupo e marque o que você pagou direto do pulso, mesmo sem internet
+• Acompanhe seu saldo geral de relance com o bloco de Saldos e uma complicação no mostrador do relógio
+
 Gratuito e sem anúncios. Nos modos claro e escuro.

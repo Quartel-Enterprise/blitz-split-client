@@ -61,4 +61,8 @@ WORKS OFFLINE
 • Add bills and payments without a connection: everything syncs when you're back online
 • An activity feed shows what changed in each group
 
+ON YOUR WATCH
+• Check your balances by group and mark what you paid straight from your wrist, even offline
+• See your overall balance at a glance with the Balances tile and a watch face complication
+
 Free, with no ads. In light and dark mode.

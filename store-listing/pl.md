@@ -57,4 +57,8 @@ DZIAŁA OFFLINE
 • Dodawaj rachunki i płatności bez internetu: wszystko zsynchronizuje się, gdy wrócisz online
 • Aktywność pokazuje, co zmieniło się w każdej grupie
 
+NA ZEGARKU
+• Sprawdzaj salda w grupach i oznaczaj zapłacone kwoty prosto z nadgarstka, nawet offline
+• Miej ogólne saldo zawsze pod ręką dzięki kafelkowi Salda i komplikacji na tarczy zegarka
+
 Za darmo i bez reklam. W trybie jasnym i ciemnym.

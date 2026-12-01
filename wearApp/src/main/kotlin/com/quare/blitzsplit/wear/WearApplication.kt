@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import com.quare.blitzsplit.core.provider.crashlytics.startCrashReporting
 import com.quare.blitzsplit.core.sync.di.lastSyncRecordingModule
 import com.quare.blitzsplit.core.sync.domain.usecase.ReportAppForeground
 import com.quare.blitzsplit.shared.di.startBlitzSplitKoin
@@ -26,6 +27,8 @@ class WearApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Why: a debug build records nothing, and release builds also report shared non-fatals (docs/crash-reporting.md).
+        if (BuildConfig.HAS_FIREBASE) startCrashReporting(isDebug = BuildConfig.DEBUG)
         // Why: a debug build opens on the store screenshots' sample trip when asked, as the phone's does (docs/store-video.md).
         val startedForStoreVideo =
             BuildConfig.DEBUG &&

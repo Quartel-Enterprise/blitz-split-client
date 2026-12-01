@@ -57,4 +57,8 @@ OFFLINE IS MŰKÖDIK
 • Adj hozzá számlákat és fizetéseket internet nélkül is: minden szinkronizálódik, amint újra online vagy
 • A tevékenységi hírfolyam megmutatja, mi változott az egyes csoportokban
 
+AZ ÓRÁDON
+• Nézd meg a csoportos egyenlegeidet és jelöld meg a kifizetéseket közvetlenül a csuklódról, akár offline is
+• Lásd egy pillantással a teljes egyenlegedet az Egyenlegek csempével és egy óraszámlap-komplikációval
+
 Ingyenes, reklámok nélkül. Világos és sötét módban.
