@@ -57,4 +57,8 @@ WERKT OFFLINE
 • Voeg rekeningen en betalingen toe zonder verbinding: alles synchroniseert zodra je weer online bent
 • De activiteit laat zien wat er in elke groep is veranderd
 
+OP JE HORLOGE
+• Bekijk je saldi per groep en markeer wat je hebt betaald rechtstreeks vanaf je pols, ook offline
+• Zie je totaalsaldo in één oogopslag met de tegel Saldi en een complicatie op de wijzerplaat
+
 Gratis en zonder advertenties. In lichte en donkere modus.

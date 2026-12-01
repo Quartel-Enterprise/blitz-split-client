@@ -57,4 +57,8 @@ TÖÖTAB ILMA INTERNETITA
 • Lisa kulusid ja makseid ilma ühenduseta: kõik sünkroonitakse, kui oled jälle võrgus
 • Tegevuste voog näitab, mis igas grupis muutus
 
+SINU KELLAL
+• Vaata gruppide saldosid ja märgi makstud summad otse randmelt, ka ilma internetita
+• Näe kogusaldot ühe pilguga Saldode paani (tile) ja kella sihverplaadi komplikatsiooni abil
+
 Tasuta ja ilma reklaamideta. Heledas ja tumedas režiimis.

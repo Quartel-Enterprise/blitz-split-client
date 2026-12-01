@@ -57,4 +57,8 @@ FONCTIONNE HORS LIGNE
 • Ajoutez dépenses et paiements sans connexion : tout se synchronise quand le réseau revient
 • Un fil d'activité montre ce qui a changé dans chaque groupe
 
+SUR VOTRE MONTRE
+• Consultez vos soldes par groupe et marquez ce que vous avez payé depuis votre poignet, même hors ligne
+• Gardez un œil sur votre solde global grâce à la tuile Soldes et à une complication sur le cadran
+
 Gratuit et sans publicité. En mode clair et sombre.

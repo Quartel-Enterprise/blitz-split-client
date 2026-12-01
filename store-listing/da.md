@@ -57,4 +57,8 @@ VIRKER OFFLINE
 • Tilføj udgifter og betalinger uden forbindelse: alt synkroniseres, når du er online igen
 • Et aktivitetsfeed viser, hvad der er ændret i hver gruppe
 
+PÅ DIT UR
+• Tjek dine saldi pr. gruppe og marker, hvad du har betalt, direkte fra håndleddet – også offline
+• Se din samlede saldo med et hurtigt blik via Saldo-feltet (tile) og en komplikation på urskiven
+
 Gratis og uden reklamer. I lyst og mørkt tema.

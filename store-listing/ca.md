@@ -57,4 +57,8 @@ FUNCIONA SENSE CONNEXIÓ
 • Afegeix despeses i pagaments sense connexió: tot se sincronitza quan tornes a estar en línia
 • Un feed d’activitat mostra què ha canviat a cada grup
 
+AL RELLOTGE
+• Consulta els saldos per grup i marca el que has pagat directament des del canell, fins i tot sense connexió
+• Veu el teu saldo global d'un cop d'ull amb la targeta de Saldos i una complicació a l'esfera del rellotge
+
 Gratuïta i sense anuncis. En mode clar i fosc.

@@ -57,4 +57,8 @@ RADI I BEZ INTERNETA
 • Dodaj troškove i uplate bez internet veze: sve se sinhronizuje kad se ponovo povežeš
 • Pregled aktivnosti prikazuje šta se promenilo u svakoj grupi
 
+NA SATU
+• Proveravaj salda po grupama i označi šta si platio direktno sa zgloba, čak i bez interneta
+• Prati ukupan saldo na prvi pogled uz pločicu Salda i komplikaciju na brojčaniku
+
 Besplatno i bez reklama. U svetloj i tamnoj temi.

@@ -57,4 +57,8 @@ VEIKIA BE INTERNETO
 • Pridėk išlaidas ir mokėjimus be interneto: viskas susisinchronizuos, kai vėl atsiras ryšys
 • Veiklos sraute matyti, kas pasikeitė kiekvienoje grupėje
 
+LAIKRODYJE
+• Tikrink grupių likučius ir pažymėk apmokėjimus tiesiai nuo riešo, net ir be interneto
+• Matyk bendrą likutį vienu žvilgsniu naudodamas Likučių plytelę ir ciferblato komplikaciją
+
 Nemokama, be reklamų. Šviesus ir tamsus režimas.

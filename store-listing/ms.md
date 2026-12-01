@@ -57,4 +57,8 @@ BERFUNGSI DI LUAR TALIAN
 • Tambah bil dan bayaran tanpa sambungan internet: semuanya disegerakkan apabila anda kembali dalam talian
 • Suapan aktiviti menunjukkan perubahan dalam setiap kumpulan
 
+PADA JAM TANGAN ANDA
+• Semak baki mengikut kumpulan dan tandakan bayaran terus dari pergelangan tangan, walaupun di luar talian
+• Lihat baki keseluruhan sepintas lalu dengan jubin Baki dan komplikasi muka jam
+
 Percuma, tanpa iklan. Dalam mod cerah dan gelap.

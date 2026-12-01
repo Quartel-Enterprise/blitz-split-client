@@ -57,4 +57,8 @@ DÙNG ĐƯỢC KHI NGOẠI TUYẾN
 • Thêm khoản chi và thanh toán cả khi không có mạng: mọi thứ sẽ đồng bộ khi bạn có mạng trở lại
 • Bảng hoạt động cho thấy những gì đã thay đổi trong mỗi nhóm
 
+TRÊN ĐỒNG HỒ
+• Xem số dư theo từng nhóm và đánh dấu khoản đã trả ngay trên cổ tay, kể cả khi ngoại tuyến
+• Theo dõi tổng số dư nhanh chóng qua ô Số dư và tổ hợp trên mặt đồng hồ
+
 Miễn phí, không quảng cáo, có giao diện sáng và tối.

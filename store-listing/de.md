@@ -57,4 +57,8 @@ FUNKTIONIERT OFFLINE
 • Rechnungen und Zahlungen ohne Verbindung hinzufügen: Alles wird synchronisiert, sobald du wieder online bist
 • Die Aktivität zeigt, was sich in jeder Gruppe geändert hat
 
+AUF DEINER UHR
+• Prüfe deine Salden pro Gruppe und markiere direkt am Handgelenk, was du bezahlt hast, auch offline
+• Behalte deinen Gesamtsaldo mit der Kachel „Salden“ und einer Komplikation auf dem Zifferblatt im Blick
+
 Kostenlos und ohne Werbung. Im hellen und dunklen Modus.

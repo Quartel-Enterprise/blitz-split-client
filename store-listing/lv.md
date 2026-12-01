@@ -57,4 +57,8 @@ DARBOJAS BEZSAISTĒ
 • Pievieno rēķinus un maksājumus bez savienojuma: viss sinhronizēsies, kad atkal būsi tiešsaistē
 • Aktivitātes plūsma parāda, kas katrā grupā ir mainījies
 
+UZ PULKSTEŅA
+• Pārbaudi grupu atlikumus un atzīmē samaksāto tieši no plaukstas locītavas, arī bezsaistē
+• Apskati kopējo atlikumu vienā mirklī ar Atlikumu flīzi un ciparnīcas sarežģījumu (komplikāciju)
+
 Bezmaksas, bez reklāmām. Gaišajā un tumšajā režīmā.

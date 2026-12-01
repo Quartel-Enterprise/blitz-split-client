@@ -57,4 +57,8 @@ INAFANYA KAZI NJE YA MTANDAO
 • Ongeza gharama na malipo bila intaneti: kila kitu kinasawazishwa ukirudi mtandaoni
 • Mlisho wa shughuli unaonyesha kilichobadilika katika kila kikundi
 
+KWENYE SAA YAKO
+• Angalia salio lako kwa kila kikundi na uweke alama ulicholipa moja kwa moja kutoka mkononi, hata bila intaneti
+• Tazama salio lako la jumla kwa haraka kupitia kigae cha Salio na kijenzi (complication) cha uso wa saa
+
 Bure, bila matangazo. Katika hali ya mwanga na giza.
