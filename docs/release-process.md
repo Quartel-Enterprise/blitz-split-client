@@ -712,7 +712,7 @@ A local build signs automatically, so Xcode registers the two ids itself on the 
 watch app for a device. A project generated on a Mac leaves the watch app out of the iPhone app
 (`./iosApp/generate-project.sh --watch` embeds it), and an archive of one stops as it starts ("Build the Shared
 framework"). Every release is built on CI, and **CI's release builds leave the watch app out** (`--no-watch` in
-`.github/actions/apple-build/generate-the-xcode-project.sh`; the build phase's guard lets a CI archive through):
+`.github/actions/apple-build/generate-the-xcode-project.sh`; the release sets `BLITZSPLIT_SHIPS_WITHOUT_WATCH=YES`, which the build phase's guard accepts):
 App Store Connect refuses the iPhone app with `ITMS-90733 Missing architecture`, because the Shared framework has no
 `arm64` watchOS slice yet, only `arm64_32` (docs/architecture/stack.md#watchos), and the watch app's Release build
 leaves `arm64` out (`ARCHS[sdk=watchos*]`). 3.2.0 and 3.3.0 failed their iOS upload that way, and "Re-run failed jobs"
@@ -727,6 +727,8 @@ com.quare.blitzsplit` and `ios-distribute` sends that IPA to the Firebase App Di
 build installs only on the iPhones the profile lists, so the group holds only testers whose iPhone is registered on the
 team; the Android testers of `beta` stay out of it. The group has to exist before the first beta, or `ios-distribute`
 fails: `firebase appdistribution:groups:create "iOS beta" ios-beta --project blitz-split`.
+
+The ad hoc IPA is exported from the same archive, so while releases leave the watch app out (the Apple Watch app section above), the beta testers' iPhones get it without the watch app too.
 
 To add a tester's iPhone:
 

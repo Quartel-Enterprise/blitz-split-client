@@ -13,7 +13,7 @@
 # framework for it. Kotlin/Native keeps no compiler cache for the watchOS simulator, so that link takes about 50
 # seconds after any Kotlin change, where the iPhone's takes 30 (an M4 Max, November 2026), for an app a simulator
 # run of the iPhone app never opens. CI still builds it with every pull request, the iPhone app can't be archived
-# without it outside CI (the first lines of its "Build the Shared framework" phase), and the BoraRachar-watchOS scheme
+# without it unless BLITZSPLIT_SHIPS_WITHOUT_WATCH=YES (the first lines of its "Build the Shared framework" phase), and the BoraRachar-watchOS scheme
 # builds and runs it alone either way.
 
 set -e

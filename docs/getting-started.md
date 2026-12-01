@@ -116,7 +116,7 @@ embedded, every build of the iPhone app builds the watch app too and links a sec
 50 seconds after any Kotlin change, for an app the iPhone's simulator never opens. Run the `BoraRachar-watchOS` scheme
 to work on the watch app, or generate the project with `./iosApp/generate-project.sh --watch` to have the iPhone app
 carry it, as CI's pull request builds do. The choice stays until `--no-watch`: with no flag, a project that had the
-watch app keeps it. An archive of a project without it stops at its first phase outside CI, so none ships the iPhone
+watch app keeps it. An archive of a project without it stops at its first phase unless `BLITZSPLIT_SHIPS_WITHOUT_WATCH=YES` (the releases set it), so none ships the iPhone
 app alone by mistake.
 
 The project signs automatically with the team in `project.yml`; Sign in with Apple and the `webcredentials`
