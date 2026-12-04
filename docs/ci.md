@@ -312,7 +312,7 @@ changes the workflow file that started it, so a change to either review workflow
 
 The review, the gate and the threads lookups are the `review`, `gate` and `threads` actions of
 [Quartel-Enterprise/ai-review](https://github.com/Quartel-Enterprise/ai-review), shared with
-bible-planner-mobile-client. Every `uses:` of them (`ai-review.yml`, `ai-review-on-request.yml`,
+bible-planner-client. Every `uses:` of them (`ai-review.yml`, `ai-review-on-request.yml`,
 `review-gate.yml`, `run-checks.yml`, `merge-when-green.yml`) pins the same exact release: a fix there ships as a release, then a bump of all
 of them here, which `ai-review-refs` checks. Renovate opens that bump as one pull request as soon as the release
 ships (see [Dependency updates](#dependency-updates)), and the review skips it, since it changes the review's own
