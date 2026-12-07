@@ -34,7 +34,9 @@
 # script that calls it runs the same on CI.
 #
 # The default lock is shared on purpose with Bible Planner's copy of this script: both projects build on the same Mac,
-# so their heavy checks wait in one line, and the folder is named after neither project. Keep the two paths the same.
+# so their heavy checks wait in one line, and the folder is named after neither project. Keep the two paths the same,
+# and the two copies' queue the same too (the tickets, the counter, the turn files, the holder's line in the lock): a
+# copy that waits another way shares the lock but not the line, and jumps it.
 #
 # Environment:
 #   HEAVY_CHECK_LOCK      the lock file (default ~/.cache/heavy-check/heavy-checks.lock)
