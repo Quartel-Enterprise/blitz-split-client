@@ -33,8 +33,13 @@
 # is behind it in line: the command gets back in line right before it. Outside the queue --yield does nothing, so the
 # script that calls it runs the same on CI.
 #
+# The default lock is shared on purpose with Bible Planner's copy of this script: both projects build on the same Mac,
+# so their heavy checks wait in one line, and the folder is named after neither project. Keep the two paths the same,
+# and the two copies' queue the same too (the tickets, the counter, the turn files, the holder's line in the lock): a
+# copy that waits another way shares the lock but not the line, and jumps it.
+#
 # Environment:
-#   HEAVY_CHECK_LOCK      the lock file (default ~/.cache/blitzsplit/heavy-checks.lock)
+#   HEAVY_CHECK_LOCK      the lock file (default ~/.cache/heavy-check/heavy-checks.lock)
 #   HEAVY_CHECK_HELD      set by this script for the command it runs
 #   HEAVY_CHECK_HOLDER    set by this script for the command it runs: the process that holds the queue, which --yield asks
 #   HEAVY_CHECK_CHECKOUT  the checkout a check belongs to (default: the git checkout it is run from), for the tests
@@ -47,7 +52,7 @@ if [ $# -eq 0 ]; then
   exit 2
 fi
 
-LOCK="${HEAVY_CHECK_LOCK:-$HOME/.cache/blitzsplit/heavy-checks.lock}"
+LOCK="${HEAVY_CHECK_LOCK:-$HOME/.cache/heavy-check/heavy-checks.lock}"
 
 if [ "$1" != --yield ] && [ -n "$HEAVY_CHECK_HELD" ]; then
   exec "$@"
