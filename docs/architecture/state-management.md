@@ -325,7 +325,7 @@ subscribes as the screen starts (Compose's `LaunchedEffect`, the Swift model's `
 ### Why not SKIE
 
 SKIE would turn flows into Swift `AsyncSequence`s and sealed types into Swift enums, but it supports Kotlin up to
-2.4.10 and this project builds with 2.4.21 (the same toolchain as the Bible Planner). The bridge above is small,
+2.4.10 and this project builds with 2.5.0. The bridge above is small,
 works for Swift and JS alike, and has no compiler plugin to wait on. Swift therefore sees Kotlin's own names:
 `WelcomeUiEventOnIdTokenReceived(provider: .apple, idToken:, rawNonce:)`, objects through `.shared`
 (`WelcomeUiEventOnNativeSignInCancelled.shared`), `is` checks on actions, and `Int32` for a Kotlin `Int`.
