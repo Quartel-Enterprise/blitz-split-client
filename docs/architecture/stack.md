@@ -6,7 +6,7 @@ versions that move together.
 
 ### Shared (Kotlin Multiplatform)
 
-- **Kotlin 2.4.21** targeting `android`, `iosArm64`, `iosSimulatorArm64`, `macosArm64`, `js` (browser, ES modules)
+- **Kotlin 2.5.0** targeting `android`, `iosArm64`, `iosSimulatorArm64`, `macosArm64`, `js` (browser, ES modules)
   and `jvm` (unit tests and coverage only), plus `watchosArm64` and `watchosSimulatorArm64` for the Apple Watch app
   (see [watchOS](#watchos) below)
 - **JetBrains multiplatform lifecycle** (`org.jetbrains.androidx.lifecycle:lifecycle-viewmodel`) for the shared

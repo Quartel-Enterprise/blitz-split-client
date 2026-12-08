@@ -577,6 +577,9 @@ workflow also analyzes the languages that need no build.
 - CodeQL supports a range of Kotlin versions, and a new CodeQL release follows a new Kotlin one by some weeks. When a
   bump of Kotlin fails `analyze (java-kotlin)` on an unsupported version, wait for the CodeQL release that supports
   it, or merge without that check.
+- Kotlin is not analyzed while it is 2.5.0: CodeQL 2.27.6, the newest release, supports Kotlin below 2.4.30 only, and
+  the `java-kotlin` entry of the matrix is commented out. Put it back once a CodeQL release reads 2.5.0 (the support
+  is on github/codeql's main since 2026-12-04).
 - Swift is not analyzed: the Apple app needs Xcode 27 and Swift 6.4, and CodeQL supports neither yet
   ([the announcement](https://github.blog/changelog/2026-10-19-codeql-changes-for-macos-27-xcode-27-and-swift-6-4/)).
   Once it does, add a `swift` entry to the matrix, on the macOS runner, with the build of `apple-app` as its build,

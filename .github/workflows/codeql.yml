@@ -6,6 +6,7 @@ name: codeql
 #
 # Swift is left out: the Apple app needs Xcode 27 and Swift 6.4, and CodeQL supports neither yet
 # (https://github.blog/changelog/2026-10-19-codeql-changes-for-macos-27-xcode-27-and-swift-6-4/).
+# Kotlin is left out for now too: see the java-kotlin entry of the matrix below.
 on:
   pull_request:
     # The defaults, plus a draft marked ready, which ai-review reviews then (see review-gate below).
@@ -85,10 +86,12 @@ jobs:
             build-mode: none
           - language: python
             build-mode: none
-          # CodeQL reads Kotlin from inside the compiler, so it only sees what a build compiles
-          # while it watches.
-          - language: java-kotlin
-            build-mode: manual
+          # java-kotlin is left out while Kotlin is 2.5.0: CodeQL 2.27.6 supports Kotlin below 2.4.30
+          # only. Support for 2.5.0 is on CodeQL's main (github/codeql, 2026-12-04) but in no release
+          # yet. Put this entry back once a CodeQL release reads 2.5.0. CodeQL reads Kotlin from
+          # inside the compiler, so it only sees what a build compiles while it watches.
+          # - language: java-kotlin
+          #   build-mode: manual
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
