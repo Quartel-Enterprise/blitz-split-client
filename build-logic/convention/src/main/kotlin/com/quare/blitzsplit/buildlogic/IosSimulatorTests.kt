@@ -27,7 +27,7 @@ private val deviceId = Regex("""[0-9A-F]{8}-(?:[0-9A-F]{4}-){3}[0-9A-F]{12}""")
 /**
  * The device the Kotlin plugin picks for a simulator suite of [family], from the standard output of
  * `simctl list devices available`: the first one of the last runtime of that family listed. It mirrors the
- * plugin's own lookup (XcodeDefaultTestDevicesValueSource, as of Kotlin 2.4), which is internal.
+ * plugin's own lookup (XcodeDefaultTestDevicesValueSource, the same in Kotlin 2.4 and 2.5), which is internal.
  */
 private fun findDefaultDeviceOrNull(
     availableDevices: String,

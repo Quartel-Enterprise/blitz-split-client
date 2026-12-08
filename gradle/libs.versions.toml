@@ -1,5 +1,5 @@
 [versions]
-# Build tooling (kept in step with the Bible Planner, which already builds with this set)
+# Build tooling: Kotlin and KSP move together, since KSP runs Room's compiler against this Kotlin
 agp = "9.5.3"
 kotlin = "2.5.0"
 ksp = "2.3.15"
