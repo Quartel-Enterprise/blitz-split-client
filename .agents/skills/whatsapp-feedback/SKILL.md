@@ -139,9 +139,12 @@ Sort each line into:
 Group the items into pieces that can run side by side without touching the same files: by screen or
 area (the group screen, Split a bill, Profile, Home and Activity), and by repository when the fix is
 in the backend (`blitz-split-api`) or the site (`blitz-split-site`). Two pieces that would edit the
-same file become one piece, or the second waits for the first PR (say so in its brief). A piece that
-needs another's result (a client change that needs an API change merged first) is stacked: it waits,
-or branches from the other's branch and says so in its PR.
+same file become one piece, or the second is stacked on the first. A piece that needs another's
+result (a client change that needs an API change merged first, a screen that builds on another
+piece's) is stacked too. A stacked piece still starts in step 6 with the others, never later: its
+worktree branches from the other piece's branch (`git worktree add -b <its branch> <path>
+origin/<other branch>`, once the other session pushed it; until then it reads and plans), its PR
+targets that branch, and both its brief and its PR say which piece it builds on.
 
 Then ask, in one `AskUserQuestion` round (up to four questions; a second round only if the first
 can't hold them all), everything left: each product question with the options and a recommendation,
@@ -151,16 +154,25 @@ ask what a doc, the code or a sensible default already answers: decide it and wr
 brief.
 
 Show the plan before starting: a short table of the pieces (what each fixes, where, which
-repository) and which run first.
+repository) and which are stacked on which.
 
 ## 5. Mind the machine
 
-At most three sessions build at once on this Mac (the Gradle, Kotlin and Kotlin/Native daemons of
-each worktree don't fit more): start up to three that build, and queue the rest. Pieces that build
-nothing heavy (docs, the API's SQL and edge functions, the site) don't count. Every session runs its
-builds through `./scripts/heavy-check.sh` anyway, which queues them.
+At most three builds fit on this Mac at once (the Gradle, Kotlin and Kotlin/Native daemons of each
+worktree don't fit more). The queue that keeps it so is `./scripts/heavy-check.sh`, which every
+session runs its builds through. So start every session at once in step 6 and let the queue pace the
+builds: never hold a piece back to start it later.
+
+That is not only about speed. Claude Desktop starts a session only on a turn that comes from the
+person's own message: a turn that a session's note or another event started is refused, and the
+person is usually away by then. A piece held back for later would wait as a card until the person
+comes back and clicks it.
 
 ## 6. Start the sessions
+
+Start every piece now, in the same turn that has the person's answers of step 4, stacked ones
+included: this is the one turn sure to allow it (step 5). If a start is refused anyway, say so to
+the person in that turn, naming the piece, so they start its card before leaving.
 
 Launch one independent parallel session/subagent per piece in a fresh context with its own isolated
 git worktree, using the model chosen in step 1. Before each launch, write a bold title line and one
@@ -203,7 +215,8 @@ Each session messages back when it ends a turn. Its note is a report, not proof:
 pr view <n> --json state,mergedAt,statusCheckRollup`) before telling the person an item is done.
 Then:
 
-- Start the next queued piece once a building session finishes.
+- Start no session here: every piece started in step 6. If one never did (a refused start, a piece
+  found late), propose it as a card and tell the person it waits for their click, in the report too.
 - A session that pushed without its local checks passing: send it back to run them.
 - A stacked PR whose base branch merged (and was deleted): retarget it with `gh pr edit <n> --base
   main`, or tell its session to.
