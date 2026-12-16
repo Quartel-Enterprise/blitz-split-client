@@ -170,7 +170,9 @@ repository) and which are stacked on which.
 
 Two or three builds side by side don't fit on this Mac (the Gradle, Kotlin and Kotlin/Native daemons
 of each worktree swap). The queue that keeps them one at a time is `./scripts/heavy-check.sh`, which
-every session runs its builds through. So start every session at once in step 6 and let the queue pace the
+every session runs its builds through, and a worktree's idle Gradle daemon exits after 15 minutes
+(`org.gradle.daemon.idletimeout` of `gradle.properties`), so the worktrees waiting in the queue don't
+hold its memory for long. So start every session at once in step 6 and let the queue pace the
 builds: never hold a piece back to start it later.
 
 That is not only about speed. Claude Desktop starts a session only on a turn that comes from the
@@ -251,8 +253,8 @@ one doesn't). If none does, skip to the report. If any does, refresh the image o
 in one PR: start it with `worktree-start-task` (a `chore` branch from the `origin/main` that now has
 every piece), run `update-readme-screenshots`, and open the PR with `create-pr`. This is the one
 change this session makes itself, since it is no app code and needs every piece merged first; its
-captures go through `./scripts/heavy-check.sh` like every build (step 5). Wait for it to merge, or to stop on a capture this Mac
-can't take, before reporting.
+captures go through `./scripts/heavy-check.sh` like every build (step 5). Wait for it to merge, or
+to stop on a capture this Mac can't take, before reporting.
 
 This step is easy to lose. The person leaves, this session goes idle while the last pieces are still in CI, and
 nothing brings it back. That happened on 2026-11-15 and 2026-11-16: #414 and #427 merged after their
