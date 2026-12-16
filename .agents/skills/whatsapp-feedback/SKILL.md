@@ -139,12 +139,22 @@ Sort each line into:
 Group the items into pieces that can run side by side without touching the same files: by screen or
 area (the group screen, Split a bill, Profile, Home and Activity), and by repository when the fix is
 in the backend (`blitz-split-api`) or the site (`blitz-split-site`). Two pieces that would edit the
-same file become one piece, or the second is stacked on the first. A piece that needs another's
-result (a client change that needs an API change merged first, a screen that builds on another
-piece's) is stacked too. A stacked piece still starts in step 6 with the others, never later: its
-worktree branches from the other piece's branch (`git worktree add -b <its branch> <path>
-origin/<other branch>`, once the other session pushed it; until then it reads and plans), its PR
-targets that branch, and both its brief and its PR say which piece it builds on.
+same file become one piece, or the second is stacked on the first. A piece that builds on another
+piece of the same repository (a screen that builds on another piece's) is stacked too. A stacked
+piece still starts in step 6 with the others, never later. Pick the branch name of the piece it
+builds on now, and write it in both briefs: the first session uses that name instead of making one
+up, and the stacked one, instead of `worktree-start-task`'s branch from `origin/main`, branches
+from it (`git fetch origin <other branch> && git worktree add -b <its branch> <path>
+origin/<other branch>`) once step 7 tells it the other session pushed it; until then it reads and
+plans. Its PR targets that branch (`gh pr create --base <other branch>`, not `create-pr`'s `--base
+main`) and goes without `merge-when-green` until step 7 retargets it to `main`: with the label, it
+would merge into the other piece's branch as soon as its checks pass. Both its brief and its PR say
+which piece it builds on.
+
+A piece that needs a PR of another repository merged first (a client change that needs an API
+change) can't branch from it: it starts in step 6 with the others, from `origin/main`, its brief and
+PR name the PR it needs, and its PR goes without `merge-when-green` until step 7 sees that one
+merged.
 
 Then ask, in one `AskUserQuestion` round (up to four questions; a second round only if the first
 can't hold them all), everything left: each product question with the options and a recommendation,
@@ -158,9 +168,9 @@ repository) and which are stacked on which.
 
 ## 5. Mind the machine
 
-At most three builds fit on this Mac at once (the Gradle, Kotlin and Kotlin/Native daemons of each
-worktree don't fit more). The queue that keeps it so is `./scripts/heavy-check.sh`, which every
-session runs its builds through. So start every session at once in step 6 and let the queue pace the
+Two or three builds side by side don't fit on this Mac (the Gradle, Kotlin and Kotlin/Native daemons
+of each worktree swap). The queue that keeps them one at a time is `./scripts/heavy-check.sh`, which
+every session runs its builds through. So start every session at once in step 6 and let the queue pace the
 builds: never hold a piece back to start it later.
 
 That is not only about speed. Claude Desktop starts a session only on a turn that comes from the
@@ -205,6 +215,9 @@ Every brief is self-contained, since the session sees nothing of this conversati
   8). Its PR description must still say whether its change shows in that image, and on which
   platforms ("The README's image shows this change (iPhone, web)" or "doesn't show this change"):
   step 8 reads that line, and so does the next `create-pr` if this session never gets there.
+- For a stacked piece, or one waiting on another repository's PR: the exceptions of step 4 to that
+  ending (the branch it starts from, the PR's base, no `merge-when-green` yet), with the branch or PR
+  it waits for named. For the piece another is stacked on: the branch name picked in step 4.
 - For the backend: merging to `main` of `blitz-split-api` runs its deploy workflow against the
   production Supabase project, so its PR says what the migration does to existing data. For the
   site: never `wrangler deploy` from this Mac, Cloudflare deploys it on merge.
@@ -218,8 +231,11 @@ Then:
 - Start no session here: every piece started in step 6. If one never did (a refused start, a piece
   found late), propose it as a card and tell the person it waits for their click, in the report too.
 - A session that pushed without its local checks passing: send it back to run them.
+- A session that pushed the branch a stacked piece builds on: tell the stacked session
+  (`SendMessage`) to branch from it now.
 - A stacked PR whose base branch merged (and was deleted): retarget it with `gh pr edit <n> --base
-  main`, or tell its session to.
+  main`, or tell its session to, and only then add its `merge-when-green` label. Likewise for a PR
+  that waited for another repository's PR: add its label once that one merged.
 - A session asking a product question: forward it to the person as asked, and their answer back with
   their words quoted.
 - Never write the fix here, and never merge a PR yourself unless the person asks. The README's PR
@@ -234,8 +250,8 @@ diff, as step 1 of [`update-readme-screenshots`](../update-readme-screenshots/SK
 one doesn't). If none does, skip to the report. If any does, refresh the image once for all of them,
 in one PR: start it with `worktree-start-task` (a `chore` branch from the `origin/main` that now has
 every piece), run `update-readme-screenshots`, and open the PR with `create-pr`. This is the one
-change this session makes itself, since it is no app code and needs every piece merged first; it
-counts as a building session for step 5. Wait for it to merge, or to stop on a capture this Mac
+change this session makes itself, since it is no app code and needs every piece merged first; its
+captures go through `./scripts/heavy-check.sh` like every build (step 5). Wait for it to merge, or to stop on a capture this Mac
 can't take, before reporting.
 
 This step is easy to lose. The person leaves, this session goes idle while the last pieces are still in CI, and
