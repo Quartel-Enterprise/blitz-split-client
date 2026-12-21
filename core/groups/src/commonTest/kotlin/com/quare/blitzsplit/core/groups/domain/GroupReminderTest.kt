@@ -3,6 +3,8 @@ package com.quare.blitzsplit.core.groups.domain
 import com.quare.blitzsplit.core.groups.domain.model.GroupReminder
 import com.quare.blitzsplit.core.groups.domain.model.ReminderKind
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.UtcOffset
+import kotlinx.datetime.asTimeZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -18,8 +20,8 @@ class GroupReminderTest {
     )
     private val monthly30 = monthly15.copy(day = 30)
     private val monthly31 = monthly15.copy(day = 31)
-    private val saoPaulo = TimeZone.of("UTC-03:00")
-    private val tokyo = TimeZone.of("UTC+09:00")
+    private val saoPaulo = UtcOffset(hours = -3).asTimeZone()
+    private val tokyo = UtcOffset(hours = 9).asTimeZone()
 
     @Test
     fun `GIVEN a new group WHEN reading the default reminder THEN it is on weekly on Monday at 10 00`() {
