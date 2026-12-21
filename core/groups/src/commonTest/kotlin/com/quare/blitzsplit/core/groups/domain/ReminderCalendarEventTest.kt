@@ -5,6 +5,8 @@ import com.quare.blitzsplit.core.groups.domain.model.ReminderCalendarEvent
 import com.quare.blitzsplit.core.groups.domain.model.ReminderKind
 import com.quare.blitzsplit.core.groups.domain.model.ReminderRecurrence
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.UtcOffset
+import kotlinx.datetime.asTimeZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -25,7 +27,7 @@ class ReminderCalendarEventTest {
         day = 18,
         hour = 12,
     )
-    private val tokyo = TimeZone.of("UTC+09:00")
+    private val tokyo = UtcOffset(hours = 9).asTimeZone()
 
     @Test
     fun `GIVEN a reminder turned off WHEN building the calendar event THEN there is none`() {
