@@ -34,6 +34,8 @@ import com.quare.blitzsplit.feature.activity.presentation.model.ActivityItem
 import com.quare.blitzsplit.feature.activity.presentation.model.ActivitySimplification
 import com.quare.blitzsplit.feature.activity.presentation.model.ActivityTarget
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.UtcOffset
+import kotlinx.datetime.asTimeZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -1138,7 +1140,7 @@ class ActivityItemsTest {
         val days = daysOf(
             items = items,
             nowMillis = NOW,
-            timeZone = TimeZone.of("UTC-03:00"),
+            timeZone = UtcOffset(hours = -3).asTimeZone(),
         )
 
         // Then

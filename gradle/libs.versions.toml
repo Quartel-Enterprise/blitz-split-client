@@ -2,8 +2,8 @@
 # Build tooling: Kotlin and KSP move together, since KSP runs Room's compiler against this Kotlin
 agp = "9.5.3"
 kotlin = "2.5.0"
-ksp = "2.3.15"
-buildkonfig = "0.24.1"
+ksp = "2.3.16"
+buildkonfig = "0.25.0"
 # Read by scripts/ktlint.sh: the ruleset, its runner and the ktlint CLI all come from this release
 # (github.com/Quartel-Enterprise/ktlint-rules)
 quare-ktlint-rules = "1.3.1"
@@ -19,9 +19,9 @@ android-compileSdkMinor = "1"
 android-targetSdk = "37"
 
 # AndroidX
-androidx-activity = "1.13.0"
+androidx-activity = "1.13.1"
 androidx-camera = "1.7.0"
-androidx-core = "1.19.1"
+androidx-core = "1.20.0"
 androidx-credentials = "1.6.0"
 androidx-lifecycle = "2.11.0"
 navigation3 = "1.2.2"
@@ -60,7 +60,7 @@ kermit = "2.2.1"
 play-app-update = "2.1.0"
 play-review = "2.0.2"
 koin = "4.2.2"
-ktor = "3.6.2"
+ktor = "3.6.3"
 quare-connectivity = "1.3.0"
 quare-loadable = "1.2.0"
 qrose = "1.3.1"

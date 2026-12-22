@@ -3,6 +3,8 @@ package com.quare.blitzsplit.core.groups.domain
 import com.quare.blitzsplit.core.groups.domain.model.GroupReminder
 import com.quare.blitzsplit.core.groups.domain.usecase.impl.BuildReminderCalendarEventUseCase
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.UtcOffset
+import kotlinx.datetime.asTimeZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -46,7 +48,7 @@ class BuildReminderCalendarEventUseCaseTest {
     @Test
     fun `GIVEN a device in Tokyo WHEN building the event THEN reads the time on that clock`() {
         // Given
-        val tokyo = TimeZone.of("UTC+09:00")
+        val tokyo = UtcOffset(hours = 9).asTimeZone()
         prepareScenario(
             now = millisAt(
                 year = 2026,
