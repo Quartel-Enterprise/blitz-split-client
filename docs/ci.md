@@ -556,11 +556,12 @@ Dependabot, which only bumped the two Quartel-Enterprise actions.
   [Mend Developer Platform](https://developer.mend.io/github/Quartel-Enterprise/blitz-split-client). A
   "Maven Central rate limiting" warning there is Maven Central answering Mend's servers, shared by every user of the
   app, with 429s. The `mavenContent` filters of `settings.gradle.kts` only say what Google's repository serves, so
-  Renovate still asked Maven Central for the `androidx`, `com.android` and Google libraries it doesn't have: a
-  package rule in `renovate.json` now looks those groups up on Google's repository alone. A library added under
-  another group that only Google publishes goes in that rule; `com.google.devtools.ksp` stays out, since Google's copy
-  of it is years old. A warning left for a library of Maven Central needs nothing: the next run looks it up again. Only an invalid `renovate.json` still opens an issue, "Action Required: Fix Renovate
-  Configuration", and Renovate stops until it is fixed.
+  Renovate still asked Maven Central for the `androidx`, `com.android` and Google libraries and plugins it doesn't
+  have: a package rule in `renovate.json` now looks those groups up on Google's repository alone, for the libraries
+  (`maven`) and for the plugins (`gradle-plugin`). A library or plugin added under another group that only Google
+  publishes goes in that rule; `com.google.devtools.ksp` stays out, since Google's copy of it is years old. A warning
+  left for a library of Maven Central needs nothing: the next run looks it up again. Only an invalid `renovate.json`
+  still opens an issue, "Action Required: Fix Renovate Configuration", and Renovate stops until it is fixed.
 
 To check a change to `renovate.json` before it merges:
 `npx --package renovate@latest renovate-config-validator --strict renovate.json` (`@latest`, since npx may

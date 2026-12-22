@@ -149,9 +149,10 @@
       "enabled": false
     },
     {
-      "description": "These groups are published only on Google's Maven repository. Without this, Renovate also asks every other repository of settings.gradle.kts for them, and Maven Central answers Mend's shared IP with 429s (the \"Maven Central rate limiting detected\" repository problem). com.google.devtools.ksp stays out: Google's copy of it stopped at 1.5.30.",
+      "description": "These groups, and the plugins of [plugins] under them (AGP, androidx.room3, google-services, Crashlytics), are published only on Google's Maven repository. Without this, Renovate also asks every other repository of settings.gradle.kts for them, and Maven Central answers Mend's shared IP with 429s (the \"Maven Central rate limiting detected\" repository problem). com.google.devtools.ksp stays out: Google's copy of it stopped at 1.5.30.",
       "matchDatasources": [
-        "maven"
+        "maven",
+        "gradle-plugin"
       ],
       "matchPackageNames": [
         "androidx.**",
