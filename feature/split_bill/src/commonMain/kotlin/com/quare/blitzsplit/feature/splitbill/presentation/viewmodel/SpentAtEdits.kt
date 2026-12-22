@@ -3,11 +3,8 @@ package com.quare.blitzsplit.feature.splitbill.presentation.viewmodel
 import com.quare.blitzsplit.core.expenses.domain.model.SpentDay
 import com.quare.blitzsplit.feature.splitbill.presentation.model.SplitBillUiState
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.TransitionHandler
-import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
@@ -40,7 +37,7 @@ internal fun SplitBillUiState.withSpentDayPicked(
 ): SplitBillUiState {
     val time = Instant.fromEpochMilliseconds(spentAt).toLocalDateTime(timeZone).time
     return withSpentAt(
-        epochMillis = spentAtOf(
+        epochMillis = SpentDay.millisOf(
             date = date,
             time = time,
             timeZone = timeZone,
@@ -58,7 +55,7 @@ internal fun SplitBillUiState.withSpentTimePicked(
 ): SplitBillUiState {
     val date = SpentDay.dateOf(spentAt, timeZone)
     return withSpentAt(
-        epochMillis = spentAtOf(
+        epochMillis = SpentDay.millisOf(
             date = date,
             time = time,
             timeZone = timeZone,
@@ -83,17 +80,3 @@ internal fun SplitBillUiState.withSpentAtLimitRefreshed(
     ),
     latestSpentAt = now,
 )
-
-/*
- * Why: a time the clocks skip or repeat that day is read as if they hadn't moved yet, as kotlinx-datetime always did
- * before it asked for the choice: a bill at 02:30 on the night the clocks jump to 03:00 lands at 03:30.
- */
-internal fun spentAtOf(
-    date: LocalDate,
-    time: LocalTime,
-    timeZone: TimeZone,
-): Long = LocalDateTime(date, time)
-    .toInstant(
-        timeZone = timeZone,
-        onTransition = TransitionHandler.USE_OFFSET_BEFORE,
-    ).toEpochMilliseconds()

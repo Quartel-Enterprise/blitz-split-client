@@ -2,6 +2,7 @@ package com.quare.blitzsplit.feature.splitbill.presentation.viewmodel
 
 import com.quare.blitzsplit.core.expenses.domain.model.AmountInput
 import com.quare.blitzsplit.core.expenses.domain.model.ReceiptReading
+import com.quare.blitzsplit.core.expenses.domain.model.SpentDay
 import com.quare.blitzsplit.feature.splitbill.presentation.model.SplitBillUiState
 import kotlinx.datetime.TimeZone
 
@@ -35,7 +36,7 @@ internal fun SplitBillUiState.withReceiptRead(
         now = now,
         timeZone = timeZone,
     )
-    val printedAt = spentAtOf(
+    val printedAt = SpentDay.millisOf(
         date = date,
         time = time,
         timeZone = timeZone,
