@@ -2,10 +2,9 @@ package com.quare.blitzsplit.feature.splitbill.presentation.viewmodel
 
 import com.quare.blitzsplit.core.expenses.domain.model.AmountInput
 import com.quare.blitzsplit.core.expenses.domain.model.ReceiptReading
+import com.quare.blitzsplit.core.expenses.domain.model.SpentDay
 import com.quare.blitzsplit.feature.splitbill.presentation.model.SplitBillUiState
-import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
 
 /*
  * Why: what a receipt read fills in (7.1e): the amount, the place as the description and the day it was printed,
@@ -37,7 +36,11 @@ internal fun SplitBillUiState.withReceiptRead(
         now = now,
         timeZone = timeZone,
     )
-    val printedAt = LocalDateTime(date, time).toInstant(timeZone).toEpochMilliseconds()
+    val printedAt = SpentDay.millisOf(
+        date = date,
+        time = time,
+        timeZone = timeZone,
+    )
     return filled.withSpentAt(
         epochMillis = printedAt,
         now = now,

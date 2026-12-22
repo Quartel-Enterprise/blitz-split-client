@@ -4,6 +4,7 @@ import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.atTime
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
@@ -113,8 +114,10 @@ data class GroupReminder(
         timeZone: TimeZone,
     ): Long = date
         .atTime(LocalTime(hour, minuteOfHour))
-        .toInstant(timeZone)
-        .toEpochMilliseconds()
+        .toInstant(
+            timeZone = timeZone,
+            onTransition = TransitionHandler.USE_OFFSET_BEFORE,
+        ).toEpochMilliseconds()
 
     private fun findClampedInMonth(
         year: Int,

@@ -3,10 +3,8 @@ package com.quare.blitzsplit.feature.splitbill.presentation.viewmodel
 import com.quare.blitzsplit.core.expenses.domain.model.SpentDay
 import com.quare.blitzsplit.feature.splitbill.presentation.model.SplitBillUiState
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
@@ -39,7 +37,11 @@ internal fun SplitBillUiState.withSpentDayPicked(
 ): SplitBillUiState {
     val time = Instant.fromEpochMilliseconds(spentAt).toLocalDateTime(timeZone).time
     return withSpentAt(
-        epochMillis = LocalDateTime(date, time).toInstant(timeZone).toEpochMilliseconds(),
+        epochMillis = SpentDay.millisOf(
+            date = date,
+            time = time,
+            timeZone = timeZone,
+        ),
         now = now,
         timeZone = timeZone,
     )
@@ -53,7 +55,11 @@ internal fun SplitBillUiState.withSpentTimePicked(
 ): SplitBillUiState {
     val date = SpentDay.dateOf(spentAt, timeZone)
     return withSpentAt(
-        epochMillis = LocalDateTime(date, time).toInstant(timeZone).toEpochMilliseconds(),
+        epochMillis = SpentDay.millisOf(
+            date = date,
+            time = time,
+            timeZone = timeZone,
+        ),
         now = now,
         timeZone = timeZone,
     )

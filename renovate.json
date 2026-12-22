@@ -115,7 +115,7 @@
       ]
     },
     {
-      "description": "@js-joda/core is the exact version kotlinx-datetime's JS target depends on (kotlin-js-store/yarn.lock): bumped by hand with kotlinx-datetime, never to npm's latest.",
+      "description": "@js-joda/core is the version kotlin-js-store/yarn.lock resolves for kotlinx-datetime's JS target (a range since 0.9.0): bumped by hand when that lock changes, never to npm's latest.",
       "matchManagers": [
         "npm"
       ],

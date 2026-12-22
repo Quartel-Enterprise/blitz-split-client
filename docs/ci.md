@@ -538,9 +538,10 @@ Dependabot, which only bumped the two Quartel-Enterprise actions.
 - The ai-review refs move together in one pull request, and copied-code-check in one of its own, both as soon as
   a release ships.
 - The stability rule and the pins are those of the `bump-versions` skill: a stable release only moves to a newer
-  stable one; `@js-joda/core` follows kotlinx-datetime by hand; `androidx-lifecycle` moves only once JetBrains'
-  `lifecycle-viewmodel` has the release; the CI runtimes (`java-version`, `node-version`,
-  `ruby-version`) and the Android SDK levels change only when the build needs them.
+  stable one; `@js-joda/core` follows by hand the version `kotlin-js-store/yarn.lock` resolves for
+  kotlinx-datetime; `androidx-lifecycle` moves only once JetBrains' `lifecycle-viewmodel` has the release; the CI
+  runtimes (`java-version`, `node-version`, `ruby-version`) and the Android SDK levels change only when the build
+  needs them.
 - Renovate's pull requests get ai-review like a person's: `ai-review.yml` lists `renovate` in the action's
   `allowed-bots`, without which claude-code-action refuses a run a bot started and the `review` job fails.
 - Renovate never merges. Its pull requests run the checks like any other: read the release notes it links, fix what

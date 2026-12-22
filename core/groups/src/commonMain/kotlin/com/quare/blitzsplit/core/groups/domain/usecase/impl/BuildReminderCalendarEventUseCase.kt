@@ -5,10 +5,11 @@ import com.quare.blitzsplit.core.groups.domain.model.ReminderCalendarEvent
 import com.quare.blitzsplit.core.groups.domain.usecase.BuildReminderCalendarEvent
 import com.quare.blitzsplit.core.utils.CurrentTimeMillis
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 class BuildReminderCalendarEventUseCase(
     private val currentTimeMillis: CurrentTimeMillis,
-    private val timeZone: () -> TimeZone = { TimeZone.currentSystemDefault() },
+    private val timeZone: () -> TimeZone = TimeZoneContext.System::currentTimeZone,
 ) : BuildReminderCalendarEvent {
     override fun invoke(
         groupName: String,

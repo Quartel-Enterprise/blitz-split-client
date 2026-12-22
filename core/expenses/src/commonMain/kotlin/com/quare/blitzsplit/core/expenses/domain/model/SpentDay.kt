@@ -2,9 +2,13 @@ package com.quare.blitzsplit.core.expenses.domain.model
 
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.minus
+import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
@@ -20,6 +24,20 @@ object SpentDay {
         date: LocalDate,
         timeZone: TimeZone,
     ): Long = date.atStartOfDayIn(timeZone).toEpochMilliseconds()
+
+    /*
+     * Why: a time the clocks skip or repeat that day is read as if they hadn't moved yet, as kotlinx-datetime always
+     * did before it asked for the choice: a bill at 02:30 on the night the clocks jump to 03:00 lands at 03:30.
+     */
+    fun millisOf(
+        date: LocalDate,
+        time: LocalTime,
+        timeZone: TimeZone,
+    ): Long = LocalDateTime(date, time)
+        .toInstant(
+            timeZone = timeZone,
+            onTransition = TransitionHandler.USE_OFFSET_BEFORE,
+        ).toEpochMilliseconds()
 
     fun relativeDayOf(
         date: LocalDate,
