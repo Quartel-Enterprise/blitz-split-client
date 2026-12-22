@@ -67,9 +67,11 @@ Plugin Portal. Entries no library or plugin points at (the SDK levels) are liste
   minor release in `android-compileSdkMinor`, `"1"`, `"0"` for none, never `"37.1"` in one entry). When the
   Android build fails the AAR metadata check, bump `compileSdk` with the BOM, in the same pull
   request: it changes how the app compiles, not how it runs.
-- **`@js-joda/core`** in `webApp/package.json` is the exact version kotlinx-datetime's JS target
-  depends on (find it in `kotlin-js-store/yarn.lock`). Keep the two equal: bump it only when
-  kotlinx-datetime moves to a new one, never to npm's latest.
+- **`@js-joda/core`** in `webApp/package.json` is the version `kotlin-js-store/yarn.lock` resolves
+  for kotlinx-datetime's JS target: since 0.9.0 that is a range (`>= 3.2.0 < 7.0.0`), and the lock
+  pins what it resolved to. Keep the two equal: bump it only when that entry of the lock changes,
+  never to npm's latest. The lock also keeps an exact `3.2.0` entry, for the modules that only get
+  kotlinx-datetime through Ktor (its `-0.6.x-compat` build); the web app runs the range's version.
 - **`blitzsplit-shared`** is a `file:` dependency on the JS library `:shared` builds: never bumped.
 - **Firebase** on Apple (`iosApp/project.yml`) and on the web (`firebase` in npm) are separate SDKs
   with separate release lines; bump each to its own newest.

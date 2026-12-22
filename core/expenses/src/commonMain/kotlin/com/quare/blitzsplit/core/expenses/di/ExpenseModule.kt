@@ -228,7 +228,7 @@ import com.quare.blitzsplit.core.expenses.domain.usecase.impl.SettleUpUseCase
 import com.quare.blitzsplit.core.expenses.domain.usecase.impl.TakePickedReceiptUseCase
 import com.quare.blitzsplit.core.expenses.domain.usecase.impl.UpdateExpenseUseCase
 import kotlinx.coroutines.Dispatchers
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
@@ -240,7 +240,7 @@ val expenseModule = module {
     singleOf(::ExpenseMapperImpl).bind<ExpenseMapper>()
     singleOf(::ExpenseRepositoryImpl).bind<ExpenseRepository>()
     // Why: read on every call, so a device that changes time zone counts days in the new one.
-    single<CurrentTimeZone> { CurrentTimeZone { TimeZone.currentSystemDefault() } }
+    single<CurrentTimeZone> { CurrentTimeZone(TimeZoneContext.System::currentTimeZone) }
     factoryOf(::ObserveExpensesUseCase).bind<ObserveExpenses>()
     factoryOf(::ObserveMyExpensesUseCase).bind<ObserveMyExpenses>()
     factoryOf(::ObserveMyExpensesInUseCase).bind<ObserveMyExpensesIn>()

@@ -29,7 +29,7 @@ import com.quare.blitzsplit.android.designsystem.format.relativeDateTimeTextOf
 import com.quare.blitzsplit.core.expenses.domain.model.SpentDay
 import com.quare.blitzsplit.feature.activity.presentation.model.ActivityItem
 import com.quare.blitzsplit.feature.activity.presentation.model.ActivityUiEvent
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 /*
  * Why: the item picked beside the list (a tablet lying down, an unfolded book): who did what, in which group and
@@ -199,7 +199,7 @@ private fun whenTextOf(
             day = SpentDay.relativeDayOf(
                 epochMillis = item.occurredAt,
                 nowMillis = nowMillis,
-                timeZone = TimeZone.currentSystemDefault(),
+                timeZone = TimeZoneContext.System.currentTimeZone(),
             ),
             dates = dates,
         )

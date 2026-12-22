@@ -4,10 +4,10 @@ import com.quare.blitzsplit.core.profile.data.dto.RegisterPushDeviceParamsDto
 import com.quare.blitzsplit.core.profile.domain.model.ApnsEnvironment
 import com.quare.blitzsplit.core.profile.domain.model.PushDevice
 import com.quare.blitzsplit.core.profile.domain.model.PushPlatform
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 class PushDeviceMapperImpl(
-    private val timeZoneId: () -> String = { TimeZone.currentSystemDefault().id },
+    private val timeZoneId: () -> String = TimeZoneContext.System::currentTimeZoneId,
 ) : PushDeviceMapper {
     override fun toParams(device: PushDevice): RegisterPushDeviceParamsDto = RegisterPushDeviceParamsDto(
         token = device.token,

@@ -31,7 +31,7 @@ import com.quare.blitzsplit.core.settings.domain.usecase.UpdateLastNotificationP
 import com.quare.blitzsplit.core.settings.domain.usecase.UpdateThemePreference
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.todayIn
 import kotlinx.serialization.json.buildJsonObject
@@ -64,9 +64,10 @@ internal class StoreScreenshotsSeed(
      * the capture runs.
      */
     private val storyToday = run {
+        val timeZone = TimeZoneContext.System.currentTimeZone()
         val startOfToday = Clock.System
-            .todayIn(TimeZone.currentSystemDefault())
-            .atStartOfDayIn(TimeZone.currentSystemDefault())
+            .todayIn(timeZone)
+            .atStartOfDayIn(timeZone)
         val latestTodayMinute = (
             trip.bills.filter { it.daysAgo == 0 }.map { it.minuteOfDay } +
                 listOfNotNull(trip.payment.minuteOfDay.takeIf { trip.payment.daysAgo == 0 })
